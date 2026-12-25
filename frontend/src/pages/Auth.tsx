@@ -474,7 +474,7 @@ function GradePicker({ grade, setGrade, error }: { grade: Grade; setGrade: (g: G
       <span className="flex flex-wrap gap-1.5">
         {GRADES.map((g) => (
           <button key={g} type="button" aria-pressed={grade === g} onClick={() => setGrade(g)}
-            className={`cursor-pointer rounded-[10px] border px-3.5 py-2 text-sm font-semibold transition ${
+            className={`min-h-11 min-w-11 cursor-pointer rounded-[10px] border px-3.5 py-2 text-sm font-semibold transition ${
               grade === g ? "border-blue-deep bg-sky text-blue-deep" : "border-line bg-white text-slate-600 hover:border-slate-300"
             }`}>
             {g}
@@ -489,8 +489,8 @@ function GradePicker({ grade, setGrade, error }: { grade: Grade; setGrade: (g: G
 function AgreeBox({ agree, setAgree, error }: { agree: boolean; setAgree: (v: boolean) => void; error?: string }) {
   return (
     <>
-      <label className="flex items-start gap-2.5 text-[13px] leading-normal text-slate-600">
-        <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-blue-deep" />
+      <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-[13px] leading-normal text-slate-600">
+        <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="size-5 shrink-0 accent-blue-deep" />
         <span>
           I agree to the <a href={paths.terms} target="_blank" rel="noreferrer" className="text-blue-deep">Terms</a> and{" "}
           <a href={paths.privacy} target="_blank" rel="noreferrer" className="text-blue-deep">Privacy Policy</a>.
