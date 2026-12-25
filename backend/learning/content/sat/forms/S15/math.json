@@ -1322,15 +1322,15 @@
               ]
             ]
           },
-          "stem": "The table shows four values of x and their corresponding values of f(x) for the linear function f. Which equation defines f?",
+          "stem": "Some values of the linear function f are shown in the table. For what value of x is f(x) = 49?",
           "choices": [
-            "f(x) = 3x + 1",
-            "f(x) = 6x − 2",
-            "f(x) = x + 3",
-            "f(x) = 3x + 4"
+            "16",
+            "17",
+            "49/3",
+            "148"
           ],
           "answer": 0,
-          "explanation": "Each increase of 2 in x raises f(x) by 6, so the slope is 3. Then 4 = 3(1) + b gives b = 1, so f(x) = 3x + 1. The equations 6x − 2 and x + 3 fit only the first row, and 3x + 4 uses f(1) as the y-intercept.",
+          "explanation": "Each increase of 2 in x raises f(x) by 6, so the slope is 3, and 4 = 3(1) + b gives b = 1: f(x) = 3x + 1. Then 3x + 1 = 49 gives x = 16. Adding 1 instead of subtracting it gives 17, leaving out the intercept gives 49/3, and 148 is f(49), not the x that makes f(x) = 49.",
           "skill": "lin.functions",
           "skill_id": "BOTH-MATH-U02-S03",
           "secondary_skill_ids": [
@@ -1338,9 +1338,9 @@
           ],
           "difficulty": 3,
           "trap_codes": {
-            "1": "partial_check",
-            "2": "partial_check",
-            "3": "wrong_feature"
+            "1": "sign_error",
+            "2": "dropped_term",
+            "3": "substitution_error"
           },
           "desmos_able": false,
           "est_seconds": 105,
