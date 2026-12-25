@@ -21,14 +21,14 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "10/15 hour = 2/3 hour = 40 minutes."
+        "work": "Time = 10 / 15 hour = 2/3 hour = 40 minutes. Check: 15 miles per 60 min is 1 mile per 4 min, so 10 miles takes 40 min."
       },
       "solver_b": {
         "answer": 3,
-        "work": "10/15 hour = 2/3 hour = 40 minutes. Check: 15 mi/60 min = 0.25 mi/min, 0.25(40) = 10."
+        "work": "15 miles per 60 minutes is 1 mile every 4 minutes, so 10 miles takes 40 minutes. Check: 40 minutes is 2/3 hour and 15 times 2/3 = 10 miles. Choice 0 (2/3) is the trap answer in hours."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves by two independent solvers after the merge review (2026-12-25)."
     },
     {
       "id": "S18-M1-03",
@@ -94,30 +94,30 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "Fee 25 plus 0.10 per text beyond 100: 25 + 0.10(t - 100)."
+        "work": "Fee of 25 plus 0.10 for each of the t - 100 texts beyond the first 100 gives 25 + 0.10(t - 100). Check t = 110: 25 + 1 = 26 dollars, which matches 10 extra texts at 10 cents."
       },
       "solver_b": {
         "answer": 3,
-        "work": "Fee 25 plus 0.10 per text beyond 100: 25 + 0.10(t - 100). Check t = 150: 25 + 5 = 30."
+        "work": "Plug in t = 110: 10 extra texts cost $1, so the bill should be $26. Choice 0 gives 1, choice 1 gives 36, choice 2 gives 125, and choice 3 gives 25 + 0.10(10) = 26."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves by two independent solvers after the merge review (2026-12-25)."
     },
     {
       "id": "S18-M1-08",
       "key": [
-        "22"
+        "5"
       ],
       "solver_a": {
-        "answer": "22",
-        "work": "a + b + c is the value at x = 1: 3(3)^2 - 5 = 22."
+        "answer": "5",
+        "work": "Expanding gives 6x^2 + (3k - 4)x - 2k. Matching constants: -2k = -10 so k = 5; check the x term: 3(5) - 4 = 11, which agrees."
       },
       "solver_b": {
-        "answer": "22",
-        "work": "a + b + c is the value at x = 1: 3(3)^2 - 5 = 22. Check by expanding: 3x^2 + 12x + 12 - 5 = 3x^2 + 12x + 7, sum 3 + 12 + 7 = 22."
+        "answer": "5",
+        "work": "Constant terms: -2 times k = -10, so k = 5. Check the middle term: 3x times 5 plus -2 times 2x = 15x - 4x = 11x, which matches."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves by two independent solvers after the merge review (2026-12-25)."
     },
     {
       "id": "S18-M1-09",
@@ -226,14 +226,14 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "0.70 x 1.40 = 0.98, so 98%."
+        "work": "New price = 0.70 x 1.40 = 0.98 of the original, so 98%. Check with 100 dollars: 70 after the sale, then 70 + 28 = 98."
       },
       "solver_b": {
         "answer": 1,
-        "work": "0.70 x 1.40 = 0.98, so 98%. Check with $100: 70, then 70 + 28 = 98."
+        "work": "Pick a $100 lamp: 30% off gives $70, then 40% more is 70 + 28 = $98. That is 98% of the original; 110% is the trap of adding -30 and +40."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves by two independent solvers after the merge review (2026-12-25)."
     },
     {
       "id": "S18-M1-17",
@@ -328,28 +328,28 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "2x/3 = 10, so x = 15."
+        "work": "2x/3 = 10, so 2x = 30 and x = 15. Check: 2(15)/3 - 1 = 10 - 1 = 9."
       },
       "solver_b": {
         "answer": 2,
-        "work": "2x/3 = 10 so x = 15. Check: 2(15)/3 - 1 = 9."
+        "work": "Test the choices: x = 15 gives 2(15)/3 - 1 = 10 - 1 = 9, which works. x = 12 gives 7 and x = 30 gives 19, so only 15 fits."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves by two independent solvers after the merge review (2026-12-25)."
     },
     {
       "id": "S18-M2E-02",
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "0.35 * 240 = 84."
+        "work": "0.35 x 240 = 84. Check: 10% is 24, so 30% is 72 and 5% is 12, total 84."
       },
       "solver_b": {
         "answer": 1,
-        "work": "0.35 * 240 = 84. Check: 10% is 24, 35% is 3.5*24 = 84."
+        "work": "10% of 240 is 24, so 30% is 72 and 5% is 12, total 84. Estimate check: a bit over one third of 240 is a bit over 80; 156 is the 65% who do not walk."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves by two independent solvers after the merge review (2026-12-25)."
     },
     {
       "id": "S18-M2E-03",
@@ -400,14 +400,14 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "9 + 12 + 1 = 22."
+        "work": "f(-3) = (-3)^2 - 4(-3) + 1 = 9 + 12 + 1 = 22."
       },
       "solver_b": {
         "answer": 3,
-        "work": "9 + 12 + 1 = 22. Check: (x-2)^2 - 3 at x=-3 gives 25 - 3 = 22."
+        "work": "f(-3) = (-3)^2 - 4(-3) + 1 = 9 + 12 + 1 = 22. The value -2 comes from a sign slip on -4 times -3, and -20 from squaring -3 as -9 plus that same slip."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves by two independent solvers after the merge review (2026-12-25)."
     },
     {
       "id": "S18-M2E-07",
@@ -516,14 +516,14 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "sqrt(17^2 - 8^2) = sqrt(225) = 15."
+        "work": "Length = sqrt(50^2 - 30^2) = sqrt(2500 - 900) = sqrt(1600) = 40. This is the 3-4-5 triangle scaled by 10."
       },
       "solver_b": {
         "answer": 1,
-        "work": "sqrt(17^2 - 8^2) = sqrt(225) = 15. Check 8-15-17 triple."
+        "work": "The diagonal is the hypotenuse: 30-40-50 is a 3-4-5 triangle scaled by 10, so the length is 40. Check: 900 + 1600 = 2500 = 50^2. Sqrt(3400) treats 50 as a leg and 80 is longer than the diagonal, which is impossible."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves by two independent solvers after the merge review (2026-12-25)."
     },
     {
       "id": "S18-M2E-15",
@@ -605,14 +605,14 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "4x - 2y = 9 has slope 2; y - 1 = 2(x - 2) gives y = 2x - 3."
+        "work": "4x - 2y = 9 gives y = 2x - 4.5, slope 2. Through (2, 1): y - 1 = 2(x - 2), so y = 2x - 3; check 2(2) - 3 = 1."
       },
       "solver_b": {
         "answer": 2,
-        "work": "4x - 2y = 9 has slope 2. y - 1 = 2(x - 2) gives y = 2x - 3. Check (2,1): 4 - 3 = 1."
+        "work": "4x - 2y = 9 rearranges to y = 2x - 4.5, so the slope is 2, and only choice 2 has slope 2. Check the point: 2(2) - 3 = 1, so (2, 1) is on it."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves by two independent solvers after the merge review (2026-12-25)."
     },
     {
       "id": "S18-M2E-21",
@@ -621,14 +621,14 @@
       ],
       "solver_a": {
         "answer": "8",
-        "work": "h = 12/4 = 3, k = 18 - 36 + 23 = 5, h + k = 8."
+        "work": "h = 12 / (2 x 2) = 3 and k = 2(9) - 36 + 23 = 5, so h + k = 8. Check by completing the square: 2(x - 3)^2 + 5."
       },
       "solver_b": {
         "answer": "8",
-        "work": "h = 12/4 = 3, k = 18 - 36 + 23 = 5, h + k = 8. Check: 2(x-3)^2 + 5 = 2x^2 - 12x + 23."
+        "work": "h = 12/(2 times 2) = 3, and k = 2(9) - 36 + 23 = 5, so h + k = 8. Check by symmetry: x = 2 and x = 4 both give y = 7, so the vertex is at x = 3 between them, and 5 is lower than 7."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves by two independent solvers after the merge review (2026-12-25)."
     },
     {
       "id": "S18-M2E-22",
@@ -822,18 +822,18 @@
     {
       "id": "S18-M2H-13",
       "key": [
-        "-11"
+        "11"
       ],
       "solver_a": {
-        "answer": "-11",
-        "work": "The given line has slope -2/5, so line k has slope 5/2. Then y + 1 = (5/2)(x - 4) gives y = (5/2)x - 11."
+        "answer": "11",
+        "work": "x + 3y = 12 has slope -1/3, so line k has slope 3. y - 5 = 3(x + 2) gives y = 3x + 11, so the y-intercept is 11; check at x = -2: -6 + 11 = 5."
       },
       "solver_b": {
-        "answer": "-11",
-        "work": "Given slope -2/5, perpendicular slope 5/2. y=5/2(x-4)-1=5/2x-11. Check: at x=4, 10-11=-1."
+        "answer": "11",
+        "work": "x + 3y = 12 has slope -1/3, so line k has slope 3. From (-2, 5), moving 2 to the right raises y by 6, giving a y-intercept of 11. Check: y = 3x + 11 at x = -2 gives 5."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves by two independent solvers after the merge review (2026-12-25)."
     },
     {
       "id": "S18-M2H-14",
