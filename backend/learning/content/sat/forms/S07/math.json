@@ -2,9 +2,9 @@
   "form": "S07",
   "test": "SAT",
   "section": "math",
-  "version": 1,
+  "version": 2,
   "status": "draft",
-  "notes": "Original questions written for Aptora. Each module follows the Math domain mix in College Board's Digital SAT Suite of Assessments Specifications Overview, Table 3, scaled to 22 questions: Algebra 8, Advanced Math 7, Problem-Solving and Data Analysis 4, Geometry and Trigonometry 3 in M1; 7, 8, 3 and 4 in M2E and M2H. Six questions a module (27%) are student-produced responses. Every key was solved twice by blind solvers (solutions/math.json).",
+  "notes": "Original questions written for Aptora. Each module uses our own domain mix for 22 questions: Algebra 8, Advanced Math 7, Problem-Solving and Data Analysis 4, Geometry and Trigonometry 3 in M1; 7, 8, 3 and 4 in M2E and M2H. Six questions a module (27%) are student-produced responses. Every key was solved twice by blind solvers (solutions/math.json).",
   "routing": {
     "after": "M1",
     "easy": "M2E",
@@ -1274,15 +1274,15 @@
           "id": "S07-M2H-04",
           "num": 4,
           "type": "mcq",
-          "stem": "A line in the xy-plane passes through the points (−2, 7) and (4, −2). What is the y-coordinate of the line's y-intercept?",
+          "stem": "A line in the xy-plane passes through the points (−3, 11) and (6, −1). What is the y-coordinate of the line's y-intercept?",
           "choices": [
-            "10",
-            "4",
-            "−3/2",
-            "8/3"
+            "15",
+            "7",
+            "−4/3",
+            "21/4"
           ],
           "answer": 1,
-          "explanation": "The slope is (−2 − 7) / (4 − (−2)) = −9/6 = −3/2. Moving 2 units right from (−2, 7) changes y by 2(−3/2) = −3, so the line crosses the y-axis at y = 4. Adding the 3 instead gives 10, −3/2 is the slope, and 8/3 is the x-intercept.",
+          "explanation": "The slope is (−1 − 11) / (6 − (−3)) = −12/9 = −4/3. Moving 3 units right from (−3, 11) changes y by 3(−4/3) = −4, so the line crosses the y-axis at y = 7. Adding the 4 instead gives 15, −4/3 is the slope, and 21/4 is the x-intercept.",
           "skill": "lin.two_var",
           "skill_id": "BOTH-MATH-U02-S03",
           "secondary_skill_ids": [],
@@ -1452,10 +1452,10 @@
           "id": "S07-M2H-11",
           "num": 11,
           "type": "spr",
-          "stem": "A delivery van can carry at most 1,850 pounds, counting the driver and the cargo together. The driver weighs 190 pounds, and each crate of floor tiles weighs 42 pounds. What is the greatest number of crates the van can carry on one trip?",
+          "stem": "A robotics club needs at least $1,850 to enter a regional contest. A sponsor has already given the club $190, and the club will raise the rest by selling tickets to a showcase for $42 each. What is the least number of tickets the club must sell?",
           "choices": null,
           "answer": null,
-          "explanation": "The crates must satisfy 190 + 42c ≤ 1,850, so 42c ≤ 1,660 and c ≤ 1,660/42, which is about 39.5. The number of crates is a whole number, so the greatest is 39. Rounding up to 40 goes over the limit, and ignoring the driver gives 1,850 / 42, about 44.",
+          "explanation": "The tickets must satisfy 190 + 42t ≥ 1,850, so 42t ≥ 1,660 and t ≥ 1,660/42, which is about 39.5. The number of tickets is a whole number, so the least is 40. Rounding down to 39 leaves the club short, and ignoring the sponsor's gift gives 1,850 / 42, about 44.05, which rounds up to 45.",
           "skill": "lin.inequalities",
           "skill_id": "BOTH-MATH-U01-S04",
           "secondary_skill_ids": [],
@@ -1465,36 +1465,36 @@
           "est_seconds": 80,
           "test_format": "SAT",
           "spr_answers": [
-            "39"
+            "40"
           ],
           "common_wrong": {
-            "40": "rounded_wrong_way",
-            "44": "dropped_term"
+            "39": "rounded_wrong_way",
+            "45": "dropped_term"
           }
         },
         {
           "id": "S07-M2H-12",
           "num": 12,
           "type": "mcq",
-          "stem": "In the equation 2x² + bx + 18 = 0, b is a positive constant. If the equation has exactly one real solution, what is the value of b?",
+          "stem": "In the xy-plane, the line y = 2x + c, where c is a constant, intersects the parabola y = x² − 4x + 5 at exactly one point. What is the value of c?",
           "choices": [
-            "6",
-            "144",
-            "12",
-            "72"
+            "4",
+            "14",
+            "−4",
+            "−9"
           ],
           "answer": 2,
-          "explanation": "A quadratic has exactly one real solution when its discriminant is 0: b² − 4(2)(18) = 0, so b² = 144 and, since b is positive, b = 12. Leaving out the 4 and the 2 gives b² = 36 and b = 6, 144 is b² rather than b, and 72 uses 2ac in place of 4ac.",
+          "explanation": "Setting the two expressions for y equal gives x² − 4x + 5 = 2x + c, or x² − 6x + (5 − c) = 0. The graphs meet at exactly one point when this equation has one solution, so its discriminant is 0: 36 − 4(5 − c) = 0, which gives 5 − c = 9 and c = −4. Dropping the minus sign gives 4, adding 9 to 5 instead of subtracting gives 14, and −9 comes from stopping at the 9 and never using the 5.",
           "skill": "adv.nonlinear_equations",
           "skill_id": "BOTH-MATH-U05-S02",
           "secondary_skill_ids": [],
           "difficulty": 4,
           "trap_codes": {
-            "0": "formula_error",
-            "1": "forgot_root",
+            "0": "sign_error",
+            "1": "sign_error",
             "3": "formula_error"
           },
-          "desmos_able": false,
+          "desmos_able": true,
           "est_seconds": 85,
           "test_format": "SAT"
         },
