@@ -31,7 +31,13 @@ test("the games catalog lists the launch games first", async ({ page }) => {
   const cards = page.locator('main a[href^="/app/games/"]:not([href*="daily=1"])');
   await expect(cards.first()).toBeVisible({ timeout: 60_000 });
   const slugs = (await cards.evaluateAll((as) => as.map((a) => a.getAttribute("href")!.replace("/app/games/", "")))).filter((s) => !s.includes("?"));
-  expect(slugs.slice(0, LAUNCH_GAMES.length)).toEqual(LAUNCH_GAMES);
+  // Today's daily game has the big card and is left out of the grid, and a student's weaker subject is listed first,
+  // so: every other launch game is there, and games of one subject keep the catalog order (Beat Ace before Kart Race).
+  const daily = (await page.locator('main a[href*="daily=1"]').getAttribute("href"))!.replace("/app/games/", "").split("?")[0];
+  expect(slugs).not.toContain(daily);
+  const launch = slugs.filter((s) => LAUNCH_GAMES.includes(s));
+  expect([...launch].sort()).toEqual(LAUNCH_GAMES.filter((s) => s !== daily).sort());
+  if (launch.includes("beat-ace") && launch.includes("kart-race")) expect(launch.indexOf("beat-ace")).toBeLessThan(launch.indexOf("kart-race"));
 });
 
 test("a U04 Boss Level review plays through and posts its round and skill results", async ({ page }) => {

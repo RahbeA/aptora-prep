@@ -81,3 +81,11 @@ MAX_POINTS_PER_ANSWER = 400  # 100 × the ×4 streak multiplier
 # Ace's Obby: 29 coins on the course plus 5 per flag, and a 60 second run covers the course about four times.
 OBBY_MAX_COINS = 150
 
+# Which subject each game practices, to put a student's weaker subject first on the Games page and in the daily
+# pick (progress.weak_subject). Boss Level reviews units from every section, so it belongs to neither.
+SUBJECTS = {
+    "a-or-b": "english", "comma-splice-sprint": "english", "transition-match": "english", "context-clues": "english",
+    "beat-ace": "math", "kart-race": "math", "percent-blitz": "math", "cancel-out": "math", "tower-defense": "math",
+    "boat-race": "math", "speed-sprint": "math", "trap-hunter": "math",
+    "boss-level": None,
+}

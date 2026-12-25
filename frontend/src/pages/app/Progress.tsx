@@ -10,6 +10,7 @@ import { useTitle } from "../../components/learn/bits";
 import { useLoad } from "../../lib/courses";
 import { fmtDate, learning, loadSummary, useSummary } from "../../lib/learning";
 import { days, progressApi, type Achievements, type Goals, type ProgressData } from "../../lib/progress";
+import { firstBadgeHint } from "../../lib/progressView";
 import { paths } from "../../routes";
 
 // ============================================================================================
@@ -127,24 +128,38 @@ function ProgressView({ d }: { d: ProgressData }) {
           <h2 className="text-lg font-bold">By unit</h2>
           <span className="text-[13px] text-slate">Accuracy on medium and hard questions</span>
         </div>
-        {d.sections.map((g) => (
-          <div key={g.name} className="flex flex-col gap-3">
-            <span className="text-xs font-bold uppercase tracking-[0.07em] text-slate-400">{g.name}</span>
-            {g.rows.map((r) => (
-              <div key={r.slug} className="grid grid-cols-[minmax(0,1fr)_minmax(80px,2fr)_44px] items-center gap-3.5 text-sm">
-                <span className="min-w-0">{r.name}</span>
-                <span className="h-2.5 overflow-hidden rounded-full bg-slate-100">{r.pct !== null && <span className={`block h-full rounded-full ${color(r.pct)}`} style={{ width: `${r.pct}%` }} />}</span>
-                <span className="text-right font-bold tabular-nums" title={r.pct === null ? "Answer a few medium or hard questions to see this" : `${r.answered} answered`}>{r.pct === null ? "—" : `${r.pct}%`}</span>
-              </div>
-            ))}
-          </div>
-        ))}
-        <div className="flex flex-wrap gap-4 border-t border-slate-100 pt-3.5 text-xs text-slate">
-          <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-[3px] bg-navy" />Strong · 75%+</span>
-          <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-[3px] bg-blue" />Getting there</span>
-          <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-[3px] bg-streak" />Focus here · under 60%</span>
-          <span>— means fewer than 3 answers so far</span>
-        </div>
+        {d.sections.every((g) => g.rows.every((r) => r.pct === null)) ? (
+          <p className="text-sm leading-normal text-slate">Nothing to show yet. Answer 3 medium or hard questions in a unit and its accuracy appears here.</p>
+        ) : (
+          <>
+            {d.sections.map((g) => {
+              const rated = g.rows.filter((r) => r.pct !== null);
+              const waiting = g.rows.length - rated.length;
+              return (
+                <div key={g.name} className="flex flex-col gap-3">
+                  <span className="text-xs font-bold uppercase tracking-[0.07em] text-slate-400">{g.name}</span>
+                  {rated.map((r) => (
+                    <div key={r.slug} className="grid grid-cols-[minmax(0,1fr)_minmax(80px,2fr)_44px] items-center gap-3.5 text-sm">
+                      <span className="min-w-0">{r.name}</span>
+                      <span className="h-2.5 overflow-hidden rounded-full bg-slate-100"><span className={`block h-full rounded-full ${color(r.pct!)}`} style={{ width: `${r.pct}%` }} /></span>
+                      <span className="text-right font-bold tabular-nums" title={`${r.answered} answered`}>{r.pct}%</span>
+                    </div>
+                  ))}
+                  {waiting > 0 && (
+                    <p className="text-sm leading-normal text-slate">
+                      {rated.length === 0 ? "No units rated yet." : `${waiting} more unit${waiting === 1 ? "" : "s"} to go.`} A unit shows up after 3 medium or hard answers in it.
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+            <div className="flex flex-wrap gap-4 border-t border-slate-100 pt-3.5 text-xs text-slate">
+              <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-[3px] bg-navy" />Strong · 75%+</span>
+              <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-[3px] bg-blue" />Getting there</span>
+              <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-[3px] bg-streak" />Focus here · under 60%</span>
+            </div>
+          </>
+        )}
       </section>
 
       {d.tests.length > 0 && (
@@ -413,7 +428,10 @@ function AchievementsBody() {
               <p className="mt-1 font-display text-2xl font-extrabold">{a.latest.name}: {a.latest.desc.charAt(0).toLowerCase() + a.latest.desc.slice(1)}</p>
             </>
           ) : (
-            <p className="font-display text-2xl font-extrabold">Your first badge is one diagnostic away.</p>
+            <>
+              <p className="font-display text-2xl font-extrabold">No badges yet.</p>
+              <p className="mt-1 text-sm leading-normal text-[#93c5fd]">{firstBadgeHint(a)}</p>
+            </>
           )}
         </div>
         <div className="flex gap-5">

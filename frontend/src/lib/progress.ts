@@ -59,10 +59,12 @@ export type Flashcards = {
 };
 
 export type ObbyStatus = { state: "locked" | "open" | "played"; goal_minutes: number; minutes_today: number; coins_today: number | null; coins_total: number };
-export type Game = { slug: string; name: string; category: string; desc: string; skill: string; skill_name: string; difficulty: number; icon: string; best: number | null; rounds: number };
+export type Game = { slug: string; name: string; category: string; desc: string; skill: string; skill_name: string; difficulty: number; icon: string; best: number | null; rounds: number; subject?: "math" | "english" | null };
 export type GamesData = {
   games: Game[];
   daily: string;
+  /** The student's weaker subject, once there are enough answers in both to compare. */
+  focus?: "math" | "english" | null;
   recent: { game: string; slug: string; date: string; score: number; correct: number; answered: number; best: boolean }[];
 };
 export type RoundResult = { best: number; previous_best: number; is_best: boolean; first: boolean; xp: number };

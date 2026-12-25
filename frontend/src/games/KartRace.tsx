@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUp, ArrowUpLeft, ArrowUpRight, Check, ChevronsDown, Ch
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Ace } from "../components/Ace";
 import { KART_QUESTIONS, KART_SHORTCUTS, RACERS } from "./content";
+import { meters } from "../lib/progressView";
 import { camera, newKartGame, nextGate, place, resolve, slipping, spendBoost, step, TUNE, type KartState, type Lane } from "./kartEngine";
 import { BIG, Chip, clamp, f1, Header, Pill, ROOT, Tally, Tiles, useFrame, reducedMotion, useLater, useNarrow, useRepaint } from "./lib";
 import { Cockpit, FinishArch, KartDex, KartNova, KartRiley, Pennant, Pine, Sprite, Tires, Tree, type KartPose } from "./sprites";
@@ -51,8 +52,8 @@ export function KartRace({ questions = KART_QUESTIONS, shortcuts = KART_SHORTCUT
   const sprint = g.gate >= TUNE.gates;
   const news: [typeof Flag, string, string] = screen === "ready" ? [Flag, "Engines on", "text-slate-700"] : screen === "over" ? [Flag, "Race over", "text-slate-700"]
     : g.phase === "mud" ? [ChevronsDown, "You hit the mud. Paused while you read.", "text-red-700"] : g.phase === "shield" ? [ShieldCheck, "Your shield took the hit", "text-green-700"]
-    : ahead ? [g.boost > 0 ? ChevronsUp : Crosshair, `${ahead.name} is ${Math.max(1, Math.round(ahead.at - g.at))} meters ahead`, g.boost > 0 ? "text-green-700" : "text-slate-700"]
-    : [Crown, `You lead by ${Math.max(1, Math.round(g.at - behind.at))} meters`, "text-slate-700"];
+    : ahead ? [g.boost > 0 ? ChevronsUp : Crosshair, `${ahead.name} is ${meters(ahead.at - g.at)} ahead`, g.boost > 0 ? "text-green-700" : "text-slate-700"]
+    : [Crown, `You lead by ${meters(g.at - behind.at)}`, "text-slate-700"];
   const NewsIcon = news[0];
 
   return (
@@ -61,16 +62,19 @@ export function KartRace({ questions = KART_QUESTIONS, shortcuts = KART_SHORTCUT
         <Chip icon={Flame} label={`Streak ${g.streak}`} tone="text-orange-700">{g.streak}</Chip>
         <Chip icon={Zap} label={`${tally.current.score} points`} tone="text-blue-deep">{tally.current.score}</Chip>
       </Header>
-      <section className="relative shrink-0 overflow-hidden bg-[#bfe0ff]">
+      <section className="relative shrink-0 overflow-clip bg-[#bfe0ff]">
         <Road g={g} phone={phone} q={q} racing={racing} over={screen === "over"} />
         <div className="absolute aspect-square" style={phone ? { left: "23%", bottom: "5%", width: "13%" } : { left: "29.4%", bottom: "10%", width: "10%" }}>
           <Ace skin="student" track={false} interactive={false} className="size-full" mood={screen === "over" ? (rank === 1 ? "proud" : "encouraging") : !racing ? "excited" : g.phase === "mud" ? "surprised" : g.boost > 0 ? "excited" : g.phase === "shield" ? "proud" : "focused"} />
         </div>
+        {/* The place badge and the map stay in view when a short screen (1366x768) scrolls the scene up to show the answers. */}
+        <div className="pointer-events-none absolute inset-0"><div className="sticky top-0 h-0">
         <div className={`absolute flex items-center gap-3 rounded-2xl bg-navy text-white ${phone ? "left-2.5 top-2.5 px-3 py-2" : "left-[18px] top-[18px] px-[18px] py-3"}`}>
           <span className={`font-display font-extrabold leading-none ${phone ? "text-[26px]" : "text-[40px]"}`}>{ORD[rank - 1]}</span>
           <span className="flex flex-col text-sm leading-snug"><span className="font-bold">of 4</span><span className="text-slate-300">Lap {Math.min(TUNE.laps, 1 + Math.floor(g.at / (TUNE.length / TUNE.laps)))} of {TUNE.laps}</span></span>
         </div>
         <TrackMap phone={phone} order={order} />
+        </div></div>
       </section>
       <div className="flex flex-wrap items-center gap-x-[18px] gap-y-2 border-y border-line bg-white px-4 py-2.5 sm:px-6">
         <span className={`flex flex-[1_1_200px] items-center gap-2 text-[15px] font-bold ${news[2]}`}><NewsIcon className="size-[18px]" aria-hidden="true" />{news[1]}</span>

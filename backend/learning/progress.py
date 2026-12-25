@@ -7,7 +7,7 @@ from config.parsing import ascii_int
 from django.db import transaction
 from django.utils import timezone
 
-from .content.games import DAILY_ROTATION, GAMES, MAX_POINTS_PER_ANSWER, SKILL_AREAS
+from .content.games import DAILY_ROTATION, GAMES, MAX_POINTS_PER_ANSWER, SKILL_AREAS, SUBJECTS
 from .courses import exam_label
 from .services import attempt_display_score
 from .models import (
@@ -484,9 +484,52 @@ def game_meta(slug):
     return {"slug": slug, "name": name, "category": cat, "desc": desc, "skill": skill, "difficulty": diff, "icon": icon}
 
 
-def daily_game():
+WEAK_SUBJECT_MIN_ANSWERS = 8  # graded answers in each subject before one is called the weaker
+
+
+def _subject(slug, code):
+    """A legacy unit's Section slug, or a course-map unit's section code (those units have no Section), as a subject."""
+    key = (slug or code or "").lower()
+    if not key or "sci" in key:
+        return None
+    return "math" if "math" in key else "english"
+
+
+def weak_subject(user):
+    """"math" or "english" (English, reading and writing): the subject with the lower accuracy across the
+    student's graded answers, once both have enough of them. None when there isn't enough to compare, or a tie.
+
+    Only answers from before today count, so the answer, and the daily challenge picked from it, can't change
+    during the day: the reminder's link and the Games page name the same game until midnight."""
+    from datetime import datetime, time
+
+    from django.db.models import Count, Q
+
+    midnight = timezone.make_aware(datetime.combine(timezone.localdate(), time.min))
+    tally = {"math": [0, 0], "english": [0, 0]}
+    rows = (Answer.objects.filter(user=user, created_at__lt=midnight, question__skill__domain__is_whole_test=False)
+            .values_list("question__skill__domain__section__slug", "question__skill__domain__section_code")
+            .annotate(n=Count("id"), right=Count("id", filter=Q(correct=True))))
+    for slug, code, total, right in rows:
+        subject = _subject(slug, code)
+        if subject is None:  # Science, or a unit with neither a section nor a section code
+            continue
+        tally[subject][0] += right
+        tally[subject][1] += total
+    if any(t[1] < WEAK_SUBJECT_MIN_ANSWERS for t in tally.values()):
+        return None
+    math, english = (t[0] / t[1] for t in (tally["math"], tally["english"]))
+    return None if math == english else "math" if math < english else "english"
+
+
+def daily_game(user=None):
+    """Today's daily challenge. The same for everyone by date; for a student with a weaker subject, the same
+    date pick but among that subject's games."""
     n = int(hashlib.sha256(timezone.localdate().isoformat().encode()).hexdigest(), 16)
-    return DAILY_ROTATION[n % len(DAILY_ROTATION)]
+    weak = weak_subject(user) if user is not None else None
+    pool = [s for s in DAILY_ROTATION if SUBJECTS.get(s) == weak] if weak else []
+    pool = pool or DAILY_ROTATION
+    return pool[n % len(pool)]
 
 
 def games_payload(user):
@@ -502,7 +545,8 @@ def games_payload(user):
     games = []
     for g in GAMES:
         m = game_meta(g[0])
-        m.update({"skill_name": SKILL_AREAS.get(g[0]) or skills.get(m["skill"], ""), "best": best.get(g[0]), "rounds": count.get(g[0], 0)})
+        m.update({"skill_name": SKILL_AREAS.get(g[0]) or skills.get(m["skill"], ""), "best": best.get(g[0]), "rounds": count.get(g[0], 0),
+                  "subject": SUBJECTS.get(g[0])})
         games.append(m)
     names = {g[0]: g[1] for g in GAMES}
     recent = []
@@ -514,7 +558,8 @@ def games_payload(user):
     for r in rounds[:6]:
         recent.append({"game": names.get(r.game, r.game), "slug": r.game, "date": _day(r.created_at), "score": r.score,
                        "correct": r.correct, "answered": r.answered, "best": flags.get(r.id, False) and r.score == best[r.game]})
-    return {"games": games, "daily": daily_game(), "recent": recent}
+    weak = weak_subject(user)
+    return {"games": games, "daily": daily_game(user), "focus": weak, "recent": recent}
 
 
 def _round_seconds(slug, seconds, since=None):
@@ -552,7 +597,7 @@ def record_round(user, slug, data):
     prev = max(GameRound.objects.filter(user=user, game=slug).values_list("score", flat=True), default=0)
     last_at = GameRound.objects.filter(user=user).values_list("created_at", flat=True).first()  # newest first
     rnd = GameRound.objects.create(user=user, game=slug, score=score, correct=correct, answered=answered, best_streak=streak,
-                             daily=bool(data.get("daily")) and slug == daily_game())
+                             daily=bool(data.get("daily")) and slug == daily_game(user))
     xp = min(correct, 30)
     if xp:
         p = get_profile(user)

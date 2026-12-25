@@ -16,6 +16,7 @@ import { SkillLog } from "../../games/skills";
 import { useLoad } from "../../lib/courses";
 import { fmtDate, loadSummary } from "../../lib/learning";
 import { progressApi, type Game, type GamesData, type RoundResult } from "../../lib/progress";
+import { orderGames } from "../../lib/progressView";
 import { paths } from "../../routes";
 import NotFound from "../NotFound";
 
@@ -65,7 +66,7 @@ function GamesBody() {
   const d: GamesData = data;
   const daily = d.games.find((g) => g.slug === d.daily)!;
   const cats = ["All", ...new Set(d.games.map((g) => g.category))];
-  const games = d.games.filter((g) => cat === "All" || g.category === cat);
+  const games = orderGames(d, cat);
   return (
     <>
       {obby.data && <ObbyCard s={obby.data} />}
@@ -86,6 +87,9 @@ function GamesBody() {
             className={`cursor-pointer rounded-full border px-3 py-[7px] text-[13px] font-semibold ${cat === c ? "border-navy bg-navy text-white" : "border-line bg-white text-slate-600"}`}>{c}</button>
         ))}
       </div>
+      {d.focus && cat === "All" && (
+        <p className="text-sm text-slate-600">{d.focus === "math" ? "Math" : "English"} games come first: that's where your accuracy is lower right now.</p>
+      )}
       <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,260px),1fr))] gap-3.5">
         {games.map((g) => <GameCard key={g.slug} g={g} i={d.games.indexOf(g)} />)}
       </div>
