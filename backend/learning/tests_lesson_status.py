@@ -163,9 +163,9 @@ class DraftQuestionAndPublishTests(TestCase):
     def test_trap_examples_skip_draft_questions(self):
         from learning.courses import trap_examples
 
-        self.assertEqual(trap_examples({"kind": "trap", "code": "zz_draft_trap"}), [])
+        self.assertEqual(trap_examples({"kind": "trap", "code": "zz_draft_trap"}, lesson=self.lesson), [])
         self.assertEqual(self.publish().status_code, 200)
-        self.assertEqual({q.slug for q in trap_examples({"kind": "trap", "code": "zz_draft_trap"})}, {"draft-q-0", "draft-q-1"})
+        self.assertEqual({q.slug for q in trap_examples({"kind": "trap", "code": "zz_draft_trap"}, lesson=self.lesson)}, {"draft-q-0", "draft-q-1"})
 
     def test_tutor_try_one_skips_draft_questions(self):
         from learning.models import TutorConversation

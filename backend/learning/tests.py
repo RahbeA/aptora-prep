@@ -1841,12 +1841,14 @@ class LessonBlockTests(TestCase):
         from learning.courses import trap_examples
 
         step = {"kind": "trap", "code": "sign_error"}
-        found = trap_examples(step)
+        found = trap_examples(step, lesson=self.lesson)
         self.assertLessEqual(len(found), 2)
         for q in found:
             self.assertIn("sign_error", q.distractors.values())
-        self.assertEqual(trap_examples(step), found)  # stable
-        self.assertEqual(trap_examples({"kind": "trap", "code": "no_such_code"}), [])
+            self.assertEqual(q.skill.domain_id, self.lesson.chapter.domain_id)  # never from another unit
+        self.assertEqual(trap_examples(step, lesson=self.lesson), found)  # stable
+        self.assertEqual(trap_examples({"kind": "trap", "code": "no_such_code"}, lesson=self.lesson), [])
+        self.assertEqual(trap_examples(step), [])  # no lesson, nothing to stay on topic with
 
     def test_unit_cheatsheet(self):
         unit = self.lesson.chapter.domain
