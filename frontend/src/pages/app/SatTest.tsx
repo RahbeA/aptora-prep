@@ -14,6 +14,7 @@ import { ApiError } from "../../lib/api";
 import { learning, type SatPassage, type SatTestState } from "../../lib/learning";
 import { paths } from "../../routes";
 import { markedText } from "./ActDiagnostic";
+import { PhoneTestBar, usePassageOpen, type NavItem } from "./testPhoneNav";
 
 type Extra = { note?: string; transition?: string };
 
@@ -145,6 +146,9 @@ function Runner({ state, note, onState }: { state: SatTestState; note: string; o
   const reload = useCallback(() => learning.satTestState(state.id).then((s) => s.tools), [state.id]);
   const { tools, update } = useTestTools(state.tools, send, setSaveError, reload);
   const questionRef = useRef<HTMLElement>(null);
+  const passageRef = useRef<HTMLDivElement>(null);
+  // Phones only (the passage sits beside the question from 800px up): is the passage open? Kept per module.
+  const [passageOpen, togglePassage] = usePassageOpen(`aptora:sat-test:${state.id}:${mod.code}:passage`);
   const deadline = useRef(Date.now() + (state.remaining_seconds ?? 0) * 1000);
   const typing = useRef<Record<number, ReturnType<typeof setTimeout>>>({});
 
@@ -157,6 +161,7 @@ function Runner({ state, note, onState }: { state: SatTestState; note: string; o
     });
   const q = qs[Math.min(i, qs.length - 1)];
   const live = answers[q.id];
+  const passage = useMemo(() => (state.passages || []).find((p) => p.ref === q.passage_ref), [state.passages, q]);
 
   // Each Math question keeps its own calculator graph, saved on the server (tab + counter order, as for the tools).
   const graphs = useRef<Record<number, unknown>>(Object.fromEntries(qs.map((x) => [x.id, x.graph ?? null])));
@@ -241,10 +246,26 @@ function Runner({ state, note, onState }: { state: SatTestState; note: string; o
     const el = questionRef.current;
     if (!el) return;
     el.scrollTop = 0;
-    if (!window.matchMedia("(min-width: 800px)").matches) el.scrollIntoView({ block: "start" });
-  }, [i]);
+    if (window.matchMedia("(min-width: 800px)").matches) return;
+    // Phones: an open passage sits on top with the question right under it, so start at the top of the page.
+    if (passage && passageOpen) window.scrollTo({ top: 0 });
+    else el.scrollIntoView({ block: "start" });
+  }, [i]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const passage = useMemo(() => (state.passages || []).find((p) => p.ref === q.passage_ref), [state.passages, q]);
+  // Each question brings its own passage on phones (a scroll box there): start it at the top.
+  useEffect(() => {
+    if (passageRef.current && !window.matchMedia("(min-width: 800px)").matches) passageRef.current.scrollTop = 0;
+  }, [passage?.ref]);
+
+  // Phones: opening the passage brings it on screen.
+  const toggled = useRef(false);
+  useEffect(() => {
+    if (!toggled.current) return;
+    toggled.current = false;
+    if (passageOpen) window.scrollTo({ top: 0 });
+  }, [passageOpen]);
+
+  const navItems: NavItem[] = qs.map((item) => ({ key: item.id, label: item.num, answered: answered(answers[item.id]), flagged: Boolean(answers[item.id]?.flagged) }));
   const blank = qs.filter((item) => !answered(answers[item.id])).length;
   const flagged = qs.filter((item) => answers[item.id]?.flagged).length;
   const last = i >= qs.length - 1;
@@ -261,21 +282,26 @@ function Runner({ state, note, onState }: { state: SatTestState; note: string; o
           </div>
         )}
         <TestTimer timeLeft={timeLeft} />
+        <PhoneTestBar items={navItems} current={i} onGo={setI}
+          passage={passage ? { open: passageOpen, onToggle: () => { toggled.current = true; togglePassage(); }, controls: "test-passage" } : undefined} />
       </header>
       {(note || saveError) && <p className="bg-amber-50 px-4 py-2 text-sm text-amber-800" role="status">{saveError || note}</p>}
       <main id="main" className={`mx-auto grid w-full flex-1 gap-4 p-4 min-[800px]:min-h-0 min-[800px]:grid-rows-[minmax(0,1fr)] ${passage ? "max-w-[1100px] min-[800px]:grid-cols-2" : "max-w-[640px]"}`}>
         {passage && (
-          <div className="min-w-0 rounded-2xl border border-line bg-white p-4 min-[800px]:overflow-y-auto">
+          <div ref={passageRef} id="test-passage" data-testid="test-passage"
+            className={`min-w-0 overflow-y-auto rounded-2xl border border-line bg-white p-4 max-[799px]:max-h-[45svh] ${passageOpen ? "" : "max-[799px]:hidden"}`}>
             <HighlightablePassage passageRef={passage.ref} ranges={tools.highlights[passage.ref] || []}
               onChange={(ranges: Range3[]) => update({ tool: "highlights", passage: passage.ref, ranges })}>
               <SatPassageView passage={passage} />
             </HighlightablePassage>
           </div>
         )}
-        <section ref={questionRef} aria-label="Question" className="flex min-w-0 scroll-mt-20 flex-col gap-3 rounded-2xl border border-line bg-white p-4 min-[800px]:overflow-y-auto">
-          <QuestionNavigator current={i} onGo={setI}
-            items={qs.map((item) => ({ key: item.id, label: item.num, answered: answered(answers[item.id]), flagged: Boolean(answers[item.id]?.flagged) }))} />
-          <p className="text-xs font-semibold text-slate" data-testid="question-number">Question {q.num} of {qs.length}</p>
+        <section ref={questionRef} aria-label="Question" className="flex min-w-0 scroll-mt-32 flex-col gap-3 rounded-2xl border border-line bg-white p-4 min-[800px]:overflow-y-auto">
+          {/* From 800px up. On phones the header's "Question n of N" button opens the same list in a sheet. */}
+          <div className="hidden min-[800px]:block">
+            <QuestionNavigator current={i} onGo={setI} items={navItems} />
+          </div>
+          <p className="hidden text-xs font-semibold text-slate min-[800px]:block" data-testid="question-number">Question {q.num} of {qs.length}</p>
           <div className="font-medium leading-relaxed" id={`prompt-${q.id}`}>{withRadicals(q.stem || "")}</div>
           {q.table && <div className="overflow-x-auto"><DataTable table={q.table} /></div>}
           {q.spr ? (
@@ -298,10 +324,10 @@ function Runner({ state, note, onState }: { state: SatTestState; note: string; o
               onEliminate={(choices) => update({ tool: "eliminated", question: q.id, choices })} />
           )}
           <div className="flex flex-wrap gap-2">
-            <button type="button" aria-pressed={live.guessed} onClick={() => save(q.id, { guessed: !live.guessed })} className={`btn btn-secondary min-h-10 text-sm ${live.guessed ? "border-blue-deep! bg-sky! text-blue-deep!" : ""}`}>
+            <button type="button" aria-pressed={live.guessed} onClick={() => save(q.id, { guessed: !live.guessed })} className={`btn btn-secondary min-h-11 text-sm ${live.guessed ? "border-blue-deep! bg-sky! text-blue-deep!" : ""}`}>
               <Flag className={`size-4 ${live.guessed ? "fill-current" : ""}`} aria-hidden="true" /> I guessed
             </button>
-            <button type="button" aria-pressed={live.flagged} onClick={() => save(q.id, { flagged: !live.flagged })} className={`btn btn-secondary min-h-10 text-sm ${live.flagged ? "border-amber-500! bg-amber-50! text-amber-800!" : ""}`} data-testid="flag">
+            <button type="button" aria-pressed={live.flagged} onClick={() => save(q.id, { flagged: !live.flagged })} className={`btn btn-secondary min-h-11 text-sm ${live.flagged ? "border-amber-500! bg-amber-50! text-amber-800!" : ""}`} data-testid="flag">
               <Bookmark className={`size-4 ${live.flagged ? "fill-current" : ""}`} aria-hidden="true" /> Mark for review
             </button>
           </div>

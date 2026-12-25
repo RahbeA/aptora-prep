@@ -13,6 +13,7 @@ import { ApiError } from "../../lib/api";
 import { learning, type ActTestState } from "../../lib/learning";
 import { paths } from "../../routes";
 import { PassageView, markedText } from "./ActDiagnostic";
+import { PhoneTestBar, usePassageOpen, type NavItem } from "./testPhoneNav";
 
 const SECTION_NAME: Record<string, string> = { english: "English", math: "Math", reading: "Reading", science: "Science" };
 
@@ -119,6 +120,8 @@ function Runner({ state, note, onState }: {
   const { tools, update } = useTestTools(state.tools, send, setSaveError, reload);
   const questionRef = useRef<HTMLElement>(null);
   const passageRef = useRef<HTMLDivElement>(null);
+  // Phones only (the passage sits beside the question from 800px up): is the passage open? Kept per section.
+  const [passageOpen, togglePassage] = usePassageOpen(`aptora:act-test:${state.id}:${sec.key}:passage`);
   const deadline = useRef(Date.now() + (state.remaining_seconds ?? 0) * 1000);
 
   // The open question is kept on the server, so reopening the test (any tab, any device) lands on it.
@@ -142,6 +145,7 @@ function Runner({ state, note, onState }: {
     return learning.actTestGraph(state.id, qid, graph, { tab: graphOrder.tab, seq: graphOrder.next() });
   }, [state.id, graphOrder]);
   const live = answers[q.id] || { choice: q.choice, guessed: q.guessed, flagged: q.flagged, started: Date.now() };
+  const passage = useMemo(() => (state.passages || []).find((p) => p.ref === q.passage_ref), [state.passages, q]);
 
   const save = useCallback(async (qid: number, patch: Partial<Live>) => {
     const cur = answers[qid];
@@ -208,20 +212,31 @@ function Runner({ state, note, onState }: {
     const el = questionRef.current;
     if (!el) return;
     el.scrollTop = 0;
-    if (!window.matchMedia("(min-width: 800px)").matches) el.scrollIntoView({ block: "start" });
-  }, [i]);
+    if (window.matchMedia("(min-width: 800px)").matches) return;
+    // Phones: an open passage sits on top with the question right under it, so start at the top of the page.
+    if (passage && passageOpen) window.scrollTo({ top: 0 });
+    else el.scrollIntoView({ block: "start" });
+  }, [i]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Keep the passage scrolled to the current question's marker (its own scroll box at every width).
   useEffect(() => {
     const box = passageRef.current;
-    if (!box || !window.matchMedia("(min-width: 800px)").matches) return;
+    if (!box || !box.clientHeight) return;
     const mark = box.querySelector<HTMLElement>(`[data-q="${q.num}"]`);
     if (!mark) return;
     const top = mark.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
     if (top < box.scrollTop + 40 || top > box.scrollTop + box.clientHeight - 80) box.scrollTo({ top: Math.max(0, top - box.clientHeight / 3) });
-  }, [q.num, started]);
+  }, [q.num, started, passageOpen]);
 
-  const passage = useMemo(() => (state.passages || []).find((p) => p.ref === q.passage_ref), [state.passages, q]);
+  // Phones: opening the passage brings it on screen.
+  const toggled = useRef(false);
+  useEffect(() => {
+    if (!toggled.current) return;
+    toggled.current = false;
+    if (passageOpen) window.scrollTo({ top: 0 });
+  }, [passageOpen]);
 
+  const navItems: NavItem[] = qs.map((item) => ({ key: item.id, label: item.num, answered: answers[item.id]?.choice != null, flagged: Boolean(answers[item.id]?.flagged) }));
 
   const blank = qs.filter((item) => answers[item.id]?.choice == null).length;
   const flagged = qs.filter((item) => answers[item.id]?.flagged).length;
@@ -235,21 +250,26 @@ function Runner({ state, note, onState }: {
         {/* The ACT allows a calculator on Math only. */}
         {sec.key === "math" && <DesmosCalculator storageKey={`aptora:desmos:act-test:${state.id}`} tag={String(q.id)} graph={graphs.current[q.id]} onGraph={onGraph} className="ml-auto" />}
         <TestTimer timeLeft={timeLeft} />
+        <PhoneTestBar items={navItems} current={i} onGo={setI}
+          passage={passage ? { open: passageOpen, onToggle: () => { toggled.current = true; togglePassage(); }, controls: "test-passage" } : undefined} />
       </header>
       {(note || saveError) && <p className="bg-amber-50 px-4 py-2 text-sm text-amber-800" role="status">{saveError || note}</p>}
       <main id="main" className={`mx-auto grid w-full flex-1 gap-4 p-4 min-[800px]:min-h-0 min-[800px]:grid-rows-[minmax(0,1fr)] ${passage ? "max-w-[1100px] min-[800px]:grid-cols-2" : "max-w-[640px]"}`}>
         {passage && (
-          <div ref={passageRef} className="min-w-0 rounded-2xl border border-line bg-white p-4 min-[800px]:overflow-y-auto">
+          <div ref={passageRef} id="test-passage" data-testid="test-passage"
+            className={`min-w-0 overflow-y-auto rounded-2xl border border-line bg-white p-4 max-[799px]:max-h-[45svh] ${passageOpen ? "" : "max-[799px]:hidden"}`}>
             <HighlightablePassage passageRef={passage.ref} current={q.num} ranges={tools.highlights[passage.ref] || []}
               onChange={(ranges: Range3[]) => update({ tool: "highlights", passage: passage.ref, ranges })}>
               <PassageView passage={passage} questions={qs} current={q.num} />
             </HighlightablePassage>
           </div>
         )}
-        <section ref={questionRef} aria-label="Question" className="flex min-w-0 scroll-mt-20 flex-col gap-3 rounded-2xl border border-line bg-white p-4 min-[800px]:overflow-y-auto">
-          <QuestionNavigator current={i} onGo={setI}
-            items={qs.map((item) => ({ key: item.id, label: item.num, answered: answers[item.id]?.choice != null, flagged: Boolean(answers[item.id]?.flagged) }))} />
-          <p className="text-xs font-semibold text-slate" data-testid="question-number">Question {q.num} of {qs.length}</p>
+        <section ref={questionRef} aria-label="Question" className="flex min-w-0 scroll-mt-32 flex-col gap-3 rounded-2xl border border-line bg-white p-4 min-[800px]:overflow-y-auto">
+          {/* From 800px up. On phones the header's "Question n of N" button opens the same list in a sheet. */}
+          <div className="hidden min-[800px]:block">
+            <QuestionNavigator current={i} onGo={setI} items={navItems} />
+          </div>
+          <p className="hidden text-xs font-semibold text-slate min-[800px]:block" data-testid="question-number">Question {q.num} of {qs.length}</p>
           <div className="font-medium leading-relaxed">{markedText(q.stem || "")}</div>
           {q.table && <div className="overflow-x-auto"><DataTable table={q.table} /></div>}
           <ChoiceList qid={q.id} letters={q.letters} choices={q.choices} choice={live.choice} render={withRadicals}
@@ -257,10 +277,10 @@ function Runner({ state, note, onState }: {
             onChoose={(k) => void save(q.id, { choice: k })}
             onEliminate={(choices) => update({ tool: "eliminated", question: q.id, choices })} />
           <div className="flex flex-wrap gap-2">
-            <button type="button" aria-pressed={live.guessed} onClick={() => void save(q.id, { guessed: !live.guessed })} className={`btn btn-secondary min-h-10 text-sm ${live.guessed ? "border-blue-deep! bg-sky! text-blue-deep!" : ""}`}>
+            <button type="button" aria-pressed={live.guessed} onClick={() => void save(q.id, { guessed: !live.guessed })} className={`btn btn-secondary min-h-11 text-sm ${live.guessed ? "border-blue-deep! bg-sky! text-blue-deep!" : ""}`}>
               <Flag className={`size-4 ${live.guessed ? "fill-current" : ""}`} aria-hidden="true" /> I guessed
             </button>
-            <button type="button" aria-pressed={live.flagged} onClick={() => void save(q.id, { flagged: !live.flagged })} className={`btn btn-secondary min-h-10 text-sm ${live.flagged ? "border-amber-500! bg-amber-50! text-amber-800!" : ""}`} data-testid="flag">
+            <button type="button" aria-pressed={live.flagged} onClick={() => void save(q.id, { flagged: !live.flagged })} className={`btn btn-secondary min-h-11 text-sm ${live.flagged ? "border-amber-500! bg-amber-50! text-amber-800!" : ""}`} data-testid="flag">
               <Bookmark className={`size-4 ${live.flagged ? "fill-current" : ""}`} aria-hidden="true" /> Flag for review
             </button>
           </div>
