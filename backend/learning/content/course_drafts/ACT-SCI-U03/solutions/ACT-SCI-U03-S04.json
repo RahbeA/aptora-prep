@@ -1,0 +1,165 @@
+{
+ "unit_id": "ACT-SCI-U03",
+ "skill_id": "ACT-SCI-U03-S04",
+ "lesson_slug": "act-sci-conflicting-viewpoints-comparing-models",
+ "questions": [
+  {
+   "slug": "act-sci-u03-s04-check-grid-match",
+   "key": {
+    "pairs": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "trap": "wrong_viewpoint"
+   },
+   "solver_a": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    "work": "Scientists 1 and 3 both say roots were the main food; only Scientist 2 says the claw was for climbing; only Scientist 3 says it was for fighting other tarrows."
+   },
+   "solver_b": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    "work": "S1 and S3 both say roots; S2 alone says climbing; S3 alone says fighting other tarrow."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s04-check-differ",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Both say roots were the main food but disagree about the claw's use (digging vs fighting)."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Both say roots were main food; they differ on claw use (digging vs fighting)."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s04-check-both",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Scientist 2 says climbing and Scientist 3 says fighting, so neither says digging."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "S2 says climbing and S3 says fighting, so neither says digging."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s04-mastery-all-agree",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "All three put green pigment in the skin, whether made there or deposited from beetles."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "All three put green pigment in the skin (made there or collected there)."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s04-mastery-temp",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Scientist 1 says warmth starts the change; Scientist 3 says temperature only speeds or slows it and can't start it."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "S1 says temperature starts it; S3 says it only speeds or slows it."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s04-mastery-winter",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "Warmth alone, with short days and no beetles, triggered greening, which fits only Scientist 1."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "Green with warmth but short days and no beetles fits only S1."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s04-mastery-pen",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Greening without beetles contradicts Scientist 2 only; the spring warmth and long days fit 1 and 3."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Green without beetles contradicts S2; S1 and S3 unaffected."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s04-mastery-cool-room",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Days over 13 hours start the change for Scientist 3; the cool room may slow it but can't stop it."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "14 h days exceed 13 h so the hormone starts the change; cold may slow it."
+   },
+   "agree": true,
+   "notes": ""
+  }
+ ]
+}

@@ -1,0 +1,763 @@
+{
+  "slug": "act-sci-whether-data-support-a-hypothesis-or-conclusion",
+  "title": "Whether data support a hypothesis or conclusion",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U03",
+  "skill_ids": [
+    "ACT-SCI-U03-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-figure-reader"
+  ],
+  "videos": [
+    "ACT-SCI-U03-S01-EXP-01",
+    "ACT-SCI-U03-S01-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "One row that agrees isn't enough.",
+      "code": "partial_data",
+      "body": "A conclusion is supported only when all the data it covers agree with it. The trap is checking one trial or one figure, seeing a match, and stopping.",
+      "wrong": [
+        {
+          "m": "Claim: more lamps over a tank of pond plants means more oxygen."
+        },
+        {
+          "m": "1, 2 and 3 lamps: oxygen rises. Supported!",
+          "note": "stopped after three rows"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Oxygen rises from 1 to 3 lamps, then stays flat at 4 and 5 lamps."
+        },
+        {
+          "m": "The claim holds only up to 3 lamps, so as stated it isn't fully supported."
+        }
+      ],
+      "fix": [
+        "Find every row, trial or figure the claim is about",
+        "Check each one, not just the first",
+        {
+          "t": "Watch the small words",
+          "d": "\"always\", \"every\" and \"only\" need every data point to agree"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Test the claim against every data point.",
+      "body": [
+        "A **hypothesis** is a testable idea about what will happen. A **conclusion** is a statement about what the results show. Either one is **supported** when the data agree with it, and **not supported** when the data go against it.",
+        "**Step 1:** Name the variables in the claim and the direction it predicts (goes up, goes down, stays the same, is bigger than).",
+        "**Step 2:** Find those variables in the figures. Check **every** row or trial the claim covers, not just one.",
+        "**Step 3:** Check the range. Data can't confirm a claim about conditions nobody tested.",
+        "If the choices read \"Yes, because...\" or \"No, because...\", decide yes or no first, then pick the reason that is true **and** answers the question."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "The claim says...",
+            "It's supported when..."
+          ],
+          "rows": [
+            [
+              "X rises as Y rises",
+              "X goes up at every step of Y that was tested"
+            ],
+            [
+              "A is greater than B",
+              "A beats B in every trial the claim covers"
+            ],
+            [
+              "The best value is near 30",
+              "the peak in the data falls near 30"
+            ],
+            [
+              "something about a condition nobody tested",
+              "it can't be confirmed from these data"
+            ]
+          ]
+        }
+      },
+      "aside": "**Verdict first, reason second.** A choice with the right yes or no and a false reason is still wrong."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Whether data support a hypothesis or conclusion",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U03-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Name the variables in the claim and the direction it predicts.",
+        "Find those variables in the figures.",
+        "Check every row or trial the claim covers, not just the first one.",
+        "Data can't confirm a claim about conditions nobody tested.",
+        "On Yes or No choices, pick the verdict first, then the true reason."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Does more fertilizer mean taller plants?",
+      "setup": {
+        "lines": [
+          "(This passage describes a made-up study written for practice. The people and results are invented.)",
+          "A student grew bean plants with different amounts of fertilizer for 3 weeks.",
+          "Fertilizer (g):  0,  5, 10, 15",
+          "Height (cm):    12, 18, 24, 30",
+          "Hypothesis: plants given more fertilizer grow taller."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Variables and direction.",
+          "m": "More fertilizer should mean taller plants"
+        },
+        {
+          "t": "Check every step.",
+          "m": "12 to 18 to 24 to 30: taller each time"
+        },
+        {
+          "t": "Range check.",
+          "m": "The claim is about the amounts tested, 0 to 15 g"
+        },
+        {
+          "t": "Verdict.",
+          "m": "Supported"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Yes or no, and for the right reason.",
+      "setup": {
+        "lines": [
+          "(This passage describes a made-up study written for practice. The people and results are invented.)",
+          "Time for a sugar cube to dissolve in 100 mL of water:",
+          "20°C: 120 s    40°C: 75 s    60°C: 40 s    80°C: 22 s",
+          "Hypothesis: sugar dissolves faster in warmer water, and every 20°C increase cuts the time in half.",
+          "Is the hypothesis supported?",
+          "A. Yes, because the time fell at every higher temperature.",
+          "B. Yes, because the time at 40°C was half the time at 20°C.",
+          "C. No, because the time at 40°C was more than half the time at 20°C.",
+          "D. No, because the time rose as the temperature rose."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Split the hypothesis into its two parts.",
+          "m": "Part 1: faster when warmer. Part 2: 20°C warmer, half the time."
+        },
+        {
+          "t": "Part 1.",
+          "m": "120, 75, 40, 22 s: faster each time. True."
+        },
+        {
+          "t": "Part 2: check 20°C to 40°C.",
+          "m": "Half of 120 s is 60 s, but the time was 75 s"
+        },
+        {
+          "t": "Part 2 fails, so the whole hypothesis fails.",
+          "m": "The verdict is No"
+        },
+        {
+          "t": "Answer.",
+          "m": "C. A gives a true reason but checks only part 1; D misreads the trend."
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Do the data support the hypothesis?: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U03-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: seeds sprouted 15% of the time at 10°C, 60% at 20°C and 85% at 30°C.",
+        "Claim: these seeds sprout best at 40°C.",
+        "The data rise up to 30°C, but no seeds were tested at 40°C.",
+        "So the data don't support the claim: it reaches past the conditions tested."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u03-s01-check-ice"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u03-s01-check-ramp-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u03-s01-check-battery-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Whether data support a hypothesis or conclusion check",
+      "skills": [
+        "ACT-SCI-U03-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Do the data support it?",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Name the claim",
+              "d": "its variables and the direction it predicts"
+            },
+            {
+              "t": "Check every point",
+              "d": "all rows, trials and figures the claim covers"
+            },
+            {
+              "t": "Check the range",
+              "d": "untested conditions can't be confirmed",
+              "ex": "Tested 10 to 30°C; claim about 40°C: can't tell"
+            },
+            {
+              "t": "Two-part claims",
+              "d": "both parts must hold"
+            },
+            {
+              "t": "Yes or No choices",
+              "d": "verdict first, then a reason that's true and on point"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s01-check-ice",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "The student hypothesized that ice melts fastest on metal. Do the results support this hypothesis?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nA student placed identical ice cubes on three flat surfaces in the same room and timed how long each took to melt.",
+      "table": {
+        "headers": [
+          "Surface",
+          "Melting time (min)"
+        ],
+        "rows": [
+          [
+            "Metal",
+            "4"
+          ],
+          [
+            "Wood",
+            "11"
+          ],
+          [
+            "Plastic",
+            "13"
+          ]
+        ]
+      },
+      "explanation": "Fastest melting means the shortest time. Metal's 4 minutes is the shortest, so the hypothesis is supported.",
+      "choices": [
+        "No, because the ice on wood melted fastest.",
+        "Yes, because the ice on metal melted in the shortest time.",
+        "Yes, because the ice on plastic melted in the shortest time.",
+        "No, because all three surfaces gave about the same time."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_row",
+        "2": "wrong_row",
+        "3": "misread_data"
+      },
+      "feedback": {
+        "0": "Wood took 11 minutes, longer than metal's 4 minutes.",
+        "2": "Plastic took the longest, 13 minutes.",
+        "3": "4, 11 and 13 minutes are far apart."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s01-check-ramp-tap",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Tap the conclusion these data support.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nStudents measured how far a toy car rolled across the floor after leaving ramps of different heights.",
+      "table": {
+        "headers": [
+          "Ramp height (cm)",
+          "Distance rolled (cm)"
+        ],
+        "rows": [
+          [
+            "10",
+            "42"
+          ],
+          [
+            "20",
+            "81"
+          ],
+          [
+            "30",
+            "119"
+          ],
+          [
+            "40",
+            "122"
+          ]
+        ]
+      },
+      "explanation": "The distances rise from 42 to 81 to 119 to 122 cm, so a higher ramp never gave a shorter roll. The gains weren't equal (39, 38, then only 3 cm), and no one tested a 60 cm ramp.",
+      "data": {
+        "prompt": "Tap the conclusion these data support.",
+        "sentences": [
+          "The car rolled farther from each higher ramp, by about the same amount each time.",
+          "From 10 cm to 40 cm, a higher ramp never gave a shorter roll.",
+          "A 60 cm ramp would send the car about 200 cm.",
+          "Ramp height had no effect on how far the car rolled."
+        ]
+      },
+      "key": {
+        "sentences": [
+          1
+        ],
+        "trap": "claim_beyond_data"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s01-check-battery-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each conclusion to what the data show.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nA student timed how long a phone battery lasted while playing video at four screen brightness levels.",
+      "table": {
+        "headers": [
+          "Brightness (%)",
+          "Battery life (min)"
+        ],
+        "rows": [
+          [
+            "25",
+            "610"
+          ],
+          [
+            "50",
+            "480"
+          ],
+          [
+            "75",
+            "360"
+          ],
+          [
+            "100",
+            "250"
+          ]
+        ]
+      },
+      "explanation": "Battery life fell at every step (610, 480, 360, 250 minutes), so the first claim is supported and the second is contradicted. Volume was never changed, so the data can't compare it with brightness.",
+      "data": {
+        "left": [
+          "Battery life went down as brightness went up.",
+          "At 50% brightness, the battery lasted longer than at 25%.",
+          "Battery life depends more on brightness than on the volume setting."
+        ],
+        "right": [
+          "Contradicted by the data",
+          "Supported by the data",
+          "Can't be checked: volume wasn't changed",
+          "Supported, because it sounds reasonable"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "trap": "claim_beyond_data"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s01-mastery-rise",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "The researcher hypothesized that the hatch rate rises as salinity rises. Do the data support this hypothesis?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U01-S02"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nA researcher placed 200 brine shrimp eggs in each of 10 tanks of salt water. The tanks differed in salinity (grams of salt per liter of water) and in temperature. After 48 hours, she recorded the percent of eggs that had hatched.",
+      "table": {
+        "headers": [
+          "Salinity (g/L)",
+          "Hatched at 20°C (%)",
+          "Hatched at 28°C (%)"
+        ],
+        "rows": [
+          [
+            "10",
+            "22",
+            "35"
+          ],
+          [
+            "20",
+            "48",
+            "70"
+          ],
+          [
+            "30",
+            "61",
+            "84"
+          ],
+          [
+            "40",
+            "55",
+            "76"
+          ],
+          [
+            "50",
+            "30",
+            "41"
+          ]
+        ]
+      },
+      "explanation": "At both temperatures the rate rises to 30 g/L (61% and 84%) and then falls (55%, 30% and 76%, 41%). It doesn't keep rising, so the hypothesis isn't supported.",
+      "choices": [
+        "Yes, because at both temperatures more eggs hatched at 50 g/L than at 10 g/L.",
+        "Yes, because at 20°C the hatch rate rose from 10 g/L to 20 g/L.",
+        "No, because at both temperatures the hatch rate peaked at 30 g/L and fell at higher salinities.",
+        "No, because at both temperatures the hatch rate fell steadily as salinity rose."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_data",
+        "1": "partial_data",
+        "3": "misread_trend"
+      },
+      "feedback": {
+        "0": "Comparing only the two ends hides the drop after 30 g/L.",
+        "1": "That's one step of one column. Above 30 g/L the rate falls.",
+        "3": "The rate rose from 10 to 30 g/L before it fell."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s01-mastery-warmer",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student concludes: \"At every salinity tested, a greater percent of eggs hatched at 28°C than at 20°C.\" Is this conclusion supported?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nA researcher placed 200 brine shrimp eggs in each of 10 tanks of salt water. The tanks differed in salinity (grams of salt per liter of water) and in temperature. After 48 hours, she recorded the percent of eggs that had hatched.",
+      "table": {
+        "headers": [
+          "Salinity (g/L)",
+          "Hatched at 20°C (%)",
+          "Hatched at 28°C (%)"
+        ],
+        "rows": [
+          [
+            "10",
+            "22",
+            "35"
+          ],
+          [
+            "20",
+            "48",
+            "70"
+          ],
+          [
+            "30",
+            "61",
+            "84"
+          ],
+          [
+            "40",
+            "55",
+            "76"
+          ],
+          [
+            "50",
+            "30",
+            "41"
+          ]
+        ]
+      },
+      "explanation": "Check all 5 rows: 35 > 22, 70 > 48, 84 > 61, 76 > 55, 41 > 30. The 28°C rate is higher every time.",
+      "choices": [
+        "Yes, because the 28°C hatch rate was higher at all 5 salinities.",
+        "No, because at 50 g/L the 20°C hatch rate was higher.",
+        "No, because both temperatures peaked at the same salinity.",
+        "Yes, because the 28°C hatch rate was at least double the 20°C rate at every salinity."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_row",
+        "2": "irrelevant_finding",
+        "3": "misread_data"
+      },
+      "feedback": {
+        "1": "At 50 g/L it was 41% at 28°C and 30% at 20°C, so 28°C was higher.",
+        "2": "Sharing a peak doesn't change which temperature was higher at each salinity.",
+        "3": "The verdict is right, but the reason is false: 84% isn't double 61%."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s01-mastery-untested",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "A student predicts that the highest hatch rate of all would come at 35°C and 30 g/L. Do the data support this prediction?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U01-S05"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nA researcher placed 200 brine shrimp eggs in each of 10 tanks of salt water. The tanks differed in salinity (grams of salt per liter of water) and in temperature. After 48 hours, she recorded the percent of eggs that had hatched.",
+      "table": {
+        "headers": [
+          "Salinity (g/L)",
+          "Hatched at 20°C (%)",
+          "Hatched at 28°C (%)"
+        ],
+        "rows": [
+          [
+            "10",
+            "22",
+            "35"
+          ],
+          [
+            "20",
+            "48",
+            "70"
+          ],
+          [
+            "30",
+            "61",
+            "84"
+          ],
+          [
+            "40",
+            "55",
+            "76"
+          ],
+          [
+            "50",
+            "30",
+            "41"
+          ]
+        ]
+      },
+      "explanation": "The study used only 20°C and 28°C. A claim about 35°C goes past the conditions tested, so these data can't support it.",
+      "choices": [
+        "Yes, because the hatch rate rose when the temperature rose from 20°C to 28°C.",
+        "Yes, because 30 g/L gave the highest hatch rate at both temperatures.",
+        "No, because the hatch rate was lower at 28°C than at 20°C.",
+        "No; the data can't confirm it, because no tank was kept at 35°C."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "assumes_trend",
+        "1": "partial_data",
+        "2": "misread_data"
+      },
+      "feedback": {
+        "0": "Two temperatures can't show that the rise keeps going to 35°C.",
+        "1": "That covers salinity, but the prediction is also about 35°C, which wasn't tested.",
+        "2": "The 28°C rates were higher at every salinity."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s01-mastery-best",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which conclusion do the data best support?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nA researcher placed 200 brine shrimp eggs in each of 10 tanks of salt water. The tanks differed in salinity (grams of salt per liter of water) and in temperature. After 48 hours, she recorded the percent of eggs that had hatched.",
+      "table": {
+        "headers": [
+          "Salinity (g/L)",
+          "Hatched at 20°C (%)",
+          "Hatched at 28°C (%)"
+        ],
+        "rows": [
+          [
+            "10",
+            "22",
+            "35"
+          ],
+          [
+            "20",
+            "48",
+            "70"
+          ],
+          [
+            "30",
+            "61",
+            "84"
+          ],
+          [
+            "40",
+            "55",
+            "76"
+          ],
+          [
+            "50",
+            "30",
+            "41"
+          ]
+        ]
+      },
+      "explanation": "Both columns peak at 30 g/L (61% and 84%), so the best salinity was the same at both temperatures.",
+      "choices": [
+        "Raising the temperature from 20°C to 28°C raised the hatch rate by the same amount at every salinity.",
+        "The salinity with the highest hatch rate was the same at both temperatures.",
+        "Brine shrimp eggs can't hatch at salinities above 50 g/L.",
+        "At 20°C, the hatch rate was highest at 40 g/L."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "misread_data",
+        "2": "claim_beyond_data",
+        "3": "wrong_row"
+      },
+      "feedback": {
+        "0": "The gains were 13, 22, 23, 21 and 11 points, not the same.",
+        "2": "No tank was above 50 g/L, so the data say nothing about it.",
+        "3": "At 20°C, 30 g/L (61%) beat 40 g/L (55%)."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s01-mastery-half",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "The researcher hypothesized that at 20°C, more than half of the eggs hatch at every salinity from 20 g/L to 40 g/L. Is this hypothesis supported?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nA researcher placed 200 brine shrimp eggs in each of 10 tanks of salt water. The tanks differed in salinity (grams of salt per liter of water) and in temperature. After 48 hours, she recorded the percent of eggs that had hatched.",
+      "table": {
+        "headers": [
+          "Salinity (g/L)",
+          "Hatched at 20°C (%)",
+          "Hatched at 28°C (%)"
+        ],
+        "rows": [
+          [
+            "10",
+            "22",
+            "35"
+          ],
+          [
+            "20",
+            "48",
+            "70"
+          ],
+          [
+            "30",
+            "61",
+            "84"
+          ],
+          [
+            "40",
+            "55",
+            "76"
+          ],
+          [
+            "50",
+            "30",
+            "41"
+          ]
+        ]
+      },
+      "explanation": "The hypothesis covers 20, 30 and 40 g/L at 20°C. At 20 g/L only 48% hatched, which is less than half, so it isn't supported.",
+      "choices": [
+        "Yes, because 61% and 55% hatched at 30 g/L and 40 g/L.",
+        "Yes, because more than half hatched at 20, 30 and 40 g/L in the 28°C tanks.",
+        "No, because only 48% hatched at 20 g/L.",
+        "No, because only 22% hatched at 10 g/L."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_data",
+        "1": "wrong_row",
+        "3": "irrelevant_finding"
+      },
+      "feedback": {
+        "0": "The claim also covers 20 g/L, where 48% hatched.",
+        "1": "The hypothesis is about the 20°C tanks, not the 28°C tanks.",
+        "3": "10 g/L is outside the 20 to 40 g/L range the hypothesis covers."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "When do data support a claim?",
+      "back": "When every data point the claim covers agrees with it"
+    },
+    {
+      "front": "A claim is about a condition nobody tested. Supported?",
+      "back": "No: the data can't confirm it"
+    },
+    {
+      "front": "A two-part hypothesis: part 1 holds, part 2 fails.",
+      "back": "Not supported"
+    },
+    {
+      "front": "On a \"Yes, because\" choice, what must be true?",
+      "back": "The verdict and the reason"
+    },
+    {
+      "front": "A common slip?",
+      "back": "Checking one row or one figure and stopping"
+    }
+  ]
+}
