@@ -193,3 +193,26 @@ class LearnMapTests(TestCase):
             map_unit(f"ZA-ENG-U{i:02d}", f"Unit {i}", {"act-english": 200 + i})
         self.assertEqual(len([u for u in self.course()["units"] if u["name"].startswith("Unit ")]), 50)
         self.assertLessEqual(count(), few)
+
+    def test_a_locked_chapter_is_never_up_next_on_a_map_unit_page(self):
+        """The unit page marks the first chapter the student can open, by the chapter page's own lock rule."""
+        d = map_unit("ZA-ENG-U05", "Locks", {"act-english": 210})
+        first = d.chapters.get()
+        first.order = 1
+        first.save()
+        pre = map_unit("ZA-ENG-U06", "Before", {"act-english": 211})
+        second = Chapter.objects.create(domain=d, slug=f"{d.slug}-c2", name="Open one", order=2)
+        l = Lesson.objects.create(chapter=second, slug=f"{d.slug}-c2-l1", title="L", minutes=5, steps=STEPS)
+        l.skills.add(Skill.objects.create(domain=d, chapter=second, slug=f"{d.slug}-c2-s", name="S", code="ZA-ENG-U05-S02"))
+        first.skills.get().prerequisites.add(pre.chapters.get().skills.get())
+
+        def page():
+            return self.client.get(f"/api/learning/units/{d.slug}/", {"course": "act-english"}).json()
+
+        rows = {c["slug"]: c["status"] for c in page()["chapters"]}
+        self.assertEqual(rows, {first.slug: "locked", second.slug: "current"})
+        self.assertTrue(self.client.get(f"/api/learning/chapters/{first.slug}/").json()["locked"])
+        self.assertFalse(self.client.get(f"/api/learning/chapters/{second.slug}/").json()["locked"])
+        # Every chapter left is locked: nothing in the unit is up next.
+        second.skills.get().prerequisites.add(pre.chapters.get().skills.get())
+        self.assertEqual({c["status"] for c in page()["chapters"]}, {"locked"})

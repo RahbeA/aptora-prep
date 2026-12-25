@@ -2,17 +2,22 @@ import { Check, RotateCcw, TriangleAlert, X } from "lucide-react";
 import { useState } from "react";
 import type { PQuestion, QResponse, Reveal } from "../../../lib/practice";
 import { questionReading } from "./QuestionView";
+import { keyResponse } from "./keyResponse";
+import { miniAction } from "./miniAction";
 import { kindFor } from "./registry";
 
 /** What a mini check needs back from the server: the reveal for the answer it sent. */
 export type MiniResult = Reveal & { correct: boolean };
 
 /** A small question inside another step (video practice, trap spotlight). Graded by the server like any
- *  question, never gating. One button: Check, then Try again after a miss. */
-export function MiniCheck({ q, kicker, grade }: { q: PQuestion; kicker: string; grade: (r: QResponse) => Promise<MiniResult> }) {
+ *  question, never gating. One button: Check, then after a miss (the right answer is already marked and
+ *  explained) Got it, which settles this question and calls `onDone` so the step can move to the next one.
+ *  Got it sends nothing to the server: the answer they gave is already recorded. */
+export function MiniCheck({ q, kicker, grade, onDone }: { q: PQuestion; kicker: string; grade: (r: QResponse) => Promise<MiniResult>; onDone?: () => void }) {
   const def = kindFor(q.kind);
   const [value, setValue] = useState<QResponse | null>(null);
   const [result, setResult] = useState<MiniResult | null>(null);
+  const [acknowledged, setAcknowledged] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const ready = def.ready(value, q);
@@ -32,7 +37,12 @@ export function MiniCheck({ q, kicker, grade }: { q: PQuestion; kicker: string; 
     setResult(null);
     setValue(null);
   };
+  const gotIt = () => {
+    setAcknowledged(true);
+    onDone?.();
+  };
   const r = result?.correct;
+  const action = miniAction(result, !!result && !!keyResponse(result), acknowledged);
   const kind = { q, value, onChange: (v: QResponse) => { setValue(v); setError(""); }, locked: busy || !!result, reveal: result,
     onSubmit: ready && !result ? () => void submit() : undefined };
   return (
@@ -57,12 +67,17 @@ export function MiniCheck({ q, kicker, grade }: { q: PQuestion; kicker: string; 
         {error && <p role="alert" className="text-[14px] font-semibold text-red-700">{error}</p>}
       </div>
       <div className="flex flex-wrap gap-2">
-        {!result ? (
+        {action === "check" ? (
           <button type="button" onClick={() => void submit()} disabled={!ready || busy}
             className="min-h-11 cursor-pointer rounded-xl bg-blue-deep px-4 text-[15px] font-bold text-white disabled:cursor-default disabled:bg-slate-300 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-blue-deep">
             {busy ? "Checking…" : "Check answer"}
           </button>
-        ) : !r ? (
+        ) : action === "got_it" ? (
+          <button type="button" onClick={gotIt}
+            className="min-h-11 cursor-pointer rounded-xl bg-blue-deep px-4 text-[15px] font-bold text-white focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-blue-deep">
+            Got it
+          </button>
+        ) : action === "retry" ? (
           <button type="button" onClick={again}
             className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 text-[15px] font-bold text-navy focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-blue-deep">
             <RotateCcw className="size-4" aria-hidden="true" />Try again

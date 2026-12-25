@@ -1,4 +1,5 @@
 import { Check, TriangleAlert, X } from "lucide-react";
+import { useRef } from "react";
 import { courses, type TrapLine, type TrapStep } from "../../../lib/courses";
 import { Ace } from "../../Ace";
 import { field, inputCls } from "../../ops/ui";
@@ -37,6 +38,14 @@ function Player({ step: t, index, lesson, state, setState }: { step: TrapStep; i
     if (next.has(i)) next.delete(i);
     else next.add(i);
     setState([...next]);
+  };
+  // After "Got it" on a missed question, bring the next of the pair into view (on a phone it sits below).
+  const pair = useRef<HTMLDivElement>(null);
+  const toNext = (j: number) => {
+    const el = pair.current?.children[j + 1];
+    if (!(el instanceof HTMLElement)) return;
+    el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    el.querySelector<HTMLElement>("button, input, [tabindex]")?.focus({ preventScroll: true });
   };
   return (
     <>
@@ -77,10 +86,10 @@ function Player({ step: t, index, lesson, state, setState }: { step: TrapStep; i
       {t.questions.length > 0 && (
         <section className="flex flex-col gap-3">
           <h2 className="font-display text-lg font-bold">Try two</h2>
-          <div className="grid gap-3 min-[900px]:grid-cols-2">
+          <div ref={pair} className="grid gap-3 min-[900px]:grid-cols-2">
             {t.questions.map((q, j) => (
               <MiniCheck key={q.id} q={q} kicker={`Question ${j + 1} of ${t.questions.length}`}
-                grade={(r) => courses.check(lesson.slug, index, r, null, j)} />
+                grade={(r) => courses.check(lesson.slug, index, r, null, j)} onDone={() => toNext(j)} />
             ))}
           </div>
         </section>

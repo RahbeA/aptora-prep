@@ -353,8 +353,9 @@ def unit_payload(user, domain, course=None):
         ch.unit_n = n
     if section is not None:
         lesson, _ = up_next(user, [section], learner, weak_slugs(user, section.exam))
-    else:  # a course-map unit: the first lesson in it the student hasn't finished
-        lesson = next((l for ch in chapters for l in ch.lessons.all() if learner.lesson_state(l) != "done"), None)
+    else:  # a course-map unit: the first lesson in it the student hasn't finished and can open (none if all locked)
+        lesson = next((l for ch in chapters if not _chapter_locked(learner, ch)
+                       for l in ch.lessons.all() if learner.lesson_state(l) != "done"), None)
     rows = [_chapter_row(learner, ch, lesson) for ch in chapters]
     skills = [s for ch in chapters for s in ch.skills.all()]
     ids = {s.id for s in skills}
