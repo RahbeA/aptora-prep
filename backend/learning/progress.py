@@ -487,20 +487,35 @@ def game_meta(slug):
 WEAK_SUBJECT_MIN_ANSWERS = 8  # graded answers in each subject before one is called the weaker
 
 
+def _subject(slug, code):
+    """A legacy unit's Section slug, or a course-map unit's section code (those units have no Section), as a subject."""
+    key = (slug or code or "").lower()
+    if not key or "sci" in key:
+        return None
+    return "math" if "math" in key else "english"
+
+
 def weak_subject(user):
     """"math" or "english" (English, reading and writing): the subject with the lower accuracy across the
-    student's graded answers, once both have enough of them. None when there isn't enough to compare, or a tie."""
+    student's graded answers, once both have enough of them. None when there isn't enough to compare, or a tie.
+
+    Only answers from before today count, so the answer, and the daily challenge picked from it, can't change
+    during the day: the reminder's link and the Games page name the same game until midnight."""
+    from datetime import datetime, time
+
     from django.db.models import Count, Q
 
+    midnight = timezone.make_aware(datetime.combine(timezone.localdate(), time.min))
     tally = {"math": [0, 0], "english": [0, 0]}
-    rows = (Answer.objects.filter(user=user).values_list("question__skill__domain__section__slug")
+    rows = (Answer.objects.filter(user=user, created_at__lt=midnight, question__skill__domain__is_whole_test=False)
+            .values_list("question__skill__domain__section__slug", "question__skill__domain__section_code")
             .annotate(n=Count("id"), right=Count("id", filter=Q(correct=True))))
-    for slug, total, right in rows:
-        if "science" in slug:
+    for slug, code, total, right in rows:
+        subject = _subject(slug, code)
+        if subject is None:  # Science, or a unit with neither a section nor a section code
             continue
-        t = tally["math" if "math" in slug else "english"]
-        t[0] += right
-        t[1] += total
+        tally[subject][0] += right
+        tally[subject][1] += total
     if any(t[1] < WEAK_SUBJECT_MIN_ANSWERS for t in tally.values()):
         return None
     math, english = (t[0] / t[1] for t in (tally["math"], tally["english"]))

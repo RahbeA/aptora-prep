@@ -656,24 +656,71 @@ class ProgressGoalsCardsGamesTests(TestCase):
         d = self.client.get("/api/learning/games/").json()
         self.assertIsNone(d["focus"], "no answers yet: nothing to compare")
         self.assertEqual(d["daily"], daily_game(), "and the daily pick is everyone's")
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        yesterday = timezone.now() - timedelta(days=1)
         math_q = Question.objects.filter(skill__domain__section__slug__contains="math").first()
         eng_q = Question.objects.filter(skill__domain__section__exam="sat").exclude(skill__domain__section__slug__contains="math").first()
         for i in range(WEAK_SUBJECT_MIN_ANSWERS):
-            Answer.objects.create(user=self.user, question=math_q, choice=0, correct=True, source="practice")
+            Answer.objects.create(user=self.user, question=math_q, choice=0, correct=True, source="practice", created_at=yesterday)
         self.assertIsNone(weak_subject(self.user), "one subject alone is no comparison")
         for i in range(WEAK_SUBJECT_MIN_ANSWERS):
-            Answer.objects.create(user=self.user, question=eng_q, choice=0, correct=i < 2, source="practice")
+            Answer.objects.create(user=self.user, question=eng_q, choice=0, correct=i < 2, source="practice", created_at=yesterday)
         self.assertEqual(weak_subject(self.user), "english")
         d = self.client.get("/api/learning/games/").json()
         self.assertEqual(d["focus"], "english")
         self.assertEqual({g["slug"]: g["subject"] for g in d["games"]}, SUBJECTS)
         english = [s for s in DAILY_ROTATION if SUBJECTS[s] == "english"]
         self.assertIn(d["daily"], english)
+        # Today's answers can't flip the pick mid-day: a run of misses in math changes nothing until tomorrow.
+        for i in range(40):
+            Answer.objects.create(user=self.user, question=math_q, choice=1, correct=False, source="practice")
+        self.assertEqual(weak_subject(self.user), "english")
+        self.assertEqual(self.client.get("/api/learning/games/").json()["daily"], d["daily"])
         # The round endpoint and the reminder agree with the page about which game is today's.
         self.post(f"/api/learning/games/{d['daily']}/rounds/", score=100, correct=1, answered=1, best_streak=1, daily=True)
         from learning.models import GameRound
 
         self.assertTrue(GameRound.objects.get(user=self.user, game=d["daily"]).daily)
+
+    def test_answers_on_course_map_units_count_toward_the_weaker_subject(self):
+        # Course-map units have no Section (Domain.section is NULL), only a section code. Lesson checks on them
+        # write Answer rows, so the Games page, a round save and the reminder must all cope with them.
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        from learning.content.games import DAILY_ROTATION, SUBJECTS
+        from learning.models import Answer, Domain, GameRound, Question, Skill
+        from learning.notify import _reminders
+        from learning.progress import WEAK_SUBJECT_MIN_ANSWERS, weak_subject
+
+        yesterday = timezone.now() - timedelta(days=1)
+        qs = {}
+        for code, sec in (("BOTH-MATH-U91", "MATH"), ("BOTH-ENG-U91", "ENG"), ("ACT-SCI-U91", "SCI")):
+            unit = Domain.objects.create(slug=f"t-{code.lower()}", name=code, code=code, test=code.split("-")[0], section_code=sec)
+            self.assertIsNone(unit.section_id)
+            skill = Skill.objects.create(domain=unit, slug=f"t-{code.lower()}-s01", name=code)
+            qs[sec] = Question.objects.create(skill=skill, slug=f"t-{code.lower()}-q", difficulty="medium", prompt="p", choices=["a", "b"], answer=0, explanation="e")
+        for i in range(WEAK_SUBJECT_MIN_ANSWERS):
+            Answer.objects.create(user=self.user, question=qs["MATH"], choice=0, correct=i < 2, source="lesson", created_at=yesterday)
+            Answer.objects.create(user=self.user, question=qs["ENG"], choice=0, correct=True, source="lesson", created_at=yesterday)
+            Answer.objects.create(user=self.user, question=qs["SCI"], choice=0, correct=False, source="lesson", created_at=yesterday)
+        self.assertEqual(weak_subject(self.user), "math", "course-map answers count, by their unit's section code")
+        r = self.client.get("/api/learning/games/")
+        self.assertEqual(r.status_code, 200)
+        d = r.json()
+        self.assertEqual(d["focus"], "math")
+        self.assertIn(d["daily"], [s for s in DAILY_ROTATION if SUBJECTS[s] == "math"])
+        r = self.post(f"/api/learning/games/{d['daily']}/rounds/", score=100, correct=1, answered=1, best_streak=1, daily=True)
+        self.assertEqual(r.status_code, 200)
+        self.assertTrue(GameRound.objects.get(user=self.user, game=d["daily"]).daily)
+        _reminders(self.user)
+        from accounts.models import Notification
+
+        self.assertEqual(Notification.objects.get(user=self.user, key__startswith="daily:").href, f"/app/games/{d['daily']}?daily=1")
 
     def test_the_daily_challenge_reminder_describes_the_game_itself(self):
         from learning.content.games import GAMES

@@ -1,3 +1,4 @@
+import { meters } from "../lib/progressView";
 import { ChevronsDown, ChevronsUp, Equal, Flag, Flame, RotateCcw, Timer, TrendingDown, TrendingUp } from "lucide-react";
 import { useRef, useState } from "react";
 import { Ace } from "../components/Ace";
@@ -49,7 +50,7 @@ export function BoatRace({ questions = BOAT_QUESTIONS, onFinish, onExit, xp }: G
   const won = r.me >= r.riley;
   const left = (p: number) => `calc(${phone ? 8 : 24}px + (100% - ${phone ? 112 : 204}px) * ${(p / 100).toFixed(4)})`;
   const [Icon, tone, text] = good ? [ChevronsUp, "text-green-700", "Right. Your boat surges ahead."] as const : done ? [ChevronsDown, "text-red-700", "Not this time. You drop one speed step."] as const
-    : gap > 0 ? [TrendingUp, "text-slate-700", `You’re ${gap} meters ahead`] as const : gap < 0 ? [TrendingDown, "text-slate-700", `You’re ${-gap} meters behind. Two in a row will close it.`] as const : [Equal, "text-slate-700", "Neck and neck"] as const;
+    : gap > 0 ? [TrendingUp, "text-slate-700", `You’re ${meters(gap)} ahead`] as const : gap < 0 ? [TrendingDown, "text-slate-700", `You’re ${meters(-gap)} behind. Two in a row will close it.`] as const : [Equal, "text-slate-700", "Neck and neck"] as const;
 
   return (
     <div ref={root} className={ROOT}>
