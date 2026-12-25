@@ -79,14 +79,14 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "-3a + 22 = 7 gives a = 5; -3b + 22 = -8 gives b = 10; b - a = 5."
+        "work": "Setting -3a + 22 = 7 gives a = 5, and setting -3b + 22 = -8 gives b = 10. So b - a = 10 - 5 = 5, which is choice index 3."
       },
       "solver_b": {
         "answer": 3,
-        "work": "-3a+22=7 gives a=5; -3b+22=-8 gives b=10; b-a=5."
+        "work": "Set -3a + 22 = 7, so 3a = 15 and a = 5. Set -3b + 22 = -8, so 3b = 30 and b = 10. Then b minus a = 10 minus 5 = 5, which is choice 3. Choice 0 (negative 5) is the reversed subtraction a minus b."
       },
       "agree": true,
-      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+      "notes": "Solver work redone: the earlier two write-ups were near identical. Two fresh blind solvers (round 3) both matched the key."
     },
     {
       "id": "S07-M1-07",
@@ -211,14 +211,14 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "Slope = (-8 - 7)/(4 - (-2)) = -15/6 = -5/2."
+        "work": "Slope is change in y over change in x: (-8 - 7) / (4 - (-2)) = -15/6. That reduces to -5/2, which is choice index 1."
       },
       "solver_b": {
         "answer": 1,
-        "work": "Slope=(-8-7)/(4-(-2))=-15/6=-5/2."
+        "work": "Slope = (-8 minus 7) / (4 minus (-2)) = -15/6 = -5/2. That is choice 1. Choice 0 is the reciprocal (run over rise) and choice 2 drops the sign."
       },
       "agree": true,
-      "notes": "Rewritten for originality (setup matched S15-M2E-18 with numbers changed). Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+      "notes": "Solver work redone: the earlier two write-ups were near identical. Two fresh blind solvers (round 3) both matched the key."
     },
     {
       "id": "S07-M1-16",
@@ -691,14 +691,14 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "Slope = -9/6 = -3/2; y at x=0 is 7 + (-3/2)(2) = 4."
+        "work": "The slope is (-1 - 11) / (6 - (-3)) = -12/9 = -4/3. Moving 3 units right from (-3, 11) to x = 0 changes y by -4, so the y-intercept is 7. A check with the other point works too: -1 + (4/3)(6) = 7."
       },
       "solver_b": {
         "answer": 1,
-        "work": "Slope -9/6=-3/2; moving from x=-2 to x=0 drops y by 3, so 7-3=4."
+        "work": "Slope = (-1 minus 11) / (6 minus (-3)) = -12/9 = -4/3. Using (-3, 11): 11 = (-4/3)(-3) + b = 4 + b, so b = 7. Check with (6, -1): (-4/3)(6) + 7 = -8 + 7 = -1, which matches. Choice 2 is the slope, not the intercept."
       },
       "agree": true,
-      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+      "notes": "Rewritten with new points after review (the earlier points matched S08-M1-16). Two fresh blind solvers (round 3) both matched the key."
     },
     {
       "id": "S07-M2H-05",
@@ -791,32 +791,32 @@
     {
       "id": "S07-M2H-11",
       "key": [
-        "39"
+        "40"
       ],
       "solver_a": {
-        "answer": "39",
-        "work": "190 + 42c <= 1850 gives c <= 1660/42 = 39.52, so 39 crates."
+        "answer": "40",
+        "work": "The club still needs 1850 - 190 = 1660 dollars. Dividing 1660 by 42 gives about 39.52, and 39 tickets yield only 1638, so the club must sell 40 tickets (1680 dollars)."
       },
       "solver_b": {
-        "answer": "39",
-        "work": "(1850-190)/42=39.52, round down to 39 (39*42=1638 <= 1660, 40*42=1680 > 1660)."
+        "answer": "40",
+        "work": "The club still needs 1850 minus 190 = 1660 dollars. 1660 / 42 is about 39.52, so round up to 40. Check: 39 tickets give 1638, which is short, and 40 tickets give 1680, which is enough."
       },
       "agree": true,
-      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+      "notes": "Rewritten after review (setup was close to S18-M1-15): now a least-number question. Two fresh blind solvers (round 3) both matched the key."
     },
     {
       "id": "S07-M2H-12",
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "Discriminant zero: b^2 = 4(2)(18) = 144, b = 12 (positive)."
+        "work": "Setting 2x + c = x^2 - 4x + 5 gives x^2 - 6x + (5 - c) = 0. One intersection means the discriminant is zero: 36 - 4(5 - c) = 0, so 5 - c = 9 and c = -4. Check: x^2 - 6x + 9 = (x - 3)^2, a single root."
       },
       "solver_b": {
         "answer": 2,
-        "work": "Discriminant zero: b^2=4*2*18=144, b=12 (positive)."
+        "work": "Set x^2 minus 4x + 5 = 2x + c, giving x^2 minus 6x + (5 minus c) = 0. One intersection means discriminant zero: 36 minus 4(5 minus c) = 0, so 16 + 4c = 0 and c = -4. Check: x^2 minus 6x + 9 = (x minus 3)^2, a single root at x = 3."
       },
       "agree": true,
-      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+      "notes": "Rewritten after review (the earlier equation matched S08-M1-20): now a line tangent to a parabola. Two fresh blind solvers (round 3) both matched the key."
     },
     {
       "id": "S07-M2H-13",
