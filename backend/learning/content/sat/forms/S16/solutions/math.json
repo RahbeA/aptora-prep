@@ -7,42 +7,42 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "3x+12=x+30 gives 2x=18, x=9."
+        "work": "Distribute the left side: 3x + 12 = x + 30. Subtract x from both sides to get 2x + 12 = 30. Subtract 12 to get 2x = 18, so x = 9. Check: 3(9 + 4) = 39 and 9 + 30 = 39."
       },
       "solver_b": {
         "answer": 1,
-        "work": "3x+12=x+30 so 2x=18, x=9. Check: 3(13)=39=9+30."
+        "work": "Testing the choices: try 9 first since it is a middle value. Left side is 3(9 + 4) = 39 and right side is 9 + 30 = 39, so they match. As a contrast, 13 gives 51 on the left and 43 on the right, so the left grows too fast for anything larger. The value is 9."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-02",
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "5400 bottles at 3 per 2 s takes 5400*2/3=3600 s = 60 min."
+        "work": "The rate is 3 bottles per 2 seconds, which is 1.5 bottles per second. Time needed is 5400 / 1.5 = 3600 seconds. Convert to minutes: 3600 / 60 = 60 minutes."
       },
       "solver_b": {
         "answer": 2,
-        "work": "5400 bottles at 2/3 s each = 3600 s = 60 min. Check: 60 min*60 s*1.5 bottles/s = 5400."
+        "work": "3 bottles per 2 seconds is 1.5 bottles per second. 5,400 / 1.5 = 3,600 seconds. 3,600 / 60 = 60 minutes. Check: 60 minutes is 1,800 two-second intervals, and 1,800 x 3 = 5,400."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-03",
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "R(2)=40*1.5^2=40*2.25=90."
+        "work": "Substitute t = 2 into R(t) = 40(1.5)^t. First 1.5^2 = 2.25. Then 40 * 2.25 = 90 rentals."
       },
       "solver_b": {
         "answer": 0,
-        "work": "R(2)=40(1.5)^2=40(2.25)=90. Estimate: 40->60->90."
+        "work": "Building week by week: week 0 is 40, and each week multiplies by 1.5, which means adding half. Week 1 is 40 + 20 = 60 and week 2 is 60 + 30 = 90. Size check: 3,600 would come from squaring 40 times 1.5, which is far too big for two weeks of growth. The model gives 90."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-04",
@@ -51,56 +51,56 @@
       ],
       "solver_a": {
         "answer": "16",
-        "work": "Line k: y=-2x+10, x-intercept 5; at x=1, y=8. Triangle (1,0),(5,0),(1,8) has area 0.5*4*8=16."
+        "work": "Line k: y - 4 = -2(x - 3), so y = -2x + 10. At x = 1 the line is at y = 8, and it crosses the x-axis where -2x + 10 = 0, so x = 5. The triangle has vertices (1, 0), (1, 8), and (5, 0), a right triangle with legs 8 and 4. Area = (1/2)(4)(8) = 16."
       },
       "solver_b": {
         "answer": "16",
-        "work": "Line k: y=-2x+10, x-intercept 5; at x=1, y=8. Triangle (1,0),(5,0),(1,8): area 0.5*4*8=16."
+        "work": "Line k: y - 4 = -2(x - 3), so y = -2x + 10. It crosses the x-axis where -2x + 10 = 0, at x = 5. On x = 1 the line is at y = 8. The triangle has vertices (1, 0), (5, 0), (1, 8), a right triangle with base 4 and height 8, so area = (1/2)(4)(8) = 16."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-05",
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "5p^2-2p^2=3p^2; -3p+6p=3p; 7+4=11."
+        "work": "Distribute the minus sign: 5p^2 - 3p + 7 - 2p^2 + 6p + 4. Combine like terms: 5p^2 - 2p^2 = 3p^2, -3p + 6p = 3p, and 7 + 4 = 11. The result is 3p^2 + 3p + 11."
       },
       "solver_b": {
         "answer": 3,
-        "work": "5p^2-2p^2=3p^2, -3p+6p=3p, 7+4=11. Check p=1: 9-(-8)=17=3+3+11."
+        "work": "Substituting a convenient number: let p = 1. The original is (5 - 3 + 7) - (2 - 6 - 4) = 9 - (-8) = 17. The choices give 3 - 9 + 3 = -3, 3 + 3 + 3 = 9, 3 - 9 + 11 = 5, and 3 + 3 + 11 = 17. Only 3p^2 + 3p + 11 matches."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-06",
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "6s^2=150 so s=5; volume 125."
+        "work": "A cube has 6 equal square faces, so 6s^2 = 150 and s^2 = 25. That gives s = 5 inches. Volume = s^3 = 5 * 5 * 5 = 125 cubic inches."
       },
       "solver_b": {
         "answer": 1,
-        "work": "6s^2=150 so s=5, V=125. Check: 6*25=150."
+        "work": "Testing the choices: a volume of 125 means a side of 5, since 5 x 5 x 5 = 125. Then each face is 25 square inches and six faces give 6 x 25 = 150, which matches. A volume of 25 is not a perfect cube that fits (side about 2.9, surface about 51), and 750 would need a side near 9.1, giving a surface near 495. The volume is 125."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-07",
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "Bouquets brought 600, leaving 400; 400/4=100 carnations."
+        "work": "Bouquets brought in 60 * 10 = 600 dollars. The carnations brought in the rest: 1000 - 600 = 400 dollars. At 4 dollars each, that is 400 / 4 = 100 carnations."
       },
       "solver_b": {
         "answer": 1,
-        "work": "60 bouquets = $600; remaining $400/4 = 100 carnations. Check 400+600=1000."
+        "work": "Bouquets brought in 60 x 10 = 600 dollars. That leaves 1,000 - 600 = 400 dollars from carnations. 400 / 4 = 100 carnations. Check: 100(4) + 60(10) = 1,000."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-08",
@@ -109,42 +109,42 @@
       ],
       "solver_a": {
         "answer": "15",
-        "work": "2x^2-5x-3=(2x+1)(x-3), so expression is (2x+1)(x+4)=2x^2+9x+4; sum 2+9+4=15."
+        "work": "Factor the numerator: 2x^2 - 5x - 3 = (2x + 1)(x - 3). Cancel x - 3 to leave (2x + 1)(x + 4). Expand: 2x^2 + 8x + x + 4 = 2x^2 + 9x + 4. So a + b + c = 2 + 9 + 4 = 15."
       },
       "solver_b": {
         "answer": "15",
-        "work": "2x^2-5x-3=(2x+1)(x-3), so expression = (2x+1)(x+4)=2x^2+9x+4, sum 15. Check x=1 in original: (-6/-2)*5=15."
+        "work": "Factor the numerator: 2x^2 - 5x - 3 = (2x + 1)(x - 3). Cancel x - 3 to get (2x + 1)(x + 4) = 2x^2 + 9x + 4. So a + b + c = 2 + 9 + 4 = 15. Check with x = 1: ((2 - 5 - 3)/(-2))(5) = 3 x 5 = 15, which equals a + b + c."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-09",
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "Slope (51-81)/(30-10)=-1.5; 81=b-15 gives b=96, so R(t)=96-1.5t."
+        "work": "The untiled area drops from 81 to 51 over 20 hours, so the slope is (51 - 81) / (30 - 10) = -1.5. Work back to t = 0: 81 + 1.5(10) = 96. So R(t) = 96 - 1.5t. Check at t = 30: 96 - 45 = 51."
       },
       "solver_b": {
         "answer": 3,
-        "work": "Slope (51-81)/(30-10)=-1.5; 81=b-15 gives b=96. Check R(30)=96-45=51."
+        "work": "Rate of change = (51 - 81)/(30 - 10) = -30/20 = -1.5 square meters per hour. Starting amount: 81 = b - 1.5(10), so b = 96. R(t) = 96 - 1.5t. Check at t = 30: 96 - 45 = 51."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-10",
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "k+c=40 and k+3c=76 give 2c=36, c=18 canoes."
+        "work": "Let k be kayaks and c be canoes: k + c = 40 and k + 3c = 76. Subtract the first equation from the second: 2c = 36, so c = 18. Check: 22 kayaks and 18 canoes carry 22 + 54 = 76 people."
       },
       "solver_b": {
         "answer": 0,
-        "work": "k+c=40, k+3c=76, so 2c=36, c=18. Check 22+54=76."
+        "work": "Supposing every boat is a kayak: 40 kayaks would carry only 40 people, which is 36 short of 76. Trading one kayak for one canoe adds 2 people, so 36 / 2 = 18 trades are needed. Check: 18 canoes carry 54 and 22 kayaks carry 22, and 54 + 22 = 76 with 18 + 22 = 40 boats. There were 18 canoes."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-11",
@@ -153,56 +153,56 @@
       ],
       "solver_a": {
         "answer": "10",
-        "work": "Sum of 20 values = 3*4+5*6+6*4+8*5+10*1 = 116. With 21 values the median is the 11th; it is 5 if k<=5 and 6 if k>=6. Mean=median: (116+k)/21=5 gives k=-11 (invalid); (116+k)/21=6 gives k=10, which is >=6, so consistent."
+        "work": "The 20 logged values sum to 3(4) + 5(6) + 6(4) + 8(5) + 10(1) = 12 + 30 + 24 + 40 + 10 = 116. With 21 values the median is the 11th value in order. If k is 5 or less, the 11th value is 5, and (116 + k)/21 = 5 would need k = -11, which is not positive. If k is 6 or more, the 11th value is 6, so (116 + k)/21 = 6 gives 116 + k = 126 and k = 10, which fits that case."
       },
       "solver_b": {
         "answer": "10",
-        "work": "Sum = 3*4+5*6+6*4+8*5+10*1 = 116 over 20 members. With 21 values the median is the 11th: if k<=5 it is 5, else 6. Mean 5 needs k=-11 (invalid); mean 6 needs 116+k=126, k=10, which is >=6 so the median is indeed 6."
+        "work": "Sum for the 20 members: 3(4) + 5(6) + 6(4) + 8(5) + 10(1) = 116. With 21 values the median is the 11th in order. If k is 5 or less, the 11th value is 5, and the mean would need 116 + k = 105, impossible for positive k. If k is 6 or more, the first ten values are the 3s and 5s and the 11th value is 6, so (116 + k)/21 = 6, giving k = 126 - 116 = 10. That is consistent with k being at least 6."
       },
       "agree": true,
-      "notes": "After the first solve, both solvers noted that a non-integer k (5.8) also makes the mean equal the median. The stem now says k is a positive integer, and two fresh blind solvers solved the revised item."
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-12",
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "(x-4)(2x+3)-x(x-4)=(x-4)(x+3)=0, so x=4 or x=-3."
+        "work": "Move everything to one side and factor out x - 4: (x - 4)(2x + 3) - x(x - 4) = (x - 4)(2x + 3 - x) = (x - 4)(x + 3) = 0. So x = 4 or x = -3. Dividing by x - 4 would lose the solution 4, so both must be kept. Check x = -3: (-7)(-3) = 21 and (-3)(-7) = 21."
       },
       "solver_b": {
         "answer": 3,
-        "work": "(x-4)(2x+3)-x(x-4)=(x-4)(x+3)=0, so x=4 or -3. Choice A loses x=-3 by dividing by x-4."
+        "work": "Move everything to one side and factor out x - 4: (x - 4)(2x + 3) - x(x - 4) = (x - 4)(x + 3) = 0. So x = 4 or x = -3. Check x = -3: (-7)(-3) = 21 and (-3)(-7) = 21. Check x = 4: both sides are 0. Dividing by x - 4 would lose the solution 4."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-13",
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "Right angle at P; angle at drone has opposite side PQ=24 and hypotenuse sqrt(10^2+24^2)=26, so sin=24/26=12/13."
+        "work": "The drone, P, and Q form a right triangle with the right angle at P, with legs 10 (drone to P) and 24 (P to Q). The hypotenuse from the drone to Q is sqrt(100 + 576) = sqrt(676) = 26. The angle x is at the drone, so the opposite side is PQ = 24. sin x = 24/26 = 12/13."
       },
       "solver_b": {
         "answer": 2,
-        "work": "Right triangle legs 10 (drone to P) and 24 (P to Q), hypotenuse 26. Angle at drone has opposite side 24, so sin=24/26=12/13."
+        "work": "Scaled triple: the legs 10 and 24 are 2 times 5 and 2 times 12, so the triangle is a 5-12-13 doubled and the drone to Q distance is 26. The angle x is at the drone, so the side across from it is the ground segment PQ = 24. That gives sin x = 24/26 = 12/13. Sanity check: the angle is large (the far leg is the long one), so a sine near 1 is right, and 12/5 is impossible because a sine cannot exceed 1."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-14",
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "Of 76 non-sprouted seeds, 46 are grass: 46/76=23/38."
+        "work": "The condition restricts us to the 76 seeds that did not sprout. Of those, 46 are grass seeds. The probability is 46/76, which reduces by 2 to 23/38."
       },
       "solver_b": {
         "answer": 3,
-        "work": "Given did not sprout (76), grass is 46: 46/76=23/38. 23/125 uses total 250 as denominator."
+        "work": "Reading the table: the group is only the seeds that did not sprout, so the column total 76 is the denominator. Grass seeds in that column number 46, so the probability is 46/76 = 23/38. Estimate: 46 is a bit more than half of 76, and 23/38 is about 0.61, which fits. The 23/125 choice wrongly divides by all 250 seeds."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-15",
@@ -211,42 +211,42 @@
       ],
       "solver_a": {
         "answer": "23",
-        "work": "Remaining capacity 7500-1860=5640; 5640/240=23.5, so 23 whole bales."
+        "work": "Remaining capacity is 7500 - 1860 = 5640 kilograms. Divide by the bale weight: 5640 / 240 = 23.5. Only whole bales count, so round down to 23. Check: 23 * 240 = 5520 fits, but 24 * 240 = 5760 does not."
       },
       "solver_b": {
         "answer": "23",
-        "work": "7500-1860=5640; 5640/240=23.5, so 23 whole bales. Check 23*240=5520<=5640, 24*240=5760>5640."
+        "work": "Counting up in bales: the line has 7,500 - 1,860 = 5,640 kilograms of room left. 20 bales use 4,800, leaving 840, and 3 more bales use 720, leaving 120. That 120 is less than one 240 kilogram bale, so no more fit. Check: 23 x 240 = 5,520 fits and 24 x 240 = 5,760 does not, so the answer is 23."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-16",
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "October: 0.6*4800=2880; November: 0.25*2880=720; total 3600, so 1200 remains."
+        "work": "By the end of October: 0.60 * 4800 = 2880 dollars. November added 25% of that: 0.25 * 2880 = 720 dollars. Total raised is 2880 + 720 = 3600. Still needed: 4800 - 3600 = 1200 dollars."
       },
       "solver_b": {
         "answer": 0,
-        "work": "October: 0.6*4800=2880; November 0.25*2880=720; total 3600; remaining 1200."
+        "work": "Working in percents of the goal: October ends at 60 percent, and November adds 25 percent of that, which is 15 percent of the goal. The total raised is 75 percent, so 25 percent remains. One quarter of $4,800 is $1,200. Check in dollars: 2,880 + 720 = 3,600 and 4,800 - 3,600 = 1,200."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-17",
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "40n+25=45n-15 gives n=8 envelopes; seeds=40*8+25=345."
+        "work": "Let e be the number of envelopes. First packing: seeds = 40e + 25. Second packing: seeds = 45e - 15. Set equal: 40e + 25 = 45e - 15, so 5e = 40 and e = 8. Seeds = 40(8) + 25 = 345, and 45(8) - 15 = 345 confirms it."
       },
       "solver_b": {
         "answer": 1,
-        "work": "40n+25=45n-15 gives n=8 envelopes, seeds=345. Check 45*8-15=345."
+        "work": "Testing the choices: 345 - 25 = 320 and 320 / 40 = 8 envelopes exactly. With 45 per envelope, 8 full envelopes would need 360, and 360 - 345 = 15, so the last one is 15 short as stated. For 375, 350 / 40 is not a whole number, and for 360, 335 / 40 is not either. The 8 is the number of envelopes, not seeds, so the batch is 345."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-18",
@@ -255,42 +255,42 @@
       ],
       "solver_a": {
         "answer": "4",
-        "work": "Ring area pi(100-64)=36pi; a 40 degree tile is 40/360 of it: 4pi, so k=4."
+        "work": "The full ring has area pi(10^2) - pi(8^2) = 100pi - 64pi = 36pi square feet. One tile covers 40/360 = 1/9 of the ring. So one tile has area 36pi / 9 = 4pi, and k = 4."
       },
       "solver_b": {
         "answer": "4",
-        "work": "Ring area = pi(100-64)=36pi; 40/360=1/9 of it is 4pi, so k=4."
+        "work": "Proportional reasoning: 40 degrees is 40/360 = 1/9 of a full turn, so each tile is one ninth of the ring and 9 tiles make the whole path. The ring area is (10^2 - 8^2) pi = (100 - 64) pi = 36 pi. One ninth of 36 pi is 4 pi, so k = 4. Estimate check: the tile is about 2 feet wide and about 6.3 feet long along its middle arc, giving roughly 12.6, which is 4 pi."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-19",
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "Rewrite 2/(x-2) as 2(x+2)/(x^2-4). Subtract: (x+5-2x-4)/(x^2-4) = (1-x)/(x^2-4)."
+        "work": "Since x^2 - 4 = (x - 2)(x + 2), rewrite 2/(x - 2) as 2(x + 2)/(x^2 - 4). The numerator becomes x + 5 - (2x + 4) = 1 - x. The result is (1 - x)/(x^2 - 4)."
       },
       "solver_b": {
         "answer": 2,
-        "work": "Common denominator x^2-4: numerator (x+5) - 2(x+2) = 1 - x, so (1-x)/(x^2-4). Check x=0: 5/(-4) - 2/(-2) = -0.25 and (1-0)/(-4) = -0.25."
+        "work": "x^2 - 4 = (x - 2)(x + 2), so rewrite 2/(x - 2) as 2(x + 2)/(x^2 - 4). Numerator: (x + 5) - (2x + 4) = 1 - x. Result (1 - x)/(x^2 - 4). Check at x = 0: 5/(-4) - 2/(-2) = -1.25 + 1 = -0.25, and (1 - 0)/(-4) = -0.25."
       },
       "agree": true,
-      "notes": "Stem reworded after the first solve so it no longer shares an 8-word run with existing Aptora content (check_originality). The math is unchanged; two fresh blind solvers solved the revised item."
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-20",
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "If all were sports drink: 0.3*520=156 L; excess 15 L over 141, each water cup saves 0.05 L, so 15/0.05=300 water cups."
+        "work": "Let w be water cups and s be sports drink cups: w + s = 520 and 0.25w + 0.3s = 141. If all 520 were water, that would use 0.25 * 520 = 130 liters, which is 11 liters short. Each sports drink cup adds 0.05 liter, so s = 11 / 0.05 = 220. Then w = 520 - 220 = 300. Check: 75 + 66 = 141."
       },
       "solver_b": {
         "answer": 2,
-        "work": "w+s=520; if all water 130 L, extra 11 L at 0.05 per sports cup gives s=220, w=300. Check 75+66=141."
+        "work": "Let w be water cups and s be sports drink cups: w + s = 520 and 0.25w + 0.3s = 141. If all 520 were water, the total would be 0.25 x 520 = 130 liters, which is 11 short. Each sports drink cup adds 0.05 liter, so s = 11 / 0.05 = 220 and w = 520 - 220 = 300. Check: 0.25(300) + 0.3(220) = 75 + 66 = 141."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-21",
@@ -299,70 +299,70 @@
       ],
       "solver_a": {
         "answer": "2",
-        "work": "2^(1+3c)=2^(6+c/2), so 1+3c=6+c/2, 2.5c=5, c=2."
+        "work": "Write everything as powers of 2: f(x) = 2 * 2^(3x) = 2^(3x + 1) and g(x) = 2^6 * 2^(x/2) = 2^(6 + x/2). Set exponents equal: 3c + 1 = 6 + c/2. Then 2.5c = 5, so c = 2. Check: f(2) = 2 * 64 = 128 and g(2) = 64 * 2 = 128."
       },
       "solver_b": {
         "answer": "2",
-        "work": "2^(1+3c)=2^(6+c/2) so 1+3c=6+c/2, c=2. Check f(2)=128=g(2)=64*2."
+        "work": "Write both sides as powers of 2: f(c) = 2^(1 + 3c) and g(c) = 2^6 x 2^(c/2) = 2^(6 + c/2). Set exponents equal: 1 + 3c = 6 + c/2, so 2.5c = 5 and c = 2. Check: f(2) = 2(64) = 128 and g(2) = 64(2) = 128."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M1-22",
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "Squaring gives 4x + 1 = x^2 - 2x + 1, so x^2 - 6x = 0 and x = 0 or 6. Checking: x = 6 gives sqrt(25) = 5 = 6 - 1, valid; x = 0 gives sqrt(1) = 1 but 0 - 1 = -1, extraneous. So 6 only; '0 and 6' fails because it keeps the extraneous root."
+        "work": "Square both sides: 4x + 1 = x^2 - 2x + 1, so x^2 - 6x = 0 and x = 0 or x = 6. Check x = 0: sqrt(1) = 1 but 0 - 1 = -1, so it fails. Check x = 6: sqrt(25) = 5 and 6 - 1 = 5, so it works. The only solution is 6."
       },
       "solver_b": {
         "answer": 0,
-        "work": "Substituting each candidate: x=6 gives sqrt(25)=5 and 6-1=5, true. x=0 gives sqrt(1)=1 but 0-1=-1, false (extraneous root from squaring 4x+1=x^2-2x+1, which yields x=0 or 6). So only 6 works; 'no solutions' and '0 and 6' fail."
+        "work": "Testing the choices: for x = 6, the left side is sqrt(25) = 5 and the right side is 6 - 1 = 5, so 6 works. For x = 0, the left side is sqrt(1) = 1 but the right side is -1, and a square root cannot equal a negative number, so 0 fails. That leaves 6 only."
       },
       "agree": true,
-      "notes": "Rewritten after the first solve because its equation matched an item on another form being written at the same time (S08): new equation and choices. Two fresh blind solvers solved the revised item."
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-01",
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "5x-3x=7+9, so 2x=16 and x=8."
+        "work": "Subtract 3x from both sides: 2x - 9 = 7. Add 9: 2x = 16. Divide by 2: x = 8. Check: 5(8) - 9 = 31 and 3(8) + 7 = 31."
       },
       "solver_b": {
         "answer": 0,
-        "work": "2x = 16 so x = 8. Check: 40-9=31, 24+7=31."
+        "work": "Testing the choices: with x = 8 the left side is 5(8) - 9 = 31 and the right side is 3(8) + 7 = 31, so they agree. With x = 16 the sides are 71 and 55, which do not agree. Quick reasoning check: the left side gains 2 more per unit of x and starts 16 behind, so it catches up at 16 / 2 = 8."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-02",
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "160*0.85=136."
+        "work": "15% of 160 is 0.15 * 160 = 24. Sunday sales are 160 - 24 = 136 tacos. Equivalently, 0.85 * 160 = 136."
       },
       "solver_b": {
         "answer": 0,
-        "work": "160*0.85 = 136. Check: 15% of 160 is 24; 160-24=136 (24 is the decrease, a trap)."
+        "work": "Percent in pieces: 10 percent of 160 is 16 and 5 percent is 8, so 15 percent is 24. Sunday is 160 - 24 = 136. Check: 136 / 160 = 0.85, which is 85 percent of Saturday. The 24 choice is only the drop, and 184 goes the wrong direction."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-03",
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "4(2x+3) = 8x+12; minus (x-5) gives 8x+12-x+5 = 7x+17."
+        "work": "Distribute: 4(2x + 3) = 8x + 12, and subtracting (x - 5) gives -x + 5. Combine: 8x - x = 7x and 12 + 5 = 17. The result is 7x + 17."
       },
       "solver_b": {
         "answer": 3,
-        "work": "8x + 12 - x + 5 = 7x + 17. Check x=0: 4(3) - (-5) = 17, only 7x+17 gives 17."
+        "work": "Substituting a convenient number: let x = 1. The expression is 4(5) - (1 - 5) = 20 + 4 = 24. The choices give 14, 15, 25, and 24, so only 7x + 17 matches. A second check at x = 0 gives 12 + 5 = 17, which also matches the constant 17."
       },
       "agree": true,
-      "notes": "Stem reworded after the first solve so it no longer shares an 8-word run with existing Aptora content (check_originality). The math is unchanged; two fresh blind solvers solved the revised item."
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-04",
@@ -371,56 +371,56 @@
       ],
       "solver_a": {
         "answer": "87",
-        "work": "3B+B+64=180 gives B=29, so A=87."
+        "work": "Angles in a triangle sum to 180, so A + B = 180 - 64 = 116. With A = 3B, we get 4B = 116 and B = 29. Then A = 3 * 29 = 87 degrees. Check: 87 + 29 + 64 = 180."
       },
       "solver_b": {
         "answer": "87",
-        "work": "3B + B + 64 = 180 so B = 29, A = 87. Check 87+29+64=180."
+        "work": "Thinking in parts: angles A and B together are 180 - 64 = 116 degrees. A is 3 parts and B is 1 part, so 4 parts make 116 and one part is 29. Angle A is 3 x 29 = 87. Check: 87 + 29 + 64 = 180."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-05",
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "48-0.75c=18 gives 0.75c=30, c=40."
+        "work": "Set 48 - 0.75c = 18. Subtract 48: -0.75c = -30. Divide: c = 30 / 0.75 = 40. Check: 48 - 0.75(40) = 48 - 30 = 18."
       },
       "solver_b": {
         "answer": 0,
-        "work": "48 - 0.75c = 18 so 0.75c = 30, c = 40. Check 48-30=18."
+        "work": "Unit reasoning: going from 48 pounds to 18 pounds uses 30 pounds of wax. Each candle uses 0.75 pound, which is 3 pounds for every 4 candles, so 30 pounds is 10 groups of 4, or 40 candles. Check: 48 - 0.75(40) = 48 - 30 = 18."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-06",
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "3t^2 - 5 = 70 gives 3t^2 = 75, so t^2 = 25 and t = 5 since t > 0. Choice 25 is t^2, not t."
+        "work": "Set 3t^2 - 5 = 70. Add 5: 3t^2 = 75. Divide by 3: t^2 = 25. Since t > 0, t = 5."
       },
       "solver_b": {
         "answer": 3,
-        "work": "3t^2 - 5 = 70 gives t^2 = 25, so t = 5 with t > 0. Second route: plug choice 5 back in, 3(25) - 5 = 70; 25 gives 1870 and sqrt(65/3) gives 60, so neither works."
+        "work": "3t^2 - 5 = 70 gives 3t^2 = 75, so t^2 = 25. Since t > 0, t = 5. Check: 3(25) - 5 = 70."
       },
       "agree": true,
-      "notes": "Rewritten after the first solve because its setup (evaluate a quadratic at a negative input) matched another form's with only the numbers changed. It now asks for the input that gives an output. Two fresh blind solvers solved the revised item."
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-07",
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "Each patch is 8*8 = 64 sq in; 30*64 = 1,920."
+        "work": "Each patch has area 8 * 8 = 64 square inches. With 30 patches and no gaps or overlaps, the total is 30 * 64 = 1920 square inches."
       },
       "solver_b": {
         "answer": 2,
-        "work": "Each patch is 8^2 = 64 sq in; 30 * 64 = 1,920. Estimate: 30*60=1800, so 1,920 fits."
+        "work": "Splitting the multiplication: one patch is 8 x 8 = 64 square inches. Ten patches are 640, so thirty patches are 3 x 640 = 1,920. Sanity check: 240 comes from multiplying 30 by the side 8 instead of by the area, and 64 is just one patch. The quilt is 1,920 square inches."
       },
       "agree": true,
-      "notes": "Stem reworded after the first solve so it no longer shares an 8-word run with existing Aptora content (check_originality). The math is unchanged; two fresh blind solvers solved the revised item."
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-08",
@@ -429,42 +429,42 @@
       ],
       "solver_a": {
         "answer": "19",
-        "work": "A+B=28 and A-5=B+5, so A-B=10; A=19."
+        "work": "After the move both feeders have the same number, and the total is still 28, so each has 14. Feeder A lost 5 birds to get to 14, so it started with 14 + 5 = 19. Check: B started with 9, and 9 + 5 = 14."
       },
       "solver_b": {
         "answer": "19",
-        "work": "A-5 = B+5 and A+B=28 give A-B=10, A=19. Check: 19 and 9; after move 14 and 14."
+        "work": "Working backward: after the move the feeders are equal and the total is still 28, so each has 14. Feeder A lost 5 birds to get to 14, so it started with 14 + 5 = 19. Check: B started with 28 - 19 = 9, and 9 + 5 = 14."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-09",
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "x^2+6x-55 = (x+11)(x-5) = 0, so x = 5 or -11; x > 0 gives 5."
+        "work": "Rewrite as x^2 + 6x - 55 = 0. Factor: (x + 11)(x - 5) = 0, so x = -11 or x = 5. Since x > 0, x = 5. Check: 25 + 30 = 55."
       },
       "solver_b": {
         "answer": 2,
-        "work": "x^2 + 6x - 55 = (x+11)(x-5) = 0, so x = 5 since x > 0. Substitution: 25 + 30 = 55."
+        "work": "Completing the square: add 9 to both sides to get (x + 3)^2 = 64. Then x + 3 = 8 or x + 3 = -8, so x = 5 or x = -11, and only 5 is positive. Plug back in: 25 + 30 = 55."
       },
       "agree": true,
-      "notes": "Rewritten after the first solve because check_originality matched its equation or wording to existing Aptora content: new numbers, new choices and a reworded stem. Two fresh blind solvers solved the revised item."
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-10",
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "Mean goes 156/6=26 to 92/5=18.4 (down 7.6); median goes 19.5 to 18 (down 1.5). Both decrease, mean by more."
+        "work": "With all 6 values: sum = 156, mean = 26, and median = (18 + 21)/2 = 19.5. Without 64: sum = 92, mean = 92/5 = 18.4, and median = 18. The mean drops by 7.6 and the median drops by 1.5. Both decrease, and the mean decreases by more."
       },
       "solver_b": {
         "answer": 1,
-        "work": "Before: mean 156/6=26, median 19.5. After: mean 92/5=18.4, median 18. Both drop; mean by 7.6, median by 1.5."
+        "work": "Comparing before and after: the six values sum to 156, so the mean is 26, and the middle pair 18 and 21 gives a median of 19.5. Without 64 the sum is 92, so the mean is 18.4, and the median is the middle value 18. The mean falls by 7.6 and the median falls by 1.5. Both decrease, and the mean decreases by more."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-11",
@@ -473,56 +473,56 @@
       ],
       "solver_a": {
         "answer": "31",
-        "work": "4x^2+21x-18-2x^2+10x=2x^2+31x-18, so b=31."
+        "work": "Expand the first product: (4x - 3)(x + 6) = 4x^2 + 24x - 3x - 18 = 4x^2 + 21x - 18. Expand the second: -2x(x - 5) = -2x^2 + 10x. Add: 2x^2 + 31x - 18. So b = 31."
       },
       "solver_b": {
         "answer": "31",
-        "work": "(4x-3)(x+6) = 4x^2+21x-18; minus 2x^2-10x gives 2x^2+31x-18, so b=31. Check x=1: 3*7-2(-4)=29 = 2+31-18."
+        "work": "Collecting only the x terms: from (4x - 3)(x + 6) the x terms are 24x and -3x, which make 21x. From -2x(x - 5) the x term is +10x. So b = 21 + 10 = 31. Check at x = 1: the original is (1)(7) - 2(-4) = 15, and 2 + 31 - 18 = 15 using a = 2 and c = -18."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-12",
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "Paint left is 96-7.5r and must be at least 12: 96-7.5r>=12."
+        "work": "Painting r ramps uses 7.5r liters, leaving 96 - 7.5r liters. The leftover must be at least 12 liters, so 96 - 7.5r >= 12. That matches the choice with 96 - 7.5r on the left and a greater than or equal to sign."
       },
       "solver_b": {
         "answer": 0,
-        "work": "Paint left is 96-7.5r and must be at least 12: 96-7.5r >= 12."
+        "work": "After r ramps the crew has used 7.5r liters, leaving 96 - 7.5r liters. At least 12 liters left over means that amount is 12 or more. So 96 - 7.5r >= 12 (r can be at most 11.2, so up to 11 ramps)."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-13",
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "Decreasing 20% per hour keeps 80% each hour: 400(0.8)^t."
+        "work": "A 20% decrease each hour means 80% remains each hour, so the multiplier is 0.8. Starting from 400 grams, the amount after t hours is 400(0.8)^t. Check at t = 1: 400 * 0.8 = 320, which is 400 minus 20% of 400."
       },
       "solver_b": {
         "answer": 1,
-        "work": "Losing 20% per hour keeps 80%, so A = 400(0.8)^t. Check t=1: 320 = 400-80."
+        "work": "A 20% decrease each hour means 80% remains each hour, so the amount is multiplied by 0.8 every hour. Starting at 400 grams, A(t) = 400(0.8)^t. Check t = 1: 400 x 0.8 = 320, which is 400 minus 20% of 400. The linear option subtracts a fixed 80 each hour, which is not a percent decrease."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-14",
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "sqrt(70^2+240^2)=sqrt(62500)=250."
+        "work": "The rise and the horizontal distance are the legs of a right triangle, and the trail is the hypotenuse. Length = sqrt(70^2 + 240^2) = sqrt(4900 + 57600) = sqrt(62500) = 250 feet."
       },
       "solver_b": {
         "answer": 3,
-        "work": "sqrt(70^2+240^2) = sqrt(62500) = 250 (7-24-25 triple scaled by 10)."
+        "work": "The trail section is the hypotenuse of a right triangle with legs 70 and 240. Length = sqrt(70^2 + 240^2) = sqrt(4,900 + 57,600) = sqrt(62,500) = 250 feet. This is the 7-24-25 triangle scaled by 10."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-15",
@@ -531,42 +531,42 @@
       ],
       "solver_a": {
         "answer": "49",
-        "work": "56 miles at 16 mph takes 3.5 hours; 3.5*14=49 gallons."
+        "work": "Travel time is 56 / 16 = 3.5 hours. Fuel used is 14 gallons per hour times 3.5 hours = 49 gallons."
       },
       "solver_b": {
         "answer": "49",
-        "work": "56/16 = 3.5 hours; 3.5*14 = 49 gallons. Check rate 14/16 = 0.875 gal/mi * 56 = 49."
+        "work": "Time for 56 miles at 16 miles per hour: 56 / 16 = 3.5 hours. Fuel: 3.5 x 14 = 49 gallons. Same result from 14/16 = 0.875 gallon per mile times 56 miles."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-16",
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "Numerator (x-4)(x+4), denominator (x+3)(x+4); cancel x+4 to get (x-4)/(x+3)."
+        "work": "Factor the top: x^2 - 16 = (x - 4)(x + 4). Factor the bottom: x^2 + 7x + 12 = (x + 3)(x + 4). Cancel x + 4, which is not zero for x > 0. The result is (x - 4)/(x + 3)."
       },
       "solver_b": {
         "answer": 2,
-        "work": "(x-4)(x+4) / ((x+3)(x+4)) = (x-4)/(x+3). Check x=1: -15/20 = -0.75 = -3/4."
+        "work": "Factor: x^2 - 16 = (x - 4)(x + 4) and x^2 + 7x + 12 = (x + 3)(x + 4). Cancel x + 4 (nonzero for x > 0) to get (x - 4)/(x + 3). Check at x = 1: (1 - 16)/(1 + 7 + 12) = -15/20 = -3/4 and (1 - 4)/(1 + 3) = -3/4."
       },
       "agree": true,
-      "notes": "Stem reworded after the first solve so it no longer shares an 8-word run with existing Aptora content (check_originality). The math is unchanged; two fresh blind solvers solved the revised item."
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-17",
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "6s+14L=146, s+3L=29; substitute s=29-3L: 174-4L=146, L=7."
+        "work": "Let s be small and L be large candles: 6s + 14L = 146 and s + 3L = 29. From the second, s = 29 - 3L. Substitute: 6(29 - 3L) + 14L = 174 - 4L = 146, so 4L = 28 and L = 7. Then s = 8, and 48 + 98 = 146 checks."
       },
       "solver_b": {
         "answer": 3,
-        "work": "s+3L=29, 6s+14L=146; substitute s=29-3L: 174-4L=146, L=7, s=8. Check 48+98=146, 8+21=29."
+        "work": "Elimination by scaling the wick count: if every candle used wax at 6 ounces per wick, 29 wicks would mean 174 ounces. The actual wax is 146, which is 28 less. Each large candle has 3 wicks but only 14 ounces, which is 4 less than 18, so there are 28 / 4 = 7 large candles. Check: 8 small candles give 48 + 98 = 146 ounces and 8 + 21 = 29 wicks."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-18",
@@ -575,42 +575,42 @@
       ],
       "solver_a": {
         "answer": "28",
-        "work": "x^2-3x=2x+14 gives x^2-5x-14=(x-7)(x+2)=0; x=7, y=2(7)+14=28."
+        "work": "Set x^2 - 3x = 2x + 14, so x^2 - 5x - 14 = 0. Factor: (x - 7)(x + 2) = 0, so x = 7 or x = -2. With x > 0, x = 7 and y = 2(7) + 14 = 28. Check: 49 - 21 = 28."
       },
       "solver_b": {
         "answer": "28",
-        "work": "x^2-3x = 2x+14 gives x^2-5x-14 = (x-7)(x+2)=0, x=7, y=28. Check 49-21=28."
+        "work": "Factoring instead of the formula: setting the two expressions equal gives x^2 - 5x - 14 = 0, which factors as (x - 7)(x + 2) = 0. The positive solution is x = 7. On the line, y = 2(7) + 14 = 28. Check on the parabola: 49 - 21 = 28."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-19",
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "r^2 = (-9+3)^2 + (12-4)^2 = 36+64 = 100; center (-3,4) gives (x+3)^2+(y-4)^2 = 100."
+        "work": "The radius squared is the squared distance from (-3, 4) to (-9, 12): (-6)^2 + 8^2 = 36 + 64 = 100. A circle with center (-3, 4) has the form (x + 3)^2 + (y - 4)^2 = r^2. So the equation is (x + 3)^2 + (y - 4)^2 = 100."
       },
       "solver_b": {
         "answer": 1,
-        "work": "r^2 = (-9+3)^2 + (12-4)^2 = 36 + 64 = 100, center (-3,4) gives (x+3)^2 + (y-4)^2 = 100. Substituting (-9,12): 36 + 64 = 100."
+        "work": "Radius squared is the squared distance from (-3, 4) to (-9, 12): (-6)^2 + 8^2 = 36 + 64 = 100. A circle with center (h, k) is (x - h)^2 + (y - k)^2 = r^2, so (x + 3)^2 + (y - 4)^2 = 100. Check with (-9, 12): 36 + 64 = 100."
       },
       "agree": true,
-      "notes": "Rewritten after the first solve because check_originality matched its equation or wording to existing Aptora content: new numbers, new choices and a reworded stem. Two fresh blind solvers solved the revised item."
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-20",
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "Slope of p = (-7-5)/(4+2) = -2, so q has slope 1/2. y-1 = (1/2)(x-6) gives y = (1/2)x - 2."
+        "work": "Slope of p is (-7 - 5)/(4 + 2) = -12/6 = -2. A perpendicular line has slope 1/2. Through (6, 1): y - 1 = (1/2)(x - 6), so y = (1/2)x - 3 + 1 = (1/2)x - 2."
       },
       "solver_b": {
         "answer": 1,
-        "work": "Slope of p = (-7-5)/(4+2) = -2, so q has slope 1/2; y - 1 = (1/2)(x - 6) gives y = (1/2)x - 2. Check (6,1): 3 - 2 = 1."
+        "work": "Testing the choices: line p falls 12 while running 6, so its slope is -2, and a perpendicular line needs slope 1/2. That leaves the two choices with slope 1/2. At x = 6, y = (1/2)x - 2 gives 3 - 2 = 1, which hits (6, 1), while y = (1/2)x + 1 gives 4. So the line is y = (1/2)x - 2."
       },
       "agree": true,
-      "notes": "Stem reworded after the first solve so it no longer shares an 8-word run with existing Aptora content (check_originality). The math is unchanged; two fresh blind solvers solved the revised item."
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-21",
@@ -619,56 +619,56 @@
       ],
       "solver_a": {
         "answer": "26",
-        "work": "Vertex x=12/4=3, y=18-36+c=c-18. On y=x+5: c-18=8, c=26."
+        "work": "The vertex is at x = 12/(2 * 2) = 3. There, y = 2(9) - 12(3) + c = 18 - 36 + c = c - 18. On the line y = x + 5 at x = 3, y = 8. So c - 18 = 8 and c = 26."
       },
       "solver_b": {
         "answer": "26",
-        "work": "Vertex x = 12/4 = 3, y = 18-36+c = c-18. On y=x+5: c-18 = 8, c = 26."
+        "work": "Vertex x-coordinate: -b/(2a) = 12/4 = 3. Vertex y-coordinate: 2(9) - 12(3) + c = c - 18. The vertex lies on y = x + 5, so c - 18 = 3 + 5 = 8 and c = 26. Check: 2(9) - 36 + 26 = 8."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2E-22",
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "30-1.2t=24-0.8t gives t=15; height 30-18=12."
+        "work": "Heights after t hours: 30 - 1.2t and 24 - 0.8t. Set equal: 30 - 1.2t = 24 - 0.8t, so 6 = 0.4t and t = 15 hours. Height then: 30 - 1.2(15) = 30 - 18 = 12 centimeters. Check with B: 24 - 12 = 12."
       },
       "solver_b": {
         "answer": 2,
-        "work": "30-1.2t = 24-0.8t gives t=15; height 30-18 = 12. Check B: 24-12 = 12."
+        "work": "Closing the gap: candle A starts 6 centimeters taller and loses 0.4 centimeter per hour more than candle B, so the gap closes in 6 / 0.4 = 15 hours. After 15 hours, A is 30 - 18 = 12 and B is 24 - 12 = 12. The common height is 12 centimeters. The 15 choice is the time, not the height."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-01",
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "Rate = (1880-1460)/12 = 35 m/yr. 2031 is 11 years after 2020: 1880 + 35*11 = 2265."
+        "work": "From 2008 to 2020 the distance grew by 1880 - 1460 = 420 meters in 12 years, so the rate is 35 meters per year. From 2020 to 2031 is 11 years, adding 35 * 11 = 385 meters. Distance in 2031: 1880 + 385 = 2265 meters."
       },
       "solver_b": {
         "answer": 3,
-        "work": "Rate = (1880-1460)/12 = 35 m/yr. 2031 is 11 years after 2020: 1880 + 385 = 2265. Check: 385 alone is just the change (trap)."
+        "work": "Rate: (1,880 - 1,460)/(2020 - 2008) = 420/12 = 35 meters per year. From 2020 to 2031 is 11 years, so the added distance is 11 x 35 = 385. Distance in 2031 = 1,880 + 385 = 2,265 meters. Check from 2008: 1,460 + 23(35) = 1,460 + 805 = 2,265."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-02",
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "x^2-3x-28 = (x-7)(x+4), so the fraction is x+4. x+4-2x+2 = -x+6."
+        "work": "Factor: x^2 - 3x - 28 = (x - 7)(x + 4), so the fraction reduces to x + 4. Then subtract 2(x - 1) = 2x - 2: x + 4 - 2x + 2 = -x + 6."
       },
       "solver_b": {
         "answer": 2,
-        "work": "x^2-3x-28 = (x-7)(x+4), so the fraction is x+4. x+4 - 2x + 2 = -x + 6. Check x=0: 4 - (-2) = 6 matches -0+6."
+        "work": "Substituting a convenient number: let x = 0. The expression is (-28)/(-7) - 2(-1) = 4 + 2 = 6. At x = 0 the choices give 2, 2, 6, and -2, so only -x + 6 fits. Second check at x = 1: (-30)/(-6) - 0 = 5, and -1 + 6 = 5."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-03",
@@ -677,56 +677,56 @@
       ],
       "solver_a": {
         "answer": "25",
-        "work": "Multiply by 6: 4(x+7)-3(x-1)=24, so x+31=24, x=-7. 4-3(-7)=25."
+        "work": "Multiply both sides by 6: 4(x + 7) - 3(x - 1) = 24. Expand: 4x + 28 - 3x + 3 = 24, so x + 31 = 24 and x = -7. Then 4 - 3x = 4 + 21 = 25. Check: (2/3)(0) minus (-8)/2 = 0 + 4 = 4."
       },
       "solver_b": {
         "answer": "25",
-        "work": "Multiply by 6: 4(x+7) - 3(x-1) = 24 gives x + 31 = 24, x = -7. 4 - 3(-7) = 25. Substitution: (2/3)(0) - (-8)/2 = 4 checks."
+        "work": "Clearing fractions first: multiply everything by 6 to get 4(x + 7) - 3(x - 1) = 24, which is x + 31 = 24, so x = -7. Then 4 - 3(-7) = 4 + 21 = 25. Plug back in: (2/3)(0) - (-8)/2 = 0 + 4 = 4, which matches."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-04",
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "(k-2)/4 = 6/(k+3) gives k^2+k-30=0, k=5 (k>0). Ratio 3/4 = 6/8, so 9/m = 3/4, m=12."
+        "work": "Infinitely many solutions means the coefficients are proportional: (k - 2)/4 = 6/(k + 3) = 9/m. Cross multiply the first pair: (k - 2)(k + 3) = 24, so k^2 + k - 30 = 0 and (k + 6)(k - 5) = 0. With k > 0, k = 5, so the common ratio is 3/4. Then 9/m = 3/4 gives m = 12."
       },
       "solver_b": {
         "answer": 3,
-        "work": "Need (k-2)/4 = 6/(k+3): k^2+k-30=0, k=5 (k>0). Ratios 3/4 = 6/8 = 9/m give m = 12."
+        "work": "Infinitely many solutions requires proportional coefficients: (k - 2)/4 = 6/(k + 3) = 9/m. Cross-multiply the first pair: (k - 2)(k + 3) = 24, so k^2 + k - 30 = 0 and (k + 6)(k - 5) = 0. With k > 0, k = 5. The ratio is 3/4, so 9/m = 3/4 and m = 12. Check: 3x + 6y = 9 times 4/3 is 4x + 8y = 12."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-05",
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "Predicted = 90-6 = 84. 12x-30=84 gives x=9.5."
+        "work": "Residual = actual minus predicted, so predicted = 90 - 6 = 84. Set 12x - 30 = 84. Then 12x = 114 and x = 9.5 meters per second."
       },
       "solver_b": {
         "answer": 1,
-        "work": "Predicted = 90 - 6 = 84. 12x - 30 = 84 gives x = 9.5. Check: 12(9.5)-30 = 84, residual 6."
+        "work": "Residual = actual - predicted, so predicted = 90 - 6 = 84. Set 12x - 30 = 84: 12x = 114 and x = 9.5. Check: 12(9.5) - 30 = 84, and 90 - 84 = 6. Using 90 directly gives 10, which ignores the residual, and adding the residual gives 10.5."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-06",
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "r^2 = 622.08/432 = 1.44, r = 1.2. Initial = 432/1.2^3 = 250. V = 250(1.2)^t."
+        "work": "Over the two hours from t = 3 to t = 5 the volume is multiplied by 622.08 / 432 = 1.44, so the hourly factor is sqrt(1.44) = 1.2. The starting volume is 432 / 1.2^3 = 432 / 1.728 = 250. So V(t) = 250(1.2)^t. Check: 250 * 1.2^5 = 250 * 2.48832 = 622.08."
       },
       "solver_b": {
         "answer": 2,
-        "work": "622.08/432 = 1.44 over 2 hours, so hourly factor 1.2. Initial = 432/1.2^3 = 250. Check: 250(1.2)^5 = 622.08."
+        "work": "Testing the choices: 250(1.2)^3 = 250(1.728) = 432, and multiplying by 1.44 for two more hours gives 622.08, so both data points fit. With 300(1.2)^t, hour 3 would be 518.4, and with 250(1.44)^t, hour 3 would be about 746.5. With 1.22, hour 3 would be about 454. Only V(t) = 250(1.2)^t works."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-07",
@@ -735,42 +735,42 @@
       ],
       "solver_a": {
         "answer": "8",
-        "work": "pi r^2 (10 + 3/3) = 11 pi r^2 = 176 pi, so r^2=16, r=4, diameter 8."
+        "work": "Cylinder volume is pi r^2 (10) and cone volume is (1/3) pi r^2 (3) = pi r^2. Total: 11 pi r^2 = 176 pi, so r^2 = 16 and r = 4. The diameter is 2 * 4 = 8 feet."
       },
       "solver_b": {
         "answer": "8",
-        "work": "Volume = 10 pi r^2 + (1/3)(3) pi r^2 = 11 pi r^2 = 176 pi, so r^2 = 16, r = 4, diameter 8."
+        "work": "Equivalent cylinder: a cone holds one third of a cylinder of the same radius and height, so the 3 foot cone holds as much as 1 foot of cylinder. The tank acts like a cylinder 10 + 1 = 11 feet tall, so 11 r^2 pi = 176 pi and r^2 = 16. The radius is 4, so the diameter is 8. Check: 160 pi + 16 pi = 176 pi."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-08",
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "2x^2+x-15 = x^2+2x+15 gives x^2-x-30=0, x=6 or -5. a-b = 11."
+        "work": "Expand the left side: 2x^2 - 5x + 6x - 15 = 2x^2 + x - 15. Set equal and simplify: x^2 - x - 30 = 0. Factor: (x - 6)(x + 5) = 0, so a = 6 and b = -5. Then a - b = 6 + 5 = 11."
       },
       "solver_b": {
         "answer": 0,
-        "work": "Left side 2x^2 + x - 15; subtracting gives x^2 - x - 30 = 0 = (x-6)(x+5). a=6, b=-5, a-b = 11."
+        "work": "Expand the left side: 2x^2 - 5x + 6x - 15 = 2x^2 + x - 15. Set equal and simplify: x^2 - x - 30 = 0, so (x - 6)(x + 5) = 0. Solutions are 6 and -5, so a - b = 6 - (-5) = 11. Check x = 6: (9)(7) = 63 and 36 + 12 + 15 = 63."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-09",
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "Random sample from this estuary supports generalizing an association to this estuary only; observational, so no causation (A), and not every estuary (B)."
+        "work": "The sites were chosen at random from this estuary, so the result generalizes to sites in this estuary but not to other estuaries. The study only observed the sites and did not assign salinity levels, so it shows an association, not cause and effect. The supported conclusion is that among sites in this estuary higher salinity tends to go with fewer mud snails."
       },
       "solver_b": {
         "answer": 3,
-        "work": "Random sampling supports generalizing an association to sites in this estuary only; it is observational, so no causation (A), and not every estuary (B). C is too restrictive given random sampling."
+        "work": "The 60 sites were randomly selected from all sites in this one estuary, so the observed association can be generalized to sites in this estuary. It cannot be extended to every tidal estuary. Salinity was only observed, not assigned, so a causal claim is not supported. That leaves the statement that among sites in this estuary higher salinity tends to go with fewer mud snails."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-10",
@@ -779,42 +779,42 @@
       ],
       "solver_a": {
         "answer": "6",
-        "work": "Multiply by 15: 5n-20-6n-3 > -30, so -n > -7, n < 7. Greatest integer is 6."
+        "work": "Multiply both sides by 15: 5(n - 4) - 3(2n + 1) > -30. Expand: 5n - 20 - 6n - 3 > -30, so -n - 23 > -30 and -n > -7. Dividing by -1 flips the sign: n < 7. The greatest integer is 6. Check n = 6: 2/3 - 13/5 is about -1.93, which is greater than -2; n = 7 gives exactly -2, which fails."
       },
       "solver_b": {
         "answer": "6",
-        "work": "Multiply by 15: 5n - 20 - 6n - 3 > -30, so -n > -7, n < 7. Greatest integer 6. Check n=6: 2/3 - 13/5 = -1.93 > -2; n=7 gives exactly -2, fails."
+        "work": "Multiply by 15: 5(n - 4) - 3(2n + 1) > -30. Expand: 5n - 20 - 6n - 3 > -30, so -n - 23 > -30 and -n > -7, meaning n < 7. The greatest integer is 6. Check n = 6: 2/3 - 13/5 = -1.93 > -2. Check n = 7: 1 - 3 = -2, which is not greater than -2."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-11",
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "57% +/- 5.5% = 51.5% to 62.5% of 6,400 = 3,296 to 4,000 members planning to renew."
+        "work": "The plausible range is 57% plus or minus 5.5 points, so 51.5% to 62.5% of the 6400 adult members. 0.515 * 6400 = 3296 and 0.625 * 6400 = 4000. So it is plausible that between 3296 and 4000 of those adults planned to renew. The range applies to the members who bought in 2025, not to all visitors, and not to the 400 sampled."
       },
       "solver_b": {
         "answer": 0,
-        "work": "57% +/- 5.5% = 51.5% to 62.5% of 6,400 = 3,296 to 4,000. B claims exactness, C changes population, D applies to the sample only."
+        "work": "The plausible range is 57% plus or minus 5.5 points: 51.5% to 62.5% of the 6,400 adults who bought a membership. 0.515 x 6,400 = 3,296 and 0.625 x 6,400 = 4,000. So between 3,296 and 4,000 members is plausible. The 206 to 250 range applies the percents to the sample of 400, and an exact count cannot be concluded from a sample."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-12",
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "(8x^6)^(2/3) = 4x^4; sqrt(4x^2) = 2x for x>0; 4x^4/(2x) = 2x^3."
+        "work": "Numerator: (8x^6)^(2/3) = 8^(2/3) * x^(6 * 2/3) = 4x^4. Denominator: sqrt(4x^2) = 2x since x > 0. Quotient: 4x^4 / (2x) = 2x^3."
       },
       "solver_b": {
         "answer": 1,
-        "work": "(8x^6)^(2/3) = 4x^4 and sqrt(4x^2) = 2x for x>0, so 4x^4/(2x) = 2x^3. Check x=1: 8^(2/3)/2 = 4/2 = 2."
+        "work": "Substituting a convenient number: let x = 1. The top is 8^(2/3) = 4 and the bottom is sqrt(4) = 2, so the value is 2, which rules out 4x^3. To separate the rest, use x = 8: the top is 4(8^4) and the bottom is 2(8), giving 2(8^3). That matches 2x^3."
       },
       "agree": true,
-      "notes": "Stem reworded after the first solve so it no longer shares an 8-word run with existing Aptora content (check_originality). The math is unchanged; two fresh blind solvers solved the revised item."
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-13",
@@ -824,70 +824,70 @@
       ],
       "solver_a": {
         "answer": "-7/2",
-        "work": "Slopes -k/3 and (k-1)/2 multiply to -1: k^2-k-6=0, k=3. Line 2x-2y=7 at x=0 gives y=-7/2."
+        "work": "Slope of the first line is -k/3 and slope of the second is (k - 1)/2. Perpendicular means the product is -1: (-k/3)((k - 1)/2) = -1, so k(k - 1) = 6 and k^2 - k - 6 = 0. That factors as (k - 3)(k + 2) = 0, so k = 3 since k is positive. The second line is 2x - 2y = 7; at x = 0, -2y = 7 and y = -7/2."
       },
       "solver_b": {
         "answer": "-7/2",
-        "work": "Slopes -k/3 and (k-1)/2 multiply to -1: k^2 - k = 6, k = 3. Line 2x - 2y = 7 at x=0 gives y = -7/2."
+        "work": "Slopes: the first line has slope -k/3 and the second has slope (k - 1)/2. Perpendicular means the product is -1: -k(k - 1)/6 = -1, so k^2 - k - 6 = 0 and (k - 3)(k + 2) = 0. Since k is positive, k = 3. The second line is 2x - 2y = 7; at x = 0, -2y = 7, so y = -7/2. Check slopes: -1 and 1, product -1."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-14",
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "50-4t = 8+3t gives t=6 hours (12 p.m., within period). 50-24 = 26."
+        "work": "After t hours, A has 50 - 4t and B has 8 + 3t. Set equal: 50 - 4t = 8 + 3t, so 42 = 7t and t = 6, which is within the 7 hour window. Each station then has 50 - 24 = 26 bikes. Check: 8 + 18 = 26."
       },
       "solver_b": {
         "answer": 3,
-        "work": "50 - 4t = 8 + 3t gives t = 6 hours (noon, within period). 50 - 24 = 26 = 8 + 18."
+        "work": "After t hours: A has 50 - 4t and B has 8 + 3t. Set equal: 50 - 4t = 8 + 3t, so 42 = 7t and t = 6, which is within the 7-hour window. Bikes: 50 - 24 = 26, and 8 + 18 = 26. The value 6 is the number of hours, and 42 is the starting gap."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-15",
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "AB = 9 + 6 = 15. Triangles ADE and ABC are similar, so BC = 12 * 15/9 = 20. The right angle is at B, so AC = sqrt(15^2 + 20^2) = 25. Choice 20 is BC, not AC."
+        "work": "AB = AD + DB = 9 + 6 = 15. Because DE is parallel to BC, triangle ADE is similar to triangle ABC, so DE/BC = AD/AB = 9/15. Then BC = 12 * 15/9 = 20. With the right angle at B, AC = sqrt(15^2 + 20^2) = sqrt(625) = 25."
       },
       "solver_b": {
         "answer": 0,
-        "work": "DE is parallel to BC, so triangle ADE is similar to ABC with ratio AD/AB = 9/15 = 3/5, which gives BC = 12*5/3 = 20 and AC = sqrt(15^2 + 20^2) = 25. Second route: the angle at D is a right angle, so AE = sqrt(9^2 + 12^2) = 15 and AC = 15*5/3 = 25. Choice 15 is AE (or AB), not AC."
+        "work": "Similar triangles with a scaled triple: in the small right triangle ADE the legs are 9 and 12, which is 3-4-5 times 3, so AE = 15. AB = 9 + 6 = 15, so the big triangle is 15/9 = 5/3 times the small one. AC = 15 x 5/3 = 25. Check: BC = 12 x 5/3 = 20, and 15-20-25 is 3-4-5 times 5."
       },
       "agree": true,
-      "notes": "Rewritten after the first solve because its wording and labels were close to another form's similar triangle item: new labels and stem. Two fresh blind solvers solved the revised item."
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-16",
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "x-3 = sqrt(4x+9); squaring gives x^2-10x=0, x=0 or 10. x=0 gives -3 = 3, extraneous; x=10 checks (7=7)."
+        "work": "Isolate the root: sqrt(4x + 9) = x - 3. Square: 4x + 9 = x^2 - 6x + 9, so x^2 - 10x = 0 and x = 0 or x = 10. Check x = 0: 0 - 3 = -3, not 3, so it fails. Check x = 10: 10 - sqrt(49) = 10 - 7 = 3, so it works. The solution set is {10}."
       },
       "solver_b": {
         "answer": 2,
-        "work": "sqrt(4x+9) = x - 3 needs x >= 3; squaring gives x^2 - 10x = 0, x = 0 or 10. x = 0 gives 0 - 3 = -3, extraneous; x = 10 gives 10 - 7 = 3."
+        "work": "Isolate the root: x - 3 = sqrt(4x + 9). Square: x^2 - 6x + 9 = 4x + 9, so x^2 - 10x = 0 and x = 0 or x = 10. Test x = 0: 0 - sqrt(9) = -3, not 3, so it is extraneous. Test x = 10: 10 - sqrt(49) = 3, which works. The solution set is {10}."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-17",
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "f=mx+b: 3m+b = 2m+2b gives m=b; 6m=18 so m=b=3. f(-2) = -6+3 = -3."
+        "work": "Let f(x) = ax + b. From f(3) = 2f(1): 3a + b = 2a + 2b, so a = b. From f(5) = 18: 5a + b = 6a = 18, so a = 3 and b = 3. Then f(-2) = 3(-2) + 3 = -3."
       },
       "solver_b": {
         "answer": 0,
-        "work": "f(x)=mx+b: 3m+b = 2m+2b so m = b; f(5) = 6m = 18, m = b = 3. f(-2) = -6 + 3 = -3."
+        "work": "Reasoning with equal steps: let f(1) = a, so f(3) = 2a and each 2 units of x adds a. Then f(5) = 3a = 18, so a = 6 and the slope is 3. Stepping back from f(1) = 6 by 3 units of x gives f(-2) = 6 - 9 = -3. Check: f(x) = 3x + 3 gives f(3) = 12 = 2(6) and f(5) = 18."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-18",
@@ -896,42 +896,42 @@
       ],
       "solver_a": {
         "answer": "-84",
-        "work": "Expand: 5x^2 + (10-5k)x - 5k - k^2. 10-5k = -25 gives k=7; c = -35-49 = -84."
+        "work": "Expand: (2x - k)(3x + 5) = 6x^2 + 10x - 3kx - 5k, and (x + k)^2 = x^2 + 2kx + k^2. Subtract: 5x^2 + (10 - 5k)x - 5k - k^2. Match the x coefficient: 10 - 5k = -25, so k = 7. Then c = -5(7) - 49 = -35 - 49 = -84."
       },
       "solver_b": {
         "answer": "-84",
-        "work": "Expansion: 5x^2 + (10 - 5k)x - 5k - k^2. 10 - 5k = -25 gives k = 7, so c = -35 - 49 = -84."
+        "work": "Matching the x coefficient, then substituting x = 0: the x terms are 10x - 3kx from the product and -2kx from the square, so 10 - 5k = -25 and k = 7. Setting x = 0 in the original gives c = (-7)(5) - 7^2 = -35 - 49 = -84. Check at x = 1: (2 - 7)(8) - 64 = -104, and 5 - 25 - 84 = -104."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-19",
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "Complete squares: (x-5)^2+(y+12)^2 = 25+144-25 = 144, radius 12, center (5,-12) is 13 from origin. Max distance = 13+12 = 25."
+        "work": "Complete the square: (x - 5)^2 + (y + 12)^2 = 25 + 144 - 25 = 144. The center is (5, -12) and the radius is 12. The center is sqrt(25 + 144) = 13 from the origin. The farthest point on the circle is on the far side of the center, at distance 13 + 12 = 25."
       },
       "solver_b": {
         "answer": 1,
-        "work": "Complete squares: (x-5)^2 + (y+12)^2 = 144, center (5,-12), r = 12. Origin is 13 from center, so max distance is 13 + 12 = 25 (min 1 is a trap)."
+        "work": "Complete the square: (x - 5)^2 + (y + 12)^2 = -25 + 25 + 144 = 144. Center (5, -12), radius 12. The center is sqrt(25 + 144) = 13 from the origin, so the origin is outside the circle and the farthest point is 13 + 12 = 25 away. The closest point would be 13 - 12 = 1 away."
       },
       "agree": true,
-      "notes": "Rewritten after the first solve because check_originality matched its equation or wording to existing Aptora content: new numbers, new choices and a reworded stem. Two fresh blind solvers solved the revised item."
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-20",
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "f has min -16 at x=5; f(x+3) has min -16 at x=2. g = 4-f(x+3) has max 4+16 = 20 at (2,20)."
+        "work": "f(x + 3) = (x + 3 - 1)(x + 3 - 9) = (x + 2)(x - 6). Its zeros are -2 and 6, so its minimum is at x = 2, where it equals (4)(-4) = -16. Then g(2) = 4 + 16 = 20, and this is the maximum of g because g subtracts f. The maximum point is (2, 20)."
       },
       "solver_b": {
         "answer": 1,
-        "work": "f has vertex (5, -16). f(x+3) shifts left 3: min -16 at x = 2. g = 4 - f(x+3) max = 20 at x = 2. Check: f(5) = 4(-4) = -16."
+        "work": "f(x + 3) = (x + 3 - 1)(x + 3 - 9) = (x + 2)(x - 6), an upward parabola with zeros -2 and 6, so its minimum is at x = 2 with value (4)(-4) = -16. g(x) = 4 - f(x + 3) is largest where f(x + 3) is smallest: g(2) = 4 - (-16) = 20. The maximum is at (2, 20). Second view: f has vertex (5, -16); shifting left 3 moves it to x = 2, then reflecting and adding 4 gives 20."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-21",
@@ -940,28 +940,28 @@
       ],
       "solver_a": {
         "answer": "16",
-        "work": "Set equal: x^2-10x+c+9 = 0. One intersection means discriminant 100-4(c+9) = 0, so c = 16."
+        "work": "Set x^2 - 8x + c = 2x - 9, so x^2 - 10x + (c + 9) = 0. Exactly one intersection means the discriminant is 0: 100 - 4(c + 9) = 0. Then c + 9 = 25 and c = 16. Check: x^2 - 10x + 25 = (x - 5)^2."
       },
       "solver_b": {
         "answer": "16",
-        "work": "Set equal: x^2 - 10x + (c + 9) = 0; one point needs discriminant 100 - 4(c+9) = 0, so c = 16. Check: x = 5 gives y = 1 on both curves (25 - 40 + 16 = 1)."
+        "work": "Completing the square: setting the equations equal gives x^2 - 10x + c + 9 = 0. One meeting point means this is a perfect square, and x^2 - 10x + 25 = (x - 5)^2, so c + 9 = 25 and c = 16. Check: at x = 5 the parabola gives 25 - 40 + 16 = 1 and the line gives 10 - 9 = 1."
       },
       "agree": true,
-      "notes": "Rewritten after the first solve because check_originality matched its equation or wording to existing Aptora content: new numbers, new choices and a reworded stem. Two fresh blind solvers solved the revised item."
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     },
     {
       "id": "S16-M2H-22",
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "BC = sqrt(17^2-8^2) = 15; tan A = 3/4 so AC = 20, AD = 12, sin A = 3/5. Law of sines in ABD: sin ABD = AD sin A / BD = 12(3/5)/17 = 36/85."
+        "work": "In right triangle BCD, BC = sqrt(17^2 - 8^2) = sqrt(225) = 15. With cos A = 4/5, sin A = 3/5 and tan A = 3/4 = BC/AC, so AC = 20 and AB = 25. Then AD = 20 - 8 = 12. Law of sines in triangle ABD: sin(ABD)/AD = sin A/BD, so sin(ABD) = 12(3/5)/17 = 36/85."
       },
       "solver_b": {
         "answer": 2,
-        "work": "BC = sqrt(17^2 - 8^2) = 15; tan A = 3/4 gives AC = 20, AB = 25, AD = 12. Law of sines: sin(ABD) = 12(3/5)/17 = 36/85. Second route: sin(B - DBC) = (4/5)(15/17) - (3/5)(8/17) = 36/85."
+        "work": "In right triangle BCD: BC = sqrt(17^2 - 8^2) = sqrt(225) = 15. cos A = 4/5 means sin A = 3/5 and tan A = 3/4 = BC/AC, so AC = 20 and AB = 25; then AD = 20 - 8 = 12. Law of sines in triangle ABD: sin(ABD)/AD = sin A/BD, so sin(ABD) = 12(3/5)/17 = 36/85. Check by angle subtraction: sin(ABC - DBC) = (4/5)(15/17) - (3/5)(8/17) = (60 - 24)/85 = 36/85."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved blind on 2026-12-25 by two fresh solvers working separately from the question text alone (no key, explanation or traps); this replaces the earlier write-ups."
     }
   ]
 }
