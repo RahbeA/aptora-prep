@@ -60,17 +60,17 @@
     },
     {
       "id": "S14-M1-05",
-      "key": "96",
+      "key": "72",
       "solver_a": {
-        "answer": "96",
-        "work": "B + C = 180 - 36 = 144 with B = 2C, so 3C = 144, C = 48, and B = 96."
+        "answer": "72",
+        "work": "The acute angles sum to 90, so x + 4x = 90 gives x = 18. The larger angle is 4(18) = 72."
       },
       "solver_b": {
-        "answer": "96",
-        "work": "B + C = 180 - 36 = 144 and B = 2C, so 3C = 144, C = 48, B = 96. Check: 36 + 96 + 48 = 180."
+        "answer": "72",
+        "work": "The acute angles sum to 90, so x + 4x = 90 gives x = 18 and the larger angle is 72. Check: 18 + 72 = 90 and 72 = 4(18)."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Rewritten after round 1 because its triangle-angle setup matched S15-M1-06 with only the numbers changed. Solvers A and B here are two fresh blind solvers on the rewritten item."
     },
     {
       "id": "S14-M1-06",
@@ -91,14 +91,14 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "(x^2 - 36) - (x^2 - 4x) = 4x - 36."
+        "work": "15 - 10x - 4 + 12x = 2x + 11."
       },
       "solver_b": {
         "answer": 3,
-        "work": "x^2 - 36 - x^2 + 4x = 4x - 36. Check at x = 1: (7)(-5) - (1)(-3) = -32 and 4 - 36 = -32."
+        "work": "15 - 10x - 4 + 12x = 2x + 11. Check at x = 1: original gives 5(1) - 4(-2) = 13, and 2(1) + 11 = 13."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Rewritten after round 1 because its setup matched S06-M1-03, then S03-M1-04, then S18-M2H-02 with only the numbers changed (three rewrites). Solvers A and B here are two fresh blind solvers on the rewritten item."
     },
     {
       "id": "S14-M1-08",
@@ -273,14 +273,14 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "No solution requires parallel lines: 4/k = -6/-3 = 2, so k = 2. Then the second equation doubled is 4x - 6y = 4, which differs from 4x - 6y = 9, so the lines are distinct."
+        "work": "No solution needs the same slope but a different line. 2x - 3y = 2 doubles to 4x - 6y = 4, parallel and distinct; 8x - 12y = 18 is the same line."
       },
       "solver_b": {
         "answer": 2,
-        "work": "Parallel lines need k/4 = -3/-6, so k = 2; then doubling 2x - 3y = 2 gives 4x - 6y = 4, not 9, so no solution. Check: k = 8 gives slopes 2/3 and 8/3, which intersect."
+        "work": "No solution needs the same slope but a different line. Doubling 2x - 3y = 2 gives 4x - 6y = 4, parallel to 4x - 6y = 9 and distinct. Choice 3 is the same line (infinitely many solutions); choices 0 and 1 have different slopes and intersect."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Rewritten after round 1 because its no-solution setup matched S08-M1-19 and then S07-M2H-19 with only the numbers changed (two rewrites). Solvers A and B here are two fresh blind solvers on the rewritten item."
     },
     {
       "id": "S14-M1-21",
@@ -483,14 +483,14 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "Mean goes from 162/7 (about 23.1) to 102/6 = 17. Median goes from 18 to (15 + 18)/2 = 16.5, so both decrease."
+        "work": "Original mean 60/6 = 10, median (9 + 11)/2 = 10. New mean 57/5 = 11.4, median of 8, 9, 11, 14, 15 is 11. Both increase."
       },
       "solver_b": {
         "answer": 3,
-        "work": "Mean goes from 162/7 (about 23.1) to 102/6 = 17; median goes from 18 to (15 + 18)/2 = 16.5. Both decrease."
+        "work": "All 6: mean 60/6 = 10, median (9 + 11)/2 = 10. Remaining 5: mean 57/5 = 11.4, median 11. Both increase, so only choice 3 fits."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Rewritten after round 1 because its data set and question nearly matched S18-M2E-10. Solvers A and B here are two fresh blind solvers on the rewritten item."
     },
     {
       "id": "S14-M2E-14",
@@ -763,14 +763,14 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "2x^2 + 7x + 3 = (2x + 1)(x + 3) and x^2 - 9 = (x - 3)(x + 3), so the expression reduces to (2x + 1)/(x - 3)."
+        "work": "Multiply top and bottom by x squared: (x^2 - 9)/(x^2 + 3x) = (x - 3)(x + 3)/(x(x + 3)) = (x - 3)/x."
       },
       "solver_b": {
         "answer": 3,
-        "work": "2x^2 + 7x + 3 = (2x + 1)(x + 3) and x^2 minus 9 = (x minus 3)(x + 3), so it simplifies to (2x + 1)/(x minus 3). Check x = 0: 3/(-9) = -1/3 matches 1/(-3)."
+        "work": "Multiply top and bottom by x squared: (x^2 - 9)/(x^2 + 3x) = (x - 3)(x + 3)/(x(x + 3)) = (x - 3)/x. Check x = 2: original (1 - 9/4)/(1 + 3/2) = -0.5, and (2 - 3)/2 = -0.5, while choices 0, 1, 2 give 2.5, -1.5, -1."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Rewritten after round 1 because its rational-expression setup matched S07-M2H-10 with only the numbers changed. Solvers A and B here are two fresh blind solvers on the rewritten item."
     },
     {
       "id": "S14-M2H-12",

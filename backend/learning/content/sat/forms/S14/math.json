@@ -136,24 +136,24 @@
           "id": "S14-M1-05",
           "num": 5,
           "type": "spr",
-          "stem": "In triangle ABC, the measure of angle A is 36°, and the measure of angle B is twice the measure of angle C. What is the measure, in degrees, of angle B ?",
+          "stem": "In a right triangle, the measure of one acute angle is 4 times the measure of the other acute angle. What is the measure, in degrees, of the larger acute angle?",
           "choices": null,
           "answer": null,
-          "explanation": "Angles B and C add to 180 − 36 = 144 degrees. With B = 2C, 3C = 144, so C = 48 and B = 96. 48 is angle C, and 72 splits 144 evenly between the two angles.",
+          "explanation": "The two acute angles of a right triangle add to 90°, so x + 4x = 90, x = 18, and the larger angle is 4(18) = 72°. 18 is the smaller angle, and 144 uses 180° as the total for the two acute angles.",
           "skill": "geom.lines_angles_triangles",
           "skill_id": "BOTH-MATH-U10-S01",
           "secondary_skill_ids": [],
           "difficulty": 2,
           "trap_codes": {},
           "desmos_able": false,
-          "est_seconds": 60,
+          "est_seconds": 55,
           "test_format": "SAT",
           "spr_answers": [
-            "96"
+            "72"
           ],
           "common_wrong": {
-            "48": "wrong_quantity",
-            "72": "partial_step"
+            "18": "wrong_quantity",
+            "144": "wrong_total"
           }
         },
         {
@@ -188,20 +188,18 @@
           "id": "S14-M1-07",
           "num": 7,
           "type": "mcq",
-          "stem": "Which expression is equivalent to (x + 6)(x − 6) − x(x − 4) ?",
+          "stem": "The expression 5(3 − 2x) − 4(1 − 3x) is written in the form ax + b, where a and b are constants. Which expression is it equivalent to?",
           "choices": [
-            "2x² − 4x − 36",
-            "−4x − 36",
-            "4x + 36",
-            "4x − 36"
+            "−22x + 11",
+            "2x + 19",
+            "−22x + 19",
+            "2x + 11"
           ],
           "answer": 3,
-          "explanation": "(x + 6)(x − 6) = x² − 36, and x(x − 4) = x² − 4x. Subtracting gives x² − 36 − x² + 4x = 4x − 36. Adding the x² terms instead of subtracting gives 2x² − 4x − 36, not distributing the minus sign to −4x gives −4x − 36, and +36 gets the sign of 6 × (−6) wrong.",
+          "explanation": "Distribute: 15 − 10x − 4 + 12x = 2x + 11. Writing −4(−3x) as −12x gives −22x + 11, adding the 4 instead of subtracting it gives 2x + 19, and making both of those mistakes gives −22x + 19.",
           "skill": "adv.equivalent_expressions",
           "skill_id": "BOTH-MATH-U04-S02",
-          "secondary_skill_ids": [
-            "BOTH-MATH-U04-S01"
-          ],
+          "secondary_skill_ids": [],
           "difficulty": 2,
           "trap_codes": {
             "0": "sign_error",
@@ -209,7 +207,7 @@
             "2": "sign_error"
           },
           "desmos_able": false,
-          "est_seconds": 60,
+          "est_seconds": 50,
           "test_format": "SAT"
         },
         {
@@ -590,28 +588,28 @@
           "id": "S14-M1-20",
           "num": 20,
           "type": "mcq",
-          "stem": "In the system of equations 4x − 6y = 9 and kx − 3y = 2, k is a constant. For what value of k does the system have no solution?",
+          "stem": "One equation in a system of two linear equations is 4x − 6y = 9. The system has no solution. Which of the following could be the other equation in the system?",
           "choices": [
-            "−2",
-            "1/2",
-            "2",
-            "8"
+            "4x + 6y = 9",
+            "6x − 4y = 9",
+            "2x − 3y = 2",
+            "8x − 12y = 18"
           ],
           "answer": 2,
-          "explanation": "No solution means parallel lines: the x and y coefficients must be in the same ratio while the constants are not. Since −3 is half of −6, k must be half of 4, so k = 2. Then the second equation is 2x − 3y = 2, while half of the first is 2x − 3y = 4.5, so the lines never meet. 1/2 is the ratio itself, 8 doubles 4 instead of halving it, and −2 has the wrong sign.",
+          "explanation": "A system of two linear equations has no solution when the lines are parallel and distinct: same ratio of x to y coefficients, different line. 2x − 3y = 2 doubles to 4x − 6y = 4, parallel to 4x − 6y = 9 but not the same line. 8x − 12y = 18 is the given equation doubled, so it is the same line and gives infinitely many solutions, and the other two choices have different slopes, so they cross the given line once.",
           "skill": "lin.systems",
           "skill_id": "BOTH-MATH-U03-S02",
           "secondary_skill_ids": [
-            "BOTH-MATH-U03-S01"
+            "BOTH-MATH-U02-S03"
           ],
           "difficulty": 4,
           "trap_codes": {
             "0": "sign_error",
-            "1": "wrong_quantity",
-            "3": "reversed_ratio"
+            "1": "reversed_ratio",
+            "3": "solution_count"
           },
-          "desmos_able": true,
-          "est_seconds": 85,
+          "desmos_able": false,
+          "est_seconds": 80,
           "test_format": "SAT"
         },
         {
@@ -999,20 +997,18 @@
           "id": "S14-M2E-13",
           "num": 13,
           "type": "mcq",
-          "stem": "The numbers of minutes 7 students spent on homework one night were 12, 15, 15, 18, 20, 22, and 60. If the value 60 is removed, which statement about the mean and median of the data is true?",
+          "stem": "A gardener measured the heights, in centimeters, of 6 tomato seedlings: 3, 8, 9, 11, 14, and 15. The 3-centimeter seedling then died and was removed from the list. How do the mean and median of the remaining 5 heights compare with the mean and median of all 6 heights?",
           "choices": [
-            "The mean decreases, and the median stays the same.",
-            "The mean increases, and the median decreases.",
-            "The mean stays the same, and the median decreases.",
-            "Both the mean and the median decrease."
+            "The mean increases, and the median stays the same.",
+            "The mean decreases, and the median increases.",
+            "The mean stays the same, and the median increases.",
+            "Both the mean and the median increase."
           ],
           "answer": 3,
-          "explanation": "Removing the large value 60 lowers the mean. The median of all 7 values is the fourth value, 18; the 6 remaining values have median (15 + 18)/2 = 16.5, so the median falls too. The median does change here because the count changes from odd to even.",
+          "explanation": "For all 6 heights the mean is 60/6 = 10 and the median is (9 + 11)/2 = 10. For the remaining 5 the mean is 57/5 = 11.4 and the median is the middle value, 11. Removing the low value raises both. The median does change, because the middle of the list moves, and the mean goes up, not down.",
           "skill": "data.one_var_data",
           "skill_id": "BOTH-MATH-U08-S02",
-          "secondary_skill_ids": [
-            "BOTH-MATH-U08-S01"
-          ],
+          "secondary_skill_ids": [],
           "difficulty": 3,
           "trap_codes": {
             "0": "outlier_effect",
@@ -1020,7 +1016,7 @@
             "2": "outlier_effect"
           },
           "desmos_able": false,
-          "est_seconds": 75,
+          "est_seconds": 70,
           "test_format": "SAT"
         },
         {
@@ -1553,27 +1549,25 @@
           "id": "S14-M2H-11",
           "num": 11,
           "type": "mcq",
-          "stem": "Which expression is equivalent to (2x² + 7x + 3)/(x² − 9), for x ≠ 3 and x ≠ −3 ?",
+          "stem": "Which expression is equivalent to (1 − 9/x²)/(1 + 3/x), for x ≠ 0 and x ≠ −3 ?",
           "choices": [
-            "(x + 1)/(x − 3)",
-            "(2x + 1)/(x + 3)",
-            "(2x + 3)/(x − 3)",
-            "(2x + 1)/(x − 3)"
+            "(x + 3)/x",
+            "−3/x",
+            "x − 3",
+            "(x − 3)/x"
           ],
           "answer": 3,
-          "explanation": "Factor both parts: (2x + 1)(x + 3) over (x − 3)(x + 3). Cancelling x + 3 leaves (2x + 1)/(x − 3). (2x + 3)(x + 1) expands to 2x² + 5x + 3, not the numerator; cancelling the wrong factor gives (2x + 1)/(x + 3); and (x + 1)/(x − 3) cancels a 2 that is not a common factor.",
+          "explanation": "Multiply the top and bottom by x²: (x² − 9)/(x² + 3x) = (x − 3)(x + 3)/(x(x + 3)) = (x − 3)/x. Cancelling the two 1s leaves (−9/x²)/(3/x) = −3/x, which is not allowed, dropping the denominator x gives x − 3, and (x + 3)/x has the wrong sign.",
           "skill": "adv.equivalent_expressions",
           "skill_id": "BOTH-MATH-U04-S06",
-          "secondary_skill_ids": [
-            "BOTH-MATH-U04-S03"
-          ],
+          "secondary_skill_ids": [],
           "difficulty": 3,
           "trap_codes": {
-            "0": "cancelled_terms",
-            "1": "sign_error",
-            "2": "distribution_error"
+            "0": "sign_error",
+            "1": "cancelled_terms",
+            "2": "partial_step"
           },
-          "desmos_able": false,
+          "desmos_able": true,
           "est_seconds": 80,
           "test_format": "SAT"
         },
