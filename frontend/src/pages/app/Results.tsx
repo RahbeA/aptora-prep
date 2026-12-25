@@ -42,7 +42,8 @@ export default function Results() {
     );
   }, [id]);
   useEffect(() => {
-    if (r && location.hash === "#missed") document.getElementById("missed")?.scrollIntoView();
+    // The ACT view opens its review and scrolls to it itself, once the review is in the page.
+    if (r && !("review" in r) && location.hash === "#missed") document.getElementById("missed")?.scrollIntoView();
   }, [r]);
 
   return (
@@ -260,6 +261,22 @@ function ActResultsView({ r }: { r: ActDxResults }) {
     learning.profile().then(({ profile }) => live && setGoal({ target: profile.target_score, days: daysUntil(profile.test_date) }), () => {});
     return () => { live = false; };
   }, [r.id]);
+  // A #missed link (on arrival or while on the page) opens the review, then scrolls to it once it has rendered.
+  const [toReview, setToReview] = useState(reviewOpen);
+  useEffect(() => {
+    const onHash = () => {
+      if (location.hash !== "#missed") return;
+      setReviewOpen(true);
+      setToReview(true);
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+  useEffect(() => {
+    if (!toReview || !reviewOpen) return;
+    document.getElementById("missed")?.scrollIntoView();
+    setToReview(false);
+  }, [toReview, reviewOpen]);
   const missed = r.review.filter((m) => !m.correct);
   const canFilter = missed.length > 0 && missed.length < r.review.length;
   const shown = missedOnly && canFilter ? missed : r.review;
@@ -277,7 +294,7 @@ function ActResultsView({ r }: { r: ActDxResults }) {
         <h1 className="font-display text-[clamp(24px,5vw,44px)] font-extrabold leading-tight tracking-[-0.02em]" data-testid="composite-score">
           {name ? `${name}, you're` : "You're"} at about {mid}.
         </h1>
-        <p className="text-base text-white" data-testid="goal-line">{goalLine(goal.target, goal.days)}</p>
+        <p className="text-base text-white" data-testid="goal-line">{goalLine(goal.target, goal.days, typeof mid === "number" ? mid : null)}</p>
         <p className="text-sm text-slate-300">
           <span data-testid="composite-range">Likely between {lo} and {hi}</span>. This is an Aptora estimate, not an official ACT score.
         </p>
@@ -341,10 +358,12 @@ function ActResultsView({ r }: { r: ActDxResults }) {
       {paceNote && <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900" data-testid="pacing">{paceNote}</p>}
       {skills.length > 0 && (
         <section className="flex flex-col gap-3" data-testid="categories">
-          <button type="button" className={toggleCls} aria-expanded={skillsOpen} aria-controls="all-skills" onClick={() => setSkillsOpen((v) => !v)} data-testid="toggle-skills">
-            {skillsOpen ? "Hide skills" : `See all skills (${skills.length})`}
-            <ChevronDown className={`size-5 shrink-0 text-slate-400 transition-transform ${skillsOpen ? "rotate-180" : ""}`} aria-hidden="true" />
-          </button>
+          <h2 aria-label="Skills">
+            <button type="button" className={toggleCls} aria-expanded={skillsOpen} aria-controls="all-skills" onClick={() => setSkillsOpen((v) => !v)} data-testid="toggle-skills">
+              {skillsOpen ? "Hide skills" : `See all skills (${skills.length})`}
+              <ChevronDown className={`size-5 shrink-0 text-slate-400 transition-transform ${skillsOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+            </button>
+          </h2>
           {/* Kept in the page while closed so the list is one tap away and never refetched. */}
           <div id="all-skills" data-testid="all-skills" hidden={!skillsOpen} className="rounded-2xl border border-line bg-white p-5">
             <p className="mb-3 text-sm text-slate">Each skill had only a few questions, so treat these as a first read.</p>
@@ -360,10 +379,12 @@ function ActResultsView({ r }: { r: ActDxResults }) {
         </section>
       )}
       <section id="missed" className="flex scroll-mt-20 flex-col gap-4" data-testid="answer-review">
-        <button type="button" className={toggleCls} aria-expanded={reviewOpen} onClick={() => setReviewOpen((v) => !v)} data-testid="toggle-review">
-          {reviewOpen ? "Hide answers" : missed.length > 0 ? `Review your answers (${missed.length} missed)` : `Review your answers (${r.review.length})`}
-          <ChevronDown className={`size-5 shrink-0 text-slate-400 transition-transform ${reviewOpen ? "rotate-180" : ""}`} aria-hidden="true" />
-        </button>
+        <h2 aria-label="Answer review">
+          <button type="button" className={toggleCls} aria-expanded={reviewOpen} onClick={() => setReviewOpen((v) => !v)} data-testid="toggle-review">
+            {reviewOpen ? "Hide answers" : missed.length > 0 ? `Review your answers (${missed.length} missed)` : `Review your answers (${r.review.length})`}
+            <ChevronDown className={`size-5 shrink-0 text-slate-400 transition-transform ${reviewOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+          </button>
+        </h2>
         {reviewOpen && canFilter && (
           <div role="group" aria-label="Show" className="flex self-start rounded-full border border-line bg-white p-0.5 text-sm font-semibold">
             {[[true, `Missed (${missed.length})`], [false, `All (${r.review.length})`]].map(([on, label]) => (
