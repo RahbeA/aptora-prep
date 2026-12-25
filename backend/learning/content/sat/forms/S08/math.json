@@ -4,7 +4,7 @@
   "section": "math",
   "version": 1,
   "status": "draft",
-  "notes": "Original questions written for Aptora. Each module follows the Math domain mix in College Board's Digital SAT Suite of Assessments Specifications Overview, Table 3, scaled to 22 questions: Algebra 8, Advanced Math 7, Problem-Solving and Data Analysis 4, Geometry and Trigonometry 3 in M1; 7, 8, 3 and 4 in M2E and M2H. Six questions a module (27%) are student-produced responses. Every key was solved twice by blind solvers (solutions/math.json).",
+  "notes": "Original questions written for Aptora. Each module uses our own domain mix for 22 questions: Algebra 8, Advanced Math 7, Problem-Solving and Data Analysis 4, Geometry and Trigonometry 3 in M1; 7, 8, 3 and 4 in M2E and M2H. Six questions a module (27%) are student-produced responses. Every key was solved twice by blind solvers (solutions/math.json).",
   "routing": {
     "after": "M1",
     "easy": "M2E",
@@ -654,23 +654,23 @@
           "id": "S08-M2E-01",
           "num": 1,
           "type": "mcq",
-          "stem": "If x/4 + 3 = 10, what is the value of x ?",
+          "stem": "If x/6 − 5 = 4, what is the value of x ?",
           "choices": [
-            "7",
-            "13",
-            "28",
-            "52"
+            "−6",
+            "3/2",
+            "9",
+            "54"
           ],
-          "answer": 2,
-          "explanation": "Subtract 3: x/4 = 7. Multiply by 4: x = 28. Check: 28/4 + 3 = 7 + 3 = 10. Stopping at x/4 = 7 gives 7. Adding 3 instead of subtracting gives x/4 = 13, so 13 is x/4 and 52 is x.",
+          "answer": 3,
+          "explanation": "Add 5: x/6 = 9. Multiply by 6: x = 54. Check: 54/6 − 5 = 9 − 5 = 4. Stopping at x/6 = 9 gives 9. Dividing 9 by 6 instead of multiplying gives 3/2. Subtracting 5 instead of adding gives x/6 = −1 and x = −6.",
           "skill": "lin.one_var",
           "skill_id": "BOTH-MATH-U01-S01",
           "secondary_skill_ids": [],
           "difficulty": 1,
           "trap_codes": {
-            "0": "partial_step",
+            "0": "sign_error",
             "1": "wrong_operation",
-            "3": "sign_error"
+            "2": "partial_step"
           },
           "desmos_able": false,
           "est_seconds": 45,
@@ -1424,16 +1424,16 @@
           "id": "S08-M2H-07",
           "num": 7,
           "type": "spr",
-          "stem": "A right circular cone has a volume of 96π cubic centimeters and a height of 8 centimeters. A right circular cylinder has the same radius as the cone and a volume of 180π cubic centimeters. What is the height, in centimeters, of the cylinder?",
+          "stem": "A candle maker melts a solid wax sphere with a radius of 6 centimeters and pours the wax into molds. Each mold is a right circular cone with a base radius of 3 centimeters and a height of 8 centimeters. If no wax is lost, how many molds can the wax fill completely?",
           "choices": null,
           "answer": null,
           "spr_answers": [
-            "5"
+            "12"
           ],
           "common_wrong": {
-            "15": "formula_error"
+            "4": "formula_error"
           },
-          "explanation": "The cone's volume is (1/3)πr²h, so (1/3)πr²(8) = 96π and r² = 36. The cylinder's volume is πr²H = 36πH = 180π, so H = 5. Using πr²h for the cone, without the 1/3, gives r² = 12 and a cylinder height of 15.",
+          "explanation": "The sphere's volume is (4/3)π(6)³ = 288π cubic centimeters. Each cone holds (1/3)π(3)²(8) = 24π cubic centimeters. 288π/24π = 12, so the wax fills 12 molds. Using πr²h for a mold, without the 1/3, gives 72π for each mold and only 4 molds.",
           "skill": "geom.area_volume",
           "skill_id": "BOTH-MATH-U10-S07",
           "secondary_skill_ids": [],
