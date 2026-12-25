@@ -2,6 +2,7 @@
 from datetime import timedelta
 
 from django.db import IntegrityError, transaction
+from django.db.models import Count
 from django.utils import timezone
 from rest_framework.exceptions import ValidationError
 
@@ -221,8 +222,28 @@ def state_payload(attempt):
         "expired": expired,
         "served_modules": attempt.served_modules,
         "flow": flow,
-        "progress": {"done": len(attempt.served_modules), "current": module.code},
+        "progress": {"done": len(attempt.served_modules), "current": module.code, **_overall(form, attempt, module, flow)},
     }
+
+
+def _overall(form, attempt, module, flow):
+    """Where the open module sits in the whole diagnostic: questions in the modules before it, and the total
+    across the modules this student will take (Science only once they are in it)."""
+    counts = dict(DiagnosticModule.objects.filter(diagnostic=form).annotate(n=Count("questions")).values_list("code", "n"))
+    cfg = form.config or {}
+    routing = cfg.get("routing") or {}
+    optional = set(cfg.get("optional_modules") or [])
+    served = [c for c in attempt.served_modules if c != module.code]
+    mine = {*served, module.code}
+    with_optional = bool(mine & optional)
+    total = 0
+    for step in flow:
+        if step in optional and not with_optional:
+            continue
+        rule = routing.get(step) or {}
+        codes = [step] if step in counts else [rule.get("hard"), rule.get("easy")]
+        total += counts.get(next((c for c in codes if c in mine), codes[0]), 0)
+    return {"before": sum(counts.get(c, 0) for c in served), "total": total}
 
 
 def expire_open_module(attempt):
