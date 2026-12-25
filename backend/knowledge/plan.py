@@ -13,7 +13,10 @@ limit is floor(budget x 1.15), and nothing chosen here goes past it:
 - then, if at least TOP_UP_MIN_MINUTES of the budget are left, a skill-practice set sized to the rest: the
   largest practice length (5, 10 or 20 questions) whose questions at the section's pace fit the remainder plus
   one minute of rounding, and still fit inside the limit;
-- if nothing fits, the plan is empty for today (next-up still offers its single pick).
+- if nothing fits, the plan is empty for today (next-up still offers its single pick; the home hub then shows
+  that pick, or the older rule-based plan);
+- with little or no published content the ranking is the recommender's one fallback pick (mixed practice,
+  else the course page), and that pick is the plan, like a gate.
 The two recommender gates are the exception: the diagnostic and a due full-length test are the whole plan on
 their own and may run past the limit, because each is one item the student starts deliberately.
 """
@@ -85,6 +88,8 @@ def build(user, today=None):
             extra = _top_up(ctx, recommender.Catalog(user, ctx.test), p_known_map(user), left, limit - used, skills)
             if extra:
                 chosen.append(extra)
+        if not chosen and picks and picks[0].extra.get("fallback"):
+            chosen = [picks[0]]  # little or no content: the fallback stands in, like a gate
     items = [p.as_dict() for p in chosen]
     return {
         "enabled": True,
@@ -101,7 +106,8 @@ def build(user, today=None):
 
 
 def today(user):
-    """The plan for the home hub, or {"enabled": False, "items": []} while the flag is off for this user."""
+    """The plan for the home hub, or {"enabled": False, "items": []} while the flag is off for this user. The flag
+    is on by default (flags.DEFAULTS and migration knowledge 0006); a disabled ops row turns it off."""
     if not is_on(FLAG, user):
         return {"enabled": False, "items": []}
     return build(user)

@@ -154,7 +154,7 @@ class PrerequisiteTests(TestCase):
     def test_prerequisite_without_anything_to_assign_blocks_the_dependent(self):
         self.pre_lesson.delete()
         know(self.u, **{DEP.replace("-", "_"): 0.3, PRE.replace("-", "_"): 0.1})
-        self.assertIsNone(recommender.next_up(self.u)["pick"])
+        self.assertTrue(recommender.next_up(self.u)["pick"].get("fallback"))  # nothing real: the fallback pick
 
 
 class PredictedPointsTests(TestCase):
@@ -207,19 +207,19 @@ class FilterTests(TestCase):
         know(self.u, **{DEP.replace("-", "_"): 0.3})
 
     def test_missing_lesson_is_skipped(self):
-        self.assertIsNone(recommender.next_up(self.u)["pick"])
+        self.assertTrue(recommender.next_up(self.u)["pick"].get("fallback"))  # nothing real: the fallback pick
 
     def test_archived_lesson_does_not_exist_for_students(self):
         les = map_lesson(DEP)
         Lesson.all_objects.filter(pk=les.pk).update(archived=True)
-        self.assertIsNone(recommender.next_up(self.u)["pick"])
+        self.assertTrue(recommender.next_up(self.u)["pick"].get("fallback"))  # nothing real: the fallback pick
 
     def test_completed_lesson_moves_on_and_started_one_is_finished(self):
         les = map_lesson(DEP)
         LessonProgress.objects.create(user=self.u, lesson=les)
         self.assertEqual(recommender.next_up(self.u)["pick"]["title"], f"Finish: {les.title}")
         LessonProgress.objects.filter(user=self.u).update(completed_at=timezone.now())
-        self.assertIsNone(recommender.next_up(self.u)["pick"])
+        self.assertTrue(recommender.next_up(self.u)["pick"].get("fallback"))  # nothing real: the fallback pick
 
     def test_unpublished_video_is_skipped_and_published_is_picked(self):
         les = map_lesson(DEP)
@@ -229,9 +229,9 @@ class FilterTests(TestCase):
                                  test="BOTH", section_code="MATH", lesson_slugs=[les.slug], target_minutes=4.5,
                                  status=Video.Status.UPLOADED, mux_playback_id="abc123")
         v.skills.add(skill)
-        self.assertIsNone(recommender.next_up(self.u)["pick"])
+        self.assertTrue(recommender.next_up(self.u)["pick"].get("fallback"))  # nothing real: the fallback pick
         Video.objects.filter(pk=v.pk).update(status=Video.Status.PUBLISHED, mux_playback_id="")
-        self.assertIsNone(recommender.next_up(self.u)["pick"])  # published but nothing to play
+        self.assertTrue(recommender.next_up(self.u)["pick"].get("fallback"))  # nothing real: the fallback pick  # published but nothing to play
         Video.objects.filter(pk=v.pk).update(mux_playback_id="abc123")
         LessonProgress.objects.filter(user=self.u).update(completed_at=None)
         les2 = lesson("km-other-lesson")
@@ -246,7 +246,7 @@ class FilterTests(TestCase):
         self.assertTrue([i for i in content.provider().interactives if "BOTH-MATH-U01-S01" in i["skills"]])
         self.assertEqual(content.ready_interactives("BOTH-MATH-U01-S01", kind="game"), [])
         SkillKnowledge.objects.filter(user=self.u, skill="BOTH-MATH-U01-S01").update(p_known=0.2)
-        self.assertIsNone(recommender.next_up(self.u)["pick"])
+        self.assertTrue(recommender.next_up(self.u)["pick"].get("fallback"))  # nothing real: the fallback pick
 
     def test_a_ready_game_is_assigned(self):
         rows = [{"id": "beat-ace", "kind": "game", "name": "Beat Ace", "skills": frozenset({DEP}),
@@ -261,12 +261,12 @@ class FilterTests(TestCase):
         sat_only = next(c for c, i in content.skills().items() if i.test == "SAT" and not i.whole_test)
         lesson(content.skill(sat_only).lesson_slug)
         SkillKnowledge.objects.filter(user=self.u, skill=sat_only).update(p_known=0.1)
-        self.assertIsNone(recommender.next_up(self.u)["pick"])
+        self.assertTrue(recommender.next_up(self.u)["pick"].get("fallback"))  # nothing real: the fallback pick
 
     def test_no_new_lessons_in_the_test_week(self):
         StudyProfile.objects.filter(user=self.u).update(test_date=timezone.localdate() + timedelta(days=5))
         les = map_lesson(DEP)
-        self.assertIsNone(recommender.next_up(self.u)["pick"])
+        self.assertTrue(recommender.next_up(self.u)["pick"].get("fallback"))  # nothing real: the fallback pick
         LessonProgress.objects.create(user=self.u, lesson=les)  # one already started can still be finished
         self.assertEqual(recommender.next_up(self.u)["pick"]["kind"], "lesson")
 
@@ -376,7 +376,7 @@ class FullLengthTests(TestCase):
 
     def test_not_offered_until_the_runner_exists(self):
         with patch.object(recommender, "runner_live", return_value=False):
-            self.assertIsNone(recommender.next_up(self.u)["pick"])
+            self.assertTrue(recommender.next_up(self.u)["pick"].get("fallback"))  # nothing real: the fallback pick
 
     @patch.object(recommender, "runner_live", return_value=True)
     def test_due_when_the_test_is_near(self, _live):
@@ -386,7 +386,7 @@ class FullLengthTests(TestCase):
         done = Attempt.objects.create(user=self.u, exam="act", kind=Attempt.Kind.FULL_LENGTH, time_limit=1, time_left=0,
                                       status=Attempt.Status.SUBMITTED)
         Attempt.objects.filter(pk=done.pk).update(submitted_at=timezone.now() - timedelta(days=5))
-        self.assertIsNone(recommender.next_up(self.u)["pick"])  # took one 5 days ago
+        self.assertTrue(recommender.next_up(self.u)["pick"].get("fallback"))  # nothing real: the fallback pick  # took one 5 days ago
         Attempt.objects.filter(pk=done.pk).update(submitted_at=timezone.now() - timedelta(days=16))
         self.assertEqual(recommender.next_up(self.u)["pick"]["reason"],
                          "Your ACT is in 30 days and your last full practice test was 16 days ago.")
@@ -400,9 +400,9 @@ class FullLengthTests(TestCase):
     @patch.object(recommender, "runner_live", return_value=True)
     def test_not_due_far_from_the_test_or_without_a_date(self, _live):
         StudyProfile.objects.filter(user=self.u).update(test_date=timezone.localdate() + timedelta(days=90))
-        self.assertIsNone(recommender.next_up(self.u)["pick"])
+        self.assertTrue(recommender.next_up(self.u)["pick"].get("fallback"))  # nothing real: the fallback pick
         StudyProfile.objects.filter(user=self.u).update(test_date=None)
-        self.assertIsNone(recommender.next_up(self.u)["pick"])
+        self.assertTrue(recommender.next_up(self.u)["pick"].get("fallback"))  # nothing real: the fallback pick
 
     @patch.object(recommender, "runner_live", return_value=True)
     def test_in_progress_is_finished_first(self, _live):
