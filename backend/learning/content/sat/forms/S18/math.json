@@ -1,0 +1,1842 @@
+{
+  "form": "S18",
+  "test": "SAT",
+  "section": "math",
+  "version": 2,
+  "status": "draft",
+  "notes": "Original questions written for Aptora. Each module uses our own domain mix for 22 questions: Algebra 8, Advanced Math 7, Problem-Solving and Data Analysis 4, Geometry and Trigonometry 3 in M1; 7, 8, 3 and 4 in M2E and M2H. Six questions a module (27%) are student-produced responses. Every key was solved twice by blind solvers (solutions/math.json).",
+  "routing": {
+    "after": "M1",
+    "easy": "M2E",
+    "hard": "M2H",
+    "hard_if_score_at_least": 12
+  },
+  "modules": [
+    {
+      "id": "M1",
+      "section": "math",
+      "stage": 1,
+      "tier": null,
+      "title": "Math, module 1",
+      "time_minutes": 35,
+      "directions": "Choose the best answer, or enter your own answer where there are no choices. A calculator is allowed for the whole Math section.",
+      "passages": [],
+      "items": [
+        {
+          "id": "S18-M1-01",
+          "num": 1,
+          "type": "mcq",
+          "stem": "Nine less than 4 times a number is 23. What is the number?",
+          "choices": [
+            "8",
+            "32",
+            "56",
+            "128"
+          ],
+          "answer": 0,
+          "explanation": "The sentence says 4n − 9 = 23. Adding 9 gives 4n = 32, and dividing by 4 gives n = 8. Check: 4(8) − 9 = 23. Stopping at 4n = 32 gives 32. Subtracting 9 instead of adding gives 4n = 14, and multiplying 14 by 4 instead of dividing gives 56. Multiplying 32 by 4 instead of dividing gives 128.",
+          "skill": "lin.one_var",
+          "skill_id": "BOTH-MATH-U01-S01",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U01-S04"
+          ],
+          "difficulty": 1,
+          "trap_codes": {
+            "1": "partial_division",
+            "2": "sign_error",
+            "3": "wrong_operation"
+          },
+          "desmos_able": false,
+          "est_seconds": 45,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-02",
+          "num": 2,
+          "type": "mcq",
+          "stem": "Riding at a steady pace, a cyclist covers 15 miles every hour. How many minutes does it take the cyclist to ride 10 miles?",
+          "choices": [
+            "2/3",
+            "1.5",
+            "25",
+            "40"
+          ],
+          "answer": 3,
+          "explanation": "Time is distance divided by speed: 10 ÷ 15 = 2/3 hour, and 2/3 of 60 minutes is 40 minutes. 2/3 is the time in hours, not minutes. 1.5 comes from dividing 15 by 10, which flips the ratio. 25 comes from adding the speed and the distance.",
+          "skill": "data.ratios_rates",
+          "skill_id": "BOTH-MATH-U07-S02",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U07-S03"
+          ],
+          "difficulty": 1,
+          "trap_codes": {
+            "0": "wrong_quantity",
+            "1": "reversed_ratio",
+            "2": "wrong_operation"
+          },
+          "desmos_able": false,
+          "est_seconds": 55,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-03",
+          "num": 3,
+          "type": "mcq",
+          "stem": "The population P of a town t years after 2020 is modeled by P = 12,600(0.97)^t. Which statement best describes how the model says the population changes?",
+          "choices": [
+            "It decreases by 3% each year.",
+            "It decreases by 97% each year.",
+            "It decreases by 0.97 people each year.",
+            "It increases by 3% each year."
+          ],
+          "answer": 0,
+          "explanation": "Each year the population is multiplied by 0.97, which keeps 97% and removes 3%, so it decreases by 3% a year. Losing 97% would leave only 3% each year. A fixed loss of 0.97 people would be a linear model, not a repeated multiplication. A factor less than 1 means a decrease, not an increase.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U06-S02",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U06-S03"
+          ],
+          "difficulty": 2,
+          "trap_codes": {
+            "1": "wrong_quantity",
+            "2": "linear_vs_exponential",
+            "3": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 60,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-04",
+          "num": 4,
+          "type": "spr",
+          "stem": "A line in the xy-plane contains the points (−2, 9) and (4, −3). At what value of x does this line meet the x-axis?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "2.5",
+            "5/2"
+          ],
+          "common_wrong": {
+            "5": "wrong_quantity",
+            "-2": "sign_error"
+          },
+          "explanation": "The slope is (−3 − 9)/(4 − (−2)) = −12/6 = −2. Using (−2, 9): y − 9 = −2(x + 2), so y = −2x + 5. Setting y = 0 gives 2x = 5, so x = 5/2, or 2.5. The 5 is the y-intercept, not the x-intercept.",
+          "skill": "lin.two_var",
+          "skill_id": "BOTH-MATH-U02-S02",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U02-S01"
+          ],
+          "difficulty": 3,
+          "trap_codes": {},
+          "desmos_able": true,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-05",
+          "num": 5,
+          "type": "mcq",
+          "stem": "Which expression is equivalent to (a + 5)² − (a − 5)² ?",
+          "choices": [
+            "0",
+            "50",
+            "20a",
+            "2a² + 50"
+          ],
+          "answer": 2,
+          "explanation": "Expand each square: (a² + 10a + 25) − (a² − 10a + 25) = 20a. Leaving out the middle terms and writing both squares as a² + 25 gives 0. Writing (a + 5)² as a² + 25 and (a − 5)² as a² − 25 gives 50, and adding the two squares instead of subtracting gives 2a² + 50.",
+          "skill": "adv.equivalent_expressions",
+          "skill_id": "BOTH-MATH-U04-S02",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U04-S01"
+          ],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "distribution_error",
+            "1": "sign_error",
+            "3": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 65,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-06",
+          "num": 6,
+          "type": "mcq",
+          "stem": "A rectangular fish tank is 50 centimeters long, 40 centimeters wide, and 45 centimeters tall. Water fills it to a depth of 30 centimeters. How many liters of water must be added to fill the tank to the top? (1 liter = 1,000 cubic centimeters)",
+          "choices": [
+            "3",
+            "30",
+            "60",
+            "90"
+          ],
+          "answer": 1,
+          "explanation": "The empty part of the tank is 45 − 30 = 15 centimeters deep, so its volume is 50 × 40 × 15 = 30,000 cubic centimeters, or 30 liters. 3 misplaces the decimal when converting. 60 liters is the water already in the tank (50 × 40 × 30), and 90 liters is the volume of the full tank.",
+          "skill": "geom.area_volume",
+          "skill_id": "BOTH-MATH-U10-S07",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "arithmetic_error",
+            "2": "wrong_quantity",
+            "3": "wrong_quantity"
+          },
+          "desmos_able": false,
+          "est_seconds": 70,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-07",
+          "num": 7,
+          "type": "mcq",
+          "stem": "A phone plan charges a $25 monthly fee plus $0.10 for each text message beyond the first 100 texts in a month. Which expression gives the monthly charge, in dollars, for a customer who sends t texts in a month, where t > 100 ?",
+          "choices": [
+            "0.10(t − 100)",
+            "25 + 0.10t",
+            "25 + 10(t − 100)",
+            "25 + 0.10(t − 100)"
+          ],
+          "answer": 3,
+          "explanation": "Only the texts beyond 100 are charged, and there are t − 100 of them at $0.10 each, so the charge is 25 + 0.10(t − 100). Leaving out the 25 drops the monthly fee. Writing 0.10t charges for the first 100 texts too. Writing 10 uses cents instead of dollars.",
+          "skill": "lin.two_var",
+          "skill_id": "BOTH-MATH-U01-S04",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "dropped_term",
+            "1": "wrong_quantity",
+            "2": "arithmetic_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 70,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-08",
+          "num": 8,
+          "type": "spr",
+          "stem": "The expression (3x − 2)(2x + k) is equivalent to 6x² + 11x − 10, where k is a constant. What is the value of k ?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "5"
+          ],
+          "common_wrong": {
+            "11/3": "dropped_term",
+            "-5": "sign_error"
+          },
+          "explanation": "Multiplying out, (3x − 2)(2x + k) = 6x² + 3kx − 4x − 2k = 6x² + (3k − 4)x − 2k. Matching the x terms, 3k − 4 = 11, so k = 5, and the constant checks: −2(5) = −10. Leaving out the −4x from the middle term gives 3k = 11 and 11/3, and dropping the minus sign when matching −2k to −10 gives −5.",
+          "skill": "adv.equivalent_expressions",
+          "skill_id": "BOTH-MATH-U04-S02",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U04-S01"
+          ],
+          "difficulty": 3,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 75,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-09",
+          "num": 9,
+          "type": "mcq",
+          "stem": "A candle burns down at a constant rate. Its height is 17 centimeters 3 hours after it is lit and 9 centimeters 7 hours after it is lit. What was the height of the candle, in centimeters, when it was lit?",
+          "choices": [
+            "23",
+            "25",
+            "31",
+            "41"
+          ],
+          "answer": 0,
+          "explanation": "The candle loses 17 − 9 = 8 centimeters in 4 hours, or 2 centimeters an hour. Going back 3 hours from 17 centimeters gives 17 + 3(2) = 23. 25 adds the whole 8 centimeter loss to 17, 31 goes back 7 hours from 17 instead of from 9, and 41 uses 8 centimeters an hour as the rate.",
+          "skill": "lin.functions",
+          "skill_id": "BOTH-MATH-U02-S05",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U02-S01"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "1": "partial_step",
+            "2": "wrong_quantity",
+            "3": "slope_rule"
+          },
+          "desmos_able": false,
+          "est_seconds": 80,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-10",
+          "num": 10,
+          "type": "mcq",
+          "stem": "On one trip, a ferry carried 340 passengers. Passengers with bicycles paid $14 each, and passengers on foot paid $9 each. The ferry collected $4,010 in fares for the trip. How many passengers on foot were on the trip?",
+          "choices": [
+            "130",
+            "150",
+            "170",
+            "190"
+          ],
+          "answer": 1,
+          "explanation": "Let b be the passengers with bicycles and f the passengers on foot: b + f = 340 and 14b + 9f = 4,010. Substituting b = 340 − f gives 4,760 − 14f + 9f = 4,010, so 5f = 750 and f = 150. Then b = 190, and 14(190) + 9(150) = 2,660 + 1,350 = 4,010. 190 is the number with bicycles, and 170 is half of 340, which ignores the fares.",
+          "skill": "lin.systems",
+          "skill_id": "BOTH-MATH-U03-S03",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U03-S01"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "arithmetic_error",
+            "2": "partial_step",
+            "3": "wrong_quantity"
+          },
+          "desmos_able": false,
+          "est_seconds": 95,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-11",
+          "num": 11,
+          "type": "spr",
+          "stem": "A data set of 9 values has a mean of 14. Two more values, 20 and x, are added to the data set, and the mean of all 11 values is 15. What is the value of x ?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "19"
+          ],
+          "common_wrong": {
+            "39": "partial_step",
+            "10": "unweighted_mean"
+          },
+          "explanation": "The 9 original values add up to 9 × 14 = 126, and the 11 values add up to 11 × 15 = 165. The two new values add up to 165 − 126 = 39, so x = 39 − 20 = 19. 39 is the sum of both new values, and 10 comes from assuming the two new values must average 15 by themselves.",
+          "skill": "data.one_var_data",
+          "skill_id": "BOTH-MATH-U08-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 4,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 100,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-12",
+          "num": 12,
+          "type": "mcq",
+          "stem": "A rectangle's length is 3 centimeters greater than its width, and its area is 40 square centimeters. What is the length of the rectangle, in centimeters?",
+          "choices": [
+            "3",
+            "5",
+            "8",
+            "40"
+          ],
+          "answer": 2,
+          "explanation": "If the width is w, then w(w + 3) = 40, so w² + 3w − 40 = 0 and (w + 8)(w − 5) = 0. A width must be positive, so w = 5 and the length is 5 + 3 = 8. 5 is the width, 3 is the difference between the sides, and 40 is the area.",
+          "skill": "adv.nonlinear_equations",
+          "skill_id": "BOTH-MATH-U05-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "wrong_quantity",
+            "1": "wrong_quantity",
+            "3": "wrong_quantity"
+          },
+          "desmos_able": true,
+          "est_seconds": 80,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-13",
+          "num": 13,
+          "type": "mcq",
+          "stem": "A straight wheelchair ramp rises 20 inches over a horizontal distance of 21 inches. What is the sine of the angle the ramp makes with the horizontal ground?",
+          "choices": [
+            "20/21",
+            "21/20",
+            "21/29",
+            "20/29"
+          ],
+          "answer": 3,
+          "explanation": "The ramp is the hypotenuse of a right triangle with legs 20 (rise) and 21 (run), so its length is √(400 + 441) = √841 = 29. The rise is opposite the angle with the ground, so the sine is 20/29. 20/21 is the tangent, 21/20 is its reciprocal, and 21/29 is the cosine.",
+          "skill": "geom.trigonometry",
+          "skill_id": "BOTH-MATH-U10-S05",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U10-S03"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "wrong_ratio",
+            "1": "reversed_ratio",
+            "2": "wrong_angle"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-14",
+          "num": 14,
+          "type": "mcq",
+          "table": {
+            "headers": [
+              "Grade",
+              "Library",
+              "Home",
+              "Total"
+            ],
+            "rows": [
+              [
+                "11",
+                "34",
+                "56",
+                "90"
+              ],
+              [
+                "12",
+                "46",
+                "64",
+                "110"
+              ],
+              [
+                "Total",
+                "80",
+                "120",
+                "200"
+              ]
+            ]
+          },
+          "stem": "The table shows the results of a survey in which 200 students chose where they prefer to study. If one of the students who prefer the library is chosen at random, what is the probability that the student is in grade 12?",
+          "choices": [
+            "23/100",
+            "2/5",
+            "23/55",
+            "23/40"
+          ],
+          "answer": 3,
+          "explanation": "Of the 34 + 46 = 80 students who prefer the library, 46 are in grade 12, so the probability is 46/80 = 23/40. Dividing by all 200 students gives 23/100. 2/5 is the chance that any student prefers the library, and 23/55 divides by the 110 students in grade 12 instead of by the library group.",
+          "skill": "data.probability",
+          "skill_id": "BOTH-MATH-U09-S02",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U08-S05"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "wrong_total",
+            "1": "wrong_quantity",
+            "2": "wrong_condition"
+          },
+          "desmos_able": false,
+          "est_seconds": 90,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-15",
+          "num": 15,
+          "type": "spr",
+          "stem": "A climbing gym offers two plans. Plan A costs $180 for a season plus $9 for each visit. Plan B has no season fee and costs $21 for each visit. What is the greatest number of visits in a season for which Plan B costs less than Plan A?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "14"
+          ],
+          "common_wrong": {
+            "15": "off_by_one",
+            "20": "wrong_quantity"
+          },
+          "explanation": "Plan B costs less when 21v < 180 + 9v, so 12v < 180 and v < 15. The greatest whole number of visits is 14. At 15 visits the plans cost the same ($315), so 15 does not make Plan B cheaper, and 20 divides 180 by 9 instead of by the difference in the per visit prices.",
+          "skill": "lin.inequalities",
+          "skill_id": "BOTH-MATH-U01-S03",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U01-S04"
+          ],
+          "difficulty": 3,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-16",
+          "num": 16,
+          "type": "mcq",
+          "stem": "A store lowered the price of a lamp by 30% for a sale. After the sale, it raised the sale price by 40%. The new price is what percent of the price before the sale?",
+          "choices": [
+            "70%",
+            "98%",
+            "110%",
+            "140%"
+          ],
+          "answer": 1,
+          "explanation": "Multiply the changes: 0.70 × 1.40 = 0.98, so the new price is 98% of the original. 110% adds −30 and +40 as if they applied to the same base, 70% applies only the decrease, and 140% applies only the increase.",
+          "skill": "data.percentages",
+          "skill_id": "BOTH-MATH-U07-S04",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "dropped_term",
+            "2": "combined_percents",
+            "3": "dropped_term"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-17",
+          "num": 17,
+          "type": "mcq",
+          "stem": "Tank A holds 180 liters of water and is being filled at a rate of 15 liters per minute. Tank B holds 420 liters of water and is being drained at a rate of 25 liters per minute. After how many minutes will the two tanks hold the same amount of water?",
+          "choices": [
+            "6",
+            "12",
+            "24",
+            "270"
+          ],
+          "answer": 0,
+          "explanation": "Set the amounts equal: 180 + 15m = 420 − 25m, so 40m = 240 and m = 6. Each tank then holds 270 liters, which is the amount, not the time. 24 comes from subtracting the rates (25 − 15 = 10) instead of adding them, and 12 comes from dividing 240 by 20.",
+          "skill": "lin.one_var",
+          "skill_id": "BOTH-MATH-U01-S04",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U01-S01"
+          ],
+          "difficulty": 4,
+          "trap_codes": {
+            "1": "arithmetic_error",
+            "2": "sign_error",
+            "3": "wrong_quantity"
+          },
+          "desmos_able": false,
+          "est_seconds": 100,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-18",
+          "num": 18,
+          "type": "spr",
+          "stem": "The radius of a circle is 12 centimeters. An arc of the circle has a length of 10π centimeters. What is the measure, in degrees, of the central angle that intercepts this arc?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "150"
+          ],
+          "common_wrong": {
+            "300": "formula_error",
+            "5/6": "wrong_quantity"
+          },
+          "explanation": "The circumference is 2π(12) = 24π, so the arc is 10π/24π = 5/12 of the circle, and 5/12 of 360° is 150°. Using πr = 12π as the whole circle gives 300. 5/6 is the angle in radians divided by π, not the angle in degrees.",
+          "skill": "geom.circles",
+          "skill_id": "BOTH-MATH-U11-S02",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U11-S01"
+          ],
+          "difficulty": 4,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 100,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-19",
+          "num": 19,
+          "type": "mcq",
+          "stem": "If (x² − 9)/(x + 3) = 2x − 11 and x ≠ −3, what is the value of x ?",
+          "choices": [
+            "−8",
+            "4",
+            "8",
+            "14"
+          ],
+          "answer": 2,
+          "explanation": "For x ≠ −3, (x² − 9)/(x + 3) = (x − 3)(x + 3)/(x + 3) = x − 3. Then x − 3 = 2x − 11 gives x = 8. Check: (64 − 9)/11 = 5 and 2(8) − 11 = 5. −8 flips the sign of the answer, 4 divides 11 − 3 by 2, and 14 adds 3 to 11.",
+          "skill": "adv.equivalent_expressions",
+          "skill_id": "BOTH-MATH-U04-S06",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U06-S05"
+          ],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "sign_error",
+            "1": "wrong_operation",
+            "3": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 95,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-20",
+          "num": 20,
+          "type": "mcq",
+          "stem": "x/2 + y/3 = 4\nx − y = 3\nIf (x, y) is the solution to the system of equations above, what is the value of x + y ?",
+          "choices": [
+            "3",
+            "6",
+            "9",
+            "18"
+          ],
+          "answer": 2,
+          "explanation": "Multiply the first equation by 6 to clear fractions: 3x + 2y = 24. Substitute x = y + 3: 3y + 9 + 2y = 24, so y = 3 and x = 6. Then x + y = 9. 3 is y, 6 is x, and 18 is the product xy.",
+          "skill": "lin.systems",
+          "skill_id": "BOTH-MATH-U03-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "wrong_quantity",
+            "1": "wrong_quantity",
+            "3": "wrong_operation"
+          },
+          "desmos_able": true,
+          "est_seconds": 100,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-21",
+          "num": 21,
+          "type": "spr",
+          "stem": "The function P(t) = a·b^t, where a and b are positive constants, models the number of insects in a colony t weeks after a study began. If P(2) = 400 and P(5) = 3,200, what is the value of P(0) ?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "100"
+          ],
+          "common_wrong": {
+            "200": "partial_step",
+            "50": "exponent_rule"
+          },
+          "explanation": "Dividing, P(5)/P(2) = b³ = 3,200/400 = 8, so b = 2. Then a·2² = 400, so a = 100, and P(0) = a = 100. Dividing 400 by b = 2 only once gives 200, and dividing 400 by b³ = 8 instead of by b² = 4 gives 50.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U06-S02",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U04-S02"
+          ],
+          "difficulty": 5,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 130,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M1-22",
+          "num": 22,
+          "type": "mcq",
+          "stem": "Which choice lists all solutions of the equation x − √x = 6 ?",
+          "choices": [
+            "{4}",
+            "{9}",
+            "{4, 9}",
+            "{−2, 3}"
+          ],
+          "answer": 1,
+          "explanation": "Let u = √x, so u ≥ 0 and u² − u − 6 = 0, which factors as (u − 3)(u + 2) = 0. Since u cannot be negative, u = 3 and x = 9. Check: 9 − 3 = 6. Taking u = −2 leads to x = 4, but 4 − √4 = 2, not 6, so 4 is extraneous. {−2, 3} lists the values of u, not x.",
+          "skill": "adv.nonlinear_equations",
+          "skill_id": "BOTH-MATH-U06-S05",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U05-S01"
+          ],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "extraneous_root",
+            "2": "extraneous_root",
+            "3": "wrong_quantity"
+          },
+          "desmos_able": true,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        }
+      ]
+    },
+    {
+      "id": "M2E",
+      "section": "math",
+      "stage": 2,
+      "tier": "easier",
+      "title": "Math, module 2",
+      "time_minutes": 35,
+      "directions": "Choose the best answer, or enter your own answer where there are no choices. A calculator is allowed for the whole Math section.",
+      "passages": [],
+      "items": [
+        {
+          "id": "S18-M2E-01",
+          "num": 1,
+          "type": "mcq",
+          "stem": "If 2x/3 − 1 = 9, what is the value of x ?",
+          "choices": [
+            "20/3",
+            "12",
+            "15",
+            "30"
+          ],
+          "answer": 2,
+          "explanation": "Add 1 to get 2x/3 = 10, then multiply by 3/2: x = 15. Multiplying 10 by 2/3 instead gives 20/3, subtracting 1 instead of adding gives 2x/3 = 8 and x = 12, and multiplying by 3 without dividing by 2 gives 30.",
+          "skill": "lin.one_var",
+          "skill_id": "BOTH-MATH-U01-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 1,
+          "trap_codes": {
+            "0": "reversed_ratio",
+            "1": "sign_error",
+            "3": "partial_division"
+          },
+          "desmos_able": false,
+          "est_seconds": 45,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-02",
+          "num": 2,
+          "type": "mcq",
+          "stem": "At a school with 240 students, 35% of the students walk to school. How many students walk to school?",
+          "choices": [
+            "24",
+            "84",
+            "156",
+            "205"
+          ],
+          "answer": 1,
+          "explanation": "35% of 240 is 0.35 × 240 = 84. 24 is 10% of 240, 156 is the number who do not walk, and 205 subtracts 35 from 240.",
+          "skill": "data.percentages",
+          "skill_id": "BOTH-MATH-U07-S05",
+          "secondary_skill_ids": [],
+          "difficulty": 1,
+          "trap_codes": {
+            "0": "arithmetic_error",
+            "2": "wrong_quantity",
+            "3": "wrong_operation"
+          },
+          "desmos_able": false,
+          "est_seconds": 45,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-03",
+          "num": 3,
+          "type": "mcq",
+          "stem": "Which expression is equivalent to (y + 6)(y − 2) − 4y ?",
+          "choices": [
+            "y² − 12",
+            "y² + 8y − 12",
+            "y² − 4y − 12",
+            "y² + 12"
+          ],
+          "answer": 0,
+          "explanation": "Expand: (y + 6)(y − 2) = y² − 2y + 6y − 12 = y² + 4y − 12. Subtracting 4y leaves y² − 12. Adding 4y instead gives y² + 8y − 12, dropping the middle terms of the product (writing it as y² − 12) and then subtracting 4y gives y² − 4y − 12, and making 6 × (−2) positive gives y² + 12.",
+          "skill": "adv.equivalent_expressions",
+          "skill_id": "BOTH-MATH-U04-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 1,
+          "trap_codes": {
+            "1": "sign_error",
+            "2": "arithmetic_error",
+            "3": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 50,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-04",
+          "num": 4,
+          "type": "spr",
+          "stem": "Angles P and Q are complementary. The measure of angle P is 14° less than 3 times the measure of angle Q. What is the measure, in degrees, of angle P ?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "64"
+          ],
+          "common_wrong": {
+            "26": "wrong_quantity",
+            "131.5": "formula_error"
+          },
+          "explanation": "Complementary angles add to 90°. If angle Q is q degrees, then q + (3q − 14) = 90, so 4q = 104 and q = 26. Angle P is 3(26) − 14 = 64°. 26 is angle Q, and 131.5 comes from using 180° as if the angles were supplementary.",
+          "skill": "geom.lines_angles_triangles",
+          "skill_id": "BOTH-MATH-U10-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 60,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-05",
+          "num": 5,
+          "type": "mcq",
+          "stem": "After a storm, the water level L, in centimeters, in a drainage pond h hours after the rain stopped is modeled by L = 140 − 6h. What is the best interpretation of the number 6 in this model?",
+          "choices": [
+            "The water level 6 hours after the rain stopped",
+            "The water level when the rain stopped",
+            "The number of hours until the pond is empty",
+            "The number of centimeters the water level falls each hour"
+          ],
+          "answer": 3,
+          "explanation": "The 6 multiplies h, so each additional hour lowers L by 6 centimeters: it is the rate at which the level falls. The level when the rain stopped is 140 (h = 0), the level after 6 hours would be 140 − 36 = 104, and the pond would be empty after 140/6 hours, not 6.",
+          "skill": "lin.functions",
+          "skill_id": "BOTH-MATH-U02-S05",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U06-S01"
+          ],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "wrong_quantity",
+            "1": "wrong_quantity",
+            "2": "wrong_quantity"
+          },
+          "desmos_able": false,
+          "est_seconds": 55,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-06",
+          "num": 6,
+          "type": "mcq",
+          "stem": "If f(x) = x² − 4x + 1, what is the value of f(−3) ?",
+          "choices": [
+            "−20",
+            "−2",
+            "4",
+            "22"
+          ],
+          "answer": 3,
+          "explanation": "f(−3) = (−3)² − 4(−3) + 1 = 9 + 12 + 1 = 22. Treating −4(−3) as −12 gives −2. Writing (−3)² as −9 gives 4, and making both mistakes gives −20.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U06-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "sign_error",
+            "1": "sign_error",
+            "2": "forgot_square"
+          },
+          "desmos_able": false,
+          "est_seconds": 55,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-07",
+          "num": 7,
+          "type": "mcq",
+          "stem": "A cylinder has a radius of 3 inches and a height of 10 inches. What is the volume of the cylinder, in cubic inches?",
+          "choices": [
+            "30π",
+            "60π",
+            "90π",
+            "300π"
+          ],
+          "answer": 2,
+          "explanation": "V = πr²h = π(3²)(10) = 90π. Forgetting to square the radius gives 30π, using 2πrh (the area of the side) gives 60π, and squaring the height instead of the radius gives 300π.",
+          "skill": "geom.area_volume",
+          "skill_id": "BOTH-MATH-U10-S07",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "forgot_square",
+            "1": "formula_error",
+            "3": "wrong_quantity"
+          },
+          "desmos_able": false,
+          "est_seconds": 60,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-08",
+          "num": 8,
+          "type": "spr",
+          "stem": "At a craft fair, a vendor sells bracelets for $7 each and necklaces for $16 each. On Saturday she sold 5 more bracelets than necklaces and collected $380. How many necklaces did she sell on Saturday?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "15"
+          ],
+          "common_wrong": {
+            "20": "wrong_quantity"
+          },
+          "explanation": "Let n be the number of necklaces, so she sold n + 5 bracelets: 7(n + 5) + 16n = 380. Then 23n + 35 = 380, so 23n = 345 and n = 15. Check: 20 bracelets bring $140 and 15 necklaces bring $240, for $380. 20 is the number of bracelets.",
+          "skill": "lin.systems",
+          "skill_id": "BOTH-MATH-U03-S03",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U01-S04"
+          ],
+          "difficulty": 2,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 80,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-09",
+          "num": 9,
+          "type": "mcq",
+          "stem": "The graph of y = (x − 6)(2x + 5) crosses the x-axis at two points. What are the x-coordinates of these points?",
+          "choices": [
+            "6 and −5/2",
+            "−6 and 5/2",
+            "6 and −5",
+            "6 and 5/2"
+          ],
+          "answer": 0,
+          "explanation": "The graph crosses the x-axis where y = 0, which happens when a factor is zero. x − 6 = 0 gives x = 6, and 2x + 5 = 0 gives x = −5/2. Flipping both signs gives −6 and 5/2, forgetting to divide by 2 gives −5, and dropping the minus sign gives 5/2.",
+          "skill": "adv.nonlinear_equations",
+          "skill_id": "BOTH-MATH-U05-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "1": "sign_error",
+            "2": "partial_division",
+            "3": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 55,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-10",
+          "num": 10,
+          "type": "mcq",
+          "stem": "The 7 values in a data set are 31, 34, 36, 36, 39, 41, and 42. A low value, 2, is added to the data set. How do the mean and the median of the new 8-value data set compare with those of the original data set?",
+          "choices": [
+            "The mean is lower, and the median is the same.",
+            "The mean and the median are both lower.",
+            "The mean is the same, and the median is lower.",
+            "The mean and the median are both the same."
+          ],
+          "answer": 0,
+          "explanation": "The original median is the 4th value, 36. In order, the new data set is 2, 31, 34, 36, 36, 39, 41, 42, and its median is the mean of the 4th and 5th values, (36 + 36)/2 = 36, so the median does not change. The mean falls from 259/7 = 37 to 261/8, about 32.6. A very low added value always pulls the mean down, but here the middle of the data stays at 36.",
+          "skill": "data.one_var_data",
+          "skill_id": "BOTH-MATH-U08-S02",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U08-S01"
+          ],
+          "difficulty": 2,
+          "trap_codes": {
+            "1": "outlier_effect",
+            "2": "outlier_effect",
+            "3": "outlier_effect"
+          },
+          "desmos_able": false,
+          "est_seconds": 70,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-11",
+          "num": 11,
+          "type": "spr",
+          "stem": "The expression (4x³)(5x²) is equivalent to kxⁿ, where k and n are constants. What is the value of k + n ?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "25"
+          ],
+          "common_wrong": {
+            "26": "exponent_rule",
+            "14": "wrong_operation"
+          },
+          "explanation": "Multiply the coefficients and add the exponents: (4 × 5)x^(3 + 2) = 20x⁵, so k = 20, n = 5, and k + n = 25. Multiplying the exponents gives x⁶ and 26, and adding the coefficients gives k = 9 and 14.",
+          "skill": "adv.equivalent_expressions",
+          "skill_id": "BOTH-MATH-U04-S02",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 65,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-12",
+          "num": 12,
+          "type": "mcq",
+          "stem": "Priya has $50 to spend on a backpack that costs $22 and some notebooks that cost $3.50 each. Which inequality represents the possible numbers of notebooks, n, she can buy?",
+          "choices": [
+            "22 + 3.50n ≥ 50",
+            "22 + 3.50n ≤ 50",
+            "3.50n ≤ 50",
+            "22n + 3.50 ≤ 50"
+          ],
+          "answer": 1,
+          "explanation": "Her total cost is 22 + 3.50n, and it can be at most $50, so 22 + 3.50n ≤ 50. The ≥ sign would require spending at least $50, leaving out the 22 forgets the backpack, and 22n + 3.50 attaches the number of notebooks to the wrong price.",
+          "skill": "lin.inequalities",
+          "skill_id": "BOTH-MATH-U01-S04",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U01-S03"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "wrong_inequality",
+            "2": "dropped_term",
+            "3": "substitution_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 60,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-13",
+          "num": 13,
+          "type": "mcq",
+          "stem": "A rare coin was worth $250 in 2020, and its value has increased by 6% each year since then. Which expression gives the value of the coin, in dollars, t years after 2020?",
+          "choices": [
+            "250 + 0.06t",
+            "250(0.06)^t",
+            "250(1.6)^t",
+            "250(1.06)^t"
+          ],
+          "answer": 3,
+          "explanation": "A 6% yearly increase multiplies the value by 1 + 0.06 = 1.06 each year, so the value is 250(1.06)^t. Adding 0.06t is a linear change of 6 cents a year, multiplying by 0.06 would shrink the value, and 1.6 is a 60% increase.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U06-S03",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U06-S02"
+          ],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "linear_vs_exponential",
+            "1": "partial_step",
+            "2": "wrong_quantity"
+          },
+          "desmos_able": false,
+          "est_seconds": 60,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-14",
+          "num": 14,
+          "type": "mcq",
+          "stem": "A rectangular tabletop is 30 inches wide, and the straight-line distance between two opposite corners of the tabletop is 50 inches. What is the length of the tabletop, in inches?",
+          "choices": [
+            "20",
+            "40",
+            "√3,400",
+            "80"
+          ],
+          "answer": 1,
+          "explanation": "The width, the length and the corner-to-corner distance form a right triangle with the 50-inch distance as the hypotenuse, so the length is √(50² − 30²) = √(2,500 − 900) = √1,600 = 40. 20 and 80 subtract and add the two measurements, and √3,400 treats the 50-inch distance as a leg instead of the hypotenuse.",
+          "skill": "geom.right_triangles",
+          "skill_id": "BOTH-MATH-U10-S03",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "wrong_operation",
+            "2": "hypotenuse_as_leg",
+            "3": "wrong_operation"
+          },
+          "desmos_able": false,
+          "est_seconds": 65,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-15",
+          "num": 15,
+          "type": "spr",
+          "stem": "A paint color is made by mixing blue paint and white paint in the ratio 3 to 2. How many liters of blue paint are needed to mix with 7 liters of white paint?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "10.5",
+            "21/2"
+          ],
+          "common_wrong": {
+            "14/3": "reversed_ratio",
+            "8": "additive_reasoning"
+          },
+          "explanation": "Blue is 3/2 of white, so blue = (3/2)(7) = 10.5 liters. Using 2/3 instead gives 14/3, and adding 1 to 7 (because 3 is 1 more than 2) gives 8, which treats the ratio as a difference.",
+          "skill": "data.ratios_rates",
+          "skill_id": "BOTH-MATH-U07-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 60,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-16",
+          "num": 16,
+          "type": "mcq",
+          "stem": "If 2x − 3 is a factor of 2x² + bx − 15, where b is a constant, what is the value of b ?",
+          "choices": [
+            "−7",
+            "2",
+            "7",
+            "13"
+          ],
+          "answer": 2,
+          "explanation": "The other factor must be x + 5, since (2x)(x) = 2x² and (−3)(5) = −15. Then (2x − 3)(x + 5) = 2x² + 10x − 3x − 15 = 2x² + 7x − 15, so b = 7. −7 flips the sign, 2 subtracts 3 from 5 without the factor 2, and 13 adds 10 and 3 instead of subtracting.",
+          "skill": "adv.equivalent_expressions",
+          "skill_id": "BOTH-MATH-U04-S03",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "sign_error",
+            "1": "wrong_operation",
+            "3": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 80,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-17",
+          "num": 17,
+          "type": "mcq",
+          "stem": "Which point (x, y) is a solution to both equations y = 3x − 2 and y = −x + 10 ?",
+          "choices": [
+            "(2, 4)",
+            "(3, 7)",
+            "(4, 10)",
+            "(7, 3)"
+          ],
+          "answer": 1,
+          "explanation": "Set the right sides equal: 3x − 2 = −x + 10, so 4x = 12 and x = 3. Then y = 3(3) − 2 = 7, and −3 + 10 = 7 checks. (2, 4) and (4, 10) satisfy only the first equation, and (7, 3) switches x and y.",
+          "skill": "lin.systems",
+          "skill_id": "BOTH-MATH-U03-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "partial_check",
+            "2": "partial_check",
+            "3": "wrong_quantity"
+          },
+          "desmos_able": false,
+          "est_seconds": 75,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-18",
+          "num": 18,
+          "type": "spr",
+          "stem": "The product of a positive number and the number that is 4 greater than it is 45. What is the positive number?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "5"
+          ],
+          "common_wrong": {
+            "9": "wrong_quantity",
+            "-9": "sign_error"
+          },
+          "explanation": "If the number is x, then x(x + 4) = 45, so x² + 4x − 45 = 0 and (x + 9)(x − 5) = 0. The positive solution is x = 5, and 5 × 9 = 45 checks. 9 is the larger of the two numbers, and −9 is the negative solution.",
+          "skill": "adv.nonlinear_equations",
+          "skill_id": "BOTH-MATH-U05-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {},
+          "desmos_able": true,
+          "est_seconds": 70,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-19",
+          "num": 19,
+          "type": "mcq",
+          "stem": "In the xy-plane, a diameter of a circle has endpoints (−1, 3) and (5, 11). Which equation represents the circle?",
+          "choices": [
+            "(x − 2)² + (y − 7)² = 25",
+            "(x + 2)² + (y + 7)² = 25",
+            "(x − 2)² + (y − 7)² = 100",
+            "(x − 2)² + (y − 7)² = 5"
+          ],
+          "answer": 0,
+          "explanation": "The center is the midpoint of the diameter, ((−1 + 5)/2, (3 + 11)/2) = (2, 7). The diameter has length √(6² + 8²) = 10, so the radius is 5 and r² = 25. The equation is (x − 2)² + (y − 7)² = 25. The second choice flips the signs of the center, 100 is the square of the diameter, and 5 is r rather than r².",
+          "skill": "geom.circles",
+          "skill_id": "BOTH-MATH-U11-S04",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U10-S09"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "1": "sign_error",
+            "2": "wrong_quantity",
+            "3": "forgot_square"
+          },
+          "desmos_able": false,
+          "est_seconds": 80,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-20",
+          "num": 20,
+          "type": "mcq",
+          "stem": "Line k passes through the point (2, 1) and is parallel to the line 4x − 2y = 9. Which equation represents line k ?",
+          "choices": [
+            "y = −2x + 5",
+            "y = −(1/2)x + 2",
+            "y = 2x − 3",
+            "y = 4x − 7"
+          ],
+          "answer": 2,
+          "explanation": "Solving 4x − 2y = 9 for y gives y = 2x − 4.5, so the slope is 2, and parallel lines share it. Through (2, 1): 1 = 2(2) + b, so b = −3 and y = 2x − 3. Each wrong choice also passes through (2, 1), but −2 has the wrong sign, −1/2 is the perpendicular slope, and 4 is the x coefficient, not the slope.",
+          "skill": "lin.two_var",
+          "skill_id": "BOTH-MATH-U02-S04",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U02-S03"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "sign_error",
+            "1": "slope_rule",
+            "3": "partial_step"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-21",
+          "num": 21,
+          "type": "spr",
+          "stem": "The graph of y = 2x² − 12x + 23 in the xy-plane is a parabola with vertex (h, k). What is the value of h + k ?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "8"
+          ],
+          "common_wrong": {
+            "5": "wrong_quantity",
+            "26": "wrong_feature"
+          },
+          "explanation": "The x-coordinate of the vertex is h = −(−12)/(2 × 2) = 3, and k = 2(9) − 36 + 23 = 5, so h + k = 8. Completing the square gives the same vertex: y = 2(x − 3)² + 5. 5 is only k, and 26 adds 3 to the y-intercept 23.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U05-S04",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U05-S03"
+          ],
+          "difficulty": 4,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 95,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2E-22",
+          "num": 22,
+          "type": "mcq",
+          "stem": "Gym A charges a $40 joining fee and $28 per month. Gym B has no joining fee and charges $33 per month. After how many months will the total amount paid at Gym A be $60 less than the total amount paid at Gym B?",
+          "choices": [
+            "4",
+            "8",
+            "12",
+            "20"
+          ],
+          "answer": 3,
+          "explanation": "After m months, Gym A costs 40 + 28m and Gym B costs 33m. Gym B's total minus Gym A's is 33m − (40 + 28m) = 5m − 40, and 5m − 40 = 60 gives m = 20. 8 months is when the totals are equal, 12 ignores the joining fee (5m = 60), and 4 subtracts the fee instead of adding it (5m = 20).",
+          "skill": "lin.one_var",
+          "skill_id": "BOTH-MATH-U01-S04",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U01-S01"
+          ],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "sign_error",
+            "1": "wrong_quantity",
+            "2": "dropped_term"
+          },
+          "desmos_able": false,
+          "est_seconds": 100,
+          "test_format": "SAT"
+        }
+      ]
+    },
+    {
+      "id": "M2H",
+      "section": "math",
+      "stage": 2,
+      "tier": "harder",
+      "title": "Math, module 2",
+      "time_minutes": 35,
+      "directions": "Choose the best answer, or enter your own answer where there are no choices. A calculator is allowed for the whole Math section.",
+      "passages": [],
+      "items": [
+        {
+          "id": "S18-M2H-01",
+          "num": 1,
+          "type": "mcq",
+          "stem": "The total cost C, in dollars, to rent a kayak for h hours is given by C = 12h + 18. If a renter keeps the kayak 3 hours longer, by how much does the total cost increase?",
+          "choices": [
+            "$12",
+            "$30",
+            "$36",
+            "$54"
+          ],
+          "answer": 2,
+          "explanation": "Each extra hour adds $12, so 3 extra hours add 3 × 12 = $36. The 18 is a one-time charge that does not change. $12 is the increase for one hour, $30 adds the fixed charge to one hour, and $54 adds the fixed charge to the $36.",
+          "skill": "lin.functions",
+          "skill_id": "BOTH-MATH-U02-S05",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "partial_step",
+            "1": "wrong_quantity",
+            "3": "wrong_quantity"
+          },
+          "desmos_able": false,
+          "est_seconds": 60,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-02",
+          "num": 2,
+          "type": "mcq",
+          "stem": "Which expression is equivalent to (6x² + 9x)/(3x), for x ≠ 0 ?",
+          "choices": [
+            "2x + 3",
+            "2x + 9",
+            "2x² + 3x",
+            "3x + 3"
+          ],
+          "answer": 0,
+          "explanation": "Divide each term by 3x: 6x²/(3x) = 2x and 9x/(3x) = 3, so the result is 2x + 3. Dividing only the first term gives 2x + 9, dividing only the coefficients gives 2x² + 3x, and 3x + 3 divides 6x² by 2x instead of 3x.",
+          "skill": "adv.equivalent_expressions",
+          "skill_id": "BOTH-MATH-U04-S06",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U04-S01"
+          ],
+          "difficulty": 2,
+          "trap_codes": {
+            "1": "partial_division",
+            "2": "exponent_rule",
+            "3": "arithmetic_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 60,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-03",
+          "num": 3,
+          "type": "spr",
+          "stem": "If 0.3(2x − 5) = 0.5x − 0.15(x − 7), what is the value of x ?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "10.2",
+            "51/5"
+          ],
+          "common_wrong": {
+            "1.8": "sign_error"
+          },
+          "explanation": "Distribute: 0.6x − 1.5 = 0.5x − 0.15x + 1.05 = 0.35x + 1.05. Then 0.25x = 2.55 and x = 10.2. Check: 0.3(15.4) = 4.62 and 5.1 − 0.15(3.2) = 5.1 − 0.48 = 4.62. Writing −0.15(−7) as −1.05 gives 0.25x = 0.45 and x = 1.8.",
+          "skill": "lin.one_var",
+          "skill_id": "BOTH-MATH-U01-S01",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U04-S01"
+          ],
+          "difficulty": 3,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-04",
+          "num": 4,
+          "type": "mcq",
+          "stem": "ax + 3y = 8\n2x − 6y = 5\nIn the system of equations above, a is a constant. For what value of a does the system have no solution?",
+          "choices": [
+            "−4",
+            "−1",
+            "1",
+            "4"
+          ],
+          "answer": 1,
+          "explanation": "The system has no solution when the lines are parallel but different. The second line has slope 2/6 = 1/3, and the first has slope −a/3, so −a/3 = 1/3 and a = −1. Then the first equation is −x + 3y = 8, or 2x − 6y = −16, which is parallel to 2x − 6y = 5 but not the same line. 1 and 4 have the wrong sign, and −4 comes from setting up the ratio of coefficients upside down.",
+          "skill": "lin.systems",
+          "skill_id": "BOTH-MATH-U03-S02",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U02-S04"
+          ],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "reversed_ratio",
+            "2": "sign_error",
+            "3": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 100,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-05",
+          "num": 5,
+          "type": "mcq",
+          "stem": "For a group of tomato plants, the line of best fit for the relationship between daily hours of sunlight, x, and plant height in centimeters, y, is y = 4.2x + 11. One plant received 8 hours of sunlight a day and has a height of 40 centimeters. What is the residual for this plant (actual height minus predicted height), in centimeters?",
+          "choices": [
+            "−4.6",
+            "4.6",
+            "29",
+            "44.6"
+          ],
+          "answer": 0,
+          "explanation": "The predicted height is 4.2(8) + 11 = 33.6 + 11 = 44.6, so the residual is 40 − 44.6 = −4.6. 4.6 subtracts in the wrong order, 29 subtracts only the intercept from 40, and 44.6 is the predicted height itself.",
+          "skill": "data.two_var_data",
+          "skill_id": "BOTH-MATH-U08-S04",
+          "secondary_skill_ids": [],
+          "difficulty": 4,
+          "trap_codes": {
+            "1": "residual_error",
+            "2": "partial_step",
+            "3": "wrong_quantity"
+          },
+          "desmos_able": false,
+          "est_seconds": 90,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-06",
+          "num": 6,
+          "type": "mcq",
+          "stem": "The value of a car decreases by 15% each year. What is the least whole number of years after which the car's value is less than half of its purchase price?",
+          "choices": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "answer": 2,
+          "explanation": "Each year the value is multiplied by 0.85. After 4 years it is 0.85⁴ ≈ 0.522 of the price, still above half, and after 5 years it is 0.85⁵ ≈ 0.444, below half, so the answer is 5. 3 treats the decrease as 15 percentage points of the original price each year (50 ÷ 15 ≈ 3.3). 4 stops one year early, and 6 goes one year too far.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U06-S02",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U06-S03"
+          ],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "linear_vs_exponential",
+            "1": "off_by_one",
+            "3": "off_by_one"
+          },
+          "desmos_able": true,
+          "est_seconds": 100,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-07",
+          "num": 7,
+          "type": "spr",
+          "stem": "A water tank shaped like a right circular cylinder has a radius of 4 feet and a height of 9 feet. A funnel shaped like a right circular cone holds the same volume as the tank, and the funnel is 12 feet tall. What is the radius of the funnel, in feet?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "6"
+          ],
+          "common_wrong": {
+            "36": "forgot_root"
+          },
+          "explanation": "The tank holds π(4²)(9) = 144π cubic feet. The cone's volume is (1/3)πr²(12) = 4πr², and 4πr² = 144π gives r² = 36, so r = 6. 36 is r², not r.",
+          "skill": "geom.area_volume",
+          "skill_id": "BOTH-MATH-U10-S07",
+          "secondary_skill_ids": [],
+          "difficulty": 4,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 100,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-08",
+          "num": 8,
+          "type": "mcq",
+          "stem": "Which value of c makes the equation x² − 6x + c = 0 have no real solutions?",
+          "choices": [
+            "5",
+            "8",
+            "9",
+            "10"
+          ],
+          "answer": 3,
+          "explanation": "The equation has no real solutions when the discriminant is negative: (−6)² − 4c < 0, so 36 < 4c and c > 9. Of the choices, only 10 works. With c = 5 or c = 8 the discriminant is positive (16 or 4), giving two real solutions, and with c = 9 it is 0, giving exactly one.",
+          "skill": "adv.nonlinear_equations",
+          "skill_id": "BOTH-MATH-U05-S02",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U05-S01"
+          ],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "solution_count",
+            "1": "solution_count",
+            "2": "solution_count"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-09",
+          "num": 9,
+          "type": "mcq",
+          "stem": "A researcher randomly selected 300 adults from a city's list of registered voters. Half of them, chosen at random, were asked to walk for 30 minutes each day for 8 weeks, and the other half were asked not to change their routines. At the end of the study, the walking group had a significantly lower average blood pressure. Which conclusion is best supported by the study?",
+          "choices": [
+            "Walking 30 minutes a day likely lowers blood pressure for adults like those on the city's list of registered voters.",
+            "Walking 30 minutes a day likely lowers blood pressure for all adults in the country.",
+            "The study shows only an association, so nothing can be said about whether walking lowers blood pressure.",
+            "Walking 30 minutes a day lowers the blood pressure of every adult who does it."
+          ],
+          "answer": 0,
+          "explanation": "The adults were randomly assigned to walk or not, so a causal conclusion is allowed, and because they were randomly chosen from the city's voter list, it applies to that population. The country's adults were not sampled, random assignment is exactly what allows a cause to be inferred, and a lower average does not mean every person's blood pressure drops.",
+          "skill": "data.evaluating_claims",
+          "skill_id": "BOTH-MATH-U08-S07",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U08-S06"
+          ],
+          "difficulty": 4,
+          "trap_codes": {
+            "1": "wrong_population",
+            "2": "ignores_random_assignment",
+            "3": "overgeneralize"
+          },
+          "desmos_able": false,
+          "est_seconds": 95,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-10",
+          "num": 10,
+          "type": "spr",
+          "stem": "What is the least integer n for which 7 − 4n < −31 ?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "10"
+          ],
+          "common_wrong": {
+            "9": "inequality_flip",
+            "9.5": "partial_step"
+          },
+          "explanation": "Subtract 7: −4n < −38. Dividing by −4 flips the sign: n > 9.5. The least integer greater than 9.5 is 10. Forgetting to flip gives n < 9.5, which leads to 9, and 9.5 itself is not an integer and does not satisfy the strict inequality.",
+          "skill": "lin.inequalities",
+          "skill_id": "BOTH-MATH-U01-S03",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 75,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-11",
+          "num": 11,
+          "type": "mcq",
+          "stem": "A random sample of 400 households in Dalton County found that 72 of them own an electric car. Based on the sample, the margin of error for the percent of all households in the county that own an electric car is 4 percentage points. Which conclusion is most appropriate?",
+          "choices": [
+            "Exactly 18% of all households in the state own an electric car.",
+            "It is plausible that between 14% and 22% of all households in Dalton County own an electric car.",
+            "Between 14% and 22% of all households in the country own an electric car.",
+            "At least 22% of all households in Dalton County own an electric car."
+          ],
+          "answer": 1,
+          "explanation": "The sample percent is 72/400 = 18%, and the margin of error gives a plausible range of 14% to 22% for the county the sample came from. The sample says nothing exact, and it was drawn only from Dalton County, not the state or the country. 22% is the top of the plausible range, not a lower bound.",
+          "skill": "data.inference",
+          "skill_id": "BOTH-MATH-U08-S06",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U07-S04"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "wrong_population",
+            "2": "wrong_population",
+            "3": "ignores_margin"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-12",
+          "num": 12,
+          "type": "mcq",
+          "stem": "For x > 0, which expression is equivalent to (x^(4/3))^(3/2) ÷ x^(1/2) ?",
+          "choices": [
+            "x",
+            "x^(7/3)",
+            "x^(3/2)",
+            "x^(5/2)"
+          ],
+          "answer": 2,
+          "explanation": "A power of a power multiplies the exponents: (4/3)(3/2) = 2, so the numerator is x². Dividing subtracts exponents: 2 − 1/2 = 3/2. Adding 4/3 and 3/2 instead of multiplying gives 17/6 and then 7/3. Adding 1/2 instead of subtracting gives 5/2, and x is x² ÷ x, which divides by x instead of x^(1/2).",
+          "skill": "adv.equivalent_expressions",
+          "skill_id": "BOTH-MATH-U04-S05",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U04-S02"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "partial_step",
+            "1": "exponent_rule",
+            "3": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 80,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-13",
+          "num": 13,
+          "type": "spr",
+          "stem": "In the xy-plane, line k is perpendicular to the line x + 3y = 12 and passes through the point (−2, 5). What is the y-coordinate of the y-intercept of line k ?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "11"
+          ],
+          "common_wrong": {
+            "13/3": "slope_rule",
+            "-1": "slope_rule"
+          },
+          "explanation": "The given line is y = −(1/3)x + 4, with slope −1/3, so a perpendicular line has slope 3. Through (−2, 5): 5 = 3(−2) + b, so b = 5 + 6 = 11. Using the same slope, −1/3, gives 13/3, and using −3 gives −1.",
+          "skill": "lin.two_var",
+          "skill_id": "BOTH-MATH-U02-S04",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U02-S03"
+          ],
+          "difficulty": 4,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 100,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-14",
+          "num": 14,
+          "type": "mcq",
+          "stem": "A tour boat travels 48 kilometers downstream in 2 hours. The return trip of 48 kilometers upstream takes 3 hours. If the boat's speed in still water and the speed of the current are both constant, what is the boat's speed in still water, in kilometers per hour?",
+          "choices": [
+            "4",
+            "8",
+            "16",
+            "20"
+          ],
+          "answer": 3,
+          "explanation": "Downstream the boat goes 48/2 = 24 km/h, so b + c = 24. Upstream it goes 48/3 = 16 km/h, so b − c = 16. Adding, 2b = 40 and b = 20 (and the current is c = 4). 4 is the current's speed, 8 is the difference of the two trip speeds, and 16 is the upstream speed.",
+          "skill": "lin.systems",
+          "skill_id": "BOTH-MATH-U03-S03",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U01-S04"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "wrong_quantity",
+            "1": "partial_step",
+            "2": "wrong_quantity"
+          },
+          "desmos_able": false,
+          "est_seconds": 95,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-15",
+          "num": 15,
+          "type": "mcq",
+          "stem": "In right triangle ABC, angle C is the right angle, and segment CD is the altitude from C to hypotenuse AB. If AD = 4 and DB = 9, what is the length of CD ?",
+          "choices": [
+            "√13",
+            "6",
+            "6.5",
+            "13"
+          ],
+          "answer": 1,
+          "explanation": "The altitude to the hypotenuse splits triangle ABC into two triangles similar to each other, triangle ACD and triangle CBD, so AD/CD = CD/DB. Then CD² = 4 × 9 = 36 and CD = 6. √13 takes the square root of 4 + 9, 6.5 averages 4 and 9, and 13 is the length of the hypotenuse AB.",
+          "skill": "geom.lines_angles_triangles",
+          "skill_id": "BOTH-MATH-U10-S02",
+          "secondary_skill_ids": [],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "wrong_operation",
+            "2": "additive_reasoning",
+            "3": "wrong_quantity"
+          },
+          "desmos_able": false,
+          "est_seconds": 95,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-16",
+          "num": 16,
+          "type": "mcq",
+          "stem": "What is the solution to the equation x/(x − 4) = 4/(x − 4) + 3 ?",
+          "choices": [
+            "x = 4",
+            "x = 7",
+            "x = −4",
+            "There is no solution."
+          ],
+          "answer": 3,
+          "explanation": "Multiplying both sides by x − 4 gives x = 4 + 3(x − 4) = 3x − 8, so x = 4. But x = 4 makes the denominators zero, so it is extraneous, and the equation has no solution. Choosing 4 forgets the check, 7 comes from multiplying both sides by x − 4 but leaving the 3 as 3 (x = 4 + 3), and −4 flips the sign of the root.",
+          "skill": "adv.nonlinear_equations",
+          "skill_id": "BOTH-MATH-U06-S05",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U04-S03"
+          ],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "extraneous_root",
+            "1": "distribution_error",
+            "2": "sign_error"
+          },
+          "desmos_able": true,
+          "est_seconds": 95,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-17",
+          "num": 17,
+          "type": "mcq",
+          "stem": "The functions f and g are defined by f(x) = 3x − 1 and g(x) = x² − 5. Which expression is equivalent to f(g(x)) ?",
+          "choices": [
+            "3x² − 6",
+            "3x² − 16",
+            "9x² − 6x − 4",
+            "3x³ − x² − 15x + 5"
+          ],
+          "answer": 1,
+          "explanation": "Substitute g(x) for the input of f: f(g(x)) = 3(x² − 5) − 1 = 3x² − 15 − 1 = 3x² − 16. Forgetting to multiply the −5 by 3 gives 3x² − 6. 9x² − 6x − 4 is g(f(x)) = (3x − 1)² − 5, the composition in the other order, and the last choice is the product f(x)g(x).",
+          "skill": "lin.functions",
+          "skill_id": "BOTH-MATH-U06-S01",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U02-S01"
+          ],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "distribution_error",
+            "2": "order_matters",
+            "3": "wrong_operation"
+          },
+          "desmos_able": false,
+          "est_seconds": 90,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-18",
+          "num": 18,
+          "type": "spr",
+          "stem": "Let q(x) = x³ + 4x² + kx − 5, where k is a constant. Dividing q(x) by x − 2 leaves a remainder of 9. What is the value of k ?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "-5"
+          ],
+          "common_wrong": {
+            "5": "sign_error",
+            "-3": "substitution_error"
+          },
+          "explanation": "By the remainder theorem, q(2) = 9: 8 + 16 + 2k − 5 = 9, so 19 + 2k = 9 and k = −5. Evaluating at x = −2 instead gives 3 − 2k = 9 and k = −3, and a sign slip in the last step gives 5.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U06-S04",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U04-S03"
+          ],
+          "difficulty": 4,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 100,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-19",
+          "num": 19,
+          "type": "mcq",
+          "stem": "A circular garden is drawn in the xy-plane, where its boundary has the equation x² + y² − 6x + 10y − 2 = 0. What is the area of the garden?",
+          "choices": [
+            "2π",
+            "12π",
+            "32π",
+            "36π"
+          ],
+          "answer": 3,
+          "explanation": "Complete the square: (x² − 6x + 9) + (y² + 10y + 25) = 2 + 9 + 25, so (x − 3)² + (y + 5)² = 36. The radius is 6, and the area is π(6²) = 36π. 2π uses the constant without completing the square, 12π is the circumference, and 32π subtracts 2 instead of adding it.",
+          "skill": "geom.circles",
+          "skill_id": "BOTH-MATH-U11-S04",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U05-S03"
+          ],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "partial_step",
+            "1": "wrong_quantity",
+            "2": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 100,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-20",
+          "num": 20,
+          "type": "mcq",
+          "stem": "The point (3, 7) lies on the graph of y = f(x) in the xy-plane. Which point must lie on the graph of y = 2f(x + 1) − 3 ?",
+          "choices": [
+            "(4, 11)",
+            "(2, 8)",
+            "(2, 11)",
+            "(4, 17)"
+          ],
+          "answer": 2,
+          "explanation": "The new graph uses f at x + 1, so to use the known value f(3) = 7, set x + 1 = 3 and x = 2. Then y = 2(7) − 3 = 11, so (2, 11) is on the graph. (4, 11) shifts right instead of left, (2, 8) subtracts 3 before doubling, and (4, 17) shifts the wrong way and adds 3.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U06-S06",
+          "secondary_skill_ids": [],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "wrong_direction",
+            "1": "order_matters",
+            "3": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 90,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-21",
+          "num": 21,
+          "type": "spr",
+          "stem": "In the xy-plane, the parabola y = x² − 2x − 4 and the line y = 2x + k, where k is a constant, intersect at exactly one point. What is the value of k ?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "-8"
+          ],
+          "common_wrong": {
+            "8": "sign_error",
+            "-4": "partial_step"
+          },
+          "explanation": "Setting the expressions equal gives x² − 2x − 4 = 2x + k, or x² − 4x − (4 + k) = 0. There is exactly one intersection when the discriminant is 0: 16 + 4(4 + k) = 0, so 4 + k = −4 and k = −8. Check: x² − 4x + 4 = (x − 2)² has the single root x = 2. 8 has the wrong sign, and −4 sets only 4 + k equal to 0.",
+          "skill": "adv.nonlinear_equations",
+          "skill_id": "BOTH-MATH-U03-S05",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U05-S02"
+          ],
+          "difficulty": 4,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 110,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S18-M2H-22",
+          "num": 22,
+          "type": "mcq",
+          "stem": "In right triangle XYZ, angle Z is the right angle and cos X = 8/17. The hypotenuse has a length of 51. What is the area of triangle XYZ ?",
+          "choices": [
+            "540",
+            "612",
+            "1,080",
+            "1,147.5"
+          ],
+          "answer": 0,
+          "explanation": "cos X = adjacent/hypotenuse = 8/17, so the sides are in the ratio 8 : 15 : 17. With a hypotenuse of 51 = 3 × 17, the legs are 24 and 45, and the area is (1/2)(24)(45) = 540. 1,080 forgets the 1/2, and 612 and 1,147.5 use the hypotenuse as if it were a leg, (1/2)(24)(51) and (1/2)(45)(51).",
+          "skill": "geom.trigonometry",
+          "skill_id": "BOTH-MATH-U10-S05",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U10-S04"
+          ],
+          "difficulty": 5,
+          "trap_codes": {
+            "1": "hypotenuse_as_leg",
+            "2": "formula_error",
+            "3": "hypotenuse_as_leg"
+          },
+          "desmos_able": false,
+          "est_seconds": 120,
+          "test_format": "SAT"
+        }
+      ]
+    }
+  ]
+}
