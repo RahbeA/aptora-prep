@@ -136,14 +136,14 @@ class PrerequisiteTests(TestCase):
         self.assertEqual(pick["to"], f"/app/lessons/{self.pre_lesson.slug}")
         _, _, picks = recommender.ranked(self.u)
         self.assertNotIn(DEP, [p.skill for p in picks])
-        self.assertEqual(pick["reason"], f"{content.skill(PRE).title} comes first: it's a prerequisite for "
-                                         f"{content.skill(DEP).title}, and it isn't solid yet.")
+        self.assertEqual(pick["reason"], f"{content.skill(PRE).title} comes first: you need it for "
+                                         f"{content.skill(DEP).title}.")
 
     def test_met_prerequisite_lets_the_dependent_through(self):
         know(self.u, **{DEP.replace("-", "_"): 0.3, PRE.replace("-", "_"): 0.6})
         pick = recommender.next_up(self.u)["pick"]
         self.assertEqual((pick["skill"], pick.get("for_skill")), (DEP, None))  # weakness: 0.7 beats 0.4
-        self.assertEqual(pick["reason"], f"You haven't reached Proficient in {content.skill(DEP).title} yet.")
+        self.assertEqual(pick["reason"], f"You haven't nailed {content.skill(DEP).title} yet, and this is your next step.")
 
     def test_walks_more_than_one_step(self):
         deeper = content.hard_prerequisites(PRE)[0]
@@ -174,8 +174,8 @@ class PredictedPointsTests(TestCase):
         self.assertEqual(pick["skill"], PRE)
         own = predictor.gains(services.p_known_map(u))["skills"].get(PRE, 0.0)
         self.assertEqual(pick.get("points"), round(own, 1) if own >= 0.05 else None)  # its own points, not its dependent's
-        self.assertIn("could add about", pick["reason"])
-        self.assertIn("to your predicted ACT composite", pick["reason"])
+        self.assertRegex(pick["reason"], r"could add (about \d+ points?|a little) to your predicted ACT score\.$")
+        self.assertNotRegex(pick["reason"], r"\d\.\d")  # whole points only: no decimals in student copy
         self.assertTrue(all(one_sentence(p.reason) for p in picks))
 
     def test_query_count_is_bounded(self):
@@ -361,7 +361,7 @@ class ReviewAndTimedTests(TestCase):
         pick = recommender.next_up(u)["pick"]
         self.assertEqual(pick["kind"], "timed_set")
         self.assertEqual(pick["start"], {"mode": "timed", "subject": "act-math"})
-        self.assertEqual(pick["reason"], "Your recent ACT Math answers took 1.5 times the expected time.")
+        self.assertEqual(pick["reason"], "Your recent ACT Math answers took longer than the test clock allows.")
         self.assertEqual(pick["minutes"], 11)  # 10 questions x 67 s
 
 

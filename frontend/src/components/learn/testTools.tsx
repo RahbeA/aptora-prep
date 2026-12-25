@@ -134,7 +134,7 @@ export function ChoiceList({ qid, letters, choices, choice, eliminated, onChoose
             <button type="button" aria-pressed={struck} onClick={() => toggle(k)} data-testid={`eliminate-${k}`}
               aria-label={struck ? `Bring back choice ${letter}` : `Eliminate choice ${letter}`}
               title={struck ? "Bring back" : "Eliminate"}
-              className={`grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border text-xs font-bold ${struck ? "border-navy bg-navy text-white" : "border-line bg-white text-slate hover:border-navy"}`}>
+              className={`grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border text-xs font-bold ${struck ? "border-navy bg-navy text-white" : "border-line bg-white text-slate hover:border-navy"}`}>
               {struck ? <Undo2 className="size-4" aria-hidden="true" /> : <span className="line-through decoration-2">{letter}</span>}
             </button>
           </div>

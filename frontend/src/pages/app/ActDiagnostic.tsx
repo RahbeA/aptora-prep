@@ -1,4 +1,4 @@
-import { Bookmark, Flag } from "lucide-react";
+import { BookOpen, Bookmark, Flag } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { Guard } from "../../components/app/AppShell";
@@ -9,6 +9,7 @@ import { withRadicals } from "../../components/ds/prose";
 import { ApiError } from "../../lib/api";
 import { learning, type ActDxPassage, type ActDxQuestion, type ActDxState } from "../../lib/learning";
 import { DesmosCalculator } from "../../components/learn/DesmosCalculator";
+import { excerptFor, hasMarker } from "./actDxExcerpt.ts";
 
 export default function ActDiagnostic() {
   return <Guard role="student" allowUnboarded>{() => <ActDxLoader />}</Guard>;
@@ -136,8 +137,11 @@ export function markedText(text: string, current?: number) {
   });
 }
 
+const parasOf = (passage: ActDxPassage) =>
+  passage.paragraphs?.length ? passage.paragraphs : (passage.parts || []).flatMap((p) => p.paragraphs || []);
+
 export function PassageView({ passage, questions, current }: { passage: ActDxPassage; questions: ActDxQuestion[]; current: number }) {
-  const paras = passage.paragraphs?.length ? passage.paragraphs : (passage.parts || []).flatMap((p) => p.paragraphs || []);
+  const paras = parasOf(passage);
   const numbered = questions.some((q) => q.passage_ref === passage.ref) && paras.length > 1;
   const tables = passage.tables || (passage.table ? [passage.table] : []);
   // Label tables when there is more than one, or when the text or questions refer to "Table n".
@@ -217,6 +221,19 @@ function ActDxRunner({
     for (const q of qs) o[q.id] = { choice: q.choice, guessed: q.guessed, flagged: q.flagged, started: Date.now() };
     return o;
   });
+  // Phones only (the passage sits beside the question from 800px up): is the full passage open? Kept per section.
+  // A section whose questions point at underlined parts shows that sentence with the choices, so it starts closed.
+  const [passageOpen, setPassageOpenState] = useState(() => {
+    const saved = sessionStorage.getItem(`${spot}:passage`);
+    if (saved) return saved === "1";
+    return !(state.passages || []).some((p) => qs.some((item) => item.passage_ref === p.ref && hasMarker(parasOf(p), item.num)));
+  });
+  const toggled = useRef(false);
+  const togglePassage = () => {
+    toggled.current = true;
+    sessionStorage.setItem(`${spot}:passage`, passageOpen ? "0" : "1");
+    setPassageOpenState(!passageOpen);
+  };
   const [timeLeft, setTimeLeft] = useState(state.remaining_seconds ?? 0);
   const [busy, setBusy] = useState(false);
   const [confirming, setConfirming] = useState(false);
@@ -229,6 +246,7 @@ function ActDxRunner({
   const started = Boolean(state.started);
   const questionRef = useRef<HTMLElement>(null);
   const passageRef = useRef<HTMLDivElement>(null);
+  const excerptRef = useRef<HTMLDivElement>(null);
   const deadline = useRef(Date.now() + (state.remaining_seconds ?? 0) * 1000);
 
   useEffect(() => {
@@ -307,7 +325,8 @@ function ActDxRunner({
     const el = questionRef.current;
     if (!el) return;
     el.scrollTop = 0;
-    if (!window.matchMedia("(min-width: 800px)").matches) el.scrollIntoView({ block: "start" });
+    // With the passage closed, start at the excerpt so it and the choices fit on one screen.
+    if (!window.matchMedia("(min-width: 800px)").matches) (excerptRef.current || el).scrollIntoView({ block: "start" });
   }, [i]);
 
   // Side by side, keep the passage scrolled to the current question's marker.
@@ -324,6 +343,17 @@ function ActDxRunner({
     () => (state.passages || []).find((p) => p.ref === q.passage_ref) || state.passages?.[0],
     [state.passages, q],
   );
+  const excerpt = useMemo(() => (passage ? excerptFor(parasOf(passage), q.num) : null), [passage, q.num]);
+
+  // Phones: opening the passage lands on this question's part of it; closing it comes back to the question.
+  useEffect(() => {
+    if (!toggled.current) return;
+    toggled.current = false;
+    const box = passageRef.current;
+    const mark = box?.querySelector<HTMLElement>(`[data-q="${q.num}"]`);
+    if (passageOpen) (mark || box)?.scrollIntoView({ block: mark ? "center" : "start" });
+    else questionRef.current?.scrollIntoView({ block: "start" });
+  }, [passageOpen]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const begin = async () => {
     setBusy(true);
@@ -341,11 +371,30 @@ function ActDxRunner({
   const blank = qs.filter((item) => answers[item.id]?.choice == null).length;
   const flagged = qs.filter((item) => answers[item.id]?.flagged).length;
   const last = i >= qs.length - 1;
+  // Where this question sits in the whole diagnostic (the server counts the sections this student will take).
+  const { before, total } = state.progress || {};
+  const overall = typeof before === "number" && typeof total === "number" && total >= before + qs.length ? { before, total } : null;
 
   return (
     <div className="flex min-h-svh flex-col bg-canvas min-[800px]:h-svh">
       <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 border-b border-line bg-white px-4 py-3">
         <h1 className="font-display text-lg font-bold">ACT<span className="hidden sm:inline"> diagnostic</span> · {state.module!.section}</h1>
+        {/* Its own row on phones (with the passage button); beside the title from 800px up. */}
+        <div className="order-last flex w-full items-center justify-between gap-2 min-[800px]:order-none min-[800px]:mr-auto min-[800px]:ml-3 min-[800px]:w-auto">
+          <p className="min-w-0 text-sm font-semibold text-navy" data-testid="dx-progress">
+            {overall ? (
+              <>Question {overall.before + i + 1} of {overall.total}<span className="font-normal text-slate"> · {i + 1} of {qs.length} in this section</span></>
+            ) : (
+              <>Question {i + 1} of {qs.length}</>
+            )}
+          </p>
+          {passage && (
+            <button type="button" aria-expanded={passageOpen} aria-controls="dx-passage" onClick={togglePassage}
+              className="btn btn-secondary btn-sm min-h-11 shrink-0 min-[800px]:hidden" data-testid="passage-toggle">
+              <BookOpen className="size-4" aria-hidden="true" /> {passageOpen ? "Hide passage" : excerpt ? "Show full passage" : "Show passage"}
+            </button>
+          )}
+        </div>
         {/* The ACT allows a calculator on Math only. Graphs are kept per question for this tab's session. */}
         {state.module!.key === "math" && <DesmosCalculator storageKey={`aptora:desmos:act-dx:${state.id}`} tag={String(q.id)} className="ml-auto" />}
         <TestTimer timeLeft={timeLeft} />
@@ -356,20 +405,23 @@ function ActDxRunner({
         className={`mx-auto grid w-full flex-1 gap-4 p-4 min-[800px]:min-h-0 min-[800px]:grid-rows-[minmax(0,1fr)] ${passage ? "max-w-[1100px] min-[800px]:grid-cols-2" : "max-w-[640px]"}`}
       >
         {passage && (
-          <div ref={passageRef} className="min-w-0 rounded-2xl border border-line bg-white p-4 min-[800px]:overflow-y-auto">
+          <div ref={passageRef} id="dx-passage" className={`min-w-0 scroll-mt-32 rounded-2xl border border-line bg-white p-4 min-[800px]:overflow-y-auto ${passageOpen ? "" : "max-[799px]:hidden"}`}>
             <HighlightablePassage passageRef={passage.ref} current={q.num} ranges={tools.highlights[passage.ref] || []}
               onChange={(ranges: Range3[]) => update({ tool: "highlights", passage: passage.ref, ranges })}>
               <PassageView passage={passage} questions={qs} current={q.num} />
             </HighlightablePassage>
           </div>
         )}
-        <section ref={questionRef} aria-label="Question" className="flex min-w-0 scroll-mt-20 flex-col gap-3 rounded-2xl border border-line bg-white p-4 min-[800px]:overflow-y-auto">
+        <section ref={questionRef} aria-label="Question" className="flex min-w-0 scroll-mt-32 flex-col gap-3 rounded-2xl border border-line bg-white p-4 min-[800px]:overflow-y-auto">
           <QuestionNavigator current={i} onGo={setI}
             items={qs.map((item, idx) => ({ key: item.id, label: idx + 1, answered: answers[item.id]?.choice != null, flagged: Boolean(answers[item.id]?.flagged) }))} />
-          <p className="text-xs font-semibold text-slate">
-            Question {i + 1} of {qs.length}
-            {q.num !== i + 1 && <span className="font-normal"> · No. {q.num} overall</span>}
-          </p>
+          {/* Phones, passage closed: the sentence this question is about, right above the choices. */}
+          {excerpt && !passageOpen && (
+            <div ref={excerptRef} className="scroll-mt-32 rounded-xl border-l-4 border-blue-deep bg-canvas px-3 py-2 min-[800px]:hidden" data-testid="passage-excerpt">
+              <p className="text-sm font-semibold text-slate">From the passage</p>
+              <p className="font-passage text-[15px] leading-relaxed">{markedText(excerpt, q.num)}</p>
+            </div>
+          )}
           <div className="font-medium leading-relaxed">{markedText(q.stem || "")}</div>
           {q.table && <div className="overflow-x-auto"><DataTable table={q.table} /></div>}
           <ChoiceList qid={q.id} letters={q.letters} choices={q.choices} choice={live.choice} render={withRadicals}
@@ -378,10 +430,10 @@ function ActDxRunner({
             onEliminate={(choices) => update({ tool: "eliminated", question: q.id, choices })} />
           <div className="flex flex-wrap gap-2">
             {/* Labels stay the same either way; the pressed state shows as a filled icon and tinted button. */}
-            <button type="button" aria-pressed={live.guessed} onClick={() => void save(q.id, { guessed: !live.guessed })} className={`btn btn-secondary min-h-10 text-sm ${live.guessed ? "border-blue-deep! bg-sky! text-blue-deep!" : ""}`} data-testid="guessed">
+            <button type="button" aria-pressed={live.guessed} onClick={() => void save(q.id, { guessed: !live.guessed })} className={`btn btn-secondary min-h-11 text-sm ${live.guessed ? "border-blue-deep! bg-sky! text-blue-deep!" : ""}`} data-testid="guessed">
               <Flag className={`size-4 ${live.guessed ? "fill-current" : ""}`} aria-hidden="true" /> I guessed
             </button>
-            <button type="button" aria-pressed={live.flagged} onClick={() => void save(q.id, { flagged: !live.flagged })} className={`btn btn-secondary min-h-10 text-sm ${live.flagged ? "border-amber-500! bg-amber-50! text-amber-800!" : ""}`} data-testid="flag">
+            <button type="button" aria-pressed={live.flagged} onClick={() => void save(q.id, { flagged: !live.flagged })} className={`btn btn-secondary min-h-11 text-sm ${live.flagged ? "border-amber-500! bg-amber-50! text-amber-800!" : ""}`} data-testid="flag">
               <Bookmark className={`size-4 ${live.flagged ? "fill-current" : ""}`} aria-hidden="true" /> Flag for review
             </button>
           </div>

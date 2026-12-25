@@ -170,3 +170,28 @@ class ActDiagnosticSectionKeyTests(ActStudyBase):
         act_dx.submit_module(attempt, expected=attempt.current_module)
         attempt.refresh_from_db()
         self.assertEqual(act_dx.state_payload(attempt)["module"]["key"], "math")
+
+
+class ActDiagnosticOverallProgressTests(ActStudyBase):
+    """The runner shows "Question 11 of 30" across the whole diagnostic: questions before this module, and the total."""
+
+    def test_progress_counts_questions_before_and_in_total(self):
+        attempt, _ = act_dx.start(self.user)
+        seen = []
+        for _ in range(4):
+            state = act_dx.state_payload(attempt)
+            seen.append((state["module"]["stage"], state["progress"]["before"], state["progress"]["total"], len(state["questions"])))
+            act_dx.submit_module(attempt, expected=attempt.current_module)
+            attempt.refresh_from_db()
+        # Each module starts where the last one ended; Science is not counted until the student is in it.
+        before = 0
+        for _stage, b, total, n in seen:
+            self.assertEqual(b, before)
+            self.assertEqual(total, 30)
+            before += n
+        self.assertEqual(before, 30)
+        act_dx.submit_module(attempt, include_science=True)
+        attempt.refresh_from_db()
+        state = act_dx.state_payload(attempt)
+        self.assertTrue(state["module"]["optional"])
+        self.assertEqual((state["progress"]["before"], state["progress"]["total"]), (30, 30 + len(state["questions"])))

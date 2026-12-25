@@ -83,6 +83,10 @@ test.describe.serial("next-up and plan v1", () => {
       await expect(plan).toHaveAttribute("data-source", "v1"); // plan v1 is on by default
       const items = page.getByTestId("plan-item");
       expect(await items.count()).toBeGreaterThan(0);
+      // The hero's "why" sentence is said once: no plan row repeats it.
+      const why = (await reason.innerText()).replace(/^Why this:\s*/, "");
+      await expect(plan).not.toContainText(why);
+      await expect(page.locator("main .btn-primary")).toHaveCount(1);
       if (width === 375) {
         await noSideScroll(page);
         await expect(page.getByTestId("next-up-cta")).toBeInViewport({ ratio: 0.5 }).catch(async () => {

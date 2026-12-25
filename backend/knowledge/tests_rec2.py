@@ -75,8 +75,8 @@ class AcceptanceTests(TestCase):
         fail_checks(u)
         pick = recommender.next_up(u)["pick"]
         self.assertEqual((pick["kind"], pick["title"]), ("video", "Watch: Exp video"))
-        self.assertEqual(pick["reason"], f"You missed 2 of 2 lesson checks on {content.skill(DEP).title}, "
-                                         "so an explainer video is next.")
+        self.assertEqual(pick["reason"], f"You missed 2 of 2 check questions on {content.skill(DEP).title}, "
+                                         "so this video explains it another way.")
 
         strategy = lesson("km-act-math-pacing", "Pacing the Math section")
         strategy.behaviors = ["pacing_too_slow"]
@@ -85,7 +85,7 @@ class AcceptanceTests(TestCase):
         pick = recommender.next_up(u)["pick"]
         self.assertEqual((pick["kind"], pick["title"], pick["to"]),
                          ("strategy", "Strategy: Pacing the Math section", "/app/lessons/km-act-math-pacing"))
-        self.assertEqual(pick["reason"], "Your recent ACT Math answers took 1.5 times the expected time.")
+        self.assertEqual(pick["reason"], "Your recent ACT Math answers took longer than the test clock allows.")
 
         LessonProgress.objects.create(user=u, lesson=strategy, completed_at=timezone.now())
         _, _, picks = recommender.ranked(u)
@@ -141,7 +141,7 @@ class LadderTests(TestCase):
         _, _, picks = recommender.ranked(self.u)
         self.assertEqual([p.kind for p in picks], ["timed_set"])  # one per section, from the more valuable skill
         self.assertEqual(picks[0].start, {"mode": "timed", "subject": "act-math"})
-        self.assertEqual(picks[0].reason, f"You're Proficient in {content.skill(OTHER).title}, so timed questions are next.")
+        self.assertEqual(picks[0].reason, f"You're getting {content.skill(OTHER).title} right, so now try it against the clock.")
 
     def test_one_timed_set_per_section_when_pacing_also_asks_for_one(self):
         know(self.u, **{DEP.replace("-", "_"): 0.85, OTHER.replace("-", "_"): 0.82})
@@ -151,7 +151,7 @@ class LadderTests(TestCase):
         timed = [p for p in picks if p.kind == "timed_set"]
         self.assertEqual(len(timed), 1)
         self.assertEqual(timed[0].start, {"mode": "timed", "subject": "act-math"})
-        self.assertIn("times the expected time", timed[0].reason)  # the pacing pick, with its why
+        self.assertIn("longer than the test clock allows", timed[0].reason)  # the pacing pick, with its why
 
     def test_history_reads_the_last_90_days_only(self):
         fail_checks(self.u, DEP_QUESTIONS[:1])
@@ -181,7 +181,7 @@ class RankingTests(TestCase):
         self.assertGreater(pick.extra["own_points"], 0)
         self.assertAlmostEqual(pick.value, pick.extra["own_points"] * (1 - 0.3))
         self.assertAlmostEqual(pick.points, pick.extra["own_points"])
-        self.assertIn("could add about", pick.reason)
+        self.assertRegex(pick.reason, r"could add (about \d+ points?|a little) to your predicted ACT score")
 
     def test_without_a_predictor_value_is_weakness(self):
         u = student(exam="sat", email="sat@example.com")
@@ -222,7 +222,7 @@ class BehaviorTests(TestCase):
                 answer(self.u, question(slug), att, seconds=30, response={"desmos_used": False})
             pick = recommender.next_up(self.u)["pick"]
         self.assertEqual((pick["kind"], pick["title"]), ("video", "Watch: Desmos video"))
-        self.assertEqual(pick["reason"], "You used Desmos on 0% of recent ACT Math questions where it's a shortcut.")
+        self.assertEqual(pick["reason"], "You used Desmos on almost none of your recent ACT Math questions where it saves time.")
 
     def test_a_flag_without_content_adds_nothing(self):
         slow_math(self.u)
@@ -256,7 +256,7 @@ class HabitsTests(TestCase):
         self.assertEqual(body["flags"], ["pacing_too_slow"])
         self.assertEqual(body["habits"], [{
             "section": "MATH", "section_name": "Math", "flag": "pacing_too_slow", "label": "Slow pacing",
-            "sentence": "Your recent ACT Math answers took 1.5 times the expected time.",
+            "sentence": "Your recent ACT Math answers took longer than the test clock allows.",
             "fix": {"kind": "strategy", "title": "Strategy: Pacing the Math section", "minutes": strategy.minutes,
                     "to": "/app/lessons/km-act-math-pacing", "start": None},
         }])

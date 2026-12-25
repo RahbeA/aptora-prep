@@ -179,7 +179,7 @@ export type ActDxState = {
   expired?: boolean;
   served_modules?: string[];
   flow?: string[];
-  progress?: { done: number; current: string };
+  progress?: { done: number; current: string; before?: number; total?: number };
   extended_time?: boolean;
   tools?: TestTools;
 };
