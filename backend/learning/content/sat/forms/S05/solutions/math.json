@@ -531,14 +531,14 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "Divide each term by 3x: 6x^3 / 3x = 2x^2 and 15x^2 / 3x = 5x, giving 2x^2 minus 5x. Choice 2x^3 minus 5x^2 divides only by 3, not by x."
+        "work": "Divide each term by 6x: 12x⁴/(6x) = 2x³ and 18x²/(6x) = 3x, so the result is 2x³ − 3x. Choice 0 divides only the coefficients by 6 and leaves the exponents unchanged. Choice 2 divides only the first term."
       },
       "solver_b": {
         "answer": 1,
-        "work": "Dividing each term by 3x: 6x^3/3x = 2x^2 and 15x^2/3x = 5x, giving 2x^2 - 5x. Testing x = 1: original is -9/3 = -3, B gives -3, A gives -3 too, so test x = 2: original (48-60)/6 = -2, B gives -2, A gives -4."
+        "work": "Divide each term by 6x: 12x^4/(6x) = 2x^3 and 18x^2/(6x) = 3x, giving 2x^3 minus 3x. Check at x = 2: the original is (192 minus 72)/12 = 10 and 2(8) minus 6 = 10. Choice 0 gives 32 minus 12 = 20 at x = 2, so it is wrong (it divided only by 6, not 6x)."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Rewritten on 2026-12-25 after the cross-form duplicate pass; both solves redone blind on the new item."
     },
     {
       "id": "S05-M2E-16",
