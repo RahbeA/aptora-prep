@@ -124,9 +124,14 @@ function Home({ data, onBrowse }: { data: PracticeHome; onBrowse: () => void }) 
       meta: `${knobs[1].opts.find((o) => o.v === cur.focus)?.l} · ${knobs[3].opts.find((o) => o.v === cur.level)?.l} difficulty`,
       go: () => start({ mode: "custom", subject: cur.subject, focus: cur.focus, length: cur.length, level: cur.level }) };
   } else {
+    // The count and time come from the server, which builds the set: never promise more than Start delivers.
     const n = data.pick.skills.length;
-    hero = { kicker: `PICKED FOR YOU · ${MINUTES[10]} MIN`, title: n ? `10 questions on your ${n === 1 ? "weakest skill" : `${n} weakest skills`}` : "10 mixed questions",
-      meta: data.pick.skills.join(" · "), go: () => start({ mode: "pick" }) };
+    const len = data.pick.length;
+    const qs = `${len} question${len === 1 ? "" : "s"}`;
+    hero = len
+      ? { kicker: `PICKED FOR YOU · ABOUT ${data.pick.minutes} MIN`, title: n ? `${qs}, weakest skills first` : `${qs}, mixed`,
+        meta: data.pick.skills.join(" · "), go: () => start({ mode: "pick" }) }
+      : { kicker: "PICKED FOR YOU", title: "No practice questions yet", meta: "New questions are added often.", go: () => {}, disabled: true };
   }
 
   return (
