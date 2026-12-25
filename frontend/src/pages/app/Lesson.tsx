@@ -100,6 +100,7 @@ function Player({ lesson }: { lesson: Lesson }) {
   const playerProps = cur && block ? {
     step: cur, index: step, lesson, passed: stepPassed, onPassed: () => setPassed((ps) => new Set(ps).add(step)),
     state: blockState[step], setState: (v: unknown) => setBlockState((b) => ({ ...b, [step]: v })),
+    next: step < N - 1 ? () => go(step + 1) : undefined,
   } : null;
   const footer = block?.footer && playerProps ? block.footer(playerProps) : null;
   const last_ = step === N - 1;
@@ -221,7 +222,7 @@ function Player({ lesson }: { lesson: Lesson }) {
           <span className={`text-center text-[13px] text-slate ${footer?.secondary ? "max-sm:hidden" : ""}`} aria-live="polite">
             {finishError ? <span className="text-red-600">{finishError}</span>
               : last_ && !gate && !allPassed ? "Pass every knowledge check to finish."
-                : <>Step {step + 1} of {N + 1}<span className="max-sm:hidden"> · {labels[step]}</span></>}
+                : <span className="whitespace-nowrap"><span className="max-sm:sr-only">Step </span>{step + 1} of {N + 1}<span className="max-sm:hidden"> · {labels[step]}</span></span>}
           </span>
           <div className="flex gap-2">
             {footer?.secondary && (
@@ -231,13 +232,13 @@ function Player({ lesson }: { lesson: Lesson }) {
             )}
             {footer?.primary ? (
               <button type="button" onClick={footer.primary.onClick} disabled={footer.primary.disabled || footer.primary.busy} aria-busy={footer.primary.busy}
-                className="btn btn-primary min-h-[46px] px-[22px] text-[15px]">
+                className="btn btn-primary min-h-[46px] whitespace-nowrap px-[22px] text-[15px] max-sm:px-3.5">
                 {footer.primary.busy ? "Saving…" : footer.primary.label}
               </button>
             ) : (
               <button type="button" disabled={gate || finishing || (last_ && !allPassed)} aria-busy={finishing}
                 onClick={() => (last_ ? finish() : go(step + 1))}
-                className="btn btn-primary min-h-[46px] px-[22px] text-[15px]">
+                className="btn btn-primary min-h-[46px] whitespace-nowrap px-[22px] text-[15px] max-sm:px-3.5">
                 {gate ? "Answer to continue" : last_ ? (finishing ? "Saving…" : "Finish lesson") : "Continue"}
                 <ArrowRight className="size-4" aria-hidden="true" />
               </button>

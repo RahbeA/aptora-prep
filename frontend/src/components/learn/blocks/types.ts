@@ -15,6 +15,8 @@ export type PlayerProps<S> = {
   setState: (v: unknown) => void;
   passed: boolean;
   onPassed: () => void;
+  /** Move to the next step. Missing on the last step, where the lesson's own Finish button takes over. */
+  next?: () => void;
 };
 /** A button in the lesson footer. */
 export type FooterAction = { label: string; onClick: () => void; disabled?: boolean; busy?: boolean };

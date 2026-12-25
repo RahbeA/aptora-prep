@@ -149,8 +149,8 @@ test.describe("keyboard only", () => {
     }
     await expect(stepText).toContainText("Knowledge check");
     await answerByKeyboard(page);
-    // Graded: either it passed (the lesson can move on) or a Retry button is offered, all reachable by Tab.
-    await expect(page.getByRole("button", { name: /Retry|Finish lesson|Continue/ }).first()).toBeVisible();
+    // Graded: either it passed (the lesson can move on) or, after a miss, "Got it, continue" (Retry for typed answers).
+    await expect(page.getByRole("button", { name: /Retry|Got it|Finish lesson|Continue/ }).first()).toBeVisible();
     await audit(page, "lesson check, graded");
   });
 

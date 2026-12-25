@@ -6,6 +6,7 @@ import { Rich } from "../bits";
 import { Confidence } from "./Confidence";
 import { Feedback } from "./Feedback";
 import { kindFor } from "./registry";
+import type { KindDef, KindProps } from "./types";
 
 export type QuestionViewProps = {
   q: PQuestion;
@@ -36,6 +37,24 @@ export type QuestionViewProps = {
   onSubmit?: () => void;
 };
 
+/** What a question needs on screen to be answerable besides its prompt: the kind's own reading panel, or the
+ *  passage and table. Null when it has none. Every place that shows a question must show this too. */
+export function questionReading(def: KindDef, kind: KindProps, compact = false): ReactNode {
+  const { q } = kind;
+  if (def.Passage) return <def.Passage {...kind} />;
+  if (!q.passage && !q.table) return null;
+  return (
+    <div className="flex min-w-0 flex-col gap-4">
+      {q.passage && (
+        <p className={`max-w-[580px] whitespace-pre-line font-passage text-slate-800 ${compact ? "text-[16px] leading-[1.7]" : "text-lg leading-[1.8] sm:text-[19px]"}`}>
+          <Rich text={q.passage} mark="bg-transparent underline decoration-2 underline-offset-4 px-0" />
+        </p>
+      )}
+      {q.table && <DataTable table={q.table} />}
+    </div>
+  );
+}
+
 /** One question, any kind: prompt, the kind's own control, the optional confidence picker, then feedback.
  *  The Submit / Retry / Next buttons belong to the page's footer. */
 export function QuestionView(p: QuestionViewProps) {
@@ -45,12 +64,7 @@ export function QuestionView(p: QuestionViewProps) {
   const ready = def.ready(p.value, q);
   const onSubmit = p.onSubmit;
   const kind = { q, value: p.value, onChange: p.onChange, locked, reveal, onSubmit: ready && !locked && onSubmit ? onSubmit : undefined };
-  const reading = def.Passage ? <def.Passage {...kind} /> : (q.passage || q.table) ? (
-    <div className="flex flex-col gap-4">
-      {q.passage && <p className="max-w-[580px] whitespace-pre-line font-passage text-lg leading-[1.8] text-slate-800 sm:text-[19px]"><Rich text={q.passage} mark="bg-transparent underline decoration-2 underline-offset-4 px-0" /></p>}
-      {q.table && <DataTable table={q.table} />}
-    </div>
-  ) : null;
+  const reading = questionReading(def, kind);
   const kicker = [p.position, def.kicker].filter(Boolean).join(" · ");
   const body = (
     <div className="flex w-full min-w-0 flex-col gap-[18px]" data-question={q.id} data-kind={q.kind}>
