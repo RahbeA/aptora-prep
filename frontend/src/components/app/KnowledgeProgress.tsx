@@ -75,19 +75,23 @@ function PredictedCard({ p }: { p: PredictedScore }) {
 
 const FIX_ICON = { strategy: Target, video: PlayCircle, timed_set: Clock } as const;
 
+export const HABIT_MIN_ANSWERS = 10;
+
 function Habits({ test }: { test: "ACT" | "SAT" }) {
   const { data, error } = useLoad(`knowledge:behaviors:${test}`, () => knowledgeApi.behaviors(test));
   if (error || !data) return null;
-  const answered = Object.values(data.sections).some((s) => s.items > 0);
-  if (!answered) return null; // nothing timed yet: no habits to judge
+  // "Look fine" needs evidence: the pacing checks only start at 10 timed answers in a section (MIN_TIMED in
+  // knowledge/behavior.py). With less than that and nothing flagged, there is nothing true to say yet.
+  const enough = Object.values(data.sections).some((s) => s.items >= HABIT_MIN_ANSWERS);
+  if (data.habits.length === 0 && !enough) return null;
   return (
     <section aria-labelledby="habits-h" className="flex flex-col gap-3.5 rounded-[20px] border border-line bg-white p-[22px]">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2 id="habits-h" className="text-lg font-bold">Test habits</h2>
-        <span className="text-[13px] text-slate">From your recent {test} diagnostic, test and timed work</span>
+        <span className="text-[13px] text-slate">From your recent timed {test} answers</span>
       </div>
       {data.habits.length === 0 ? (
-        <p className="flex items-center gap-2 text-sm text-slate"><Gauge className="size-4 text-green-600" aria-hidden="true" />Nothing flagged right now. Your pacing and answer habits look fine.</p>
+        <p className="flex items-center gap-2 text-sm text-slate"><Gauge className="size-4 text-green-600" aria-hidden="true" />Nothing flagged in your recent answers.</p>
       ) : (
         <ul className="flex flex-col gap-2.5">{data.habits.map((h) => <HabitRow key={`${h.section}:${h.flag}`} h={h} />)}</ul>
       )}
