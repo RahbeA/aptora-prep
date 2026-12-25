@@ -630,6 +630,581 @@
           "test_format": "SAT"
         }
       ]
+    },
+    {
+      "id": "M2E",
+      "section": "math",
+      "stage": 2,
+      "tier": "easier",
+      "title": "Math, module 2",
+      "time_minutes": 35,
+      "directions": "Choose the best answer, or enter your own answer where there are no choices. A calculator is allowed for the whole Math section.",
+      "passages": [],
+      "items": [
+        {
+          "id": "S15-M2E-01",
+          "num": 1,
+          "type": "mcq",
+          "stem": "If 5n + 9 = 44, what is the value of n?",
+          "choices": [
+            "7",
+            "8.8",
+            "10.6",
+            "35"
+          ],
+          "answer": 0,
+          "explanation": "Subtract 9 from both sides to get 5n = 35, then divide by 5: n = 7. Dividing 44 by 5 skips subtracting 9 (8.8), adding 9 gives 53 / 5 = 10.6, and 35 is 5n, not n.",
+          "skill": "lin.one_var",
+          "skill_id": "BOTH-MATH-U01-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 1,
+          "trap_codes": {
+            "1": "dropped_term",
+            "2": "sign_error",
+            "3": "partial_division"
+          },
+          "desmos_able": false,
+          "est_seconds": 65,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-02",
+          "num": 2,
+          "type": "mcq",
+          "stem": "A school's music club has a budget of $240 for the year. It plans to spend 35% of the budget on sheet music. How many dollars does the club plan to spend on sheet music?",
+          "choices": [
+            "8.4",
+            "84",
+            "156",
+            "205"
+          ],
+          "answer": 1,
+          "explanation": "35% of 240 is 0.35 × 240 = 84 dollars. The value 8.4 misplaces the decimal, 156 is the 65% left over, and 205 subtracts 35 dollars instead of 35%.",
+          "skill": "data.percentages",
+          "skill_id": "BOTH-MATH-U07-S04",
+          "secondary_skill_ids": [],
+          "difficulty": 1,
+          "trap_codes": {
+            "0": "arithmetic_error",
+            "2": "wrong_quantity",
+            "3": "wrong_operation"
+          },
+          "desmos_able": false,
+          "est_seconds": 65,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-03",
+          "num": 3,
+          "type": "spr",
+          "stem": "In the xy-plane, the point (4, k) lies on the line y = 3x − 5. What is the value of k?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "7"
+          ],
+          "common_wrong": {
+            "17": "sign_error",
+            "-17": "substitution_error"
+          },
+          "explanation": "Substitute x = 4: k = 3(4) − 5 = 12 − 5 = 7. Adding 5 instead of subtracting gives 17, and using x = −4 gives −17.",
+          "skill": "lin.two_var",
+          "skill_id": "BOTH-MATH-U02-S02",
+          "secondary_skill_ids": [],
+          "difficulty": 1,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 65,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-04",
+          "num": 4,
+          "type": "mcq",
+          "stem": "Which expression is equivalent to 4(2x − 3) − (x − 5)?",
+          "choices": [
+            "7x − 17",
+            "7x + 2",
+            "9x − 7",
+            "7x − 7"
+          ],
+          "answer": 3,
+          "explanation": "Distribute: 8x − 12 − x + 5 = 7x − 7. Writing −(x − 5) as −x − 5 gives 7x − 17, multiplying only the 2x by 4 gives 8x − 3 − x + 5 = 7x + 2, and adding x instead of subtracting it gives 9x.",
+          "skill": "adv.equivalent_expressions",
+          "skill_id": "BOTH-MATH-U04-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "sign_error",
+            "1": "distribution_error",
+            "2": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-05",
+          "num": 5,
+          "type": "mcq",
+          "stem": "A rectangular planter box is 6 feet long, 4 feet wide, and 2.5 feet deep. What is the volume, in cubic feet, of the planter box?",
+          "choices": [
+            "12.5",
+            "24",
+            "60",
+            "98"
+          ],
+          "answer": 2,
+          "explanation": "Volume is length × width × depth = 6 × 4 × 2.5 = 60 cubic feet. Adding the dimensions gives 12.5, 24 is only the area of the base, and 98 is the surface area, 2(24 + 15 + 10).",
+          "skill": "geom.area_volume",
+          "skill_id": "BOTH-MATH-U10-S07",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "wrong_operation",
+            "1": "partial_step",
+            "3": "formula_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-06",
+          "num": 6,
+          "type": "mcq",
+          "stem": "The function h is defined by h(x) = x²/2 + 3. What is the value of h(4)?",
+          "choices": [
+            "5",
+            "7",
+            "11",
+            "19"
+          ],
+          "answer": 2,
+          "explanation": "h(4) = 4²/2 + 3 = 16/2 + 3 = 8 + 3 = 11. Forgetting to square gives 4/2 + 3 = 5, dividing before squaring gives (4/2)² + 3 = 7, and forgetting to divide by 2 gives 19.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U06-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "forgot_square",
+            "1": "exponent_rule",
+            "3": "partial_step"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-07",
+          "num": 7,
+          "type": "spr",
+          "stem": "A recipe uses 3 cups of oats to make 24 granola bars. At this rate, how many cups of oats are needed to make 40 granola bars?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "5"
+          ],
+          "common_wrong": {
+            "320": "reversed_ratio"
+          },
+          "explanation": "Each cup makes 24 / 3 = 8 bars, so 40 bars need 40 / 8 = 5 cups. Multiplying 40 by 8 gives 320, which flips the ratio.",
+          "skill": "data.ratios_rates",
+          "skill_id": "BOTH-MATH-U07-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-08",
+          "num": 8,
+          "type": "mcq",
+          "stem": "A plumber uses the equation C = 45h + 60 to find the cost C, in dollars, of a job that takes h hours. What is the best interpretation of the number 60 in this equation?",
+          "choices": [
+            "The cost for each hour of work",
+            "The number of hours a typical job takes",
+            "A fixed charge added to every job, no matter how long it takes",
+            "The total cost of a job that takes 1 hour"
+          ],
+          "answer": 2,
+          "explanation": "When h = 0, C = 60, so 60 is a charge paid regardless of the hours: a fixed fee. The hourly cost is 45, 60 isn't a number of hours, and a 1-hour job costs 45 + 60 = 105.",
+          "skill": "lin.functions",
+          "skill_id": "BOTH-MATH-U02-S05",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "wrong_feature",
+            "1": "wrong_feature",
+            "3": "wrong_quantity"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-09",
+          "num": 9,
+          "type": "mcq",
+          "stem": "What is the positive solution to the equation 3x² = 75?",
+          "choices": [
+            "5",
+            "12.5",
+            "25",
+            "72"
+          ],
+          "answer": 0,
+          "explanation": "Divide by 3: x² = 25, so x = 5 (the positive root). The value 25 is x², 12.5 divides 75 by 6, and 72 subtracts 3 instead of dividing.",
+          "skill": "adv.nonlinear_equations",
+          "skill_id": "BOTH-MATH-U05-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "1": "partial_division",
+            "2": "forgot_root",
+            "3": "wrong_operation"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-10",
+          "num": 10,
+          "type": "spr",
+          "stem": "x + y = 19\nx − y = 5\nIf (x, y) is the solution to the system of equations above, what is the value of x?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "12"
+          ],
+          "common_wrong": {
+            "7": "wrong_quantity",
+            "24": "partial_step"
+          },
+          "explanation": "Add the equations: 2x = 24, so x = 12 (and y = 7). The value 7 is y, and 24 is 2x before dividing by 2.",
+          "skill": "lin.systems",
+          "skill_id": "BOTH-MATH-U03-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-11",
+          "num": 11,
+          "type": "mcq",
+          "stem": "Lines m and n are parallel and are cut by a transversal. One of the two interior angles on the same side of the transversal measures 118°. What is the measure of the other interior angle on that side of the transversal?",
+          "choices": [
+            "28°",
+            "62°",
+            "118°",
+            "242°"
+          ],
+          "answer": 1,
+          "explanation": "Interior angles on the same side of a transversal between parallel lines are supplementary, so the other angle is 180° − 118° = 62°. Using 90° gives 28°, 118° would be true of alternate interior angles, and 242° subtracts from 360°.",
+          "skill": "geom.lines_angles_triangles",
+          "skill_id": "BOTH-MATH-U10-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "wrong_angle",
+            "2": "wrong_angle",
+            "3": "wrong_total"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-12",
+          "num": 12,
+          "type": "mcq",
+          "stem": "Which expression is equivalent to x² − 49?",
+          "choices": [
+            "(x − 7)²",
+            "(x + 7)²",
+            "(x − 49)(x + 1)",
+            "(x − 7)(x + 7)"
+          ],
+          "answer": 3,
+          "explanation": "x² − 49 is a difference of squares, x² − 7², which factors as (x − 7)(x + 7). Squaring a single binomial produces a middle term (±14x), and (x − 49)(x + 1) expands to x² − 48x − 49.",
+          "skill": "adv.equivalent_expressions",
+          "skill_id": "BOTH-MATH-U04-S03",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "forgot_double",
+            "1": "forgot_double",
+            "2": "wrong_operation"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-13",
+          "num": 13,
+          "type": "mcq",
+          "stem": "A runner recorded the number of kilometers she ran on each of six days: 12, 7, 15, 9, 20, 11. What is the median of these distances, in kilometers?",
+          "choices": [
+            "11",
+            "11.5",
+            "12",
+            "13"
+          ],
+          "answer": 1,
+          "explanation": "In order the distances are 7, 9, 11, 12, 15, 20, so the median is the mean of the middle two: (11 + 12) / 2 = 11.5. Taking the middle of the unsorted list gives (15 + 9) / 2 = 12, 11 uses only one middle value, and 13 is the range.",
+          "skill": "data.one_var_data",
+          "skill_id": "BOTH-MATH-U08-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "off_by_one",
+            "2": "unsorted_median",
+            "3": "wrong_statistic"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-14",
+          "num": 14,
+          "type": "spr",
+          "stem": "The function f is defined by f(x) = 5 · 2^x. What is the value of f(3)?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "40"
+          ],
+          "common_wrong": {
+            "1000": "exponent_rule",
+            "30": "linear_vs_exponential"
+          },
+          "explanation": "f(3) = 5 · 2³ = 5 · 8 = 40. Raising 5 · 2 = 10 to the third power gives 1000, and 30 treats 2^x as 2x.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U06-S02",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-15",
+          "num": 15,
+          "type": "mcq",
+          "stem": "Which inequality describes all solutions to −3x + 7 > 22?",
+          "choices": [
+            "x > −5",
+            "x > 5",
+            "x < 5",
+            "x < −5"
+          ],
+          "answer": 3,
+          "explanation": "Subtract 7: −3x > 15. Dividing by −3 reverses the inequality, so x < −5. Keeping the direction gives x > −5, and the choices with 5 drop the negative sign.",
+          "skill": "lin.inequalities",
+          "skill_id": "BOTH-MATH-U01-S03",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "inequality_flip",
+            "1": "sign_error",
+            "2": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-16",
+          "num": 16,
+          "type": "mcq",
+          "stem": "In right triangle ABC, angle C is the right angle, BC = 9, and AC = 12. What is the value of sin A?",
+          "choices": [
+            "3/4",
+            "3/5",
+            "4/5",
+            "4/3"
+          ],
+          "answer": 1,
+          "explanation": "The hypotenuse AB is √(81 + 144) = 15. Side BC = 9 is opposite angle A, so sin A = 9/15 = 3/5. The value 3/4 is tan A, 4/5 is cos A, and 4/3 is tan B.",
+          "skill": "geom.trigonometry",
+          "skill_id": "BOTH-MATH-U10-S05",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U10-S03"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "wrong_ratio",
+            "2": "wrong_ratio",
+            "3": "wrong_angle"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-17",
+          "num": 17,
+          "type": "spr",
+          "stem": "What is the sum of the solutions to the equation (x − 2)(x + 5) = 0?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "-3"
+          ],
+          "common_wrong": {
+            "3": "sign_error",
+            "7": "sign_error"
+          },
+          "explanation": "The solutions are x = 2 and x = −5, so their sum is −3. Reading the solutions as −2 and 5 gives 3, and adding 2 and 5 gives 7.",
+          "skill": "adv.nonlinear_equations",
+          "skill_id": "BOTH-MATH-U05-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-18",
+          "num": 18,
+          "type": "mcq",
+          "stem": "A line in the xy-plane passes through the points (−2, 5) and (4, −7). What is the slope of the line?",
+          "choices": [
+            "−2",
+            "−1/2",
+            "1/2",
+            "2"
+          ],
+          "answer": 0,
+          "explanation": "Slope = (−7 − 5) / (4 − (−2)) = −12/6 = −2. Putting the change in x over the change in y gives −1/2, and the positive choices drop a sign.",
+          "skill": "lin.two_var",
+          "skill_id": "BOTH-MATH-U02-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "1": "reversed_ratio",
+            "2": "sign_error",
+            "3": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-19",
+          "num": 19,
+          "type": "mcq",
+          "stem": "What is the minimum value of y = 2(x + 1)² − 8?",
+          "choices": [
+            "−8",
+            "−1",
+            "2",
+            "8"
+          ],
+          "answer": 0,
+          "explanation": "The squared term is never negative and equals 0 at x = −1, so the smallest y is 2(0) − 8 = −8. The value −1 is the x-value where the minimum occurs, 2 is the leading coefficient, and 8 drops the sign.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U05-S04",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "1": "wrong_feature",
+            "2": "wrong_quantity",
+            "3": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-20",
+          "num": 20,
+          "type": "spr",
+          "stem": "A circle has an area of 81π square centimeters. What is the diameter, in centimeters, of the circle?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "18"
+          ],
+          "common_wrong": {
+            "9": "wrong_quantity",
+            "40.5": "formula_error"
+          },
+          "explanation": "Area is πr², so r² = 81 and r = 9 centimeters. The diameter is 2r = 18. Answering 9 gives the radius, and 40.5 halves 81 instead of taking its square root.",
+          "skill": "geom.circles",
+          "skill_id": "BOTH-MATH-U11-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-21",
+          "num": 21,
+          "type": "mcq",
+          "stem": "A theater sold 30 tickets for a matinee. Adult tickets cost $12 and child tickets cost $7, and the theater collected $290 in all. How many adult tickets did it sell?",
+          "choices": [
+            "14",
+            "15",
+            "16",
+            "24"
+          ],
+          "answer": 2,
+          "explanation": "Let a be adult tickets: 12a + 7(30 − a) = 290, so 5a + 210 = 290 and a = 16. The value 14 is the number of child tickets, 15 splits the tickets evenly, and 24 comes from 290 / 12 ignoring the child tickets.",
+          "skill": "lin.systems",
+          "skill_id": "BOTH-MATH-U03-S03",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U03-S01"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "wrong_quantity",
+            "1": "partial_step",
+            "3": "dropped_term"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-22",
+          "num": 22,
+          "type": "mcq",
+          "stem": "The graph of g(x) = x² − 8x + c, where c is a constant, touches the x-axis at exactly one point. What is the value of c?",
+          "choices": [
+            "−16",
+            "4",
+            "8",
+            "16"
+          ],
+          "answer": 3,
+          "explanation": "One x-intercept means the discriminant is 0: (−8)² − 4c = 0, so c = 16 (and g(x) = (x − 4)²). The value −16 has the wrong sign, 4 is where the graph touches the axis, and 8 is half of 16.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U05-S02",
+          "secondary_skill_ids": [],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "sign_error",
+            "1": "wrong_quantity",
+            "2": "partial_step"
+          },
+          "desmos_able": false,
+          "est_seconds": 125,
+          "test_format": "SAT"
+        }
+      ]
     }
   ]
 }
