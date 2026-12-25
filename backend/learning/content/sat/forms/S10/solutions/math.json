@@ -1,0 +1,964 @@
+{
+  "form": "S10",
+  "section": "math",
+  "questions": [
+    {
+      "id": "S10-M1-01",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Subtracting 6 gives 3x = 21, so x = 7. Then x + 2 is 9."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Structural shortcut: the left side factors as 3 times (x + 2), so x + 2 is 27 divided by 3, which is 9. Choice 7 is the value of x itself, not x + 2, so it is rejected."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-02",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "If 40% voted, then 60% did not. Sixty percent of 650 is 390."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Non voters are 60% of 650, and 0.6 times 650 is 390. Check: 260 voters plus 390 non voters gives 650. Choice 260 is the number who did vote, so it is rejected."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-03",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Dividing each term by 4x^2 gives 3x^2 minus 2x. Adding 5x combines the linear terms to 3x, so the result is 3x^2 + 3x."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Test with x = 1: the original gives (12 minus 8)/4 + 5 = 6. Only 3x squared + 3x also gives 6 at x = 1; 3x squared + x gives 4 and is rejected (it forgets the 5x combines with negative 2x to give 3x)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-04",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Set 400 minus 5m equal to 150, so 5m = 250. That gives m = 50 minutes."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "The tank must lose 250 liters at 5 liters per minute, which takes 50 minutes. Substituting back, 400 minus 5 times 50 is 150. Choice 80 would leave 0 liters, so it is rejected."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-05",
+      "key": [
+        "56"
+      ],
+      "solver_a": {
+        "answer": "56",
+        "work": "Angle PRQ is supplementary to the 118 degree exterior angle, so it is 62 degrees. The base angles of the isosceles triangle are equal, so angle PQR is also 62, leaving 180 minus 124 = 56 for angle QPR."
+      },
+      "solver_b": {
+        "answer": "56",
+        "work": "Angle PRQ is supplementary to 118, so it is 62, and base angle PQR is also 62 since PQ = PR. Check: the exterior angle 118 equals the sum of the remote interior angles 62 + 56."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-06",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Moving the input back by 2 divides the output by 2 squared, which is 4. So f(k minus 2) = 96/4 = 24."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Going back 2 steps in a base 2 exponential divides the output by 2 squared, so f(k minus 2) is 96/4 = 24. Check with k = 5: 3 times 32 is 96 and 3 times 8 is 24. Choice 48 only divides by 2 once, so it is rejected."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-07",
+      "key": [
+        "25"
+      ],
+      "solver_a": {
+        "answer": "25",
+        "work": "The 20 standard spaces use 200 feet of wall. The remaining 200 feet divided into 8 foot spaces gives 25 compact spaces."
+      },
+      "solver_b": {
+        "answer": "25",
+        "work": "Standard spaces use 20 times 10 = 200 feet, leaving 200 feet for 8 foot compact spaces, which is 25. Check: 25 times 8 + 200 = 400."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-08",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "The line predicts 0.4(3) + 1.2 = 2.4 meters at t = 3. The measured value is 2.2, so the residual is 2.2 minus 2.4 = negative 0.2."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "The line predicts 0.4 times 3 + 1.2 = 2.4 at t = 3, and the measured 2.2 is below it, so the residual is negative 0.2. Choice 0.2 reverses the order of subtraction and is rejected; 2.4 is the prediction itself."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-09",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Isolating the root and squaring gives x^2 minus 3x minus 10 = 0, with roots 5 and negative 2. Checking, x = 5 works (5 minus 4 = 1) but x = negative 2 gives negative 5, so it is extraneous; only 5 is a solution."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Testing candidates: x = 5 gives 5 minus 4 = 1, which works, while x = negative 2 gives negative 2 minus 3 = negative 5, an extraneous root from squaring. So choice negative 2 and 5 is rejected and only 5 remains; 4 gives 4 minus the square root of 15, not 1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-10",
+      "key": [
+        "13"
+      ],
+      "solver_a": {
+        "answer": "13",
+        "work": "Bought separately, one poster plus one sticker set costs 18 dollars. Subtracting twice that from 41 leaves one sticker set at 5 dollars, so a poster costs 13 dollars."
+      },
+      "solver_b": {
+        "answer": "13",
+        "work": "Separately the poster and sticker set total 18 dollars. Then 2P + 3S = 41 means 2 times 18 + S = 41, so S = 5 and P = 13. Check: 2 times 13 + 3 times 5 = 41."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-11",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "The zeros are 3, negative 3, and negative k. For only two distinct x-intercepts, negative k must equal 3 or negative 3, so k is 3 or negative 3; only 3 is offered."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The zeros are 3, negative 3, and negative k, so exactly two distinct x intercepts requires negative k to repeat 3 or negative 3, meaning k = 3 or negative 3. Testing k = 3 gives zeros 3, negative 3, negative 3, which is two points. k = 0 gives three intercepts, so it is rejected."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-12",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Each filled crate weighs 85 + 10 = 95 pounds, so 75 + 95n must be at most 1,800. That gives n at most about 18.16, so the greatest whole number is 18."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Each filled crate weighs 95 pounds. Testing choices: 18 crates plus the cooler is 1,710 + 75 = 1,785, under the limit, while 19 gives 1,880, over it. Choice 21 uses only the 85 pound squash weight and ignores the crate, so it is rejected."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-13",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "The cube has volume 6^3 = 216. The hole is a cylinder of radius 1 and length 6, with volume 6 pi, so the part is 216 minus 6 pi."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "The hole is a cylinder of radius 1 and length 6, volume 6 pi, removed from a 216 cubic cm cube. Choice 216 minus 24 pi wrongly uses the diameter 2 as the radius, so it is rejected."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-14",
+      "key": [
+        "40"
+      ],
+      "solver_a": {
+        "answer": "40",
+        "work": "Over the common denominator x^2 minus 4, the numerator is 6(x + 2) + 4(x minus 2) = 10x + 4. So a = 10 and b = 4, and ab = 40."
+      },
+      "solver_b": {
+        "answer": "40",
+        "work": "Over the common denominator the numerator is 6(x + 2) + 4(x minus 2) = 10x + 4, so a = 10, b = 4, ab = 40. Check at x = 3: 6 + 0.8 = 6.8, and 34/5 = 6.8."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-15",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "The chair climbs 1,680 feet in 14 minutes, or 120 feet per minute. Five minutes before the top is 9 minutes after leaving, so the elevation is 1,720 + 1,080 = 2,800 feet."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Work backward from the top: the chair rises 1,680 feet in 14 minutes, 120 feet per minute, so 5 minutes earlier it is 600 feet lower, at 2,800. Choice 600 is just that drop, not an elevation, so it is rejected."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-16",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Let b be the missing count, so candidate B has 90 + b votes. Setting b/(90 + b) = 2/5 gives 3b = 180, so b = 60."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Testing 60: candidate B total is 40 + 60 + 50 = 150, and 60/150 = 2/5, which matches. Choice 36 gives 36/126, not 2/5, and choice 150 is the B total rather than the grade 11 count, so both are rejected."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-17",
+      "key": [
+        "11"
+      ],
+      "solver_a": {
+        "answer": "11",
+        "work": "Letting u = x minus 3 gives u^2 minus 5u minus 14 = 0, so u = 7 or u = negative 2. Then x = 10 or x = 1, which sum to 11."
+      },
+      "solver_b": {
+        "answer": "11",
+        "work": "Let u = x minus 3; then u squared minus 5u minus 14 = 0, whose roots sum to 5, so the x roots sum to 5 + 2 times 3 = 11. Check: u = 7 and negative 2 give x = 10 and 1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-18",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Write 4L + 18G = 172 and 5L + 15G = 185; eliminating L gives G = 4 dollars per gigabyte and L = 25 dollars per line. Three lines and 20 gigabytes cost 75 + 80 = 155 dollars."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Eliminating lines: 5 times March minus 4 times April gives 30 times the per GB rate = 120, so data costs 4 dollars per GB and a line costs 25 dollars. The bill is 75 + 80 = 155. Choice 135 would need a lower line or data rate and fails to match March."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-19",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Revenue is p(180 minus 30p), a downward parabola with zeros at 0 and 6. Its maximum is at p = 3, giving 3 times 90 = 270 dollars."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Revenue p(180 minus 30p) is a downward parabola with zeros at p = 0 and p = 6, so the max is at p = 3: 3 times 90 = 270. Choice 3 is the optimal price, not the revenue, so it is rejected."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-20",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The center is the midpoint (2, negative 1) and the radius squared is 3^2 + 4^2 = 25. The point (negative 2, 2) is at squared distance 16 + 9 = 25, so it is on the circle; the others are not."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Center is the midpoint (2, negative 1) and the squared radius is 9 + 16 = 25. Testing choices: (negative 2, 2) gives 16 + 9 = 25, on the circle; (0, 0) gives 4 + 1 = 5, inside, so it is rejected, and the other two are far outside."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-21",
+      "key": [
+        "32"
+      ],
+      "solver_a": {
+        "answer": "32",
+        "work": "The slope is negative 9/12 = negative 3/4, so the line is y = negative (3/4)x + 4. Substituting b = 4 minus 3a/4 into a + b = 12 gives a/4 = 8, so a = 32."
+      },
+      "solver_b": {
+        "answer": "32",
+        "work": "The slope is negative 3/4, so from (negative 4, 7) moving a + 4 right changes y by negative 3/4 of that; setting a + b = 12 gives a = 32. Check: (32, negative 20) sums to 12 and from (8, negative 2) the run 24 and rise negative 18 give slope negative 3/4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M1-22",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The y-intercept of g is f(k) = (k minus 4)^2 minus 9 = 16, so (k minus 4)^2 = 25 and the positive k is 9. Then g(x) = (x + 5)^2 minus 9, whose vertex has x-coordinate negative 5."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "g(0) = f(k) = 16 means (k minus 4) squared = 25, so k = 9 (positive). Shifting f left by 9 moves the vertex from x = 4 to x = negative 5. Choice 13 shifts right instead of left, so it is rejected."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-01",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Removing the $18 tune-up leaves $36 for parts. At $6 per part, that is 36/6 = 6 parts."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Tested 6 parts: 18 plus 6 times 6 is 54, a match. Rejected 36, which is just the leftover dollars after the tune-up, not the part count."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-02",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "40 tacos is 8 groups of 5, so the burritos are 8 groups of 2. That gives 16 burritos."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Scale factor from 5 to 40 is 8, so burritos are 2 times 8, or 16. Rejected 37, which subtracts the ratio parts instead of scaling them."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-03",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Distributing gives 3k^2 + 12k, and taking away 5k leaves 3k^2 + 7k."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Plugged in k = 1: the original gives 3(5) minus 5 = 10, and 3 plus 7 = 10 also. Rejected 3k² + 17k (gives 20), which adds 5k instead of subtracting it."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-04",
+      "key": [
+        "54"
+      ],
+      "solver_a": {
+        "answer": "54",
+        "work": "The legs of a right triangle serve as base and height. Half of 9 times 12 is 54 square inches."
+      },
+      "solver_b": {
+        "answer": "54",
+        "work": "The legs serve as base and height, so area is half of 108, which is 54. Check: a 9 by 12 rectangle has area 108 and the triangle is exactly half of it."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-05",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "g is linear with slope 4, so raising the input by 1 raises the output by 4. That gives 29 + 4 = 33."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Since g has slope 4, raising the input by 1 raises the output by 4, so g(a + 1) is 29 plus 4, or 33, without solving for a. Rejected 30, which adds 1 to the output instead of the input."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-06",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "The parabola is symmetric about its vertex line x = 6. The point 2 is 4 units left of 6, so its mirror image is 10."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The parabola is symmetric about its axis x = 6, and 2 is 4 units left of it, so the matching point is 4 units right, x = 10. Rejected 6, which is the vertex and gives the minimum 2, not f(2) = 18."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-07",
+      "key": [
+        "330"
+      ],
+      "solver_a": {
+        "answer": "330",
+        "work": "15% of 1,800 is 270 balcony seats, leaving 1,530 other seats. Selling 1,200 of those leaves 330 seats unsold, and all balcony seats were sold."
+      },
+      "solver_b": {
+        "answer": "330",
+        "work": "Non-balcony seats are 85% of 1,800, or 1,530, and all balcony seats sold, so unsold seats are 1,530 minus 1,200, which is 330. Check: sold 270 + 1,200 = 1,470, and 1,800 minus 1,470 is 330."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-08",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "The four 60 minute walks brought in $60, so $70 came from 30 minute walks. At $10 each, that is 7 walks."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Testing 7: 7 times 10 plus 4 times 15 is 70 plus 60, or 130, a match. Rejected 11, which wrongly gives 110 plus 60 = 170."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-09",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Multiplying through, 12 = 4(x + 1), so x + 1 = 3 and x = 2."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Substituting x = 2 gives 12 over 3, which is 4, so it works. Rejected 3, which gives 12 over 4 = 3, not 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-10",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "A mean of at least 150 over 4 games needs a total of at least 600. The first three games add to 443, so the fourth score must be at least 157."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "She needs a total of at least 600 and has 443, so the fourth game must be at least 157; checking s = 157 gives a mean of exactly 150. Rejected s ≥ 150, which ignores that her first games pull the average below 150."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-11",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Adjacent angles at an intersection are supplementary, so 4x + 20 = 180 and x = 40. The angles are 120 and 60, and the larger is 120."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Adjacent angles from crossing lines form a straight line, so 4x + 20 = 180 and x = 40, giving 120 and 60. Rejected 60, which is the smaller angle, and 40, which is just x."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-12",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "There are 14 + 9 + 7 + 10 = 40 repairs in all, and 9 + 7 = 16 are brakes or chains. 16/40 reduces to 2/5."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Brakes plus chains is 16 out of 40 repairs, which reduces to 2/5. Rejected 9/40, which counts only the brake adjustments."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-13",
+      "key": [
+        "6"
+      ],
+      "solver_a": {
+        "answer": "6",
+        "work": "Set 3p + 5 equal to 2.5p + 8. The difference gives 0.5p = 3, so p = 6 packets, where both cost $23."
+      },
+      "solver_b": {
+        "answer": "6",
+        "work": "Catalog B saves 50 cents per packet but costs 3 dollars more to ship, so the costs meet after 3 divided by 0.50, or 6 packets. Check: A is 18 + 5 = 23 and B is 15 + 8 = 23."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-14",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The product expands to 2x^2 + 5x - 12. Subtracting 2x^2 cancels the square term, leaving 5x - 12."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Tested x = 0: the original is (minus 3)(4) minus 0 = minus 12, and 5x minus 12 also gives minus 12; at x = 1 both give minus 7. Rejected 11x minus 12, which comes from adding 8x and 3x instead of combining 8x minus 3x."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-15",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "From n = 2 to n = 5, t rises 18, a slope of 6. Then 14 = 6(2) + b gives b = 2, and n = 9 checks with 56."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Checked each choice against all three rows: t = 6n + 2 gives 14, 32, and 56, matching every row. Rejected t = 7n, which fits n = 2 but gives 35 at n = 5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-16",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Each hour the value is 0.75 times the previous one (2.4/3.2, 1.8/2.4, 1.35/1.8), so the model is exponential decay. The starting value at h = 0 is 3.2."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Successive ratios are 2.4/3.2, 1.8/2.4, and 1.35/1.8, all 0.75, so the decay is exponential with starting value 3.2. Rejected the linear option, since the drops (0.8, 0.6, 0.45) are not constant."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-17",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The line predicts 4.2(80) - 210 = 126 lemonades. Residual is actual minus predicted, 140 - 126 = 14."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "The line predicts 4.2 times 80 minus 210, or 126, and residual is actual minus predicted, 140 minus 126 = 14. Rejected minus 14, which subtracts in the wrong order."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-18",
+      "key": [
+        "8"
+      ],
+      "solver_a": {
+        "answer": "8",
+        "work": "The left side simplifies to x - 8 and the right side to 3x + 6, so -2x = 14 and x = -7. Then 1 - x = 8."
+      },
+      "solver_b": {
+        "answer": "8",
+        "work": "Simplifying gives x minus 8 = 3x + 6, so x = minus 7 and 1 minus x = 8. Check: left side 2(minus 25) + 35 = minus 15, right side 3(minus 5) = minus 15."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-19",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Setting x^2 - 4 = 3x gives (x - 4)(x + 1) = 0. The positive root x = 4 gives y = 12."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Setting x² minus 4 equal to 3x factors as (x minus 4)(x + 1) = 0, so the positive root is x = 4 and y = 12; check 16 minus 4 = 12. Rejected 4, which is the x value rather than y."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-20",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "The circle has center (-3, 2) and radius 7. For (-3, 9), (0)^2 + (7)^2 = 49, so it lies on the circle. Choice A gives 49 + 49 = 98 and choice B gives 36 + 9 = 45, so neither works; choice C uses 49 as the radius instead of 7."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Substitute each point: (−3, 9) gives 0² + 7² = 49, so it lies on the circle. The nearest trap (−3, 51) adds 49 to the y coordinate instead of 7, giving 49² rather than 49, and (4, 9) gives 49 + 49 = 98."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-21",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Adding the two equations gives 8 oak plus 8 pine weighing 64 pounds. Dividing by 8, one of each weighs 8 pounds."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Adding the two equations gives 8 oak and 8 pine weighing 64, so one of each weighs 8; solving fully gives oak 5 and pine 3, which checks in both equations. Rejected 64, which is the sum before dividing by 8."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2E-22",
+      "key": [
+        "-4"
+      ],
+      "solver_a": {
+        "answer": "-4",
+        "work": "f(2) = 16 + 2b = 0 gives b = -8, so f(x) = x^2 - 8x + 12. The vertex is at x = 4, where f(4) = -4."
+      },
+      "solver_b": {
+        "answer": "-4",
+        "work": "f(2) = 0 gives 16 + 2b = 0, so b = minus 8 and f(x) = (x minus 2)(x minus 6), whose vertex is midway at x = 4. Check: f(4) = (2)(minus 2) = minus 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-01",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Removing 3 large crates takes away 90 kilograms. To restore 720 kilograms, small crates must make up 90 kilograms, and 90/18 = 5."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Structural shortcut: removing 3 large crates drops 90 kg, and each small crate restores 18 kg, so 90/18 = 5 small crates. Rejected 1.8, which is 3 times 18/30 (the ratio inverted)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-02",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "After roasting 80% of the mass remains, and after winnowing 85% of that remains, so 0.8 times 0.85 = 0.68 of the raw mass is left. That is 32% less than the raw mass."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Test with 100 kg raw: roasting leaves 80, winnowing leaves 80 times 0.85 = 68 kg, which is 32 kg (32%) less. Rejected 35%, which wrongly adds the two percents, and 68%, which is the remaining share, not the decrease."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-03",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Factor out (x minus 4) from both terms. The bracket becomes 3(x + 2) minus 2(x minus 4) = 3x + 6 minus 2x + 8 = x + 14, giving (x minus 4)(x + 14)."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Substitute x = 0: the original gives 3(-4)(2) minus 2(16) = -56, and (x - 4)(x + 14) gives (-4)(14) = -56; x = 1 also matches (-27 both ways). Rejected (x - 4)(x + 10), which gives -40 at x = 0."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-04",
+      "key": [
+        "59"
+      ],
+      "solver_a": {
+        "answer": "59",
+        "work": "The limit is 95% of 120,000, which is 114,000 gallons. The net gain is 1,800 minus 650 = 1,150 gallons per hour, so 46,000 + 1,150t at most 114,000 gives t at most 68,000/1,150, about 59.13, so the greatest whole number is 59."
+      },
+      "solver_b": {
+        "answer": "59",
+        "work": "The cap is 0.95 times 120,000 = 114,000 gallons and the tank gains 1,800 minus 650 = 1,150 gallons per hour, leaving 68,000 gallons of room. Check: after 59 hours the tank holds 113,850 (under the cap) but after 60 hours it holds 115,000 (over), so 59."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-05",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "With base edge s and height 2s, the volume is 2s cubed = 432, so s cubed = 216 and s = 6, height 12. Surface area is 2(36) for the square faces plus 4(6)(12) = 288 for the sides, total 360."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Guess and check the edge: s = 6 gives height 12 and volume 36 times 12 = 432, so it fits. Surface area is 2(36) for the square faces plus 4(6 times 12) = 288 for the sides, total 360; rejected 288, which forgets the top and bottom."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-06",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Going from 120 to 7.5 is a factor of 1/16, which is four halvings. Four half-lives of 5 hours each is 20 hours."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Count halvings: 120, 60, 30, 15, 7.5 is four halvings, each 5 hours, so 20 hours. Rejected 4, which is the number of half lives rather than the hours."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-07",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "x + y = 46 and 3x - 2y = 8. Substituting y = 46 - x gives 5x = 100, so x = 20, y = 26, and y - x = 6; choice A (-6) is x - y."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The mean gives x + y = 46, and 3x minus 2y = 8. Substituting y = 46 minus x gives 5x minus 92 = 8, so x = 20 and y = 26, making y minus x equal 6. Choice A is x minus y, the reversed order."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-08",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "The model predicts 3, 12, 27, 48 and 75 newtons at the five speeds. Measured values fall below the prediction only at 20 (by 1.2) and 40 (by 1.8), so the greatest shortfall is at 40 meters per second."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Model predictions are 3, 12, 27, 48, 75 newtons; measured minus predicted is +0.4, -1.2, +1.5, -1.8, +2.0. The largest shortfall is 1.8 N at 40 m/s; rejected 50 m/s, where the measurement is above the model, not below."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-09",
+      "key": [
+        "10"
+      ],
+      "solver_a": {
+        "answer": "10",
+        "work": "Writing everything as powers of 2 gives 2 to the (2x squared minus x) equal to 2 to the (3x + 6). So 2x squared minus 4x minus 6 = 0, or x squared minus 2x minus 3 = 0, with roots 3 and negative 1, and 9 + 1 = 10."
+      },
+      "solver_b": {
+        "answer": "10",
+        "work": "Rewriting with base 2 gives exponents 2x^2 minus x = 3x + 6, so x^2 minus 2x minus 3 = 0 with roots 3 and -1, and 9 + 1 = 10. Check by substitution: x = 3 gives 2^18/2^3 = 2^15 = 8^5, and x = -1 gives 2^2 times 2 = 2^3 = 8^1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-10",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Over 12 payments the balance fell by 3,600, so each payment is 300. The starting balance is 9,600 + 8(300) = 12,000, which takes 12,000/300 = 40 payments."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "The balance falls 3,600 over 12 payments, or 300 per payment, so the 6,000 left after payment 20 needs 20 more payments, 40 total. Check from the start: the original balance is 9,600 + 8(300) = 12,000, and 12,000/300 = 40; rejected 32 as an arithmetic slip."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-11",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "This is a 30 60 90 triangle with AB = 6, so BC = 6 root 3. The bisector makes a 30 degree angle at A, so BD = 6 tan 30 degrees = 2 root 3 and DC = 4 root 3. Triangle ADC has base DC and height AB, so its area is (1/2)(4 root 3)(6) = 12 root 3."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "With AB = 6 and angle A = 60 degrees, BC = 6 sqrt3; the bisector makes a 30 degree angle at A, so BD = 6 tan30 = 2 sqrt3 and DC = 4 sqrt3. Area of ADC uses base DC and height AB: half of 4 sqrt3 times 6 = 12 sqrt3; rejected 18 sqrt3, the area of the whole triangle ABC."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-12",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Since f(0) = f(6) = 14, the axis of symmetry is x = 3, so f(x) = a(x minus 3) squared + k. Using f(0) = 9a + k = 14 and f(4) = a + k = 6 gives a = 1 and k = 5, so f(8) = 25 + 5 = 30."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Symmetry shortcut: f(0) = f(6) = 14 puts the axis at x = 3, so f(x) = a x(x minus 6) + 14, and f(4) = -8a + 14 = 6 gives a = 1. Then f(8) = 8(2) + 14 = 30; rejected 22, which treats the function as linear past x = 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-13",
+      "key": [
+        "9"
+      ],
+      "solver_a": {
+        "answer": "9",
+        "work": "Adding the two equations gives 6a + 6b + 6c = 54. Dividing by 6 gives a + b + c = 9 for every solution."
+      },
+      "solver_b": {
+        "answer": "9",
+        "work": "Adding the equations gives 6a + 6b + 6c = 54, so the sum is 9. Check with a specific solution: a = 0, c = 4, b = 5 satisfies both equations (31 and 23) and sums to 9."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-14",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The numerator is (x + 1)/x and the denominator is (x minus 1)(x + 1)/x squared. Dividing cancels (x + 1) and one factor of x, leaving x/(x minus 1)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Test x = 2: the expression is 1.5 divided by 0.75 = 2, and x/(x minus 1) = 2 while x/(x + 1) = 2/3 and 1/(x minus 1) = 1. A second test, x = 3, gives (4/3)/(8/9) = 1.5 = 3/2, confirming choice A."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-15",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "576/900 = 64%, and the sample was drawn at random from the list of meeting attendees, so the result generalizes only to that group. It does not extend to all residents, cannot show causation, and an estimate is not an exact count."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "The random sample came from the list of meeting attendees, so 576/900 = 64% generalizes only to that group. Rejected B because the population sampled was not all residents, and D because a sample only gives an estimate, not an exact count."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-16",
+      "key": [
+        "800"
+      ],
+      "solver_a": {
+        "answer": "800",
+        "work": "In 90 minutes Earth turns 90/1440 = 1/16 of a full rotation, which is 22.5 degrees. The arc along a circle of radius 6,400 is (1/16)(2 pi)(6,400) = 800 pi kilometers, so k = 800."
+      },
+      "solver_b": {
+        "answer": "800",
+        "work": "90 minutes is 1/16 of 24 hours, so Earth turns 360/16 = 22.5 degrees, and that arc is 1/16 of the circumference 12,800 pi, which is 800 pi. Check: 22.5 degrees in radians is pi/8, and 6,400 times pi/8 = 800 pi."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-17",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Let u = x squared minus 5x, so u squared minus 2u minus 24 = 0 and u = 6 or u = negative 4. Then x squared minus 5x minus 6 = 0 gives 6 and negative 1, and x squared minus 5x + 4 = 0 gives 1 and 4."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Test the choices by plugging in: x = 1 gives u = x^2 minus 5x = -4 and 16 + 8 minus 24 = 0, and x = 6 gives u = 6 and 36 minus 12 minus 24 = 0; x = 4 and -1 also give u = -4 and 6. Rejected C because x = -4 gives u = 36, far from a root."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-18",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "The balloon climbs 240 feet each minute, which lowers the temperature by 3.5 times 0.24 = 0.84 degrees per minute. Starting at 68 degrees at liftoff, T = 68 minus 0.84t; the field elevation does not matter since the 68 degree reading is at the field."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Per minute the balloon rises 240 ft, which is 0.24 of 1,000 ft, so it cools 0.24 times 3.5 = 0.84 degrees per minute starting from 68 at liftoff. Rejected D, which wrongly subtracts a cooling for the field's 1,350 ft elevation even though 68 degrees is measured at the field."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-19",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "f(x + 3)/f(x) = b cubed = 27, so b = 3. Then 3a + 9a = 24 gives a = 2, and f(x + 1) minus f(x) = 2(3 to the x)(3 minus 1) = 4(3) to the x."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "f(x + 3) = 27 f(x) means b^3 = 27, b = 3, and 3a + 9a = 24 gives a = 2. Check at x = 0: f(1) minus f(0) = 6 minus 2 = 4, which matches 4(3)^0 = 4 and rules out 6(3)^x and the constant 6."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-20",
+      "key": [
+        "30"
+      ],
+      "solver_a": {
+        "answer": "30",
+        "work": "The base angles at B and C are each 70 degrees. In isosceles triangle BDC with BD = BC, angle BDC = angle BCD = 70, so angle DBC = 40, and angle ABD = 70 minus 40 = 30."
+      },
+      "solver_b": {
+        "answer": "30",
+        "work": "Base angles of ABC are 70 degrees each; triangle BDC is isosceles with BD = BC, so angle BDC = 70 and angle DBC = 40. Then angle ABD = 70 minus 40 = 30; check with angle sum in ABD: 40 + 30 + 110 = 180, since angle ADB = 180 minus 70."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-21",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "The first line is y = 2x + 1 and the second is x + y = 7, so 3x + 1 = 7, giving the point (2, 5). Substituting into the third gives 2k minus 10 = 12, so k = 11."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "The first two lines meet at (2, 5): check 8 minus 10 = -2 and 6 + 15 = 21. Plugging into the third, 2k minus 10 = 12 gives k = 11; rejected 1, which would need the point to satisfy 2k minus 10 = -8."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S10-M2H-22",
+      "key": [
+        "12"
+      ],
+      "solver_a": {
+        "answer": "12",
+        "work": "By Vieta, r + s = b/2 and rs = 8, so r^2 + s^2 = b^2/4 - 16 = 20, giving b^2 = 144 and b = 12 since b is positive. The discriminant 144 - 128 = 16 is positive, so two real solutions exist."
+      },
+      "solver_b": {
+        "answer": "12",
+        "work": "By Vieta, r + s = b/2 and rs = 8, so r squared plus s squared equals b squared over 4 minus 16. Setting that to 20 gives b squared = 144, and b positive means b = 12; the discriminant 144 minus 128 = 16 is positive, so the two real roots exist."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

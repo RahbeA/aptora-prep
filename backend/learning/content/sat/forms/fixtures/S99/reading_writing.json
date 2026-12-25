@@ -1,0 +1,299 @@
+{
+  "form": "S99",
+  "test": "SAT",
+  "section": "reading_writing",
+  "version": 1,
+  "status": "draft",
+  "notes": "Test fixture only: two questions a module. The tests copy them out to full module length.",
+  "routing": {
+    "after": "RW1",
+    "easy": "RW2E",
+    "hard": "RW2H",
+    "hard_if_score_at_least": 15
+  },
+  "modules": [
+    {
+      "id": "RW1",
+      "section": "reading_writing",
+      "stage": 1,
+      "tier": null,
+      "title": "Reading and Writing, module 1",
+      "time_minutes": 32,
+      "directions": "Each question has its own short text, which may include a table, a pair of texts, or a student's notes. Read the text, then choose the best answer.",
+      "passages": [
+        {
+          "id": "S99-RW1-P01",
+          "genre": "Informational: Science",
+          "source": "Written for Aptora practice materials. The people, places, and studies described are fictional.",
+          "paragraphs": [
+            "Gardeners in the town of Pell Hollow planted clover between their tomato rows to keep weeds down. ______ the clover also fed bees, and the tomato harvest grew by a fifth."
+          ]
+        },
+        {
+          "id": "S99-RW1-P02",
+          "genre": "Informational: Social Science",
+          "source": "Written for Aptora practice materials. The people, places, and studies described are fictional.",
+          "paragraphs": [
+            "When the Marlow public library stopped charging late fees, it expected fewer books to come back on time. Instead, returns rose, and many readers who had stayed away because of old fines started borrowing again. The librarians now argue that fines kept away the very readers the library most wanted to reach."
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "S99-RW1-01",
+          "num": 1,
+          "type": "mcq",
+          "passage": "S99-RW1-P01",
+          "stem": "Which transition fits best here?",
+          "choices": [
+            "In addition,",
+            "However,",
+            "For example,",
+            "Instead,"
+          ],
+          "answer": 0,
+          "explanation": "Feeding bees is a second benefit on top of keeping weeds down, so the sentence adds a point. \"However\" and \"Instead\" signal a contrast, and \"For example\" would make the bees an example of weed control.",
+          "skill": "expr.transitions",
+          "skill_id": "BOTH-ENG-U01-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "1": "wrong_transition",
+            "2": "wrong_transition",
+            "3": "wrong_transition"
+          },
+          "desmos_able": false,
+          "est_seconds": 60,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S99-RW1-02",
+          "num": 2,
+          "type": "mcq",
+          "passage": "S99-RW1-P02",
+          "stem": "What is the main point the text makes?",
+          "choices": [
+            "Late fees helped the library pay for new books.",
+            "Ending late fees brought back readers whom the fines had kept away.",
+            "Most readers return books late when there is no fee.",
+            "The librarians plan to bring late fees back next year."
+          ],
+          "answer": 1,
+          "explanation": "The text says returns rose and fined readers came back, and the librarians conclude that fines kept readers away. Nothing mentions paying for books or bringing fees back, and returns rose rather than fell.",
+          "skill": "info.central_ideas",
+          "skill_id": "BOTH-READ-U01-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "out_of_scope",
+            "2": "contradicts_text",
+            "3": "out_of_scope"
+          },
+          "desmos_able": false,
+          "est_seconds": 75,
+          "test_format": "SAT"
+        }
+      ]
+    },
+    {
+      "id": "RW2E",
+      "section": "reading_writing",
+      "stage": 2,
+      "tier": "easier",
+      "title": "Reading and Writing, module 2",
+      "time_minutes": 32,
+      "directions": "Each question has its own short text, which may include a table, a pair of texts, or a student's notes. Read the text, then choose the best answer.",
+      "passages": [
+        {
+          "id": "S99-RW2E-P01",
+          "genre": "Student notes",
+          "source": "Written for Aptora practice materials. The people, places, and studies described are fictional.",
+          "notes": [
+            "The Fenwick Bridge opened in 1931.",
+            "It was the first bridge in the county built from steel.",
+            "Before it opened, the river crossing took a ferry ride of about forty minutes.",
+            "Driving over it takes five minutes."
+          ]
+        },
+        {
+          "id": "S99-RW2E-P02",
+          "genre": "Informational: Humanities",
+          "source": "Written for Aptora practice materials. The people, places, and studies described are fictional.",
+          "paragraphs": [
+            "The potter Ines Calder leaves a thumbprint pressed into the base of every bowl she makes. She says the mark is not a signature but a reminder that a person, not a machine, shaped the clay."
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "S99-RW2E-01",
+          "num": 1,
+          "type": "mcq",
+          "passage": "S99-RW2E-P01",
+          "stem": "The student wants to emphasize how much the bridge shortened the trip across the river. Which choice uses the notes to do this?",
+          "choices": [
+            "The Fenwick Bridge, which opened in 1931, was built from steel.",
+            "The Fenwick Bridge cut the river crossing from a forty-minute ferry ride to five minutes.",
+            "Before 1931, people crossed the river by ferry.",
+            "The Fenwick Bridge was the county's first steel bridge."
+          ],
+          "answer": 1,
+          "explanation": "Only the second choice gives both crossing times, which shows how much shorter the trip became. The others state true facts that say nothing about the change in time, or give only the old way of crossing.",
+          "skill": "expr.rhetorical_synthesis",
+          "skill_id": "SAT-RW-U02-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 1,
+          "trap_codes": {
+            "0": "misses_goal",
+            "2": "partial_support",
+            "3": "misses_goal"
+          },
+          "desmos_able": false,
+          "est_seconds": 55,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S99-RW2E-02",
+          "num": 2,
+          "type": "mcq",
+          "passage": "S99-RW2E-P02",
+          "stem": "As used in the text, what does the word \"shaped\" most nearly mean?",
+          "choices": [
+            "formed",
+            "described",
+            "decided",
+            "repaired"
+          ],
+          "answer": 0,
+          "explanation": "A person forming the clay with their hands is what makes the bowl handmade, so \"shaped\" means formed. The text is not about describing, deciding or repairing anything.",
+          "skill": "craft.words_in_context",
+          "skill_id": "BOTH-READ-U02-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 1,
+          "trap_codes": {
+            "1": "wrong_meaning",
+            "2": "literal_meaning",
+            "3": "wrong_meaning"
+          },
+          "desmos_able": false,
+          "est_seconds": 50,
+          "test_format": "SAT"
+        }
+      ]
+    },
+    {
+      "id": "RW2H",
+      "section": "reading_writing",
+      "stage": 2,
+      "tier": "harder",
+      "title": "Reading and Writing, module 2",
+      "time_minutes": 32,
+      "directions": "Each question has its own short text, which may include a table, a pair of texts, or a student's notes. Read the text, then choose the best answer.",
+      "passages": [
+        {
+          "id": "S99-RW2H-P01",
+          "genre": "Informational: Social Science",
+          "source": "Written for Aptora practice materials. The people, places, and studies described are fictional.",
+          "parts": [
+            {
+              "label": "Text 1",
+              "paragraphs": [
+                "Urban planner Dara Vos argues that new bike lanes pay for themselves because riders who switch from cars spend more at nearby shops, stopping more often on the way home."
+              ]
+            },
+            {
+              "label": "Text 2",
+              "paragraphs": [
+                "Economist Teo Brand agrees that bike lanes bring riders past shops but found that in his study city, sales rose only on streets that already had many shops. On quiet streets, new lanes changed little."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S99-RW2H-P02",
+          "genre": "Informational: Science",
+          "source": "Written for Aptora practice materials. The people, places, and studies described are fictional.",
+          "paragraphs": [
+            "A student tracked how long cut tulips stayed fresh in water at three temperatures and claims that cooler water keeps tulips fresh longest."
+          ],
+          "table": {
+            "headers": [
+              "Water temperature (°C)",
+              "Days fresh"
+            ],
+            "rows": [
+              [
+                "5",
+                "9"
+              ],
+              [
+                "15",
+                "7"
+              ],
+              [
+                "25",
+                "4"
+              ]
+            ]
+          }
+        }
+      ],
+      "items": [
+        {
+          "id": "S99-RW2H-01",
+          "num": 1,
+          "type": "mcq",
+          "passage": "S99-RW2H-P01",
+          "stem": "Based on the texts, how would Brand most likely respond to Vos's claim?",
+          "choices": [
+            "He would say that bike lanes raise sales only where shops are already common.",
+            "He would agree that bike lanes raise sales on every street.",
+            "He would say that bike lanes lower sales on quiet streets.",
+            "He would say that riders never stop at shops."
+          ],
+          "answer": 0,
+          "explanation": "Brand found that sales rose only on busy shopping streets, so he would limit Vos's claim to those streets. He found little change on quiet streets, not a drop, and he agrees that riders pass the shops.",
+          "skill": "craft.cross_text",
+          "skill_id": "BOTH-READ-U03-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 4,
+          "trap_codes": {
+            "1": "contradicts_text",
+            "2": "extreme",
+            "3": "extreme"
+          },
+          "desmos_able": false,
+          "est_seconds": 90,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S99-RW2H-02",
+          "num": 2,
+          "type": "mcq",
+          "passage": "S99-RW2H-P02",
+          "stem": "Which choice best describes data from the table that support the student's claim?",
+          "choices": [
+            "Tulips in 25°C water stayed fresh for 4 days.",
+            "Tulips stayed fresh for 9 days at 5°C, 7 days at 15°C and 4 days at 25°C.",
+            "Tulips in 15°C water stayed fresh for 7 days.",
+            "The student tested three water temperatures."
+          ],
+          "answer": 1,
+          "explanation": "The claim compares temperatures, so the support has to show fresh days falling as the water warms. Only the second choice gives all three results; the others give one result or no results.",
+          "skill": "info.quantitative_evidence",
+          "skill_id": "BOTH-READ-U03-S02",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "partial_data",
+            "2": "partial_data",
+            "3": "misread_data"
+          },
+          "desmos_able": false,
+          "est_seconds": 80,
+          "test_format": "SAT"
+        }
+      ]
+    }
+  ]
+}
