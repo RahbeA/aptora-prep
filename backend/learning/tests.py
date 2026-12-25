@@ -647,6 +647,46 @@ class ProgressGoalsCardsGamesTests(TestCase):
             with patch("django.utils.timezone.localdate", return_value=day):
                 self.assertEqual(daily_game(), old[n % len(old)], day)
 
+    def test_games_lead_with_the_weaker_subject_and_the_daily_pick_comes_from_it(self):
+        from learning.content.games import DAILY_ROTATION, GAMES, SUBJECTS
+        from learning.models import Answer, Question
+        from learning.progress import WEAK_SUBJECT_MIN_ANSWERS, daily_game, weak_subject
+
+        self.assertEqual(set(SUBJECTS), {g[0] for g in GAMES}, "every game has a subject (or None)")
+        d = self.client.get("/api/learning/games/").json()
+        self.assertIsNone(d["focus"], "no answers yet: nothing to compare")
+        self.assertEqual(d["daily"], daily_game(), "and the daily pick is everyone's")
+        math_q = Question.objects.filter(skill__domain__section__slug__contains="math").first()
+        eng_q = Question.objects.filter(skill__domain__section__exam="sat").exclude(skill__domain__section__slug__contains="math").first()
+        for i in range(WEAK_SUBJECT_MIN_ANSWERS):
+            Answer.objects.create(user=self.user, question=math_q, choice=0, correct=True, source="practice")
+        self.assertIsNone(weak_subject(self.user), "one subject alone is no comparison")
+        for i in range(WEAK_SUBJECT_MIN_ANSWERS):
+            Answer.objects.create(user=self.user, question=eng_q, choice=0, correct=i < 2, source="practice")
+        self.assertEqual(weak_subject(self.user), "english")
+        d = self.client.get("/api/learning/games/").json()
+        self.assertEqual(d["focus"], "english")
+        self.assertEqual({g["slug"]: g["subject"] for g in d["games"]}, SUBJECTS)
+        english = [s for s in DAILY_ROTATION if SUBJECTS[s] == "english"]
+        self.assertIn(d["daily"], english)
+        # The round endpoint and the reminder agree with the page about which game is today's.
+        self.post(f"/api/learning/games/{d['daily']}/rounds/", score=100, correct=1, answered=1, best_streak=1, daily=True)
+        from learning.models import GameRound
+
+        self.assertTrue(GameRound.objects.get(user=self.user, game=d["daily"]).daily)
+
+    def test_the_daily_challenge_reminder_describes_the_game_itself(self):
+        from learning.content.games import GAMES
+        from accounts.models import Notification
+        from learning.notify import _reminders
+
+        with patch("learning.progress.daily_game", return_value="boss-level"):
+            _reminders(self.user)
+        n = Notification.objects.get(user=self.user, key__startswith="daily:")
+        self.assertEqual(n.title, "Today's challenge: Boss Level")
+        self.assertIn(next(g[3] for g in GAMES if g[0] == "boss-level"), n.body)
+        self.assertNotIn("60-second", n.body, "Boss Level has no 60-second clock")
+
     def test_game_cards_show_each_games_own_skill_area(self):
         import csv
         from pathlib import Path

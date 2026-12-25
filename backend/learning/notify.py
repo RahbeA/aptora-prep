@@ -79,7 +79,7 @@ def _reminders(user):
                    "Get each one right on two different days to clear it.", "/app/review", "rotate-ccw")
 
     if p["n_challenges"]:
-        slug = daily_game()
-        name = next((g[1] for g in GAMES if g[0] == slug), "the daily game")
+        slug = daily_game(user)  # the same pick the Games page shows this student
+        name, about = next(((g[1], g[3]) for g in GAMES if g[0] == slug), ("the daily game", ""))
         notify(user, f"daily:{day}", R, f"Today's challenge: {name}",
-               "A 60-second round. The daily challenge changes at midnight.", f"/app/games/{slug}?daily=1", "zap")
+               f"{about} The daily challenge changes at midnight.".strip(), f"/app/games/{slug}?daily=1", "zap")

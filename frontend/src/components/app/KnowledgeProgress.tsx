@@ -2,6 +2,7 @@ import { Clock, Gauge, PlayCircle, Target } from "lucide-react";
 import { Link } from "react-router";
 import { useLoad } from "../../lib/courses";
 import { knowledgeApi, type Habit, type PredictedScore } from "../../lib/knowledge";
+import { showHabits } from "../../lib/progressView";
 import { useStartSession } from "../../pages/app/Practice";
 
 /** Progress page: the Aptora predicted score (ACT) and test habits, from the knowledge model. */
@@ -75,15 +76,10 @@ function PredictedCard({ p }: { p: PredictedScore }) {
 
 const FIX_ICON = { strategy: Target, video: PlayCircle, timed_set: Clock } as const;
 
-export const HABIT_MIN_ANSWERS = 10;
-
 function Habits({ test }: { test: "ACT" | "SAT" }) {
   const { data, error } = useLoad(`knowledge:behaviors:${test}`, () => knowledgeApi.behaviors(test));
   if (error || !data) return null;
-  // "Look fine" needs evidence: the pacing checks only start at 10 timed answers in a section (MIN_TIMED in
-  // knowledge/behavior.py). With less than that and nothing flagged, there is nothing true to say yet.
-  const enough = Object.values(data.sections).some((s) => s.items >= HABIT_MIN_ANSWERS);
-  if (data.habits.length === 0 && !enough) return null;
+  if (!showHabits(data.habits.length, data.sections)) return null; // never "nothing flagged" on a handful of answers
   return (
     <section aria-labelledby="habits-h" className="flex flex-col gap-3.5 rounded-[20px] border border-line bg-white p-[22px]">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
