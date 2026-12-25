@@ -35,14 +35,14 @@
    "key": 0,
    "solver_a": {
     "answer": 0,
-    "work": "Views triple once every 2 days, so the number of triplings after d days is d/2. That gives N = 1,200(3)^(d/2)."
+    "work": "Start value is 1,200 and the multiplier is 3. One tripling happens every 2 days, so after d days there have been d/2 triplings. That gives N = 1,200(3)^(d/2). Check: d = 2 gives 3,600, which is triple the start."
    },
    "solver_b": {
     "answer": 0,
-    "work": "Views triple once per 2 days, so the number of triplings after d days is d/2, giving N = 1,200(3)^(d/2). Check: at d = 2, N = 3,600."
+    "work": "Check with a table: d=0 gives 1200, d=2 should give 3600, d=4 should give 10800. Choice 0 gives 1200*3^1 = 3600 at d=2 and 1200*3^2 = 10800 at d=4. Choice 1 gives 1200*81 at d=2, choice 2 gives about 1905, and choice 3 gives 1203, so all three fail."
    },
    "agree": true,
-   "notes": ""
+   "notes": "Solved again on 2026-12-25 after review: these answers and write-ups are from two fresh blind solvers who saw only the question, with no key, explanation, traps or notes."
   },
   {
    "id": "S19-M1-04",
@@ -51,14 +51,14 @@
    ],
    "solver_a": {
     "answer": "10",
-    "work": "Setting y = 0 gives x = 8, so P is (8, 0). Setting x = 0 gives y = -6, so Q is (0, -6). The distance is sqrt(64 + 36) = 10."
+    "work": "Set y = 0: 3x = 24, so x = 8 and P = (8, 0). Set x = 0: -4y = 24, so y = -6 and Q = (0, -6). Distance = sqrt(8^2 + 6^2) = sqrt(100) = 10."
    },
    "solver_b": {
     "answer": "10",
-    "work": "Setting y = 0 gives P = (8, 0); setting x = 0 gives Q = (0, -6). The distance is sqrt(64 + 36) = 10, a 6-8-10 right triangle."
+    "work": "Set y=0 to get x=8, so P is (8,0). Set x=0 to get y=-6, so Q is (0,-6). The legs 8 and 6 form a 6-8-10 right triangle with the origin, so PQ = 10."
    },
    "agree": true,
-   "notes": ""
+   "notes": "Solved again on 2026-12-25 after review: these answers and write-ups are from two fresh blind solvers who saw only the question, with no key, explanation, traps or notes."
   },
   {
    "id": "S19-M1-05",
@@ -123,14 +123,14 @@
    "key": 2,
    "solver_a": {
     "answer": 2,
-    "work": "g(5) = 3 - 5 = -2. Then f(-2) = 4 - 8 = -4."
+    "work": "First g(5) = 3 - 5 = -2. Then f(-2) = (-2)^2 + 4(-2) = 4 - 8 = -4. So f(g(5)) = -4."
    },
    "solver_b": {
     "answer": 2,
-    "work": "g(5) = 3 - 5 = -2. Then f(-2) = 4 - 8 = -4. Check: f(x) = x(x + 4), so f(-2) = (-2)(2) = -4."
+    "work": "Inner first: g(5) = 3 - 5 = -2. Writing f(x) as x(x+4), f(-2) = (-2)(2) = -4. That is choice index 2."
    },
    "agree": true,
-   "notes": "Rewritten after the first full solve because its setup was too close to an item on another form; these answers are from two fresh blind solvers who saw only the final version."
+   "notes": "Solved again on 2026-12-25 after review: these answers and write-ups are from two fresh blind solvers who saw only the question, with no key, explanation, traps or notes."
   },
   {
    "id": "S19-M1-10",
@@ -385,14 +385,14 @@
    "key": 3,
    "solver_a": {
     "answer": 3,
-    "work": "Set (x + 9)/4 = 7, so x + 9 = 28 and x = 19."
+    "work": "Set (x + 9)/4 = 7. Multiply both sides by 4 to get x + 9 = 28. Subtract 9 to get x = 19."
    },
    "solver_b": {
     "answer": 3,
-    "work": "Set (x + 9)/4 = 7, so x + 9 = 28 and x = 19. Check: (19 + 9)/4 = 7."
+    "work": "Test the choices in (x+9)/4. x=4 gives 3.25, x=37 gives 11.5, x=28 gives 9.25, x=19 gives 28/4 = 7. Only 19 works."
    },
    "agree": true,
-   "notes": "Rewritten after the first full solve because its setup was too close to an item on another form; these answers are from two fresh blind solvers who saw only the new version."
+   "notes": "Solved again on 2026-12-25 after review: these answers and write-ups are from two fresh blind solvers who saw only the question, with no key, explanation, traps or notes."
   },
   {
    "id": "S19-M2E-06",
@@ -545,14 +545,14 @@
    "key": 0,
    "solver_a": {
     "answer": 0,
-    "work": "This is a difference of squares, (2x) squared minus 7 squared. It factors as (2x minus 7)(2x + 7)."
+    "work": "4x^2 - 49 is a difference of squares, (2x)^2 - 7^2. That factors as (2x - 7)(2x + 7). Expanding checks: 4x^2 + 14x - 14x - 49 = 4x^2 - 49."
    },
    "solver_b": {
     "answer": 0,
-    "work": "This is a difference of squares, (2x) squared minus 7 squared, which factors as (2x minus 7)(2x plus 7). Check by expanding: 4x squared minus 49."
+    "work": "Plug in x=1: the original is 4 - 49 = -45. Choice 0 gives (-5)(9) = -45, choice 1 gives 25, choice 2 gives (-3)(8) = -24, choice 3 gives (-45)(2) = -90. Only choice 0 matches, and it is the difference of squares (2x)^2 - 7^2."
    },
    "agree": true,
-   "notes": ""
+   "notes": "Solved again on 2026-12-25 after review: these answers and write-ups are from two fresh blind solvers who saw only the question, with no key, explanation, traps or notes."
   },
   {
    "id": "S19-M2E-17",
@@ -603,14 +603,14 @@
    "key": 2,
    "solver_a": {
     "answer": 2,
-    "work": "Line l has slope -2/5, so line m is y - 6 = (-2/5)(x + 5). At x = 0, y = 6 - 2 = 4, so b = 4."
+    "work": "Rewrite 2x + 5y = 10 as y = -(2/5)x + 2, so the slope is -2/5. Line m has the same slope: 6 = -(2/5)(-5) + b = 2 + b. So b = 4."
    },
    "solver_b": {
     "answer": 2,
-    "work": "Line l has slope -2/5, so line m is y - 6 = (-2/5)(x + 5). At x = 0, y = 6 - 2 = 4. Check: 2(0) + 5(4) = 20 and 2(-5) + 5(6) = 20, so both points lie on 2x + 5y = 20."
+    "work": "A parallel line keeps the same left side, so line m is 2x + 5y = c. Plugging (-5, 6) gives c = -10 + 30 = 20. At x=0, 5y = 20, so b = 4."
    },
    "agree": true,
-   "notes": "Rewritten after the first full solve because its setup was too close to an item on another form; these answers are from two fresh blind solvers who saw only the new version."
+   "notes": "Solved again on 2026-12-25 after review: these answers and write-ups are from two fresh blind solvers who saw only the question, with no key, explanation, traps or notes."
   },
   {
    "id": "S19-M2E-21",
@@ -619,14 +619,14 @@
    ],
    "solver_a": {
     "answer": "25",
-    "work": "The parabola opens downward with zeros at 2 and 12, so the vertex is at x = 7. f(7) = -(5)(-5) = 25."
+    "work": "The zeros are x = 2 and x = 12, so the vertex is at the midpoint x = 7. f(7) = -(7 - 2)(7 - 12) = -(5)(-5) = 25. The parabola opens downward, so 25 is the maximum."
    },
    "solver_b": {
     "answer": "25",
-    "work": "The parabola opens down with zeros at 2 and 12, so the vertex is at x = 7. f(7) = -(5)(-5) = 25. Check: expanding gives -x^2 + 14x - 24, and -49 + 98 - 24 = 25."
+    "work": "The zeros are 2 and 12, and the parabola opens down, so the peak is midway at x=7. f(7) = -(5)(-5) = 25. Neighbors confirm: f(6) = f(8) = 24, which is lower."
    },
    "agree": true,
-   "notes": "Rewritten after the first full solve because its setup was too close to an item on another form; these answers are from two fresh blind solvers who saw only the new version."
+   "notes": "Solved again on 2026-12-25 after review: these answers and write-ups are from two fresh blind solvers who saw only the question, with no key, explanation, traps or notes."
   },
   {
    "id": "S19-M2E-22",
@@ -705,14 +705,14 @@
    "key": 1,
    "solver_a": {
     "answer": 1,
-    "work": "Predicted height is 0.38(15) + 1.2 = 6.9 meters. Residual is actual minus predicted, 7.9 - 6.9 = 1.0."
+    "work": "Predicted height at t = 15 is 0.38(15) + 1.2 = 5.7 + 1.2 = 6.9. Residual = actual minus predicted = 7.9 - 6.9 = 1.0. It is positive because the tree is taller than the line predicts."
    },
    "solver_b": {
     "answer": 1,
-    "work": "The predicted height is 0.38(15) plus 1.2 = 6.9. The residual is actual minus predicted: 7.9 minus 6.9 = 1.0."
+    "work": "Predicted height at t=15 is 0.38*15 + 1.2 = 5.7 + 1.2 = 6.9. Residual is actual minus predicted: 7.9 - 6.9 = 1.0. The tree sits above the line, so the sign is positive."
    },
    "agree": true,
-   "notes": ""
+   "notes": "Solved again on 2026-12-25 after review: these answers and write-ups are from two fresh blind solvers who saw only the question, with no key, explanation, traps or notes."
   },
   {
    "id": "S19-M2H-06",
@@ -865,14 +865,14 @@
    "key": 3,
    "solver_a": {
     "answer": 3,
-    "work": "Multiplying by (x - 3)(x + 1) gives x(x + 1) - 2(x - 3) = 12, so x^2 - x - 6 = 0 and x = 3 or -2. x = 3 makes a denominator zero, so only -2 works."
+    "work": "Multiply both sides by (x - 4): x^2 - 12 = (x - 4) + 4 = x. So x^2 - x - 12 = 0, which factors as (x - 4)(x + 3) = 0, giving x = 4 or x = -3. x = 4 makes the denominators zero, so it is rejected and only x = -3 remains. Check: (9 - 12)/(-7) = 3/7 and 1 + 4/(-7) = 3/7."
    },
    "solver_b": {
     "answer": 3,
-    "work": "Multiplying by (x minus 3)(x plus 1) gives x(x plus 1) minus 2(x minus 3) = 12, which becomes x squared minus x minus 6 = 0, with roots 3 and negative 2. x = 3 makes a denominator zero, so the only solution is negative 2. Check: (negative 2)/(negative 5) minus 2/(negative 1) = 0.4 plus 2 = 2.4, and 12/((negative 5)(negative 1)) = 2.4."
+    "work": "Test values: x=4 makes the denominators zero, so it is not allowed, which removes choices 0 and 1. x=3 gives left (9-12)/(-1) = 3 but right 1 + 4/(-1) = -3, so it fails. x=-3 gives left (-3)/(-7) = 3/7 and right 1 - 4/7 = 3/7, so it works."
    },
    "agree": true,
-   "notes": ""
+   "notes": "Rewritten with a new equation after review because it was too close to an item on another form. Solved again on 2026-12-25 after review: these answers and write-ups are from two fresh blind solvers who saw only the question, with no key, explanation, traps or notes."
   },
   {
    "id": "S19-M2H-17",

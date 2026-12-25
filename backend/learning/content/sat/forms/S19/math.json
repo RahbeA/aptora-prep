@@ -2,9 +2,9 @@
  "form": "S19",
  "test": "SAT",
  "section": "math",
- "version": 1,
+ "version": 2,
  "status": "draft",
- "notes": "Original questions written for Aptora. Each module uses our own domain mix for 22 questions: Algebra 8, Advanced Math 7, Problem-Solving and Data Analysis 4, Geometry and Trigonometry 3 in M1; 7, 8, 3 and 4 in M2E and M2H, the same blueprint as the other forms. Domain counts follow the ranges in the College Board Digital SAT Suite Specifications Overview, Table 3 (checked 2026-12-24). Six questions a module (27%) are student-produced responses. Every key was solved twice by blind solvers (solutions/math.json).",
+ "notes": "Original questions written for Aptora. Each module uses our own domain mix for 22 questions: Algebra 8, Advanced Math 7, Problem-Solving and Data Analysis 4, Geometry and Trigonometry 3 in M1; 7, 8, 3 and 4 in M2E and M2H, the same blueprint as the other forms. Six questions a module (27%) are student-produced responses. Every key was solved twice by blind solvers (solutions/math.json).",
  "routing": {
   "after": "M1",
   "easy": "M2E",
@@ -1610,15 +1610,15 @@
      "id": "S19-M2H-16",
      "num": 16,
      "type": "mcq",
-     "stem": "What is the solution to the equation x/(x − 3) − 2/(x + 1) = 12/((x − 3)(x + 1)) ?",
+     "stem": "What is the solution to the equation (x² − 12)/(x − 4) = 1 + 4/(x − 4) ?",
      "choices": [
+      "4",
+      "−3 and 4",
       "3",
-      "−2 and 3",
-      "2",
-      "−2"
+      "−3"
      ],
      "answer": 3,
-     "explanation": "Multiply both sides by (x − 3)(x + 1): x(x + 1) − 2(x − 3) = 12, so x² − x + 6 = 12 and x² − x − 6 = 0. Factoring gives (x − 3)(x + 2) = 0. But x = 3 makes the denominators 0, so it is extraneous, and the only solution is −2. 2 comes from mixing up the signs when factoring.",
+     "explanation": "Multiply both sides by x − 4: x² − 12 = (x − 4) + 4, so x² − 12 = x and x² − x − 12 = 0. Factoring gives (x − 4)(x + 3) = 0. But x = 4 makes the denominators 0, so it is extraneous, and the only solution is −3. 3 comes from mixing up the signs when factoring.",
      "skill": "adv.nonlinear_equations",
      "skill_id": "BOTH-MATH-U06-S05",
      "secondary_skill_ids": [],
