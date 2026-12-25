@@ -1,0 +1,584 @@
+{
+  "slug": "act-sci-extending-and-improving-an-experiment",
+  "title": "Extending and improving an experiment",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U02",
+  "skill_ids": [
+    "ACT-SCI-U02-S06"
+  ],
+  "interactives": [
+    "new-experiment-designer"
+  ],
+  "videos": [
+    "ACT-SCI-U02-S06-EXP-01",
+    "ACT-SCI-U02-S06-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "To test a new variable, change only that variable.",
+      "code": "confounded_comparison",
+      "body": "A new test should change the new variable and keep everything from the first experiment the same, including the old independent variable.",
+      "wrong": [
+        {
+          "m": "Wings 6, 8, 10 cm with 0, 1, 2 clips",
+          "note": "wing length and mass both change"
+        }
+      ],
+      "right": [
+        {
+          "m": "Wings 6, 8, 10 cm, all with 1 clip",
+          "note": "only wing length changes"
+        }
+      ],
+      "bad": 0,
+      "fix": [
+        "Name the new question",
+        "Change only the variable it asks about",
+        "Hold the old independent variable at one value"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Three ways to build on an experiment.",
+      "body": [
+        "**Test a new variable:** change it alone and keep everything else the same, including the old independent variable at one value.",
+        "**Extend the range:** add trials beyond the tested values, with everything else the same.",
+        "**Improve reliability:** repeat each trial and average. One trial can be off by chance."
+      ],
+      "example": {
+        "lines": [
+          "New variable: wings 6, 8, 10 cm, all 1 clip",
+          "Wider range: add 4 and 5 clips",
+          "Reliability: drop each helicopter 5 times, average"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Extending and improving an experiment",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S06-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "To test a new variable, change only it.",
+        "To see what happens past the data, add trials beyond the tested range.",
+        "To make results more reliable, repeat trials and average them."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Test a new variable.",
+      "setup": {
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested how mass affects how long a paper helicopter takes to fall 2 m. She made 4 helicopters from the same paper, each with 8 cm wings, and added 0, 1, 2 or 3 paper clips. She dropped each helicopter once from 2 m and timed the fall."
+      },
+      "steps": [
+        {
+          "t": "Question: how should she test whether wing length affects fall time?",
+          "m": "New variable: wing length"
+        },
+        {
+          "t": "Change the wings.",
+          "m": "6, 8, 10 cm"
+        },
+        {
+          "t": "Hold mass at one value.",
+          "m": "1 clip each"
+        },
+        {
+          "t": "Keep the rest.",
+          "m": "Same paper, same 2 m drop"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Make the results more reliable.",
+      "setup": {
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested how mass affects how long a paper helicopter takes to fall 2 m. She made 4 helicopters from the same paper, each with 8 cm wings, and added 0, 1, 2 or 3 paper clips. She dropped each helicopter once from 2 m and timed the fall."
+      },
+      "steps": [
+        {
+          "t": "Question: which change would most improve the reliability of her results?",
+          "m": "Each was dropped once"
+        },
+        {
+          "t": "One drop can be off by chance.",
+          "m": "A gust, a slow start of the timer"
+        },
+        {
+          "t": "Repeat each drop.",
+          "m": "For example, 5 times"
+        },
+        {
+          "t": "Average the times.",
+          "m": "Chance errors even out"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Extending and improving an experiment: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S06-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Each helicopter was dropped only once.",
+        "Repeating each drop and averaging evens out chance errors.",
+        "That improves reliability without changing any variable."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s06-check-wings"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s06-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s06-check-fix"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Extending experiments check",
+      "skills": [
+        "ACT-SCI-U02-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Extending and improving",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "New variable",
+              "d": "change it alone; hold the old one at one value"
+            },
+            {
+              "t": "Wider range",
+              "d": "add trials beyond the tested values",
+              "ex": "4 and 5 clips"
+            },
+            {
+              "t": "Reliability",
+              "d": "repeat trials and average"
+            },
+            {
+              "t": "Testing a cause",
+              "d": "change only the suspected cause"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s06-check-wings",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "To test whether wing length affects fall time, which set of helicopters should she make?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested how mass affects how long a paper helicopter takes to fall 2 m. She made 4 helicopters from the same paper, each with 8 cm wings, and added 0, 1, 2 or 3 paper clips. She dropped each helicopter once from 2 m and timed the fall.",
+      "table": {
+        "headers": [
+          "Paper clips",
+          "Fall time (s)"
+        ],
+        "rows": [
+          [
+            "0",
+            "2.8"
+          ],
+          [
+            "1",
+            "2.2"
+          ],
+          [
+            "2",
+            "1.9"
+          ],
+          [
+            "3",
+            "1.7"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Only wing length changes; mass stays at 1 clip and everything else stays the same.",
+      "choices": [
+        "Wings of 6, 8 and 10 cm, with 0, 1 and 2 clips",
+        "Wings of 8 cm, with 4, 5 and 6 clips",
+        "Wings of 6, 8 and 10 cm, each with 1 clip",
+        "Wings of 8 cm and 1 clip, dropped from 1, 2 and 3 m"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "confounded_comparison",
+        "1": "control_confusion",
+        "3": "control_confusion"
+      },
+      "feedback": {
+        "0": "Wing length and mass both change, so you can't tell which caused a difference.",
+        "1": "That changes mass, not wing length.",
+        "3": "That changes the drop height, not wing length."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s06-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Match each goal to the change that meets it.",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested how mass affects how long a paper helicopter takes to fall 2 m. She made 4 helicopters from the same paper, each with 8 cm wings, and added 0, 1, 2 or 3 paper clips. She dropped each helicopter once from 2 m and timed the fall.",
+      "explanation": "Repeating and averaging improves reliability. More clips extends the mass range. Changing only the height tests height. Changing the paper changes a controlled variable.",
+      "data": {
+        "left": [
+          "Make the results more reliable",
+          "Test a wider range of masses",
+          "Test the effect of drop height"
+        ],
+        "right": [
+          "Drop the 1-clip helicopter from 1, 2 and 3 m",
+          "Use a different paper for each helicopter",
+          "Repeat each drop 5 times and average",
+          "Add helicopters with 4 and 5 clips"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "trap": "control_confusion"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s06-check-fix",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Tap the part that's wrong and fix it.",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested how mass affects how long a paper helicopter takes to fall 2 m. She made 4 helicopters from the same paper, each with 8 cm wings, and added 0, 1, 2 or 3 paper clips. She dropped each helicopter once from 2 m and timed the fall.",
+      "explanation": "Mass has to stay the same so that wing length is the only difference.",
+      "data": {
+        "segments": [
+          "To test wing length, she should make every helicopter's number of paper clips ",
+          "different",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "different",
+            "the same",
+            "larger"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "confounded_comparison"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s06-mastery-beyond",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which new trials would best show whether the gas volume keeps rising past 3 g?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students added 1, 2 or 3 g of baking soda to 50 mL of vinegar at 20°C and measured the volume of gas made. They ran each amount once.",
+      "table": {
+        "headers": [
+          "Baking soda (g)",
+          "Gas made (mL)"
+        ],
+        "rows": [
+          [
+            "1",
+            "240"
+          ],
+          [
+            "2",
+            "480"
+          ],
+          [
+            "3",
+            "520"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "More baking soda with the same 50 mL of 20°C vinegar extends the range and changes nothing else.",
+      "choices": [
+        "3 g in 100 mL of vinegar at 20°C",
+        "1, 2 and 3 g in 50 mL of vinegar at 30°C",
+        "4 g and 5 g in 100 mL of vinegar at 30°C",
+        "4 g and 5 g in 50 mL of vinegar at 20°C"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "control_confusion",
+        "1": "control_confusion",
+        "2": "confounded_comparison"
+      },
+      "feedback": {
+        "0": "That changes the vinegar, not the amount of baking soda.",
+        "1": "That changes the temperature and stays inside 1 to 3 g.",
+        "2": "That changes the vinegar volume and temperature too."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s06-mastery-temp",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "To test how vinegar temperature affects the gas made, the students should:",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students added 1, 2 or 3 g of baking soda to 50 mL of vinegar at 20°C and measured the volume of gas made. They ran each amount once.",
+      "table": {
+        "headers": [
+          "Baking soda (g)",
+          "Gas made (mL)"
+        ],
+        "rows": [
+          [
+            "1",
+            "240"
+          ],
+          [
+            "2",
+            "480"
+          ],
+          [
+            "3",
+            "520"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Only the temperature changes; baking soda and vinegar stay the same.",
+      "choices": [
+        "use 1, 2 and 3 g of baking soda at 10°C, 20°C and 30°C",
+        "use 2 g of baking soda in 50 mL of vinegar at 10°C, 20°C and 30°C",
+        "use 2 g of baking soda in 25, 50 and 75 mL of vinegar at 20°C",
+        "use 2 g of baking soda at 20°C three times"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "confounded_comparison",
+        "2": "control_confusion",
+        "3": "control_confusion"
+      },
+      "feedback": {
+        "0": "Baking soda and temperature both change.",
+        "2": "That changes the vinegar volume, not the temperature.",
+        "3": "That repeats one trial; the temperature never changes."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s06-mastery-reliable",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which change would most improve the reliability of the results?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students added 1, 2 or 3 g of baking soda to 50 mL of vinegar at 20°C and measured the volume of gas made. They ran each amount once.",
+      "table": {
+        "headers": [
+          "Baking soda (g)",
+          "Gas made (mL)"
+        ],
+        "rows": [
+          [
+            "1",
+            "240"
+          ],
+          [
+            "2",
+            "480"
+          ],
+          [
+            "3",
+            "520"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Each amount was run once. Repeating and averaging evens out chance errors.",
+      "choices": [
+        "Run each amount 3 times and average the results",
+        "Measure gas only for the 3 g trial",
+        "Add a trial with 6 g of baking soda",
+        "Use a different vinegar temperature for each trial"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "partial_data",
+        "2": "control_confusion",
+        "3": "confounded_comparison"
+      },
+      "feedback": {
+        "1": "Fewer measurements make the results less reliable.",
+        "2": "That extends the range but each trial is still run once.",
+        "3": "That adds a second changing variable."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s06-mastery-cause",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "The students suspect the gas stopped rising much after 2 g because the vinegar ran out. Which test would best check this?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students added 1, 2 or 3 g of baking soda to 50 mL of vinegar at 20°C and measured the volume of gas made. They ran each amount once.",
+      "table": {
+        "headers": [
+          "Baking soda (g)",
+          "Gas made (mL)"
+        ],
+        "rows": [
+          [
+            "1",
+            "240"
+          ],
+          [
+            "2",
+            "480"
+          ],
+          [
+            "3",
+            "520"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "If vinegar is the limit, doubling only the vinegar should make more gas from 3 g.",
+      "choices": [
+        "Run 3 g in 50 mL of vinegar at 30°C",
+        "Run 4 g in 50 mL of vinegar at 20°C",
+        "Run 3 g in 100 mL of vinegar at 20°C and compare it with 3 g in 50 mL",
+        "Run 4 g in 100 mL of vinegar at 30°C"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "control_confusion",
+        "1": "control_confusion",
+        "3": "confounded_comparison"
+      },
+      "feedback": {
+        "0": "That changes temperature, not the amount of vinegar.",
+        "1": "More baking soda in the same vinegar doesn't test whether vinegar is running out.",
+        "3": "Baking soda, vinegar and temperature all change at once."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s06-mastery-average",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "The students ran the 2 g trial two more times and got 470 mL and 490 mL. What is the average of all three 2 g trials, in mL?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U02-S07"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students added 1, 2 or 3 g of baking soda to 50 mL of vinegar at 20°C and measured the volume of gas made. They ran each amount once.",
+      "table": {
+        "headers": [
+          "Baking soda (g)",
+          "Gas made (mL)"
+        ],
+        "rows": [
+          [
+            "1",
+            "240"
+          ],
+          [
+            "2",
+            "480"
+          ],
+          [
+            "3",
+            "520"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "(480 + 470 + 490) ÷ 3 = 1,440 ÷ 3 = 480 mL.",
+      "spr_answers": [
+        "480"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Testing a new variable",
+      "back": "Change only it and hold the old independent variable at one value"
+    },
+    {
+      "front": "Seeing past the data",
+      "back": "Add trials beyond the tested range"
+    },
+    {
+      "front": "Making results more reliable",
+      "back": "Repeat each trial and average"
+    }
+  ]
+}

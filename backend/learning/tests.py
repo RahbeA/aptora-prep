@@ -661,6 +661,9 @@ class ProgressGoalsCardsGamesTests(TestCase):
             (Path(__file__).resolve().parents[2] / "content/course-map/interactives.csv").read_text(encoding="utf-8").splitlines())}
         for slug, area in SKILL_AREAS.items():
             sections = {s.split("-")[1] for s in rows[slug]}
+            if slug == "boss-level":  # unit reviews span every section with content units
+                self.assertEqual(sections, {"ENG", "MATH", "READ"}, slug)
+                continue
             self.assertEqual(sections, {"MATH"} if any(w in area for w in ("equation", "Percent")) else {"ENG"} if "Words" not in area
                              else {"READ"}, slug)
 

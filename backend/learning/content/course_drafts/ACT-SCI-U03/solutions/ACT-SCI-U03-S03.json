@@ -1,0 +1,177 @@
+{
+ "unit_id": "ACT-SCI-U03",
+ "skill_id": "ACT-SCI-U03-S03",
+ "lesson_slug": "act-sci-conflicting-viewpoints-understanding-each-model",
+ "questions": [
+  {
+   "slug": "act-sci-u03-s03-check-who-match",
+   "key": {
+    "pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "trap": "wrong_viewpoint"
+   },
+   "solver_a": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "work": "Edge-on to Sun is Botanist 2, beetle landing room is Botanist 3, and less surface exposed to dry air is Botanist 1."
+   },
+   "solver_b": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "work": "Edge-on to Sun is B2, beetle landing room is B3, less exposed surface is B1."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s03-check-stream",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Botanist 1 states that sandmint beside a stream should fold less."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Botanist 1 says plentiful water means less folding."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s03-check-claim-tap",
+   "key": {
+    "sentences": [
+     0
+    ]
+   },
+   "solver_a": {
+    "answer": {
+     "sentences": [
+      0
+     ]
+    },
+    "work": "The first sentence states the main claim; the rest are support and a prediction."
+   },
+   "solver_b": {
+    "answer": {
+     "sentences": [
+      0
+     ]
+    },
+    "work": "The first sentence states the claim; the rest are support and prediction."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s03-mastery-light",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Botanist 2 says midday sunlight can damage the light-capturing parts of a leaf."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Botanist 2 says midday sun can damage the light-capturing parts."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s03-mastery-evidence",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "Botanist 3 cites that the beetles feed most at midday, matching the timing of folding."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Only the midday-feeding statement is from Botanist 3's beetle argument."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s03-mastery-assume",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "Botanist 1's argument requires that a folded leaf loses less water than an open one under the same conditions."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "The water-saving idea requires that folded leaves actually lose less water."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s03-mastery-island",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Only Botanist 3 predicted less folding on a beetle-free island."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Only Botanist 3 predicted less folding without beetles."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s03-mastery-common",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Each botanist gives a different benefit (saving water, blocking light, avoiding beetles), but all three treat folding as something that helps the plant, so choice 2 is the common ground. Choice 1 is only Botanist 2's view, and choice 0 misreads Botanist 3, who says folding defends against beetles rather than being caused by them landing."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Each botanist gives a different benefit of folding (less water loss, light protection, beetle defense), so the only claim all three share is that folding helps the plant somehow. Choices 0 and 1 are single-botanist views (and 0 misstates Botanist 3), and 3 contradicts Botanist 1."
+   },
+   "agree": true,
+   "notes": "New or reworded after review; solved blind by two fresh solvers (C and D)."
+  }
+ ]
+}
