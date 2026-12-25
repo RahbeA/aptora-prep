@@ -958,8 +958,11 @@ class ActTestGraphView(ActTestView):
         q = data.get("question") if isinstance(data, dict) else None
         if not isinstance(q, int) or isinstance(q, bool):
             return Response({"detail": "question must be a question id."}, status=status.HTTP_400_BAD_REQUEST)
-        act_runner.save_graph(_own_test(request, pk), q, data.get("graph"), test_tools.order(data))
+        self.save_graph(request, pk, q, data)
         return Response({"ok": True})
+
+    def save_graph(self, request, pk, question, data):
+        act_runner.save_graph(_own_test(request, pk), question, data.get("graph"), test_tools.order(data))
 
 
 class ActTestToolsView(ActTestView):
@@ -988,6 +991,112 @@ class ActTestResultsView(ActTestView):
         if attempt.status != Attempt.Status.SUBMITTED:
             return Response({"detail": "This test hasn't been submitted yet."}, status=status.HTTP_409_CONFLICT)
         return Response(act_runner.results_payload(attempt))
+
+
+# ---------- SAT practice tests (forms S01-S20): adaptive full-length and section sittings ----------
+
+from . import sat_runner  # noqa: E402
+
+
+def _own_sat_test(request, pk):
+    return get_object_or_404(Attempt.objects.select_related("practice_form"), pk=pk, user=request.user,
+                             kind__in=sat_runner.KINDS, exam=Exam.SAT)
+
+
+class SatTestCatalogView(ActTestView):
+    def get(self, request):
+        from billing.gating import full_test_access
+
+        return Response({"forms": sat_runner.catalog(request.user), "access": full_test_access(request.user)})
+
+
+class SatTestStartView(ActTestView):
+    def post(self, request):
+        ser = ActTestStartSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        attempt, resumed = sat_runner.start(request.user, ser.validated_data["form"], ser.validated_data.get("section") or None)
+        return Response({"id": attempt.id, "resumed": resumed}, status=status.HTTP_200_OK if resumed else status.HTTP_201_CREATED)
+
+
+class SatTestStateView(ActTestView):
+    def get(self, request, pk):
+        return Response(sat_runner.state_payload(_own_sat_test(request, pk)))
+
+
+class SatTestBeginView(ActTestView):
+    """Start the open module's clock when the student leaves its intro screen."""
+
+    def post(self, request, pk):
+        return Response(sat_runner.state_payload(sat_runner.begin(_own_sat_test(request, pk))))
+
+
+class SatTestAnswerSerializer(ActTestAnswerSerializer):
+    # A student-produced response: the typed answer (sat_runner checks its characters and length).
+    text = serializers.CharField(max_length=20, required=False, allow_blank=True, trim_whitespace=True, default="")
+
+
+class SatTestAnswerView(ActTestView):
+    def put(self, request, pk):
+        ser = SatTestAnswerSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        d = ser.validated_data
+        sat_runner.save_answer(_own_sat_test(request, pk), d["question"], d.get("choice"), d.get("text") or "", d["guessed"],
+                               d["flagged"], d.get("time_ms"), d.get("current"))
+        return Response({"ok": True})
+
+
+class SatTestPositionView(ActTestView):
+    def put(self, request, pk):
+        current = request.data.get("current")
+        if not isinstance(current, int) or isinstance(current, bool) or current < 0:
+            return Response({"detail": "current must be a question index."}, status=status.HTTP_400_BAD_REQUEST)
+        sat_runner.save_position(_own_sat_test(request, pk), current)
+        return Response({"ok": True})
+
+
+class SatTestGraphView(ActTestGraphView):
+    """PUT {"question": id, "graph": <Desmos state> | null}: a Math question's calculator graph (same body cap as the ACT's)."""
+
+    def save_graph(self, request, pk, question, data):
+        sat_runner.save_graph(_own_sat_test(request, pk), question, data.get("graph"), test_tools.order(data))
+
+
+class SatTestToolsView(ActTestView):
+    """PUT an eliminator or highlighter update for the open module (see learning.test_tools.apply)."""
+
+    def put(self, request, pk):
+        return Response({"tools": sat_runner.save_tools(_own_sat_test(request, pk), request.data)})
+
+
+class SatTestSubmitModuleView(ActTestView):
+    """Submit the module named in the body ("module": RW1, M2H, ...). If it is no longer the open one (a double
+    click, a second tab, or a timer that fired after the server already submitted it), nothing changes."""
+
+    def post(self, request, pk):
+        module = request.data.get("module")
+        if not isinstance(module, str) or not module:
+            return Response({"detail": "Say which module to submit."}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(sat_runner.state_payload(sat_runner.submit_module(_own_sat_test(request, pk), module)))
+
+
+class SatTestResultsView(ActTestView):
+    def get(self, request, pk):
+        attempt = sat_runner.maybe_autosubmit(_own_sat_test(request, pk))
+        if attempt.status != Attempt.Status.SUBMITTED:
+            return Response({"detail": "This test hasn't been submitted yet."}, status=status.HTTP_409_CONFLICT)
+        return Response(sat_runner.results_payload(attempt))
+
+
+class SatTestExpireView(ActTestView):
+    """DEBUG only: run the open module's clock out, so e2e runs can check the timeout path without waiting."""
+
+    def post(self, request, pk):
+        from django.conf import settings
+
+        if not settings.DEBUG:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        attempt = sat_runner.expire_open_module(_own_sat_test(request, pk))
+        return Response({"ok": True, "module": attempt.current_module})
 
 
 # ---------- Desmos calculator frame (T3) ----------

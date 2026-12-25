@@ -62,6 +62,7 @@ def assessments(user, profile):
             latest[exam] = done
     # Only tests that exist are listed: no "coming soon" rows.
     rows += _act_test_rows(user)
+    rows += _sat_test_rows(user, profile)
 
     exam = primary if primary in latest else next(iter(latest), None)
     last = None
@@ -119,6 +120,40 @@ def _act_test_rows(user):
     times = sorted(fs.time_minutes for fs in forms[0].form_sections.all() if fs.section.slug in act_runner.COMPOSITE_SECTIONS)
     rows.append({"key": "act-section-new", "name": "ACT section tests: English, Math, Reading", "exam": "ACT", "type": "Section test",
                  "length": f"{times[0]} to {times[-1]} min" if times else "", "status": "new", "result": "", "to": "/app/act-tests", "cta": "Choose a section"})
+    return rows
+
+
+
+def _sat_test_rows(user, profile):
+    """SAT practice tests: the student's sittings, then (for SAT, Both and Not sure students) rows to pick a new one."""
+    from . import sat_runner
+
+    rows = []
+    sittings = Attempt.objects.filter(user=user, exam=Exam.SAT, kind__in=sat_runner.KINDS).select_related("practice_form").order_by("started_at")
+    for a in sittings:
+        r = a.results or {}
+        only = r.get("only")
+        name = f"SAT practice test {a.practice_form.code}" + (f" · {sat_runner.SECTION_NAME[sat_runner.SECTION_KEY[only]]}" if only in sat_runner.SECTION_KEY else "")
+        typ = "Section test" if a.kind == Attempt.Kind.SECTION else "Full-length"
+        if a.status == Attempt.Status.IN_PROGRESS:
+            rows.append({"key": f"sat-{a.id}", "name": name, "exam": "SAT", "type": typ, "length": "", "status": "progress",
+                         "result": "Your answers and time are saved.", "to": f"/app/sat-test/{a.id}", "cta": "Resume"})
+        else:
+            secs = r.get("sections") or []
+            shown = r.get("total_score") if r.get("total_score") is not None else (secs[0]["scale"] if secs else "")
+            rows.append({"key": f"sat-{a.id}", "name": name, "exam": "SAT", "type": typ, "length": "", "status": "done",
+                         "result": f"{_day(a.submitted_at)}|{shown}", "to": f"/app/sat-test/{a.id}/results", "cta": "View results"})
+    forms = sat_runner.forms()
+    if not forms or profile.exam == profile.Goal.ACT:
+        return rows
+    sections = sat_runner._section_rows(forms[0], {m.id: m.questions.count() for fs in forms[0].form_sections.all() for m in fs.modules.all()})
+    full = sum(s["minutes"] for s in sections)
+    rows.append({"key": "sat-full-new", "name": f"SAT full-length practice tests ({len(forms)})", "exam": "SAT", "type": "Full-length",
+                 "length": f"{full // 60} hr {full % 60} min" if full >= 60 else f"{full} min", "status": "new", "result": "",
+                 "to": "/app/sat-tests", "cta": "Choose a test"})
+    times = sorted(s["minutes"] for s in sections)
+    rows.append({"key": "sat-section-new", "name": "SAT section tests: Reading and Writing, Math", "exam": "SAT", "type": "Section test",
+                 "length": f"{times[0]} to {times[-1]} min" if times else "", "status": "new", "result": "", "to": "/app/sat-tests", "cta": "Choose a section"})
     return rows
 
 

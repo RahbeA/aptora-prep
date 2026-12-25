@@ -212,7 +212,7 @@ class SkillPrerequisite(models.Model):
 
 
 class PracticeForm(models.Model):
-    """A full ACT (or later SAT) practice test, e.g. A01."""
+    """A full practice test: an ACT form (A01) or an adaptive SAT form (S01)."""
 
     class Usage(models.TextChoices):
         # Kept whole for full-length tests: its questions never appear anywhere else.
@@ -225,6 +225,8 @@ class PracticeForm(models.Model):
     content_hash = models.CharField(max_length=64, blank=True)
     # Set in the admin console (Content → Test forms). load_act_forms never changes it.
     usage = models.CharField(max_length=12, choices=Usage.choices, default=Usage.ASSESSMENT)
+    # SAT forms: draft until both section files say published (load_sat_forms). Students never see a draft form.
+    status = models.CharField(max_length=10, choices=[("draft", "Draft"), ("published", "Published")], default="published")
 
     def __str__(self):
         return self.code
@@ -237,6 +239,8 @@ class PracticeFormSection(models.Model):
     time_minutes = models.PositiveSmallIntegerField()
     directions = models.TextField(blank=True)
     max_raw = models.PositiveSmallIntegerField()
+    # SAT: {"after": "RW1", "easy": "RW2E", "hard": "RW2H", "hard_if_score_at_least": N}. Empty on ACT forms.
+    routing = models.JSONField(default=dict, blank=True)
 
     class Meta:
         ordering = ["form", "order"]
@@ -246,6 +250,28 @@ class PracticeFormSection(models.Model):
 
     def __str__(self):
         return f"{self.form.code} {self.section.slug}"
+
+
+class FormModule(models.Model):
+    """One module of an adaptive SAT form section: module 1, or the easier or harder module 2."""
+
+    form_section = models.ForeignKey(PracticeFormSection, on_delete=models.CASCADE, related_name="modules")
+    code = models.CharField(max_length=8)  # RW1, RW2E, RW2H, M1, M2E, M2H
+    stage = models.PositiveSmallIntegerField()  # 1 or 2
+    tier = models.CharField(max_length=8, blank=True)  # "" on module 1; easier / harder
+    order = models.PositiveSmallIntegerField(default=0)
+    time_minutes = models.PositiveSmallIntegerField()
+    title = models.CharField(max_length=120, blank=True)
+    directions = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ["form_section", "order"]
+        constraints = [
+            models.UniqueConstraint(fields=["form_section", "code"], name="one_module_code_per_form_section"),
+        ]
+
+    def __str__(self):
+        return f"{self.form_section} {self.code}"
 
 
 class DiagnosticForm(models.Model):
@@ -407,6 +433,10 @@ class Question(models.Model):
     form_passage = models.ForeignKey(
         Passage, null=True, blank=True, on_delete=models.PROTECT, related_name="questions"
     )
+    # SAT forms: the module the question is in (num counts within the module).
+    form_module = models.ForeignKey(
+        FormModule, null=True, blank=True, on_delete=models.PROTECT, related_name="questions"
+    )
     subskill_code = models.CharField(max_length=40, blank=True, db_index=True)
     reporting_category = models.CharField(max_length=8, blank=True)
     stem = models.TextField(null=True, blank=True)
@@ -433,8 +463,13 @@ class Question(models.Model):
         constraints = [
             models.UniqueConstraint(
                 fields=["form_section", "num"],
-                condition=models.Q(form_section__isnull=False),
+                condition=models.Q(form_section__isnull=False, form_module__isnull=True),
                 name="one_question_num_per_form_section",
+            ),
+            models.UniqueConstraint(
+                fields=["form_module", "num"],
+                condition=models.Q(form_module__isnull=False),
+                name="one_question_num_per_form_module",
             ),
             models.UniqueConstraint(
                 fields=["diagnostic_module", "num"],
@@ -472,7 +507,8 @@ class ScoreTable(models.Model):
     is_active = models.BooleanField(default=True)
     is_estimated = models.BooleanField(default=True)
     method = models.TextField(blank=True)
-    raw_to_scale = models.JSONField(default=list)  # index = raw score
+    # index = raw score. SAT: {"easier": [...], "harder": [...]}, picked by the module 2 tier the student took.
+    raw_to_scale = models.JSONField(default=list)
     mean_difficulty = models.FloatField(null=True, blank=True)
     curve_shift = models.FloatField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
