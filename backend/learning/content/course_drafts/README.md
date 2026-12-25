@@ -11,7 +11,7 @@ Check them with `python3 -I backend/learning/content/course_drafts/validate_draf
 | Field | Rule |
 |---|---|
 | `slug` | The course map's `lesson_slug` for the first skill |
-| `title`, `minutes` | Text; 1 to 60 |
+| `title`, `minutes` | Text; 1 to 60. The loader ignores `minutes` and works out its own (see "What the loader changes") |
 | `status` | Always `draft` |
 | `unit_id`, `skill_ids` | Course-map IDs. Every skill is in the unit; the file is named after the first skill |
 | `behaviors` | From `pacing_too_slow, pacing_too_fast, blanks_left, careless_errors, trap_prone, desmos_underused, desmos_overused, passage_time_overrun`. Required on strategy units (U00, U90, U99) |
@@ -31,6 +31,11 @@ Check them with `python3 -I backend/learning/content/course_drafts/validate_draf
 7. One `cheatsheet`.
 
 `video`, `try` and `sim` steps can go anywhere.
+
+**What the loader changes** (`backend/learning/course_drafts.py`; write the draft in the order above, the validator still checks that order):
+- **Step order students see.** The checks are spread through the teaching: opener, the idea, a check, worked example 1, a check, worked example 2, a check, any remaining checks, the mastery check, flashcards, cheat sheet. Checks go easiest first by `difficulty` (ties keep the draft's order). Two videos are never back to back while a check is left to put between them, and there are never more than two steps in a row with nothing to answer while a check is left; when checks are short, the second worked example gives up its check first. A video placed before the idea moves to just after the idea's check. No step's content changes.
+- **`minutes`.** Reading at 180 words a minute (step text and flashcards), plus the `target_minutes` of each video that is playable now (published with a Mux ID), plus 45 seconds for each check, each mastery question and each `sim` / `desmos` / `try` activity; rounded to the nearest minute, never under 3. A video that isn't playable yet shows its written `steps`, so those count as reading and its minutes don't; the number goes up at the next load after the video is published. Trap spotlight "try two" questions aren't counted (they come from the bank at run time and may be none).
+- **Students part-way through.** When a reload moves a lesson's steps, each student's passed checks and watched videos move with their step, and they resume at the first step they haven't been shown.
 
 **Videos:**
 - Every EXP, WALK and DESMOS manifest row in the lesson's unit for its skills needs a `video` step: `{"kind": "video", "provider": "mux", "video_id": <manifest id>, "minutes": <target_minutes>, "steps": [...]}`.
