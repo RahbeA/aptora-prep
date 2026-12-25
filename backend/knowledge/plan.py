@@ -1,6 +1,8 @@
 """Plan v1: today's items, filling the student's daily goal from the recommender. Behind the `plan_v1` flag.
 
-Items come from `recommender.ranked()` in rank order, each with its length:
+Items come from `recommender.ranked()` in rank order, each with its length. That ranking only holds lessons the
+student can open now, and for a week after an ACT diagnostic it starts with the diagnostic's top priority
+(recommender `_make_playable` and `_dx_lead`), so the plan's first item matches the results page:
 - lessons: `Lesson.minutes`;
 - videos: the manifest's `target_minutes`, rounded up;
 - mistake review: the due items' `est_seconds` (else the section's official pace), up to 10 items;
