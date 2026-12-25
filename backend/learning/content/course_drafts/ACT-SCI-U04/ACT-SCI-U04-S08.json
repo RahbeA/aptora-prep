@@ -1,0 +1,462 @@
+{
+  "slug": "act-sci-waves-light-and-electricity",
+  "title": "Waves, light and electricity",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U04",
+  "skill_ids": [
+    "ACT-SCI-U04-S08"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-science-sprint"
+  ],
+  "videos": [
+    "ACT-SCI-U04-S08-EXP-01",
+    "ACT-SCI-U04-S08-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Sound can't cross empty space.",
+      "code": "science_misconception",
+      "body": "Sound is a vibration passed from particle to particle, so it needs a medium: a solid, liquid or gas. Light doesn't; it crosses the vacuum of space. A choice that sends sound through a vacuum is wrong.",
+      "wrong": [
+        {
+          "m": "A bell rings inside a jar as the air is pumped out."
+        },
+        {
+          "m": "It sounds just as loud, since the bell still vibrates.",
+          "note": "sound needs particles to travel"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "With less air, the sound gets fainter."
+        },
+        {
+          "m": "In a near vacuum you can barely hear it, but you still see the bell move."
+        }
+      ],
+      "fix": [
+        "Sound needs a medium; it's fastest in solids and slowest in gases",
+        "Light needs no medium; it travels about 300,000 km/s in a vacuum",
+        {
+          "t": "Space",
+          "d": "light crosses it; sound doesn't"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Waves, light and circuits.",
+      "body": [
+        "A few Science questions expect basic science you already know, which the passage doesn't give. Here is the physics of waves and circuits to know.",
+        "**Waves** carry energy, not matter. **Wavelength** is the distance from crest to crest; **frequency** is waves per second, in hertz (Hz); **amplitude** is the height of a crest above the wave's rest position.",
+        "**Wave speed = frequency × wavelength** (v = fλ). For waves moving at the same speed, higher frequency means shorter wavelength.",
+        "**Sound:** pitch goes with frequency (higher frequency, higher pitch); loudness goes with amplitude. Sound needs a medium and travels faster in solids than in air.",
+        "**Light** is an electromagnetic wave and can travel through a vacuum. From lowest to highest frequency: radio waves, microwaves, infrared, visible light, ultraviolet, X-rays, gamma rays. In visible light, red has the longest wavelength and violet the shortest.",
+        "**Reflection:** the angle in equals the angle out. **Refraction:** light bends when it passes into a material where its speed changes, such as from water into air.",
+        "**Circuits:** voltage (V, in volts) pushes current (I, in amperes) through resistance (R, in ohms). **Ohm's law: V = IR.** Power P = IV, in watts.",
+        "**Series** circuit: one path; the same current goes through every part, and resistances add. **Parallel** circuit: several paths; each branch gets the full voltage, and adding a branch lowers the total resistance.",
+        "Learn these formulas. Don't count on a formula sheet (check act.org for your test). If a question gives you a formula, use the one it gives."
+      ],
+      "aside": "**Same speed: frequency up, wavelength down.**"
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Waves, light and electricity",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U04-S08-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Wavelength, frequency and amplitude; v = fλ.",
+        "Pitch goes with frequency; loudness goes with amplitude; sound needs a medium.",
+        "Light crosses a vacuum; the spectrum runs radio, microwave, infrared, visible, ultraviolet, X-ray, gamma.",
+        "Reflection: angle in = angle out. Refraction: light bends when its speed changes.",
+        "V = IR; series resistances add; adding parallel branches lowers total resistance."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Wave speed.",
+      "setup": {
+        "lines": [
+          "A wave has a frequency of 5 Hz and a wavelength of 2 m. What is its speed?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "v = fλ.",
+          "m": "5 × 2"
+        },
+        {
+          "t": "Answer.",
+          "m": "10 m/s"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Series or parallel.",
+      "setup": {
+        "lines": [
+          "A 12 V battery is connected to two 3 ohm resistors.",
+          "Question: What is the total current if the resistors are in series? In parallel?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Series: resistances add.",
+          "m": "3 + 3 = 6 ohms"
+        },
+        {
+          "t": "I = V ÷ R.",
+          "m": "12 ÷ 6 = 2 A"
+        },
+        {
+          "t": "Parallel: each resistor gets the full 12 V.",
+          "m": "12 ÷ 3 = 4 A through each"
+        },
+        {
+          "t": "Add the branches.",
+          "m": "4 + 4 = 8 A in total"
+        },
+        {
+          "t": "Answer.",
+          "m": "Series: 2 A. Parallel: 8 A."
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Waves, light and electricity: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U04-S08-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: two sound waves travel through air at the same speed. Wave 1 has twice the frequency of wave 2.",
+        "v = fλ, and v is the same for both.",
+        "Twice the frequency means half the wavelength.",
+        "Wave 1 has half the wavelength and a higher pitch."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s08-check-current"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s08-check-wave-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s08-check-vacuum"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Waves, light and electricity check",
+      "skills": [
+        "ACT-SCI-U04-S08"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Waves, light and electricity",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Wave speed",
+              "d": "v = fλ",
+              "ex": "5 Hz × 2 m = 10 m/s"
+            },
+            {
+              "t": "Sound",
+              "d": "pitch = frequency; loudness = amplitude; needs a medium"
+            },
+            {
+              "t": "Light",
+              "d": "crosses a vacuum; radio lowest frequency, gamma highest; red longest visible wavelength"
+            },
+            {
+              "t": "Reflection and refraction",
+              "d": "angle in = angle out; light bends when its speed changes"
+            },
+            {
+              "t": "Ohm's law",
+              "d": "V = IR; power P = IV"
+            },
+            {
+              "t": "Series vs parallel",
+              "d": "series: resistances add; parallel: more branches, less total resistance"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U04-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s08-check-current",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "A 6 V battery drives a current through a 3 ohm resistor. What is the current in amperes?",
+      "explanation": "V = IR, so I = V ÷ R = 6 ÷ 3 = 2 A.",
+      "spr_answers": [
+        "2"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s08-check-wave-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Match each feature of a sound to the wave property it goes with.",
+      "explanation": "Pitch goes with frequency, loudness with amplitude, and crest to crest is the wavelength.",
+      "data": {
+        "left": [
+          "Pitch",
+          "Loudness",
+          "Distance from one crest to the next"
+        ],
+        "right": [
+          "Frequency",
+          "Amplitude",
+          "Wavelength",
+          "Wave speed"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "trap": "term_mixup"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s08-check-vacuum",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Which of these can travel through the vacuum of space?",
+      "explanation": "Light is an electromagnetic wave and needs no medium, so sunlight crosses space.",
+      "choices": [
+        "Sound from a rocket engine",
+        "Light from the Sun",
+        "Waves on the ocean",
+        "An echo"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "science_misconception",
+        "2": "science_misconception",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "0": "Sound needs a medium, and space has almost none.",
+        "2": "Ocean waves need water to travel through.",
+        "3": "An echo is reflected sound, which needs a medium."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s08-mastery-spectrum",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which list goes from the lowest frequency to the highest?",
+      "explanation": "The spectrum from low to high frequency runs radio, microwave, infrared, visible, ultraviolet, X-ray, gamma.",
+      "choices": [
+        "radio waves, visible light, X-rays",
+        "X-rays, visible light, radio waves",
+        "visible light, radio waves, X-rays",
+        "radio waves, X-rays, visible light"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "opposite_effect",
+        "2": "term_mixup",
+        "3": "term_mixup"
+      },
+      "feedback": {
+        "1": "That's highest to lowest.",
+        "2": "Radio waves have a lower frequency than visible light.",
+        "3": "X-rays have a higher frequency than visible light."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s08-mastery-parallel",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "One bulb is connected to a battery. A second, identical bulb is added in parallel with it. The total resistance of the circuit:",
+      "explanation": "A parallel branch gives the current another path, so the total resistance goes down (two equal bulbs give half of one bulb's resistance).",
+      "choices": [
+        "doubles.",
+        "stays the same.",
+        "decreases.",
+        "becomes zero."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "term_mixup",
+        "1": "science_misconception",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "0": "Resistances add in series, not in parallel.",
+        "1": "A new path for current changes the total resistance.",
+        "3": "Each bulb still has resistance; the total drops but isn't zero."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s08-mastery-straw",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "A straw in a glass of water looks bent at the water's surface. This happens because:",
+      "explanation": "Light changes speed when it passes from water into air, so it bends (refraction). That makes the straw look bent.",
+      "choices": [
+        "light reflects off the water's surface at a different angle.",
+        "light changes speed and bends as it passes from water into air.",
+        "sound travels faster in water than in air.",
+        "water absorbs every color of light except red."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "term_mixup",
+        "2": "science_misconception",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "0": "That's reflection; the bend comes from light passing between materials.",
+        "2": "Sound has nothing to do with how the straw looks.",
+        "3": "The water is clear; it doesn't filter the colors."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s08-mastery-wavelength",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Sound travels at about 340 m/s in air. What is the wavelength of a 170 Hz sound?",
+      "explanation": "v = fλ, so λ = v ÷ f = 340 ÷ 170 = 2 m.",
+      "choices": [
+        "0.5 m",
+        "2 m",
+        "170 m",
+        "57,800 m"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "formula_mixup",
+        "2": "misread_data",
+        "3": "formula_mixup"
+      },
+      "feedback": {
+        "0": "That divides frequency by speed; it should be speed ÷ frequency.",
+        "2": "That's the frequency, not the wavelength.",
+        "3": "That multiplies speed by frequency."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s08-mastery-dryer",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "A hair dryer draws a current of 10 A from a 120 V outlet. What is its power?",
+      "explanation": "P = IV = 10 × 120 = 1,200 W.",
+      "choices": [
+        "12 W",
+        "110 W",
+        "130 W",
+        "1,200 W"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "formula_mixup",
+        "1": "formula_mixup",
+        "2": "formula_mixup"
+      },
+      "feedback": {
+        "0": "That divides voltage by current.",
+        "1": "That subtracts the numbers.",
+        "2": "That adds the numbers."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Pitch goes with which wave property?",
+      "back": "Frequency"
+    },
+    {
+      "front": "Can sound travel through space?",
+      "back": "No: it needs a medium"
+    },
+    {
+      "front": "Lowest frequency on the EM spectrum?",
+      "back": "Radio waves"
+    },
+    {
+      "front": "Ohm's law?",
+      "back": "V = IR"
+    },
+    {
+      "front": "Add a parallel branch. Total resistance?",
+      "back": "Goes down"
+    }
+  ]
+}

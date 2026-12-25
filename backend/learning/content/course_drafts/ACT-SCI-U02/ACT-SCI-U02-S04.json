@@ -1,0 +1,1059 @@
+{
+  "slug": "act-sci-comparing-experiments",
+  "title": "Comparing experiments",
+  "minutes": 16,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U02",
+  "skill_ids": [
+    "ACT-SCI-U02-S04"
+  ],
+  "interactives": [
+    "new-experiment-designer"
+  ],
+  "videos": [
+    "ACT-SCI-U02-S04-EXP-01",
+    "ACT-SCI-U02-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A fair comparison changes one thing.",
+      "code": "confounded_comparison",
+      "body": "Two trials from different experiments can differ in more than one variable. Then you can't tell which one caused the difference.",
+      "wrong": [
+        {
+          "m": "Rubber on tile: 72 cm. Foam on wood: 15 cm"
+        },
+        {
+          "m": "So the surface shortened the slide",
+          "note": "the puck changed too"
+        }
+      ],
+      "right": [
+        {
+          "m": "Rubber on tile: 72 cm. Rubber on carpet: 20 cm",
+          "note": "only the surface differs"
+        },
+        {
+          "m": "Now the difference is the surface's effect"
+        }
+      ],
+      "bad": 1,
+      "fix": [
+        "List the variables for each trial",
+        "Pick two trials that differ in just one",
+        "Read the effect of that one variable"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Line up the experiments side by side.",
+      "body": [
+        "For each experiment, write what changed and what stayed the same.",
+        "To test one variable, pick two trials that differ **only** in that variable. They can come from different experiments.",
+        "A trial that appears in two experiments should give the same result in both; that's a built-in check."
+      ],
+      "example": {
+        "lines": [
+          "Experiment 1 changes: spring pull",
+          "Experiment 2 changes: surface",
+          "Experiment 3 changes: puck",
+          "Rubber, 10 cm pull, wood appears in 2 and 3: 60 cm both times"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Comparing experiments",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Write what each experiment changed and kept the same.",
+        "Compare trials that differ in only one variable.",
+        "A trial repeated across experiments should match."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "What did each experiment change?",
+      "setup": {
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how far a puck slides after a spring launcher pushes it. Experiment 1: a rubber puck was launched across tile with the spring pulled back 5, 10 and 15 cm. Experiment 2: the rubber puck was launched with a 10 cm pull across tile, wood and carpet. Experiment 3: rubber, plastic and foam pucks were launched with a 10 cm pull across wood. Each table gives the average slide distance."
+      },
+      "steps": [
+        {
+          "t": "Experiment 1.",
+          "m": "Changes spring pull; rubber puck, tile"
+        },
+        {
+          "t": "Experiment 2.",
+          "m": "Changes surface; rubber puck, 10 cm pull"
+        },
+        {
+          "t": "Experiment 3.",
+          "m": "Changes the puck; 10 cm pull, wood"
+        },
+        {
+          "t": "So Experiment 2 differs from Experiment 1 in what was changed.",
+          "m": "Surface instead of spring pull"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Find the shared trial.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Experiment",
+            "Puck",
+            "Spring pull (cm)",
+            "Surface",
+            "Slide distance (cm)"
+          ],
+          "rows": [
+            [
+              "1",
+              "Rubber",
+              "5",
+              "Tile",
+              "18"
+            ],
+            [
+              "1",
+              "Rubber",
+              "10",
+              "Tile",
+              "72"
+            ],
+            [
+              "1",
+              "Rubber",
+              "15",
+              "Tile",
+              "162"
+            ],
+            [
+              "2",
+              "Rubber",
+              "10",
+              "Tile",
+              "72"
+            ],
+            [
+              "2",
+              "Rubber",
+              "10",
+              "Wood",
+              "60"
+            ],
+            [
+              "2",
+              "Rubber",
+              "10",
+              "Carpet",
+              "20"
+            ],
+            [
+              "3",
+              "Rubber",
+              "10",
+              "Wood",
+              "60"
+            ],
+            [
+              "3",
+              "Plastic",
+              "10",
+              "Wood",
+              "44"
+            ],
+            [
+              "3",
+              "Foam",
+              "10",
+              "Wood",
+              "15"
+            ]
+          ],
+          "caption": "Tables 1 to 3"
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: which trial appears in two experiments, and does it match?",
+          "m": "Compare every variable"
+        },
+        {
+          "t": "Experiment 2: rubber, 10 cm pull, wood.",
+          "m": "60 cm"
+        },
+        {
+          "t": "Experiment 3: rubber, 10 cm pull, wood.",
+          "m": "60 cm"
+        },
+        {
+          "t": "Same puck, pull and surface.",
+          "m": "The results match, a good sign the data is consistent"
+        },
+        {
+          "t": "Also: rubber, 10 cm pull, tile is in Experiments 1 and 2.",
+          "m": "72 cm both times"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Comparing experiments: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Rubber, 10 cm pull, wood is in Experiments 2 and 3.",
+        "It slid 60 cm both times.",
+        "Repeated trials that match show the experiments are consistent."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s04-check-differ"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s04-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s04-check-shared"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Comparing experiments check",
+      "skills": [
+        "ACT-SCI-U02-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Comparing experiments",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Each experiment",
+              "d": "what changed, what stayed the same"
+            },
+            {
+              "t": "Fair test",
+              "d": "two trials that differ in only one variable"
+            },
+            {
+              "t": "Across experiments",
+              "d": "trials from different experiments can be compared if only one variable differs"
+            },
+            {
+              "t": "Built-in check",
+              "d": "a trial repeated in two experiments should match",
+              "ex": "60 cm both times"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s04-check-differ",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "How did Experiment 2 differ from Experiment 1?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how far a puck slides after a spring launcher pushes it. Experiment 1: a rubber puck was launched across tile with the spring pulled back 5, 10 and 15 cm. Experiment 2: the rubber puck was launched with a 10 cm pull across tile, wood and carpet. Experiment 3: rubber, plastic and foam pucks were launched with a 10 cm pull across wood. Each table gives the average slide distance.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Puck",
+          "Spring pull (cm)",
+          "Surface",
+          "Slide distance (cm)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Rubber",
+            "5",
+            "Tile",
+            "18"
+          ],
+          [
+            "1",
+            "Rubber",
+            "10",
+            "Tile",
+            "72"
+          ],
+          [
+            "1",
+            "Rubber",
+            "15",
+            "Tile",
+            "162"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Tile",
+            "72"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Wood",
+            "60"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Carpet",
+            "20"
+          ],
+          [
+            "3",
+            "Rubber",
+            "10",
+            "Wood",
+            "60"
+          ],
+          [
+            "3",
+            "Plastic",
+            "10",
+            "Wood",
+            "44"
+          ],
+          [
+            "3",
+            "Foam",
+            "10",
+            "Wood",
+            "15"
+          ]
+        ],
+        "caption": "Tables 1 to 3"
+      },
+      "explanation": "Experiment 1 changed the spring pull on tile. Experiment 2 kept a 10 cm pull and changed the surface.",
+      "choices": [
+        "In Experiment 2 the spring pull changed and the surface stayed the same.",
+        "In Experiment 2 the puck changed and the surface stayed the same.",
+        "In Experiment 2 the surface and the puck both changed.",
+        "In Experiment 2 the surface changed and the spring pull stayed the same."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "control_confusion",
+        "1": "control_confusion",
+        "2": "confounded_comparison"
+      },
+      "feedback": {
+        "0": "That describes Experiment 1.",
+        "1": "That describes Experiment 3.",
+        "2": "Experiment 2 used only the rubber puck."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s04-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Match each experiment to the variable it changed.",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how far a puck slides after a spring launcher pushes it. Experiment 1: a rubber puck was launched across tile with the spring pulled back 5, 10 and 15 cm. Experiment 2: the rubber puck was launched with a 10 cm pull across tile, wood and carpet. Experiment 3: rubber, plastic and foam pucks were launched with a 10 cm pull across wood. Each table gives the average slide distance.",
+      "explanation": "Experiment 1 changed the spring pull, Experiment 2 the surface and Experiment 3 the kind of puck. No experiment changed the room temperature.",
+      "data": {
+        "left": [
+          "Experiment 1",
+          "Experiment 2",
+          "Experiment 3"
+        ],
+        "right": [
+          "Surface",
+          "Room temperature",
+          "Puck material",
+          "Spring pull"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "trap": "control_confusion"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s04-check-shared",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "The rubber puck launched with a 10 cm pull across wood was tested in both Experiments 2 and 3. What slide distance, in cm, did it give?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how far a puck slides after a spring launcher pushes it. Experiment 1: a rubber puck was launched across tile with the spring pulled back 5, 10 and 15 cm. Experiment 2: the rubber puck was launched with a 10 cm pull across tile, wood and carpet. Experiment 3: rubber, plastic and foam pucks were launched with a 10 cm pull across wood. Each table gives the average slide distance.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Puck",
+          "Spring pull (cm)",
+          "Surface",
+          "Slide distance (cm)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Rubber",
+            "5",
+            "Tile",
+            "18"
+          ],
+          [
+            "1",
+            "Rubber",
+            "10",
+            "Tile",
+            "72"
+          ],
+          [
+            "1",
+            "Rubber",
+            "15",
+            "Tile",
+            "162"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Tile",
+            "72"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Wood",
+            "60"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Carpet",
+            "20"
+          ],
+          [
+            "3",
+            "Rubber",
+            "10",
+            "Wood",
+            "60"
+          ],
+          [
+            "3",
+            "Plastic",
+            "10",
+            "Wood",
+            "44"
+          ],
+          [
+            "3",
+            "Foam",
+            "10",
+            "Wood",
+            "15"
+          ]
+        ],
+        "caption": "Tables 1 to 3"
+      },
+      "explanation": "Both experiments list rubber, 10 cm pull, wood at 60 cm.",
+      "spr_answers": [
+        "60"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s04-mastery-surface",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which two trials, taken together, show the effect of the surface alone?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how far a puck slides after a spring launcher pushes it. Experiment 1: a rubber puck was launched across tile with the spring pulled back 5, 10 and 15 cm. Experiment 2: the rubber puck was launched with a 10 cm pull across tile, wood and carpet. Experiment 3: rubber, plastic and foam pucks were launched with a 10 cm pull across wood. Each table gives the average slide distance.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Puck",
+          "Spring pull (cm)",
+          "Surface",
+          "Slide distance (cm)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Rubber",
+            "5",
+            "Tile",
+            "18"
+          ],
+          [
+            "1",
+            "Rubber",
+            "10",
+            "Tile",
+            "72"
+          ],
+          [
+            "1",
+            "Rubber",
+            "15",
+            "Tile",
+            "162"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Tile",
+            "72"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Wood",
+            "60"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Carpet",
+            "20"
+          ],
+          [
+            "3",
+            "Rubber",
+            "10",
+            "Wood",
+            "60"
+          ],
+          [
+            "3",
+            "Plastic",
+            "10",
+            "Wood",
+            "44"
+          ],
+          [
+            "3",
+            "Foam",
+            "10",
+            "Wood",
+            "15"
+          ]
+        ],
+        "caption": "Tables 1 to 3"
+      },
+      "explanation": "Rubber puck, 10 cm pull, with tile versus carpet: the surface is the only difference.",
+      "choices": [
+        "Rubber on tile with a 10 cm pull and foam on wood with a 10 cm pull",
+        "Rubber on tile with a 10 cm pull and rubber on carpet with a 10 cm pull",
+        "Rubber on tile with a 5 cm pull and with a 15 cm pull",
+        "Plastic on wood and foam on wood, both with a 10 cm pull"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "confounded_comparison",
+        "2": "control_confusion",
+        "3": "control_confusion"
+      },
+      "feedback": {
+        "0": "The puck differs as well as the surface.",
+        "2": "Those differ only in spring pull.",
+        "3": "Those differ only in the puck."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s04-mastery-bigger",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which change shortened the slide distance by more centimeters?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how far a puck slides after a spring launcher pushes it. Experiment 1: a rubber puck was launched across tile with the spring pulled back 5, 10 and 15 cm. Experiment 2: the rubber puck was launched with a 10 cm pull across tile, wood and carpet. Experiment 3: rubber, plastic and foam pucks were launched with a 10 cm pull across wood. Each table gives the average slide distance.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Puck",
+          "Spring pull (cm)",
+          "Surface",
+          "Slide distance (cm)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Rubber",
+            "5",
+            "Tile",
+            "18"
+          ],
+          [
+            "1",
+            "Rubber",
+            "10",
+            "Tile",
+            "72"
+          ],
+          [
+            "1",
+            "Rubber",
+            "15",
+            "Tile",
+            "162"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Tile",
+            "72"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Wood",
+            "60"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Carpet",
+            "20"
+          ],
+          [
+            "3",
+            "Rubber",
+            "10",
+            "Wood",
+            "60"
+          ],
+          [
+            "3",
+            "Plastic",
+            "10",
+            "Wood",
+            "44"
+          ],
+          [
+            "3",
+            "Foam",
+            "10",
+            "Wood",
+            "15"
+          ]
+        ],
+        "caption": "Tables 1 to 3"
+      },
+      "explanation": "Tile to carpet: 72 - 20 = 52 cm. Rubber to foam: 60 - 15 = 45 cm. The surface change shortened it more.",
+      "choices": [
+        "Changing the puck from rubber to foam, on wood with a 10 cm pull",
+        "Both changes shortened it by the same amount",
+        "Changing the surface from tile to carpet, for the rubber puck with a 10 cm pull",
+        "Neither; both changes raised it"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "extreme_value",
+        "1": "partial_data",
+        "3": "misread_trend"
+      },
+      "feedback": {
+        "0": "Foam gave the shortest slide, 15 cm, but the change was 60 - 15 = 45 cm.",
+        "1": "The changes were 45 cm and 52 cm.",
+        "3": "Both slide distances went down."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s04-mastery-pull",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "In which experiments was the spring pull held constant?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how far a puck slides after a spring launcher pushes it. Experiment 1: a rubber puck was launched across tile with the spring pulled back 5, 10 and 15 cm. Experiment 2: the rubber puck was launched with a 10 cm pull across tile, wood and carpet. Experiment 3: rubber, plastic and foam pucks were launched with a 10 cm pull across wood. Each table gives the average slide distance.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Puck",
+          "Spring pull (cm)",
+          "Surface",
+          "Slide distance (cm)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Rubber",
+            "5",
+            "Tile",
+            "18"
+          ],
+          [
+            "1",
+            "Rubber",
+            "10",
+            "Tile",
+            "72"
+          ],
+          [
+            "1",
+            "Rubber",
+            "15",
+            "Tile",
+            "162"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Tile",
+            "72"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Wood",
+            "60"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Carpet",
+            "20"
+          ],
+          [
+            "3",
+            "Rubber",
+            "10",
+            "Wood",
+            "60"
+          ],
+          [
+            "3",
+            "Plastic",
+            "10",
+            "Wood",
+            "44"
+          ],
+          [
+            "3",
+            "Foam",
+            "10",
+            "Wood",
+            "15"
+          ]
+        ],
+        "caption": "Tables 1 to 3"
+      },
+      "explanation": "Experiments 2 and 3 used a 10 cm pull for every trial. Experiment 1 used 5, 10 and 15 cm pulls.",
+      "choices": [
+        "2 and 3 only",
+        "1 and 2 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "control_confusion",
+        "2": "control_confusion",
+        "3": "control_confusion"
+      },
+      "feedback": {
+        "1": "Experiment 1 changed the spring pull.",
+        "2": "Experiment 1 changed the spring pull.",
+        "3": "Experiment 1 changed the spring pull."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s04-mastery-wood150",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "If the rubber puck were launched across wood with a 15 cm pull, its slide distance would most likely be:",
+      "secondary_skill_ids": [
+        "ACT-SCI-U02-S05"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how far a puck slides after a spring launcher pushes it. Experiment 1: a rubber puck was launched across tile with the spring pulled back 5, 10 and 15 cm. Experiment 2: the rubber puck was launched with a 10 cm pull across tile, wood and carpet. Experiment 3: rubber, plastic and foam pucks were launched with a 10 cm pull across wood. Each table gives the average slide distance.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Puck",
+          "Spring pull (cm)",
+          "Surface",
+          "Slide distance (cm)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Rubber",
+            "5",
+            "Tile",
+            "18"
+          ],
+          [
+            "1",
+            "Rubber",
+            "10",
+            "Tile",
+            "72"
+          ],
+          [
+            "1",
+            "Rubber",
+            "15",
+            "Tile",
+            "162"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Tile",
+            "72"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Wood",
+            "60"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Carpet",
+            "20"
+          ],
+          [
+            "3",
+            "Rubber",
+            "10",
+            "Wood",
+            "60"
+          ],
+          [
+            "3",
+            "Plastic",
+            "10",
+            "Wood",
+            "44"
+          ],
+          [
+            "3",
+            "Foam",
+            "10",
+            "Wood",
+            "15"
+          ]
+        ],
+        "caption": "Tables 1 to 3"
+      },
+      "explanation": "With a 15 cm pull it should beat wood's 60 cm with a 10 cm pull (Experiment 1: longer pulls slide farther), but stay under tile's 162 cm (Experiment 2: pucks slide less on wood than on tile).",
+      "choices": [
+        "less than 60 cm",
+        "exactly 162 cm",
+        "between 60 cm and 162 cm",
+        "more than 162 cm"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "misread_trend",
+        "1": "partial_data",
+        "3": "misread_trend"
+      },
+      "feedback": {
+        "0": "A longer pull gives a longer slide, and with a 10 cm pull it was already 60 cm.",
+        "1": "162 cm was on tile. Wood slid less than tile.",
+        "3": "Wood slides less than tile, so it should be below 162 cm."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s04-mastery-flaw",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A student compared the plastic puck on wood (44 cm) with the rubber puck on tile (72 cm) and concluded that plastic slides less than rubber. Why is this comparison flawed?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how far a puck slides after a spring launcher pushes it. Experiment 1: a rubber puck was launched across tile with the spring pulled back 5, 10 and 15 cm. Experiment 2: the rubber puck was launched with a 10 cm pull across tile, wood and carpet. Experiment 3: rubber, plastic and foam pucks were launched with a 10 cm pull across wood. Each table gives the average slide distance.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Puck",
+          "Spring pull (cm)",
+          "Surface",
+          "Slide distance (cm)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Rubber",
+            "5",
+            "Tile",
+            "18"
+          ],
+          [
+            "1",
+            "Rubber",
+            "10",
+            "Tile",
+            "72"
+          ],
+          [
+            "1",
+            "Rubber",
+            "15",
+            "Tile",
+            "162"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Tile",
+            "72"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Wood",
+            "60"
+          ],
+          [
+            "2",
+            "Rubber",
+            "10",
+            "Carpet",
+            "20"
+          ],
+          [
+            "3",
+            "Rubber",
+            "10",
+            "Wood",
+            "60"
+          ],
+          [
+            "3",
+            "Plastic",
+            "10",
+            "Wood",
+            "44"
+          ],
+          [
+            "3",
+            "Foam",
+            "10",
+            "Wood",
+            "15"
+          ]
+        ],
+        "caption": "Tables 1 to 3"
+      },
+      "explanation": "Both the puck and the surface differ, so the gap can't be pinned on the puck. Compare plastic and rubber on wood instead: 44 and 60 cm.",
+      "choices": [
+        "The spring pull differed.",
+        "The plastic puck slid farther.",
+        "The surface differed as well as the puck.",
+        "The rubber puck was tested only once."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "control_confusion",
+        "1": "misread_trend",
+        "3": "partial_data"
+      },
+      "feedback": {
+        "0": "Both trials were with a 10 cm pull.",
+        "1": "44 cm is shorter than 72 cm.",
+        "3": "The rubber puck was tested in all three experiments."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "A fair comparison",
+      "back": "Two trials that differ in only one variable"
+    },
+    {
+      "front": "Two trials differ in two variables",
+      "back": "You can't tell which one caused the difference"
+    },
+    {
+      "front": "Can you compare trials from different experiments?",
+      "back": "Yes, if they differ in only one variable"
+    }
+  ]
+}

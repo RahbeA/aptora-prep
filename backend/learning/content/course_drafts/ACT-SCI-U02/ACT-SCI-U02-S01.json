@@ -1,0 +1,599 @@
+{
+  "slug": "act-sci-understanding-an-experiments-design-and-procedure",
+  "title": "Understanding an experiment's design and procedure",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U02",
+  "skill_ids": [
+    "ACT-SCI-U02-S01"
+  ],
+  "interactives": [
+    "new-experiment-designer"
+  ],
+  "videos": [
+    "ACT-SCI-U02-S01-EXP-01",
+    "ACT-SCI-U02-S01-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The changed variable is the one that differs between trials.",
+      "code": "control_confusion",
+      "body": "A procedure mentions many quantities. Only one of them changes on purpose from trial to trial; the rest are kept the same.",
+      "wrong": [
+        {
+          "m": "Changed variable: volume of water",
+          "note": "it's mentioned, but every cup got 200 mL"
+        }
+      ],
+      "right": [
+        {
+          "m": "Changed variable: number of holes",
+          "note": "1, 2, 3, 4"
+        },
+        {
+          "m": "Measured: time to drain"
+        }
+      ],
+      "bad": 0,
+      "fix": [
+        "List each quantity in the procedure",
+        "Mark which ones differ between trials",
+        "The one changed on purpose is what's being tested"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Read a procedure for four things.",
+      "body": [
+        "**Purpose:** the question the experiment answers, usually how X affects Y.",
+        "**Changed:** what the experimenter sets differently on purpose. **Measured:** what's recorded as the result.",
+        "**Kept the same:** everything else, so it can't explain the result. **Repeated:** trials are done more than once and averaged to make results more reliable."
+      ],
+      "example": {
+        "lines": [
+          "Purpose: how the number of holes affects draining time",
+          "Changed: number of holes",
+          "Measured: time to drain",
+          "Same: 200 mL water, identical cups, same pin",
+          "Repeated: 3 trials, averaged"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Understanding an experiment's design and procedure",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Find the purpose: how does the changed variable affect the measured one?",
+        "Mark what changes between trials and what stays the same.",
+        "Note how many trials were run and whether they were averaged."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Purpose and measurement.",
+      "setup": {
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student studied how the number of holes in a cup's bottom affects how fast the cup drains. She used 4 identical paper cups and poked 1, 2, 3 or 4 holes in the bottom of each with the same pin. She poured 200 mL of water into each cup and timed how long it took to drain completely. She did 3 trials with each cup and averaged the times."
+      },
+      "steps": [
+        {
+          "t": "Question: what was the purpose, and what was measured?",
+          "m": "Read the first sentence"
+        },
+        {
+          "t": "What changed between cups?",
+          "m": "The number of holes"
+        },
+        {
+          "t": "What was recorded?",
+          "m": "Time for the cup to drain"
+        },
+        {
+          "t": "Purpose.",
+          "m": "To find how the number of holes affects draining time"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Why repeat the trials?",
+      "setup": {
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student studied how the number of holes in a cup's bottom affects how fast the cup drains. She used 4 identical paper cups and poked 1, 2, 3 or 4 holes in the bottom of each with the same pin. She poured 200 mL of water into each cup and timed how long it took to drain completely. She did 3 trials with each cup and averaged the times."
+      },
+      "steps": [
+        {
+          "t": "Question: why did she do 3 trials with each cup and average them?",
+          "m": "Think about one trial alone"
+        },
+        {
+          "t": "One trial can be off by chance.",
+          "m": "A slow start of the timer, a spill while pouring"
+        },
+        {
+          "t": "Averaging 3 trials evens out those chance errors.",
+          "m": "The average is more reliable"
+        },
+        {
+          "t": "Answer.",
+          "m": "To make the results more reliable, not to change any variable"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Experimental design and procedure: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Every cup got 200 mL of water and holes from the same pin; only the number of holes differed.",
+        "The time to drain was measured 3 times for each cup.",
+        "Averaging the trials makes the result less affected by one bad trial."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s01-check-purpose"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s01-check-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s01-check-highlight"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Experiment design check",
+      "skills": [
+        "ACT-SCI-U02-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Reading a procedure",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Purpose",
+              "d": "how does the changed variable affect the measured one?"
+            },
+            {
+              "t": "Changed",
+              "d": "what differs between trials on purpose",
+              "ex": "straw length"
+            },
+            {
+              "t": "Measured",
+              "d": "the result recorded each trial",
+              "ex": "pitch"
+            },
+            {
+              "t": "Kept the same",
+              "d": "everything else",
+              "ex": "identical straws, blown the same way"
+            },
+            {
+              "t": "Trials",
+              "d": "repeated and averaged for reliability"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s01-check-purpose",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "What was the main purpose of the experiment?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student studied how the number of holes in a cup's bottom affects how fast the cup drains. She used 4 identical paper cups and poked 1, 2, 3 or 4 holes in the bottom of each with the same pin. She poured 200 mL of water into each cup and timed how long it took to drain completely. She did 3 trials with each cup and averaged the times.",
+      "table": {
+        "headers": [
+          "Holes in the cup",
+          "Average time to drain (s)"
+        ],
+        "rows": [
+          [
+            "1",
+            "92"
+          ],
+          [
+            "2",
+            "47"
+          ],
+          [
+            "3",
+            "31"
+          ],
+          [
+            "4",
+            "24"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Only the number of holes changed between cups, and the time to drain was measured.",
+      "choices": [
+        "To find how the volume of water affects the time a cup takes to drain",
+        "To find how the number of holes in a cup affects the time it takes to drain",
+        "To find how the size of the pin affects the volume of water",
+        "To find which brand of cup drains fastest"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "control_confusion",
+        "2": "control_confusion",
+        "3": "control_confusion"
+      },
+      "feedback": {
+        "0": "Every cup got 200 mL. Volume didn't change.",
+        "2": "The same pin made every hole, and the volume was set at 200 mL, not measured.",
+        "3": "The cups were identical, so only one kind of cup was used."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s01-check-order",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Put the student's steps for one cup in the order she did them.",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student studied how the number of holes in a cup's bottom affects how fast the cup drains. She used 4 identical paper cups and poked 1, 2, 3 or 4 holes in the bottom of each with the same pin. She poured 200 mL of water into each cup and timed how long it took to drain completely. She did 3 trials with each cup and averaged the times.",
+      "explanation": "The holes are made first. Then the water is poured in and the timer started, the timer stops when the cup is empty, and after 3 trials the times are averaged.",
+      "data": {
+        "items": [
+          "Stop the timer when the cup is empty",
+          "Average the 3 times for that cup",
+          "Poke the cup's holes in its bottom with the pin",
+          "Pour 200 mL of water into the cup and start the timer for a trial"
+        ]
+      },
+      "key": {
+        "order": [
+          2,
+          3,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s01-check-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Tap the sentence that tells how each drain time was measured.",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)",
+      "explanation": "The measured variable is the time to drain, and sentence 3 says she timed how long each cup took. Sentence 2 sets up the changed variable.",
+      "data": {
+        "prompt": "Which sentence describes how each drain time was measured?",
+        "sentences": [
+          "A student studied how the number of holes in a cup's bottom affects how fast the cup drains.",
+          "She used 4 identical paper cups and poked 1, 2, 3 or 4 holes in the bottom of each with the same pin.",
+          "She poured 200 mL of water into each cup and timed how long it took to drain completely.",
+          "She did 3 trials with each cup and averaged the times."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "control_confusion"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s01-mastery-measured",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "In each trial, the students measured:",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the length of a drinking straw affects the pitch of the sound made by blowing across its open end. They cut identical straws to 5, 10, 15 and 20 cm and plugged the bottom of each one. One student blew across every straw in the same way, and a phone app measured the pitch in hertz (Hz). They did 5 trials with each straw and recorded the average.",
+      "table": {
+        "headers": [
+          "Straw length (cm)",
+          "Average pitch (Hz)"
+        ],
+        "rows": [
+          [
+            "5",
+            "1,720"
+          ],
+          [
+            "10",
+            "860"
+          ],
+          [
+            "15",
+            "575"
+          ],
+          [
+            "20",
+            "430"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "The length was set, the straws and blowing stayed the same, and the result recorded was the pitch.",
+      "choices": [
+        "the length of the straw",
+        "the width of the straw",
+        "the way the straw was blown",
+        "the pitch of the sound"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "control_confusion",
+        "1": "control_confusion",
+        "2": "control_confusion"
+      },
+      "feedback": {
+        "0": "The length was set by the students; it's the changed variable.",
+        "1": "The straws were identical, so the width was the same every time.",
+        "2": "Every straw was blown across in the same way."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s01-mastery-release",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Why did one student blow across every straw in the same way?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the length of a drinking straw affects the pitch of the sound made by blowing across its open end. They cut identical straws to 5, 10, 15 and 20 cm and plugged the bottom of each one. One student blew across every straw in the same way, and a phone app measured the pitch in hertz (Hz). They did 5 trials with each straw and recorded the average.",
+      "table": {
+        "headers": [
+          "Straw length (cm)",
+          "Average pitch (Hz)"
+        ],
+        "rows": [
+          [
+            "5",
+            "1,720"
+          ],
+          [
+            "10",
+            "860"
+          ],
+          [
+            "15",
+            "575"
+          ],
+          [
+            "20",
+            "430"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Blowing the same way keeps the way the sound was made from explaining any difference in pitch.",
+      "choices": [
+        "So that the straw length would change between trials",
+        "So that the way the sound was made wouldn't differ between trials",
+        "So that the straws would get longer",
+        "So that the pitch would be the same in every trial"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "control_confusion",
+        "2": "control_confusion",
+        "3": "control_confusion"
+      },
+      "feedback": {
+        "0": "The length was changed on purpose by cutting the straws, not by how they were blown.",
+        "2": "How a straw is blown doesn't change its length.",
+        "3": "The pitch is the result; it's supposed to change with the length."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s01-mastery-trials",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "How many trials did the students do in all?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the length of a drinking straw affects the pitch of the sound made by blowing across its open end. They cut identical straws to 5, 10, 15 and 20 cm and plugged the bottom of each one. One student blew across every straw in the same way, and a phone app measured the pitch in hertz (Hz). They did 5 trials with each straw and recorded the average.",
+      "table": {
+        "headers": [
+          "Straw length (cm)",
+          "Average pitch (Hz)"
+        ],
+        "rows": [
+          [
+            "5",
+            "1,720"
+          ],
+          [
+            "10",
+            "860"
+          ],
+          [
+            "15",
+            "575"
+          ],
+          [
+            "20",
+            "430"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "4 straw lengths × 5 trials with each straw = 20 trials.",
+      "spr_answers": [
+        "20"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s01-mastery-question",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "The experiment was designed to answer which question?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the length of a drinking straw affects the pitch of the sound made by blowing across its open end. They cut identical straws to 5, 10, 15 and 20 cm and plugged the bottom of each one. One student blew across every straw in the same way, and a phone app measured the pitch in hertz (Hz). They did 5 trials with each straw and recorded the average.",
+      "table": {
+        "headers": [
+          "Straw length (cm)",
+          "Average pitch (Hz)"
+        ],
+        "rows": [
+          [
+            "5",
+            "1,720"
+          ],
+          [
+            "10",
+            "860"
+          ],
+          [
+            "15",
+            "575"
+          ],
+          [
+            "20",
+            "430"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "The length was changed and the pitch was measured, so the question is how length affects pitch.",
+      "choices": [
+        "How does the length of a straw affect the pitch made by blowing across it?",
+        "How does the width of a straw affect the pitch it makes?",
+        "How does the pitch of a sound affect the length of a straw?",
+        "How does blowing harder affect the pitch a straw makes?"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "control_confusion",
+        "2": "wrong_axis",
+        "3": "control_confusion"
+      },
+      "feedback": {
+        "1": "The straws were identical, so the width never changed.",
+        "2": "That's backward: the length was changed, and the pitch was the result.",
+        "3": "Every straw was blown in the same way."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s01-mastery-fair",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Suppose the students compared a wide 20 cm straw with one of the original 5 cm straws. Why would this be a poor test of the length's effect?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U02-S04"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the length of a drinking straw affects the pitch of the sound made by blowing across its open end. They cut identical straws to 5, 10, 15 and 20 cm and plugged the bottom of each one. One student blew across every straw in the same way, and a phone app measured the pitch in hertz (Hz). They did 5 trials with each straw and recorded the average.",
+      "table": {
+        "headers": [
+          "Straw length (cm)",
+          "Average pitch (Hz)"
+        ],
+        "rows": [
+          [
+            "5",
+            "1,720"
+          ],
+          [
+            "10",
+            "860"
+          ],
+          [
+            "15",
+            "575"
+          ],
+          [
+            "20",
+            "430"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "With both the length and the width changed, a difference in pitch can't be pinned on the length alone.",
+      "choices": [
+        "The straw length would be the same in both trials.",
+        "Only the straw width would differ.",
+        "Both the straw length and the straw width would differ.",
+        "The 20 cm straw was tested only 5 times."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "control_confusion",
+        "1": "control_confusion",
+        "3": "partial_data"
+      },
+      "feedback": {
+        "0": "The lengths are different: 20 cm and 5 cm.",
+        "1": "The length differs too.",
+        "3": "Every straw had 5 trials, so the trial count is the same."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "The purpose of an experiment",
+      "back": "To find how the changed variable affects the measured one"
+    },
+    {
+      "front": "Why keep other things the same?",
+      "back": "So they can't explain the result"
+    },
+    {
+      "front": "Why repeat trials and average?",
+      "back": "To make results more reliable by evening out chance errors"
+    },
+    {
+      "front": "Counting trials",
+      "back": "Number of settings × trials at each setting",
+      "example": "4 lengths × 5 trials = 20"
+    }
+  ]
+}
