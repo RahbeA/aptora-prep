@@ -1,0 +1,663 @@
+{
+  "slug": "act-sci-how-new-information-strengthens-or-weakens-a-claim",
+  "title": "How new information strengthens or weakens a claim",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U03",
+  "skill_ids": [
+    "ACT-SCI-U03-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-viewpoints-compare"
+  ],
+  "videos": [
+    "ACT-SCI-U03-S02-EXP-01",
+    "ACT-SCI-U03-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Right topic, wrong direction.",
+      "code": "opposite_effect",
+      "body": "A finding about the right variables can still push the claim the wrong way. The trap is matching the topic and skipping the direction.",
+      "wrong": [
+        {
+          "m": "Claim: a new coating keeps bridge steel from rusting."
+        },
+        {
+          "m": "Finding: coated steel rusted faster than bare steel.",
+          "note": "same topic"
+        },
+        {
+          "m": "Picked as support",
+          "note": "it's about coatings and rust, so it feels right"
+        }
+      ],
+      "bad": 2,
+      "right": [
+        {
+          "m": "The claim predicts coated steel rusts less."
+        },
+        {
+          "m": "Coated steel rusted more, so the finding weakens the claim."
+        }
+      ],
+      "fix": [
+        "Write what the claim predicts: \"coated steel rusts less\"",
+        "Ask: does the finding match that prediction or go against it?",
+        {
+          "t": "No change?",
+          "d": "a finding that's just as likely either way doesn't strengthen or weaken"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Predict, then compare.",
+      "body": [
+        "Turn the claim into a prediction: if the claim is true, what should we see?",
+        "A finding **strengthens** (supports) the claim when it matches that prediction, especially when other explanations wouldn't predict it.",
+        "A finding **weakens** the claim when it goes against the prediction: the effect shows up without the cause, or the cause shows up without the effect.",
+        "A finding that is on the topic but wouldn't change your confidence either way **doesn't affect** the claim."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Claim: earthworms help soil drain water faster",
+            "Effect on the claim"
+          ],
+          "rows": [
+            [
+              "Pots with earthworms drained faster than pots without",
+              "Strengthens"
+            ],
+            [
+              "Pots with and without earthworms drained at the same rate",
+              "Weakens"
+            ],
+            [
+              "Earthworms are more active at night",
+              "Doesn't affect"
+            ]
+          ]
+        }
+      },
+      "aside": "**Cause without effect, or effect without cause, weakens.**"
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "How new information strengthens or weakens a claim",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U03-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Turn the claim into a prediction: if it's true, what should we see?",
+        "A finding that matches the prediction strengthens the claim.",
+        "The effect without the cause, or the cause without the effect, weakens it.",
+        "A finding that's on topic but changes nothing doesn't affect it.",
+        "Always check the direction, not just the topic."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Worms and draining soil.",
+      "setup": {
+        "lines": [
+          "(This passage describes a made-up study written for practice. The people and results are invented.)",
+          "Claim: earthworms help soil drain water faster.",
+          "A student poured 200 mL of water into each of 6 identical pots of soil. 3 pots had earthworms and 3 didn't.",
+          "With earthworms, the water drained in about 3 minutes. Without them, it took about 7 minutes.",
+          "Does this finding strengthen or weaken the claim?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Prediction if the claim is true.",
+          "m": "Pots with worms drain faster"
+        },
+        {
+          "t": "What happened?",
+          "m": "3 minutes with worms, 7 minutes without"
+        },
+        {
+          "t": "Match or clash?",
+          "m": "It matches the prediction"
+        },
+        {
+          "t": "Answer.",
+          "m": "Strengthens"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Which finding weakens the claim most?",
+      "setup": {
+        "lines": [
+          "(This passage describes a made-up study written for practice. The people and results are invented.)",
+          "Claim: the yearly algae bloom in a lake is caused by fertilizer washing in from nearby farms.",
+          "Which finding would most weaken the claim?",
+          "A. The bloom was largest in years when the farms used the most fertilizer.",
+          "B. In a year when the farms used no fertilizer, the bloom was as large as usual.",
+          "C. Algae grow faster in warm water.",
+          "D. The fertilizer used on the farms contains nitrogen."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Prediction.",
+          "m": "Less fertilizer should mean a smaller bloom"
+        },
+        {
+          "t": "A.",
+          "m": "Matches the prediction: it strengthens the claim"
+        },
+        {
+          "t": "C and D.",
+          "m": "On topic, but neither shows whether the bloom follows the fertilizer"
+        },
+        {
+          "t": "B.",
+          "m": "The effect without the cause: a full bloom with no fertilizer"
+        },
+        {
+          "t": "Answer.",
+          "m": "B weakens the claim most"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Strengthening or weakening a claim: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U03-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a claim says a thick hedge along a road makes a backyard quieter.",
+        "Prediction: yards behind hedges should be quieter than yards without them.",
+        "Finding: yards with and without hedges measured the same noise level.",
+        "The cause was there without the effect, so the finding weakens the claim."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u03-s02-check-drink-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u03-s02-check-bats"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u03-s02-check-clover-tap"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "How new information strengthens or weakens a claim check",
+      "skills": [
+        "ACT-SCI-U03-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Strengthen or weaken",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Predict",
+              "d": "if the claim is true, what should we see?"
+            },
+            {
+              "t": "Strengthens",
+              "d": "the finding matches that prediction"
+            },
+            {
+              "t": "Weakens",
+              "d": "effect without cause, or cause without effect"
+            },
+            {
+              "t": "Doesn't affect",
+              "d": "on topic, but just as likely either way"
+            },
+            {
+              "t": "Direction check",
+              "d": "same topic can point the opposite way",
+              "ex": "Coated steel rusting faster weakens a no-rust claim"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s02-check-drink-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each finding to its effect on the claim.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nClaim: a new sports drink helps runners finish a 5 km race faster than water does.",
+      "explanation": "Faster times with the drink match the claim. The same times mean the drink did nothing, which goes against it. Flavors don't bear on race times. One study never proves a claim for every runner.",
+      "data": {
+        "left": [
+          "Runners given the drink finished 40 seconds faster on average than runners given water",
+          "Runners given the drink and runners given water had the same average time",
+          "The drink comes in three flavors"
+        ],
+        "right": [
+          "Weakens the claim",
+          "Strengthens the claim",
+          "Doesn't affect the claim",
+          "Proves the claim for every runner"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "trap": "opposite_effect"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s02-check-bats",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Which finding would most strengthen the claim?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nClaim: bright streetlights reduce how often bats fly along a river at night. Researchers count bat calls with microphones to measure bat activity.",
+      "explanation": "If streetlights keep bats away, turning them off should bring bats back. More bat calls after switch off is just that.",
+      "choices": [
+        "Bat calls along a stretch of river stayed the same after its streetlights were switched off.",
+        "Bats rest in caves and hollow trees during the day.",
+        "Lit and dark stretches of the river had about the same number of bat calls.",
+        "Bat calls along a stretch of river rose after its streetlights were switched off."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "opposite_effect",
+        "1": "irrelevant_finding",
+        "2": "opposite_effect"
+      },
+      "feedback": {
+        "0": "Removing the light changed nothing, which goes against the claim.",
+        "1": "Where bats rest by day doesn't test the streetlights.",
+        "2": "If light made no difference, the claim is weakened."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s02-check-clover-tap",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Tap the finding that weakens the claim.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nClaim: planting a crop of clover in the fall raises the next summer's corn harvest.",
+      "explanation": "If clover raised the harvest, fields with clover should do better. Equal harvests over 4 years go against the claim. Sentences 1 and 4 support it, and sentence 2 doesn't bear on it.",
+      "data": {
+        "prompt": "Tap the finding that weakens the claim.",
+        "sentences": [
+          "Fields planted with clover gave 12% more corn than fields left bare.",
+          "Clover is a plant in the pea family.",
+          "Fields with and without clover gave the same corn harvest over 4 years.",
+          "Corn harvests were highest in the fields with the most clover."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "opposite_effect"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s02-mastery-unsalted",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "Which additional finding would most strengthen the scientist's claim?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nA scientist claims that road salt washing into streams lowers the number of mayfly larvae (young mayflies that live on stream bottoms). She counted larvae in 1 square meter samples at two sites on each of 4 streams: one site upstream of where a salted highway crosses the stream, and one site downstream.",
+      "table": {
+        "headers": [
+          "Stream",
+          "Upstream (larvae per m²)",
+          "Downstream (larvae per m²)"
+        ],
+        "rows": [
+          [
+            "1",
+            "140",
+            "62"
+          ],
+          [
+            "2",
+            "118",
+            "55"
+          ],
+          [
+            "3",
+            "152",
+            "70"
+          ],
+          [
+            "4",
+            "96",
+            "41"
+          ]
+        ]
+      },
+      "explanation": "With no salt, there's no drop downstream. That rules out the highway itself and points to the salt, so it strengthens the claim.",
+      "choices": [
+        "At a fifth stream, crossed by a highway that is never salted, upstream and downstream counts were about the same.",
+        "At a fifth stream, crossed by a highway that is never salted, the downstream count was also about half the upstream count.",
+        "Mayfly larvae are eaten by small fish.",
+        "The upstream count was higher in Stream 3 than in Stream 4."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "opposite_effect",
+        "2": "irrelevant_finding",
+        "3": "irrelevant_finding"
+      },
+      "feedback": {
+        "1": "The drop happened with no salt, so something else about the highway may be the cause. That weakens the claim.",
+        "2": "This is about mayflies but doesn't link salt to the counts.",
+        "3": "Comparing two upstream sites says nothing about salt."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s02-mastery-lab",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "Which finding would most weaken the scientist's claim?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nA scientist claims that road salt washing into streams lowers the number of mayfly larvae (young mayflies that live on stream bottoms). She counted larvae in 1 square meter samples at two sites on each of 4 streams: one site upstream of where a salted highway crosses the stream, and one site downstream.",
+      "table": {
+        "headers": [
+          "Stream",
+          "Upstream (larvae per m²)",
+          "Downstream (larvae per m²)"
+        ],
+        "rows": [
+          [
+            "1",
+            "140",
+            "62"
+          ],
+          [
+            "2",
+            "118",
+            "55"
+          ],
+          [
+            "3",
+            "152",
+            "70"
+          ],
+          [
+            "4",
+            "96",
+            "41"
+          ]
+        ]
+      },
+      "explanation": "If the downstream salt levels don't harm larvae, salt can't explain the low downstream counts. That weakens the claim.",
+      "choices": [
+        "Salt levels were higher downstream than upstream in all 4 streams.",
+        "In a lab, larvae survived equally well in plain stream water and in water with the salt levels measured downstream.",
+        "Mayfly counts are usually higher in spring than in fall.",
+        "Downstream counts were lower than upstream counts in every stream."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "opposite_effect",
+        "2": "irrelevant_finding",
+        "3": "opposite_effect"
+      },
+      "feedback": {
+        "0": "More salt where there are fewer larvae fits the claim. It strengthens it.",
+        "2": "A seasonal pattern would affect upstream and downstream sites alike, so it doesn't explain the gap between them.",
+        "3": "That's what the table already shows. It fits the claim."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s02-mastery-fifth",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The scientist samples a fifth stream that is crossed by a salted highway. Which pair of counts would most strengthen the claim?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nA scientist claims that road salt washing into streams lowers the number of mayfly larvae (young mayflies that live on stream bottoms). She counted larvae in 1 square meter samples at two sites on each of 4 streams: one site upstream of where a salted highway crosses the stream, and one site downstream.",
+      "table": {
+        "headers": [
+          "Stream",
+          "Upstream (larvae per m²)",
+          "Downstream (larvae per m²)"
+        ],
+        "rows": [
+          [
+            "1",
+            "140",
+            "62"
+          ],
+          [
+            "2",
+            "118",
+            "55"
+          ],
+          [
+            "3",
+            "152",
+            "70"
+          ],
+          [
+            "4",
+            "96",
+            "41"
+          ]
+        ]
+      },
+      "explanation": "A big drop downstream, like the other 4 streams, matches what the claim predicts.",
+      "choices": [
+        "120 upstream and 118 downstream",
+        "60 upstream and 125 downstream",
+        "120 upstream and 54 downstream",
+        "0 upstream and 0 downstream"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "opposite_effect",
+        "1": "opposite_effect",
+        "3": "irrelevant_finding"
+      },
+      "feedback": {
+        "0": "No drop below the salted road goes against the claim.",
+        "1": "More larvae downstream goes against the claim.",
+        "3": "With no larvae anywhere, the stream can't show an effect of salt."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s02-mastery-shade",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "Someone suggests that the highway bridge shades the stream, and the shade, not salt, lowers the downstream counts. Which finding would weaken this shade explanation?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U03-S04"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nA scientist claims that road salt washing into streams lowers the number of mayfly larvae (young mayflies that live on stream bottoms). She counted larvae in 1 square meter samples at two sites on each of 4 streams: one site upstream of where a salted highway crosses the stream, and one site downstream.",
+      "table": {
+        "headers": [
+          "Stream",
+          "Upstream (larvae per m²)",
+          "Downstream (larvae per m²)"
+        ],
+        "rows": [
+          [
+            "1",
+            "140",
+            "62"
+          ],
+          [
+            "2",
+            "118",
+            "55"
+          ],
+          [
+            "3",
+            "152",
+            "70"
+          ],
+          [
+            "4",
+            "96",
+            "41"
+          ]
+        ]
+      },
+      "explanation": "Low counts in full sunlight mean shade can't be the reason. The effect appears without the proposed cause.",
+      "choices": [
+        "The downstream sites were directly under the bridge, in deep shade.",
+        "Larvae counts were low downstream in all 4 streams.",
+        "Shaded stream sections far from any road had low larvae counts.",
+        "The downstream sites were 200 m past the bridge, in full sunlight, and counts there were still low."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "opposite_effect",
+        "1": "irrelevant_finding",
+        "2": "opposite_effect"
+      },
+      "feedback": {
+        "0": "Low counts in deep shade fit the shade explanation.",
+        "1": "Both explanations predict low downstream counts, so this can't tell them apart.",
+        "2": "Low counts in shade with no road support the shade explanation."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s02-mastery-ratio",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which statement about the data is accurate and supports the claim?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U01-S01"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nA scientist claims that road salt washing into streams lowers the number of mayfly larvae (young mayflies that live on stream bottoms). She counted larvae in 1 square meter samples at two sites on each of 4 streams: one site upstream of where a salted highway crosses the stream, and one site downstream.",
+      "table": {
+        "headers": [
+          "Stream",
+          "Upstream (larvae per m²)",
+          "Downstream (larvae per m²)"
+        ],
+        "rows": [
+          [
+            "1",
+            "140",
+            "62"
+          ],
+          [
+            "2",
+            "118",
+            "55"
+          ],
+          [
+            "3",
+            "152",
+            "70"
+          ],
+          [
+            "4",
+            "96",
+            "41"
+          ]
+        ]
+      },
+      "explanation": "Half of each upstream count is 70, 59, 76 and 48. The downstream counts (62, 55, 70 and 41) are all lower, so each is under half. That fits the claim.",
+      "choices": [
+        "In every stream, the downstream count was greater than the upstream count.",
+        "In every stream, the downstream count was less than half the upstream count.",
+        "Stream 4 had the lowest upstream count, so it got the most salt.",
+        "Downstream counts were lower in only 2 of the 4 streams."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "misread_data",
+        "2": "claim_beyond_data",
+        "3": "misread_data"
+      },
+      "feedback": {
+        "0": "Every downstream count is lower, not greater.",
+        "2": "Salt levels weren't measured, so the counts can't show which stream got the most.",
+        "3": "All 4 downstream counts are lower."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "First step on a strengthen or weaken question?",
+      "back": "Turn the claim into a prediction"
+    },
+    {
+      "front": "The effect shows up without the cause. Strengthen or weaken?",
+      "back": "Weaken"
+    },
+    {
+      "front": "A finding on topic that changes nothing?",
+      "back": "Doesn't affect the claim"
+    },
+    {
+      "front": "A common slip?",
+      "back": "Matching the topic and skipping the direction"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import type { GameProps } from "./types";
 export const TUNE = { seconds: 60, rightMs: 450, missMs: 1700 };
 const mult = (streak: number) => Math.min(4, 1 + Math.floor(streak / 3));
 
-/** Two sentences, 60 seconds: pick the one punctuated correctly. Three in a row raises the multiplier. A miss shows why before the next one loads. */
+/** Two sentences, 60 seconds: pick the one written correctly. Three in a row raises the multiplier. A miss shows why before the next one loads. */
 export function AOrB({ onFinish, onExit, xp }: GameProps) {
   const [root, phone] = useNarrow();
   const [screen, setScreen] = useState<"ready" | "play" | "over">("ready");
@@ -115,7 +115,7 @@ export function AOrB({ onFinish, onExit, xp }: GameProps) {
         <main className="flex flex-1 flex-col items-center justify-center gap-4 px-5 py-8 text-center">
           <Ace skin="student" mood="excited" intro="hop" track={false} className="size-[130px]" />
           <h1 className="text-[34px] font-extrabold tracking-[-0.02em]">A or B</h1>
-          <p className="max-w-[420px] text-[17px] leading-normal text-slate-600">Two sentences, and one is punctuated correctly. Pick it, as many times as you can in 60 seconds. Three in a row doubles your points.</p>
+          <p className="max-w-[420px] text-[17px] leading-normal text-slate-600">Two sentences, and one is written correctly. Pick it, as many times as you can in 60 seconds. Three in a row doubles your points.</p>
           <button type="button" onClick={start} className={BIG}><Play className="size-[18px]" fill="currentColor" aria-hidden="true" />Start, 60 seconds</button>
         </main>
       )}
