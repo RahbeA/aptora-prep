@@ -249,9 +249,12 @@ test.describe.serial("ACT-DX1 e2e", () => {
     await page.getByTestId("skip-dx").click();
     await expect(page.getByTestId("take-dx-card")).toBeVisible();
     await shot(page, "skip", "dashboard-card");
+    // Before the diagnostic the hero is the only "Start diagnostic" on the page: no plan list repeating it.
+    await expect(page.getByTestId("todays-plan")).toHaveCount(0);
+    // Setup is done, so the home button opens the first section's intro directly, not onboarding again.
     await page.getByRole("link", { name: /start diagnostic/i }).click();
-    await page.getByTestId("start-dx").click();
     await expect(page).toHaveURL(/act-diagnostic/);
+    await expect(page.getByTestId("start-section")).toBeVisible();
   });
 
   test("10 exam both choose-first; SAT unchanged", async ({ page }) => {
