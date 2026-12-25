@@ -2,7 +2,7 @@
   "form": "S04",
   "test": "SAT",
   "section": "math",
-  "version": 1,
+  "version": 2,
   "status": "draft",
   "notes": "Original questions written for Aptora. Each module uses our own domain mix for 22 questions: Algebra 8, Advanced Math 7, Problem-Solving and Data Analysis 4, Geometry and Trigonometry 3 in M1; 7, 8, 3 and 4 in M2E and M2H. Six questions a module (27%) are student-produced responses. Every key was solved twice by blind solvers (solutions/math.json).",
   "routing": {
@@ -627,15 +627,15 @@
           "id": "S04-M1-22",
           "num": 22,
           "type": "mcq",
-          "stem": "The equation 3x² − 12x + c = 0, where c is a constant, has two real solutions, and one solution is 3 times the other. What is the value of c ?",
+          "stem": "The equation 3x² − 12x + c = 0, where c is a constant, has two real solutions, and the solutions differ by 2. What is the value of c ?",
           "choices": [
             "3",
             "9",
             "12",
-            "81"
+            "105"
           ],
           "answer": 1,
-          "explanation": "Divide by 3: x² − 4x + c/3 = 0. For this form, the two solutions add to 4 and multiply to c/3. If the solutions are s and 3s, then s + 3s = 4, so s = 1 and the solutions are 1 and 3. Their product is 3 = c/3, so c = 9. Check: 3x² − 12x + 9 = 3(x − 1)(x − 3), which is 0 at x = 1 and x = 3. The value 3 is the product of the solutions, before multiplying by 3. The value 12 multiplies the sum, not the product, by 3. Taking the sum as 12 without dividing by 3 gives solutions 3 and 9, and c = 3 × 27 = 81, but that equation is 3x² − 36x + 81 = 0, not one with −12x.",
+          "explanation": "Divide by 3: x² − 4x + c/3 = 0. For this form, the two solutions add to 4 and multiply to c/3. If the solutions are s and s + 2, then 2s + 2 = 4, so s = 1 and the solutions are 1 and 3. Their product is 3 = c/3, so c = 9. Check: 3x² − 12x + 9 = 3(x − 1)(x − 3), which is 0 at x = 1 and x = 3. The value 3 is the product of the solutions, before multiplying by 3. The value 12 multiplies the sum, not the product, by 3. Taking the sum as 12 without dividing by 3 gives solutions 5 and 7, and c = 3 × 35 = 105, but that equation is 3x² − 36x + 105 = 0, not one with −12x.",
           "skill": "adv.nonlinear_equations",
           "skill_id": "BOTH-MATH-U05-S01",
           "secondary_skill_ids": [

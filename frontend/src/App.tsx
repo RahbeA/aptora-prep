@@ -25,6 +25,9 @@ const Assessment = lazy(() => import("./pages/app/Assessment"));
 const ActDiagnostic = lazy(() => import("./pages/app/ActDiagnostic"));
 const ActTests = lazy(() => import("./pages/app/ActTests"));
 const ActTestResultsPage = lazy(() => import("./pages/app/ActTests").then((m) => ({ default: m.ActTestResultsPage })));
+const SatTests = lazy(() => import("./pages/app/SatTests"));
+const SatTestResultsPage = lazy(() => import("./pages/app/SatTests").then((m) => ({ default: m.SatTestResultsPage })));
+const SatTest = lazy(() => import("./pages/app/SatTest"));
 const ActTest = lazy(() => import("./pages/app/ActTest"));
 const Dashboard = lazy(() => import("./pages/app/Dashboard"));
 const Onboarding = lazy(() => import("./pages/app/Onboarding"));
@@ -127,6 +130,9 @@ export default function App() {
         <Route path={paths.actTests} element={<ActTests />} />
         <Route path="/app/act-test/:id" element={<ActTest />} />
         <Route path="/app/act-test/:id/results" element={<ActTestResultsPage />} />
+        <Route path={paths.satTests} element={<SatTests />} />
+        <Route path="/app/sat-test/:id" element={<SatTest />} />
+        <Route path="/app/sat-test/:id/results" element={<SatTestResultsPage />} />
         <Route path="/app/results/:id" element={<Results />} />
         <Route path={paths.courses} element={<CoursesPage />} />
         <Route path="/app/courses/:course" element={<CoursePage />} />
