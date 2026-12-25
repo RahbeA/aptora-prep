@@ -451,7 +451,7 @@ function ChapterListItem({ ch, course }: { ch: ChapterRow; course: string }) {
   const sub =
     ch.status === "mastered" ? `${lessons}${ch.mastered_on ? ` · mastered ${fmtDate(ch.mastered_on, { month: "short", day: "numeric" })}` : ""}`
     : ch.status === "current" ? (ch.target_started ? `In progress · lesson ${ch.lesson_index} of ${ch.lessons}` : `Up next · lesson ${ch.lesson_index} of ${ch.lessons}`)
-    : ch.status === "locked" ? "Needs a prerequisite first"
+    : ch.status === "locked" ? "Locked: needs a prerequisite first"
     : ch.status === "in_progress" ? `${levelName(ch.level)} · ${ch.lessons ? `${ch.lessons_done} of ${lessons} done` : "lessons coming soon"}`
     : lessons;
   return (
