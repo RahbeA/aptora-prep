@@ -49,9 +49,13 @@ export type Summary = {
 };
 
 export type Table = { headers: string[]; rows: string[][]; caption?: string } | null;
-export type RunnerQuestion = { id: number; section: string; passage: string; table: Table; prompt: string; choices: string[]; math: boolean; spr?: boolean };
-/** The open module of an adaptive SAT sitting. */
-export type RunnerModule = { code: string; section: string; title: string; index: number; of: number; last: boolean; time_minutes: number; directions: string; started: boolean };
+/** passage_ref: the highlighter's key for this question's passage (adaptive SAT sittings only). */
+export type RunnerQuestion = { id: number; section: string; passage: string; table: Table; prompt: string; choices: string[]; math: boolean; spr?: boolean; passage_ref?: string };
+/** The open module of an adaptive SAT sitting. time_seconds includes extended time; calculator is true on Math. */
+export type RunnerModule = {
+  code: string; section: string; title: string; index: number; of: number; last: boolean; time_minutes: number; directions: string; started: boolean;
+  time_seconds?: number; extended_time?: boolean; calculator?: boolean;
+};
 export type Runner = {
   id: number;
   kind: string;
@@ -64,7 +68,12 @@ export type Runner = {
   marked: number[];
   current: number;
   time_limit: number;
+  /** For an adaptive SAT module, the server's clock: what is left right now. */
   time_left: number;
+  /** Adaptive SAT sittings: the open module's eliminations and highlights, and Math calculator graphs by question id. */
+  tools?: TestTools;
+  graphs?: Record<string, unknown>;
+  extended_time?: boolean;
 };
 
 export type Results = {
@@ -349,6 +358,9 @@ export const learning = {
   attempt: (id: number | string) => api<Runner>(`learning/attempts/${id}/`),
   save: (id: number, data: { answers?: Record<string, number | string>; marked?: number[]; current?: number; time_left?: number; elapsed?: number; begin?: boolean }) =>
     api<{ ok: true; time_left: number }>(`learning/attempts/${id}/save/`, data),
+  attemptTools: (id: number, update: ToolUpdate, signal?: AbortSignal) => api<{ tools: TestTools }>(`learning/attempts/${id}/tools/`, update, "PUT", signal),
+  attemptGraph: (id: number, question: number, graph: unknown, order?: { tab: string; seq: number }) =>
+    api<{ ok: true }>(`learning/attempts/${id}/graph/`, { question, graph, ...order }, "PUT"),
   submit: (id: number, module?: string) => api<{ id: number; done: boolean }>(`learning/attempts/${id}/submit/`, module ? { module } : {}),
   results: (id: number | string) => api<Results>(`learning/attempts/${id}/results/`),
 };

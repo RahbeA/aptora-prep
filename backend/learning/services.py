@@ -445,7 +445,7 @@ def runner_payload(attempt):
             items.append({
                 "id": q.id, "section": course_info(q.skill.domain)["name"], "passage": q.passage, "table": q.table,
                 "prompt": q.prompt, "choices": q.choices, "math": course_info(q.skill.domain)["math"],
-                "spr": q.is_spr,
+                "spr": q.is_spr, **({"passage_ref": sat_dx.passage_ref(q.id)} if adaptive and q.passage else {}),
             })
     shown = {str(i) for i in ids}
     return {
@@ -454,7 +454,11 @@ def runner_payload(attempt):
         "status": attempt.status, "questions": items,
         "answers": {k: v for k, v in (attempt.answers or {}).items() if k in shown},
         "marked": [m for m in attempt.marked if str(m) in shown],
-        "current": attempt.current, "time_limit": attempt.time_limit, "time_left": attempt.time_left,
+        "current": attempt.current, "time_limit": attempt.time_limit,
+        # An adaptive module's time left comes from the server's clock (sat_dx), so a reload resumes it exactly.
+        "time_left": sat_dx.remaining_seconds(attempt) if adaptive else attempt.time_left,
+        **({"tools": sat_dx.tools_payload(attempt), "graphs": sat_dx.graphs_payload(attempt),
+            "extended_time": attempt.extended_time} if adaptive else {}),
     }
 
 

@@ -16,7 +16,10 @@ function withBlanks(text: string): ReactNode {
  * Question text from the content files: keeps line breaks, turns runs of "•" lines into a real list,
  * and makes blanks readable by screen readers.
  */
-export function Prose({ text, className = "", id }: { text: string; className?: string; id?: string }) {
+export function Prose({ text, className = "", id, paras = false }: { text: string; className?: string; id?: string; paras?: boolean }) {
+  // paras: each line and list item's text is marked data-para={index}, counted in order, for the passage highlighter.
+  let n = 0;
+  const mark = (x: string) => (paras ? <span data-para={n++}>{withBlanks(x)}</span> : withBlanks(x));
   const blocks: ({ list: string[] } | { line: string })[] = [];
   for (const line of text.split("\n")) {
     const bullet = line.match(/^\s*•\s*(.*)$/);
@@ -30,9 +33,9 @@ export function Prose({ text, className = "", id }: { text: string; className?: 
     <div id={id} className={`flex flex-col gap-2 ${className}`}>
       {blocks.map((b, k) =>
         "list" in b ? (
-          <ul key={k} className="my-1 list-disc pl-6">{b.list.map((x, j) => <li key={j}>{withBlanks(x)}</li>)}</ul>
+          <ul key={k} className="my-1 list-disc pl-6">{b.list.map((x, j) => <li key={j}>{mark(x)}</li>)}</ul>
         ) : b.line.trim() ? (
-          <p key={k}>{withBlanks(b.line)}</p>
+          <p key={k}>{mark(b.line)}</p>
         ) : null,
       )}
     </div>
