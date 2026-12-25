@@ -48,6 +48,7 @@ function CoursesPath() {
 }
 
 const XS = [0, 58, 88, 58, 0, -58, -88, -58];
+const FOLD_OVER = 6; // courses with more units than this fold all but the current one
 type NodeKind = "d" | "s" | "c" | "o" | "l";
 const KIND: Record<ChapterRow["status"], NodeKind> = { mastered: "d", in_progress: "s", current: "c", not_started: "o", locked: "l" };
 const NODE: Record<NodeKind, { bg: string; ink: string; border: string; shadow: string; Icon: typeof Check }> = {
@@ -58,7 +59,11 @@ const NODE: Record<NodeKind, { bg: string; ink: string; border: string; shadow: 
   l: { bg: "#eef1f5", ink: "#a3adbb", border: "0", shadow: "#dde3ea", Icon: Lock },
 };
 
-function nodeCopy(c: ChapterRow, next: NextUp | null) {
+/** A chapter page opened from inside a course: it keeps that course in its breadcrumb and back links. */
+const chapterIn = (course: string, slug: string) => paths.forCourse(paths.chapter(slug), course);
+
+function nodeCopy(c: ChapterRow, next: NextUp | null, course: string) {
+  const chapter = chapterIn(course, c.slug);
   const k = KIND[c.status];
   const lessons = plural(c.lessons, "lesson");
   const none = c.lessons === 0;
@@ -68,13 +73,13 @@ function nodeCopy(c: ChapterRow, next: NextUp | null) {
     : k === "s" ? (none ? `${levelName(c.level)} · lessons coming soon` : c.target_started ? `In progress · lesson ${c.lesson_index} of ${c.lessons}` : `${levelName(c.level)} · ${c.lessons_done} of ${lessons} done`)
     : k === "o" ? (none ? "Lessons coming soon" : `Not started · ${lessons}`)
     : "Unlocks when its prerequisites reach Familiar";
-  const lessonTo = c.target ? paths.lesson(c.target) : paths.chapter(c.slug);
+  const lessonTo = c.target ? paths.lesson(c.target) : chapter;
   const cta =
-    k === "d" ? { label: "Review", to: paths.chapter(c.slug) }
+    k === "d" ? { label: "Review", to: chapter }
     : k === "c" ? { label: next?.resume ? "Continue lesson" : "Start lesson", to: lessonTo }
     : k === "s" ? { label: none ? "View chapter" : "Continue", to: lessonTo }
-    : k === "o" ? { label: none ? "View chapter" : "Start chapter", to: paths.chapter(c.slug) }
-    : { label: "See what unlocks it", to: paths.chapter(c.slug) };
+    : k === "o" ? { label: none ? "View chapter" : "Start chapter", to: chapter }
+    : { label: "See what unlocks it", to: chapter };
   return { meta, cta };
 }
 
@@ -83,11 +88,21 @@ function PathView({ index, course, onPick }: { index: CourseIndex; course: Cours
   const narrow = !useMinWidth(560);
   const [open, setOpen] = useState<string | null>(null);
   const [menu, setMenu] = useState(false);
+  // A long course (the course map runs past 15 units) shows the unit holding the next lesson and folds the rest.
+  const folds = course.units.length > FOLD_OVER;
+  const home = (course.units.find((u) => u.current) ?? course.units[0])?.slug;
+  const [unfolded, setUnfolded] = useState<Set<string>>(new Set());
+  const isShown = (slug: string) => !folds || slug === home || unfolded.has(slug);
+  const toggle = (slug: string) => setUnfolded((s) => {
+    const next = new Set(s);
+    if (!next.delete(slug)) next.add(slug);
+    return next;
+  });
   const Icon = courseIcon(course.icon);
   const k = narrow ? 0.6 : 1;
   let gi = 0;
 
-  useEffect(() => setOpen(null), [course.slug]);
+  useEffect(() => (setOpen(null), setUnfolded(new Set())), [course.slug]);
   useEffect(() => {
     if (!open) return;
     const away = (e: PointerEvent) => !(e.target as Element).closest?.("[data-node]") && setOpen(null);
@@ -140,10 +155,19 @@ function PathView({ index, course, onPick }: { index: CourseIndex; course: Cours
           </span>
         </div>
 
+        {folds && course.next && (
+          <a href={`#u${course.next.unit_n}`} className="flex min-h-11 items-center justify-between gap-3 rounded-2xl border border-line bg-white px-4 py-2 text-sm text-navy hover:border-slate-300">
+            <span className="min-w-0 truncate"><span className="font-bold text-blue-deep">Up next</span> · Unit {course.next.unit_n}: {course.next.unit_name}</span>
+            <ArrowRight className="size-4 shrink-0 text-blue-deep" aria-hidden="true" />
+          </a>
+        )}
+
         {course.units.map((u) => {
           const dark = u.current;
+          const shown = isShown(u.slug);
+          const done = u.chapters.filter((c) => c.status === "mastered").length;
           return (
-            <section key={u.slug} id={`u${u.n}`} className="flex scroll-mt-[90px] flex-col items-center" aria-labelledby={`u${u.n}-title`}>
+            <section key={u.slug} id={`u${u.n}`} className="flex scroll-mt-[90px] flex-col items-center max-[899px]:scroll-mt-[150px]" aria-labelledby={`u${u.n}-title`}>
               <div className={`flex w-full items-center justify-between gap-4 rounded-[20px] border px-5 py-[18px] ${dark ? "border-navy bg-navy text-white" : "border-line bg-white text-navy"}`}>
                 <div className="flex min-w-0 flex-col gap-[3px]">
                   <span className={`text-xs font-bold tracking-[0.07em] ${dark ? "text-[#93c5fd]" : "text-blue-deep"}`}>
@@ -155,14 +179,22 @@ function PathView({ index, course, onPick }: { index: CourseIndex; course: Cours
                   <NotebookText className="size-4" aria-hidden="true" />Guide
                 </Link>
               </div>
-              <ol className="flex w-full flex-col items-center gap-[26px] pb-11 pt-9">
+              {folds && u.slug !== home && (
+                <button type="button" onClick={() => toggle(u.slug)} aria-expanded={shown} aria-controls={`u${u.n}-chapters`}
+                  className={`flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 px-5 text-left text-[13px] font-semibold text-slate hover:text-navy ${shown ? "" : "mb-2"}`}>
+                  <span>{plural(u.chapters.length, "chapter")} · {done ? `${done} mastered` : `${u.pct}%`}</span>
+                  <span className="flex items-center gap-1 text-blue-deep">{shown ? "Hide" : "Show"}<ChevronDown className={`size-4 ${shown ? "rotate-180" : ""}`} aria-hidden="true" /></span>
+                </button>
+              )}
+              {shown && (
+              <ol id={`u${u.n}-chapters`} className="flex w-full flex-col items-center gap-[26px] pb-11 pt-9">
                 {u.chapters.map((c) => {
                   const kind = KIND[c.status];
                   const v = NODE[kind];
                   const cur = kind === "c";
                   const x = XS[gi++ % XS.length] * k;
                   const isOpen = open === c.slug;
-                  const { meta, cta } = nodeCopy(c, course.next);
+                  const { meta, cta } = nodeCopy(c, course.next, course.slug);
                   const size = cur ? 86 : 72;
                   const style: CSSProperties = {
                     width: size, height: size, background: v.bg, color: v.ink, border: v.border,
@@ -202,6 +234,7 @@ function PathView({ index, course, onPick }: { index: CourseIndex; course: Cours
                   );
                 })}
               </ol>
+              )}
             </section>
           );
         })}
@@ -316,7 +349,7 @@ function CourseDetails() {
                   </span>
                 </Link>
                 {u.chapters.map((ch) => (
-                  <Link key={ch.slug} to={paths.chapter(ch.slug)} className={`flex flex-col gap-2 rounded-xl px-3 py-[11px] ${CARD[ch.status]}`}>
+                  <Link key={ch.slug} to={chapterIn(c.slug, ch.slug)} className={`flex flex-col gap-2 rounded-xl px-3 py-[11px] ${CARD[ch.status]}`}>
                     <span className="flex items-start justify-between gap-1.5">
                       <span className="text-[13px] font-semibold leading-[1.3]">{ch.name}</span>
                       {ch.status === "locked" && <Lock className="size-3.5 shrink-0" aria-label="Locked" />}
@@ -408,7 +441,7 @@ export function UnitPage() {
   );
 }
 
-function ChapterListItem({ ch }: { ch: ChapterRow }) {
+function ChapterListItem({ ch, course }: { ch: ChapterRow; course: string }) {
   const num = ch.n.split(".")[1];
   const box =
     ch.status === "mastered" ? <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-navy text-white"><Check className="size-[18px]" strokeWidth={3} aria-hidden="true" /></span>
@@ -422,7 +455,7 @@ function ChapterListItem({ ch }: { ch: ChapterRow }) {
     : ch.status === "in_progress" ? `${levelName(ch.level)} · ${ch.lessons ? `${ch.lessons_done} of ${lessons} done` : "lessons coming soon"}`
     : lessons;
   return (
-    <Link to={paths.chapter(ch.slug)} className={`flex items-center gap-4 rounded-[14px] bg-white p-4 text-navy hover:border-slate-300 ${ch.status === "current" ? "border-2 border-blue-deep" : "border border-line"}`}>
+    <Link to={chapterIn(course, ch.slug)} className={`flex items-center gap-4 rounded-[14px] bg-white p-4 text-navy hover:border-slate-300 ${ch.status === "current" ? "border-2 border-blue-deep" : "border border-line"}`}>
       {box}
       <span className="min-w-0 flex-1">
         <span className="block font-bold">{ch.n} {ch.name}</span>
@@ -440,8 +473,8 @@ function ObjectiveIcon({ level }: { level: number }) {
 }
 
 function UnitDetails() {
-  const { unit: slug } = useParams();
-  const { data: u, error, notFound, reload } = useLoad(slug ?? null, () => courses.unit(slug!));
+  const { unit: slug, course: from } = useParams();
+  const { data: u, error, notFound, reload } = useLoad(slug ? `${from}/${slug}` : null, () => courses.unit(slug!, from));
   useTitle(u?.name);
   if (notFound) return <NotFound />;
   if (error) return <ErrorState title="Couldn't load this unit" onRetry={reload} />;
@@ -471,7 +504,7 @@ function UnitDetails() {
       <div className="flex flex-wrap items-start gap-5">
         <section className="flex min-w-0 flex-[2_1_560px] flex-col gap-2.5" aria-labelledby="chapters-title">
           <h2 id="chapters-title" className="mb-1 text-xl font-extrabold">Chapters</h2>
-          {u.chapters.map((ch) => <ChapterListItem key={ch.slug} ch={ch} />)}
+          {u.chapters.map((ch) => <ChapterListItem key={ch.slug} ch={ch} course={u.course.slug} />)}
           {u.code && bossUnits().includes(u.code) && (
             <Link to={`/app/games/boss-level?unit=${encodeURIComponent(u.code)}`} className="mt-1 flex items-center justify-between gap-3 rounded-2xl border border-line bg-white p-[18px] text-navy hover:border-blue-deep">
               <span className="flex flex-col gap-0.5">
@@ -542,7 +575,8 @@ export function ChapterPage() {
 
 function ChapterDetails() {
   const { chapter: slug } = useParams();
-  const { data: c, error, notFound, reload } = useLoad(slug ?? null, () => courses.chapter(slug!));
+  const from = useSearchParams()[0].get("course") ?? undefined;
+  const { data: c, error, notFound, reload } = useLoad(slug ? `${from}/${slug}` : null, () => courses.chapter(slug!, from));
   useTitle(c?.name);
   if (notFound) return <NotFound />;
   if (error) return <ErrorState title="Couldn't load this chapter" onRetry={reload} />;
@@ -607,8 +641,8 @@ function ChapterDetails() {
             })
           )}
           <div className="mt-2 flex flex-wrap justify-between gap-3 text-sm">
-            {c.prev ? <Link to={paths.chapter(c.prev.slug)} className="font-semibold">← {c.prev.name}</Link> : <span />}
-            {c.next && <Link to={paths.chapter(c.next.slug)} className="font-semibold">{c.next.name} →</Link>}
+            {c.prev ? <Link to={chapterIn(c.course.slug, c.prev.slug)} className="font-semibold">← {c.prev.name}</Link> : <span />}
+            {c.next && <Link to={chapterIn(c.course.slug, c.next.slug)} className="font-semibold">{c.next.name} →</Link>}
           </div>
         </section>
         <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-3.5">

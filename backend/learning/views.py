@@ -330,7 +330,8 @@ class CourseView(StudentView):
 
 class UnitView(StudentView):
     def get(self, request, slug):
-        return Response(courses.unit_payload(request.user, get_object_or_404(courses.units_with_pages().select_related("section"), slug=slug)))
+        unit = get_object_or_404(courses.units_with_pages().select_related("section"), slug=slug)
+        return Response(courses.unit_payload(request.user, unit, request.query_params.get("course")))
 
 
 class UnitCheatsheetView(StudentView):
@@ -341,7 +342,7 @@ class UnitCheatsheetView(StudentView):
 class ChapterView(StudentView):
     def get(self, request, slug):
         chapter = get_object_or_404(Chapter.objects.select_related("domain__section"), slug=slug)
-        return Response(courses.chapter_payload(request.user, chapter))
+        return Response(courses.chapter_payload(request.user, chapter, request.query_params.get("course")))
 
 
 def get_lesson(slug):
