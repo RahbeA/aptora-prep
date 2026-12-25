@@ -5,6 +5,8 @@ import { AppShell } from "../../components/app/AppShell";
 import { AnswerChoice } from "../../components/ds/controls";
 import { CardSkeleton, ErrorState } from "../../components/ds/feedback";
 import { ApiError } from "../../lib/api";
+import { PickLink } from "../../components/app/PickLink";
+import { knowledgeApi, pickHeading, type DxPriority, type Pick } from "../../lib/knowledge";
 import { fmtDate, learning, type ActDxResults, type PlanItem, type Results as R } from "../../lib/learning";
 import { paths } from "../../routes";
 import { DataTable } from "../../components/ds/table";
@@ -235,6 +237,18 @@ function ActResultsView({ r }: { r: ActDxResults }) {
         ? "You were running out of time in at least one section."
         : null;
   const [missedOnly, setMissedOnly] = useState(false);
+  // Each priority's pick on the live knowledge model, and today's plan for "Start my plan". Either may be
+  // unavailable (another viewer, plan off); the priorities then stay plain text and the CTA opens the home hub.
+  const [links, setLinks] = useState<Record<string, Pick>>({});
+  const [firstStep, setFirstStep] = useState<Pick | null>(null);
+  useEffect(() => {
+    let live = true;
+    knowledgeApi.dxPriorities(r.id).then((d) => {
+      if (live) setLinks(Object.fromEntries(d.priorities.filter((p: DxPriority) => p.pick).map((p) => [`${p.section}/${p.category}`, p.pick!])));
+    }, () => {});
+    knowledgeApi.plan().then((p) => live && p.enabled && p.items[0] && setFirstStep(p.items[0]), () => {});
+    return () => { live = false; };
+  }, [r.id]);
   const missedCount = r.review.filter((m) => !m.correct).length;
   const shown = missedOnly ? r.review.filter((m) => !m.correct) : r.review;
   return (
@@ -275,13 +289,30 @@ function ActResultsView({ r }: { r: ActDxResults }) {
         <h2 className="text-lg font-extrabold">Likely priorities</h2>
         <p className="mb-3 text-sm text-slate">These are likely gains, not guarantees.</p>
         <ul className="flex flex-col gap-2" data-testid="priorities">
-          {(res.priorities?.focus_first || []).map((p) => (
-            <li key={p.label} className="flex flex-wrap justify-between gap-2 text-sm">
-              <span className="font-semibold">{p.label}</span>
-              <span>+{p.est_section_gain} {titleCase(p.section)} points</span>
-            </li>
-          ))}
+          {(res.priorities?.focus_first || []).map((p) => {
+            const pick = links[`${p.section}/${p.category}`];
+            const row = (
+              <>
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="font-semibold">{p.label}</span>
+                  {pick && <span className="text-[13px] text-blue-deep">{pickHeading(pick)}</span>}
+                </span>
+                <span className="shrink-0">+{p.est_section_gain} {titleCase(p.section)} points</span>
+                {pick && <ChevronRight className="size-4 shrink-0 text-slate-400" aria-hidden="true" />}
+              </>
+            );
+            return (
+              <li key={p.label}>
+                {pick ? (
+                  <PickLink pick={pick} testId="priority-link" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line px-3 py-2.5 text-sm text-navy hover:bg-slate-50">{row}</PickLink>
+                ) : (
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-sm">{row}</div>
+                )}
+              </li>
+            );
+          })}
         </ul>
+        <StartPlan first={firstStep} className="mt-4" />
       </section>
       <section className="rounded-2xl border border-line bg-white p-5" data-testid="categories">
         <h2 className="text-lg font-extrabold">Categories</h2>
@@ -345,7 +376,20 @@ function ActResultsView({ r }: { r: ActDxResults }) {
           </article>
         ))}
       </section>
-      <Link to={paths.dashboard} className="btn btn-primary min-h-12 self-start" data-testid="to-dashboard">Go to my dashboard</Link>
+      <div className="flex flex-wrap gap-2.5">
+        <StartPlan first={firstStep} />
+        <Link to={paths.dashboard} className="btn btn-secondary min-h-12" data-testid="to-dashboard">Go to my dashboard</Link>
+      </div>
     </div>
+  );
+}
+
+/** "Start my plan": today's first plan step when plan v1 has one, else the home hub, where the plan lives. */
+function StartPlan({ first, className = "" }: { first: Pick | null; className?: string }) {
+  const cls = `btn btn-primary min-h-12 ${className}`;
+  return first ? (
+    <PickLink pick={first} testId="start-plan" className={cls}>Start my plan</PickLink>
+  ) : (
+    <Link to={paths.dashboard} className={cls} data-testid="start-plan">Start my plan</Link>
   );
 }
