@@ -1,0 +1,131 @@
+{
+ "unit_id": "ACT-SCI-U01",
+ "skill_id": "ACT-SCI-U01-S04",
+ "lesson_slug": "act-sci-interpolation",
+ "questions": [
+  {
+   "slug": "act-sci-u01-s04-check-solubility",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "50°C falls between 40°C (64 g) and 60°C (110 g), and solubility rises with temperature. So it is between 64 g and 110 g."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "50 C lies between 40 C (64 g) and 60 C (110 g), and solubility rises steadily, so it is between 64 and 110 g."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s04-check-current",
+   "key": [
+    "25"
+   ],
+   "solver_a": {
+    "answer": "25",
+    "work": "Current is 5 mA per volt (10 mA at 2 V, 20 mA at 4 V). 5 V is halfway between 4 V and 6 V, so 20 to 30 mA gives 25 mA."
+   },
+   "solver_b": {
+    "answer": "25",
+    "work": "Current is 5 mA per volt (10 at 2 V, 20 at 4 V), so 5 V gives 25 mA, halfway between 20 and 30."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s04-check-spot",
+   "key": {
+    "wrong_step": 3,
+    "fix": "About 22 N, between 18 and 26 N",
+    "trap": "interpolation_error"
+   },
+   "solver_a": {
+    "answer": {
+     "wrong_step": 3
+    },
+    "work": "Step 2 says the answer is between 18 and 26 N, but step 3 estimates 30 N, which is outside that range. A good estimate is about 22 N."
+   },
+   "solver_b": {
+    "answer": {
+     "wrong_step": 3
+    },
+    "work": "Step 3 says the answer must be between 18 and 26 N, but the estimate of 30 N is outside that range. It should be about 22 N."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s04-mastery-pressure",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Pressure rises 5 atm every 50 m: 11 atm at 100 m and 16 atm at 150 m. 125 m is halfway, so about 13.5 atm."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Pressure rises 5 atm per 50 m (1 atm per 10 m), so 125 m is halfway between 11 and 16 atm, which is 13.5 atm."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s04-mastery-planting",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "4 cm is between 3 cm (20 seedlings) and 5 cm (40 seedlings). Only 30 falls between 20 and 40."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "4 cm lies between 3 cm (20 seedlings) and 5 cm (40 seedlings), so about 30. That is the only choice between 20 and 40."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s04-mastery-pad",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "72 cm falls between 60 cm (2 cm pad) and 84 cm (3 cm pad)."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "72 cm lies between 60 cm (a 2 cm pad) and 84 cm (a 3 cm pad)."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s04-mastery-fog",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "100 km is halfway between 50 km (12 mornings) and 150 km (6 mornings). Interpolating straight across gives 9."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "100 km is halfway between 50 km (12 mornings) and 150 km (6 mornings), so about 9."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s04-mastery-absorbance",
+   "key": [
+    "5"
+   ],
+   "solver_a": {
+    "answer": "5",
+    "work": "Absorbance is 0.05 per 1% of dye (0.20 at 4%, 0.30 at 6%). 0.25 is halfway between, so the concentration is 5%."
+   },
+   "solver_b": {
+    "answer": "5",
+    "work": "Absorbance is 0.05 per 1% (0.10 at 2%, 0.20 at 4%), so 0.25 matches 5%."
+   },
+   "agree": true,
+   "notes": ""
+  }
+ ]
+}
