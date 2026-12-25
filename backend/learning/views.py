@@ -178,7 +178,11 @@ def own_attempt(request, pk):
 
 class AttemptView(StudentView):
     def get(self, request, pk):
-        return Response(services.runner_payload(own_attempt(request, pk)))
+        from learning import sat_dx
+
+        # An adaptive SAT module whose time ran out is submitted here (with what was saved), so a reload after
+        # the deadline lands on the next module's intro, or on the results.
+        return Response(services.runner_payload(sat_dx.maybe_autosubmit(own_attempt(request, pk))))
 
 
 class AnswerValueField(serializers.Field):
@@ -209,12 +213,18 @@ class SaveSerializer(serializers.Serializer):
 
 
 class SaveAttemptView(StudentView):
-    """Autosave. Answers are only accepted for this attempt's questions; the clock only runs down.
+    """Autosave. Answers are only accepted for this attempt's questions.
+
+    An adaptive SAT sitting's clock is the server's (sat_dx): the client's time_left is ignored, a save after
+    the open module's deadline is refused (409, code "time_up") and that module is submitted with the answers
+    saved before it. Other sittings keep the older rule: the client's clock only runs down.
 
     Runs under the sitting's row lock (the same one submit and grade() take) and writes only its own fields,
     so a save racing the final submit can never reopen a graded sitting or land answers in a closed module."""
 
     def post(self, request, pk):
+        from learning import sat_dx
+
         own_attempt(request, pk)  # 404 for someone else's sitting or a practice test
         ser = SaveSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
@@ -223,8 +233,14 @@ class SaveAttemptView(StudentView):
             attempt = Attempt.objects.select_for_update().get(pk=pk)
             if attempt.status != Attempt.Status.IN_PROGRESS:
                 return Response({"detail": "This test has already been submitted."}, status=status.HTTP_409_CONFLICT)
-            time_left = self._save(attempt, data)
+            late = sat_dx.expired(attempt) if sat_dx.is_sat_dx(attempt) else False
+            if late:
+                sat_dx.submit_module(attempt, expected=attempt.current_module)
+            else:
+                time_left = self._save(attempt, data)
         services.record_study(request.user, data["elapsed"])
+        if late:  # outside the block, so the timed-out submit above commits
+            raise sat_dx.TimeUp()
         return Response({"ok": True, "time_left": time_left})
 
     @staticmethod
@@ -235,7 +251,8 @@ class SaveAttemptView(StudentView):
         # An adaptive sitting only takes answers for the open module; earlier modules are locked.
         open_ids = sat_dx.current_ids(attempt) if adaptive else attempt.question_ids
         ids = set(open_ids)
-        if adaptive and data["begin"]:
+        # Answering starts the clock too, so a client that never sends begin can't sit an untimed module.
+        if adaptive and (data["begin"] or any(ascii_int(k) in ids for k in data.get("answers") or {})):
             sat_dx.begin(attempt)
         if "answers" in data:
             spr = set(QuestionModel.objects.filter(id__in=ids, spr_answers__isnull=False).exclude(spr_answers=[])
@@ -256,7 +273,9 @@ class SaveAttemptView(StudentView):
         if "current" in data:
             # len(question_ids) means "on the review page", so a reload resumes there.
             attempt.current = min(data["current"], len(open_ids))
-        if "time_left" in data:
+        if adaptive:
+            attempt.time_left = sat_dx.remaining_seconds(attempt)
+        elif "time_left" in data:
             attempt.time_left = min(attempt.time_left, data["time_left"])
         # Only this view's fields: never status, results or the module bookkeeping that submit owns.
         attempt.save(update_fields=["answers", "marked", "current", "time_left"])
@@ -277,6 +296,15 @@ class SubmitAttemptView(StudentView):
         if attempt.status == Attempt.Status.IN_PROGRESS:
             services.grade(attempt)  # locks and re-checks the status itself
         return Response({"id": attempt.id, "done": True})
+
+
+class AttemptToolsView(StudentView):
+    """PUT an eliminator or highlighter update for the open SAT-DX1 module (see learning.test_tools.apply)."""
+
+    def put(self, request, pk):
+        from learning import sat_dx
+
+        return Response({"tools": sat_dx.save_tools(own_attempt(request, pk), request.data)})
 
 
 class ResultsView(StudentView):
@@ -958,8 +986,11 @@ class ActTestGraphView(ActTestView):
         q = data.get("question") if isinstance(data, dict) else None
         if not isinstance(q, int) or isinstance(q, bool):
             return Response({"detail": "question must be a question id."}, status=status.HTTP_400_BAD_REQUEST)
-        act_runner.save_graph(_own_test(request, pk), q, data.get("graph"), test_tools.order(data))
+        self.save_graph(request, pk, q, data)
         return Response({"ok": True})
+
+    def save_graph(self, request, pk, question, data):
+        act_runner.save_graph(_own_test(request, pk), question, data.get("graph"), test_tools.order(data))
 
 
 class ActTestToolsView(ActTestView):
@@ -988,6 +1019,121 @@ class ActTestResultsView(ActTestView):
         if attempt.status != Attempt.Status.SUBMITTED:
             return Response({"detail": "This test hasn't been submitted yet."}, status=status.HTTP_409_CONFLICT)
         return Response(act_runner.results_payload(attempt))
+
+
+# ---------- SAT practice tests (forms S01-S20): adaptive full-length and section sittings ----------
+
+from . import sat_runner  # noqa: E402
+
+
+def _own_sat_test(request, pk):
+    return get_object_or_404(Attempt.objects.select_related("practice_form"), pk=pk, user=request.user,
+                             kind__in=sat_runner.KINDS, exam=Exam.SAT)
+
+
+class SatTestCatalogView(ActTestView):
+    def get(self, request):
+        from billing.gating import full_test_access
+
+        return Response({"forms": sat_runner.catalog(request.user), "access": full_test_access(request.user)})
+
+
+class SatTestStartView(ActTestView):
+    def post(self, request):
+        ser = ActTestStartSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        attempt, resumed = sat_runner.start(request.user, ser.validated_data["form"], ser.validated_data.get("section") or None)
+        return Response({"id": attempt.id, "resumed": resumed}, status=status.HTTP_200_OK if resumed else status.HTTP_201_CREATED)
+
+
+class SatTestStateView(ActTestView):
+    def get(self, request, pk):
+        return Response(sat_runner.state_payload(_own_sat_test(request, pk)))
+
+
+class SatTestBeginView(ActTestView):
+    """Start the open module's clock when the student leaves its intro screen."""
+
+    def post(self, request, pk):
+        return Response(sat_runner.state_payload(sat_runner.begin(_own_sat_test(request, pk))))
+
+
+class SatTestAnswerSerializer(ActTestAnswerSerializer):
+    # A student-produced response: the typed answer (sat_runner checks its characters and length).
+    text = serializers.CharField(max_length=20, required=False, allow_blank=True, trim_whitespace=True, default="")
+
+
+class SatTestAnswerView(ActTestView):
+    def put(self, request, pk):
+        ser = SatTestAnswerSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        d = ser.validated_data
+        sat_runner.save_answer(_own_sat_test(request, pk), d["question"], d.get("choice"), d.get("text") or "", d["guessed"],
+                               d["flagged"], d.get("time_ms"), d.get("current"))
+        return Response({"ok": True})
+
+
+class SatTestPositionView(ActTestView):
+    def put(self, request, pk):
+        current = request.data.get("current")
+        if not isinstance(current, int) or isinstance(current, bool) or current < 0:
+            return Response({"detail": "current must be a question index."}, status=status.HTTP_400_BAD_REQUEST)
+        sat_runner.save_position(_own_sat_test(request, pk), current)
+        return Response({"ok": True})
+
+
+class SatTestGraphView(ActTestGraphView):
+    """PUT {"question": id, "graph": <Desmos state> | null}: a Math question's calculator graph (same body cap as the ACT's)."""
+
+    def save_graph(self, request, pk, question, data):
+        sat_runner.save_graph(_own_sat_test(request, pk), question, data.get("graph"), test_tools.order(data))
+
+
+class AttemptGraphView(ActTestGraphView):
+    """PUT {"question": id, "graph": <Desmos state> | null}: a SAT-DX1 Math question's calculator graph."""
+
+    def save_graph(self, request, pk, question, data):
+        from learning import sat_dx
+
+        sat_dx.save_graph(own_attempt(request, pk), question, data.get("graph"), test_tools.order(data))
+
+
+class SatTestToolsView(ActTestView):
+    """PUT an eliminator or highlighter update for the open module (see learning.test_tools.apply)."""
+
+    def put(self, request, pk):
+        return Response({"tools": sat_runner.save_tools(_own_sat_test(request, pk), request.data)})
+
+
+class SatTestSubmitModuleView(ActTestView):
+    """Submit the module named in the body ("module": RW1, M2H, ...). If it is no longer the open one (a double
+    click, a second tab, or a timer that fired after the server already submitted it), nothing changes."""
+
+    def post(self, request, pk):
+        module = request.data.get("module")
+        if not isinstance(module, str) or not module:
+            return Response({"detail": "Say which module to submit."}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(sat_runner.state_payload(sat_runner.submit_module(_own_sat_test(request, pk), module)))
+
+
+class SatTestResultsView(ActTestView):
+    def get(self, request, pk):
+        attempt = sat_runner.maybe_autosubmit(_own_sat_test(request, pk))
+        if attempt.status != Attempt.Status.SUBMITTED:
+            return Response({"detail": "This test hasn't been submitted yet."}, status=status.HTTP_409_CONFLICT)
+        return Response(sat_runner.results_payload(attempt))
+
+
+class SatTestExpireView(ActTestView):
+    """DEBUG only: run the open module's clock out, so e2e runs can check the timeout path without waiting."""
+
+    def post(self, request, pk):
+        from django.conf import settings
+
+        if not settings.DEBUG:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        attempt = sat_runner.expire_open_module(_own_sat_test(request, pk))
+        return Response({"ok": True, "module": attempt.current_module})
 
 
 # ---------- Desmos calculator frame (T3) ----------
