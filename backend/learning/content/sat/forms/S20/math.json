@@ -156,15 +156,15 @@
           "id": "S20-M1-06",
           "num": 6,
           "type": "mcq",
-          "stem": "A wax candle is shaped like a right circular cylinder. It stands 10 centimeters tall, and its circular base has a radius of 4 centimeters. How many cubic centimeters of wax does the candle contain?",
+          "stem": "A round cake pan is shaped like a right circular cylinder. The pan is 10 inches across and 2 inches deep. How many cubic inches of batter does the pan hold when it is filled to the top?",
           "choices": [
-            "40π",
-            "80π",
-            "160π",
-            "640π"
+            "10π",
+            "20π",
+            "50π",
+            "200π"
           ],
           "answer": 2,
-          "explanation": "V = πr²h = π(4²)(10) = 160π. Leaving the radius unsquared gives 40π, 2πrh = 80π is the area of the curved side, and using the diameter 8 as the radius gives 640π.",
+          "explanation": "The pan is 10 inches across, so its radius is 5 inches and it holds π(5²)(2) = 50π cubic inches. 10π uses the radius without squaring it, 20π multiplies the width by the depth, and 200π uses 10 as the radius.",
           "skill": "geom.area_volume",
           "skill_id": "BOTH-MATH-U10-S07",
           "secondary_skill_ids": [],
@@ -373,7 +373,7 @@
           "id": "S20-M1-13",
           "num": 13,
           "type": "mcq",
-          "stem": "A rectangular garden gate is braced by a straight board that runs from one corner of the gate to the opposite corner. The board is 6.5 feet long, and the gate is 2.5 feet wide. How tall is the gate, in feet?",
+          "stem": "Triangle JKL has a right angle at K. If JL = 6.5 and JK = 2.5, what is the length of KL ?",
           "choices": [
             "4",
             "6",
@@ -381,7 +381,7 @@
             "9"
           ],
           "answer": 1,
-          "explanation": "The board is the hypotenuse of a right triangle with legs 2.5 and the height h, so h² = 6.5² − 2.5² = 42.25 − 6.25 = 36 and h = 6. Adding the squares (√48.5) treats the board as a leg, and 4 and 9 subtract or add the lengths themselves.",
+          "explanation": "JL is opposite the right angle, so it is the hypotenuse: KL² = 6.5² − 2.5² = 42.25 − 6.25 = 36, and KL = 6. Subtracting or adding the lengths gives 4 or 9, and √48.5 treats JL as a leg.",
           "skill": "geom.right_triangles",
           "skill_id": "BOTH-MATH-U10-S03",
           "secondary_skill_ids": [],
@@ -485,15 +485,15 @@
           "id": "S20-M1-16",
           "num": 16,
           "type": "mcq",
-          "stem": "The number of members of a hiking club increased by 40% from 2022 to 2023 and then decreased by 25% from 2023 to 2024. The club's membership in 2024 was what percent of its membership in 2022?",
+          "stem": "The number of fish in a stocked lake decreased by 20% from 2021 to 2022 and then increased by 15% from 2022 to 2023. The number of fish in 2023 was what percent of the number in 2021?",
           "choices": [
-            "75%",
-            "105%",
-            "115%",
-            "140%"
+            "80%",
+            "92%",
+            "95%",
+            "115%"
           ],
           "answer": 1,
-          "explanation": "Multiply the factors: 1.40 × 0.75 = 1.05, so 2024 membership is 105% of 2022 membership. Adding the percents (40 − 25 = 15, so 115%) ignores that the 25% is taken from a larger number, 75% uses only the decrease, and 140% uses only the increase.",
+          "explanation": "Each change multiplies the previous year's count: 0.80 × 1.15 = 0.92, so the 2023 count was 92% of the 2021 count. 95% adds the percents (−20 + 15), 80% stops after the first change, and 115% uses only the second.",
           "skill": "data.percentages",
           "skill_id": "BOTH-MATH-U07-S05",
           "secondary_skill_ids": [
@@ -867,18 +867,19 @@
           "id": "S20-M2E-08",
           "num": 8,
           "type": "spr",
-          "stem": "At a fruit stand, 2 mangoes and 3 pears cost $7.30, and 2 mangoes and 1 pear cost $4.10. Each mango costs the same amount, and each pear costs the same amount. What is the cost, in dollars, of one pear?",
+          "stem": "At a garden center, 3 bags of soil and 2 packets of seeds cost $8.10, and 1 bag of soil and 2 packets of seeds cost $3.70. Each bag of soil costs the same amount, and each packet of seeds costs the same amount. What is the cost, in dollars, of one packet of seeds?",
           "choices": null,
           "answer": null,
           "spr_answers": [
-            "1.6",
-            "8/5"
+            "0.75",
+            "3/4",
+            ".75"
           ],
           "common_wrong": {
-            "1.25": "wrong_quantity",
-            "3.2": "partial_division"
+            "2.2": "wrong_quantity",
+            "1.5": "partial_division"
           },
-          "explanation": "Subtracting the second purchase from the first leaves 2 pears = 7.30 − 4.10 = 3.20, so one pear costs $1.60. 3.20 is the cost of two pears, and $1.25 is the price of a mango.",
+          "explanation": "Subtracting the second purchase from the first leaves 2 bags of soil for $4.40, so a bag costs $2.20. Then 2 packets cost 3.70 − 2.20 = 1.50 dollars, and one packet costs $0.75. 2.2 is the bag of soil, and 1.5 is the cost of both packets.",
           "skill": "lin.systems",
           "skill_id": "BOTH-MATH-U03-S03",
           "secondary_skill_ids": [
@@ -1808,15 +1809,15 @@
           "id": "S20-M2H-19",
           "num": 19,
           "type": "mcq",
-          "stem": "In the xy-plane, points A(−5, 4) and B(3, 10) are the endpoints of a diameter of a circle. Which equation represents the circle?",
+          "stem": "In the xy-plane, circle A has equation (x − 6)² + (y + 1)² = 16. Circle B has the same center as circle A, and the area of circle B is 4 times the area of circle A. Which equation represents circle B?",
           "choices": [
-            "(x − 1)² + (y + 7)² = 25",
-            "(x + 1)² + (y − 7)² = 5",
-            "(x + 1)² + (y − 7)² = 25",
-            "(x + 1)² + (y − 7)² = 100"
+            "(x + 6)² + (y − 1)² = 64",
+            "(x − 6)² + (y + 1)² = 20",
+            "(x − 6)² + (y + 1)² = 64",
+            "(x − 6)² + (y + 1)² = 256"
           ],
           "answer": 2,
-          "explanation": "The center is the midpoint, ((−5 + 3)/2, (4 + 10)/2) = (−1, 7). The diameter is √(8² + 6²) = 10, so the radius is 5 and r² = 25, giving (x + 1)² + (y − 7)² = 25. Flipping the signs of the center, using r instead of r², or using the diameter squared (100) gives the other equations.",
+          "explanation": "Area is πr², so 4 times the area means r² is 4 times as large: 4(16) = 64. The center stays (6, −1), giving (x − 6)² + (y + 1)² = 64. 256 multiplies the radius by 4, 20 adds 4 to 16, and the first choice flips the center's signs.",
           "skill": "geom.circles",
           "skill_id": "BOTH-MATH-U11-S04",
           "secondary_skill_ids": [
@@ -1825,8 +1826,8 @@
           "difficulty": 4,
           "trap_codes": {
             "0": "sign_error",
-            "1": "forgot_square",
-            "3": "formula_error"
+            "1": "wrong_operation",
+            "3": "wrong_operation"
           },
           "desmos_able": false,
           "est_seconds": 95,
