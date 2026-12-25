@@ -1,0 +1,969 @@
+{
+  "form": "S14",
+  "section": "math",
+  "questions": [
+    {
+      "id": "S14-M1-01",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Let v be the number of visits, so 30 + 15v = 195. Subtracting 30 gives 15v = 165, so v = 11. Check: 30 + 15(11) = 195."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "I tested the choices: 11 visits gives 30 + 15(11) = 30 + 165 = 195, which matches. 13 gives 225 and 15 gives 255, so only 11 works."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M1-02",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Fish tacos are 35% of 240, which is 0.35 × 240 = 84. Check: 10% is 24, so 35% is 72 + 12 = 84."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "I took 10% of 240 as 24, so 30% is 72 and 5% is 12, giving 84. Checked with 0.35 x 240 = 84."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M1-03",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "40 is the coefficient of t, so it is the decrease in height, in feet, per minute."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "40 is the coefficient of t, so height drops 40 feet for each minute. Check: h(1) = 1160 is 40 less than h(0) = 1200."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M1-04",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "h(3) = -5(9) + 60 + 15 = -45 + 75 = 30."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "h(3) = -45 + 60 + 15 = 30. Check: vertex at t = 2 gives 35, and t = 3 is slightly lower at 30, consistent."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M1-05",
+      "key": [
+        "72"
+      ],
+      "solver_a": {
+        "answer": "72",
+        "work": "The two acute angles of a right triangle add to 90, so with the smaller one called a, a + 4a = 90 and a = 18. The larger acute angle is 4 × 18 = 72 degrees."
+      },
+      "solver_b": {
+        "answer": "72",
+        "work": "The two acute angles add to 90, so they split in a 1 to 4 ratio: 90/5 = 18 per part. The larger is 4 x 18 = 72, and 72 + 18 = 90 checks."
+      },
+      "agree": true,
+      "notes": "Rewritten after round 1 because its triangle-angle setup matched S15-M1-06 with only the numbers changed. Solvers A and B here are two fresh blind solvers on the rewritten item. Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M1-06",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "With r roses and 2r tulips, 3r + 4r = 63, so r = 9 and there are 18 tulips. Total flowers = 9 + 18 = 27."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "With r roses and 2r tulips, 3r + 4r = 63 so r = 9 and the order has 9 + 18 = 27 flowers. Check: 27 + 36 = 63 dollars."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M1-07",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Distribute: 5(3 − 2x) = 15 − 10x and −4(1 − 3x) = −4 + 12x. Adding these gives 2x + 11."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "I plugged in x = 0 to get 15 - 4 = 11, then x = 1 to get 5(1) - 4(-2) = 13, so the slope is 2 and the intercept is 11. Expanding confirms: 15 - 10x - 4 + 12x = 2x + 11."
+      },
+      "agree": true,
+      "notes": "Rewritten after round 1 because its setup matched S06-M1-03, then S03-M1-04, then S18-M2H-02 with only the numbers changed (three rewrites). Solvers A and B here are two fresh blind solvers on the rewritten item. Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M1-08",
+      "key": [
+        "3"
+      ],
+      "solver_a": {
+        "answer": "3",
+        "work": "Time in minutes is 450 ÷ 2.5 = 180. Dividing by 60 minutes per hour gives 3 hours."
+      },
+      "solver_b": {
+        "answer": "3",
+        "work": "At 2.5 gallons per minute the hose gives 150 gallons per hour. 450 / 150 = 3 hours, which also matches 450 / 2.5 = 180 minutes."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M1-09",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Loaves use 1.25x pounds and rolls use 2y pounds, and the total flour used cannot be more than the 60 pounds available. That gives 1.25x + 2y ≤ 60."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Loaves use 1.25 pounds each and rolls use 2 pounds per batch, and the total flour used cannot exceed 60. That is 1.25x + 2y <= 60; choice 1 flips the sign, choice 2 swaps the coefficients, and choice 3 drops them."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M1-10",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Adding 1 to both sides gives (x - 1)^2 = 25, so x - 1 = 5 or -5. Only 5 is a choice."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Add 1: (x - 1)^2 = 25, so x - 1 = 5 or -5; only 5 is listed. Check: x = 6 gives 36 - 12 = 24."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M1-11",
+      "key": [
+        "160"
+      ],
+      "solver_a": {
+        "answer": "160",
+        "work": "Total after 6 games is 6 * 145 = 870 and after 5 games is 5 * 142 = 710, so the sixth score is 870 - 710 = 160."
+      },
+      "solver_b": {
+        "answer": "160",
+        "work": "6(145) - 5(142) = 870 - 710 = 160. Check: the sixth score is 18 above 142, which raises the mean by 18/6 = 3."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M1-12",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "The hourly rate is (370 - 190) / 3 = 60. Fixed fee = 190 - 2(60) = 70."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Hourly rate = (370 - 190)/3 = 60, so fee = 190 - 120 = 70. Check: 70 + 300 = 370."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M1-13",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "After 2 weeks the hive has 0.85² = 0.7225 of the starting number of bees. The decrease is 1 − 0.7225 = 0.2775, which is 27.75%."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "I computed the values: B(0) = 18,000 and B(2) = 18,000 x 0.7225 = 13,005. The drop is 4,995, and 4,995 / 18,000 = 0.2775, so 27.75%."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M1-14",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The volume of soil is 8 × 3 × 1.5 = 36 cubic feet. At 2 cubic feet per bag, 36 ÷ 2 = 18 bags, which is already a whole number."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Volume is 8 x 3 x 1.5 = 36 cubic feet. At 2 cubic feet per bag that is exactly 18 bags, with no rounding needed."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M1-15",
+      "key": [
+        "8"
+      ],
+      "solver_a": {
+        "answer": "8",
+        "work": "The left side is 2^(3x - (x - 4)) = 2^(2x + 4), so 2x + 4 = 20 and x = 8."
+      },
+      "solver_b": {
+        "answer": "8",
+        "work": "2^(3x) / 2^(x - 4) = 2^(2x + 4) = 2^20, so 2x = 16 and x = 8. Check: 2^24 / 2^4 = 2^20."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M1-16",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Slope = (41 - 23) / 3 = 6, and it checks with (65 - 41) / 4 = 6. C = 6h + 11, so C(12) = 72 + 11 = 83."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Slope = (41 - 23)/3 = 6 and intercept = 23 - 12 = 11, so C = 6h + 11; at h = 12, C = 83. Check: 6(9) + 11 = 65 matches the table."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M1-17",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "55 runners ran the 10K, and 33 of them are 40 or older, so the probability is 33/55 = 3/5."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Of 55 10K runners, 33 are 40 or older, so 33/55 = 3/5. Check: 22/55 = 2/5 for under 40, and the two sum to 1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M1-18",
+      "key": [
+        "-4"
+      ],
+      "solver_a": {
+        "answer": "-4",
+        "work": "6x - 3a = 6x + 12 holds for all x only when -3a = 12, so a = -4."
+      },
+      "solver_b": {
+        "answer": "-4",
+        "work": "6x - 3a = 6x + 12 requires -3a = 12, so a = -4. Check: 3(2x + 4) = 6x + 12 for every x."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M1-19",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "The parabola opens downward, so the maximum is at the vertex x = −120 / (2 × −2) = 30. Then P(30) = −2(900) + 120(30) − 1,000 = −1,800 + 3,600 − 1,000 = 800."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "The vertex is at x = -120 / (2 x -2) = 30. P(30) = -1,800 + 3,600 - 1,000 = 800, and I checked P(29) = P(31) = 798, which is lower."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M1-20",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "No solution needs the same slope but a different line. 2x - 3y = 2 doubles to 4x - 6y = 4, parallel and distinct; 8x - 12y = 18 is the same line."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "No solution needs the same slope but a different line. Doubling 2x - 3y = 2 gives 4x - 6y = 4, parallel to 4x - 6y = 9 and distinct. Choice 3 is the same line (infinitely many solutions); choices 0 and 1 have different slopes and intersect."
+      },
+      "agree": true,
+      "notes": "Rewritten after round 1 because its no-solution setup matched S08-M1-19 and then S07-M2H-19 with only the numbers changed (two rewrites). Solvers A and B here are two fresh blind solvers on the rewritten item."
+    },
+    {
+      "id": "S14-M1-21",
+      "key": [
+        "7"
+      ],
+      "solver_a": {
+        "answer": "7",
+        "work": "Cross multiplying gives 5(x - 3) = 2(x + 3), so 5x - 15 = 2x + 6, 3x = 21, and x = 7. This does not make a denominator zero."
+      },
+      "solver_b": {
+        "answer": "7",
+        "work": "Cross multiply: 5x - 15 = 2x + 6, so x = 7. Check: 5/10 = 2/4 = 1/2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M1-22",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The intercepted arc measures 2 * 35 = 70 degrees. Arc length = (70/360) * 2 * pi * 18 = 7 pi."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "The intercepted arc is 2 x 35 = 70 degrees, so length = (70/360)(2 pi x 18) = 7 pi. Check: 36 pi circumference times 7/36 = 7 pi."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2E-01",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "3b - 4 = 14 gives 3b = 18, so b = 6."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "3b - 4 = 14 gives b = 6. Check: 3(6) - 4 = 14."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2E-02",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Blue to white is 5:2, so blue = (5/2)(14) = 35 liters."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "14 liters white is 7 times 2 parts, so blue is 7 times 5 = 35. Check: 35:14 = 5:2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2E-03",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Substitute n = 12 into the formula: H(12) = 12 × 11 / 2 = 132 / 2 = 66."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "H(12) = 12 x 11 / 2 = 132 / 2 = 66. This matches counting pairs, 12 choose 2 = 66."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M2E-04",
+      "key": [
+        "118"
+      ],
+      "solver_a": {
+        "answer": "118",
+        "work": "Vertical angles are equal, so 4x + 6 = 6x − 22, which gives 2x = 28 and x = 14. Each of those angles is 4(14) + 6 = 62 degrees, and each of the other two is supplementary to it: 180 − 62 = 118."
+      },
+      "solver_b": {
+        "answer": "118",
+        "work": "Vertical angles are equal, so 4x + 6 = 6x - 22 gives x = 14 and each of those angles is 62 (both expressions give 62). The other two angles are supplements: 180 - 62 = 118."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M2E-05",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "100 - 8h = 36 gives 8h = 64, so h = 8."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "100 - 8h = 36 gives h = 8. Check: 100 - 64 = 36."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2E-06",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "The GCF is 4ab: 12a^2b - 8ab^2 = 4ab(3a - 2b)."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "GCF is 4ab, leaving 3a - 2b. Check: 4ab(3a) = 12a^2b and 4ab(2b) = 8ab^2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2E-07",
+      "key": [
+        "66"
+      ],
+      "solver_a": {
+        "answer": "66",
+        "work": "After the 25% cut the price is 80 × 0.75 = 60 dollars. Raising that by 10% gives 60 × 1.10 = 66 dollars."
+      },
+      "solver_b": {
+        "answer": "66",
+        "work": "25% off 80 removes 20, leaving 60. Raising 60 by 10% adds 6, so the final price is 66."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M2E-08",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "3(2) - 2(-3) = 6 + 6 = 12; the other points give -12, 13, and -12."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "3(2) - 2(-3) = 6 + 6 = 12. Checked others: (-2,3) gives -12, (3,-2) gives 13, (0,6) gives -12."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2E-09",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "x^2 = x + 12 gives x^2 - x - 12 = (x - 4)(x + 3) = 0, so x = 4 or x = -3."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "x^2 = x + 12 gives (x - 4)(x + 3) = 0, so x = 4 or -3. Check: 16 = 4 + 12 and 9 = -3 + 12."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2E-10",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "P - b = 2L, so L = (P - b)/2."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "2L = P - b so L = (P - b)/2. Check with L = 5, b = 4: P = 14, (14 - 4)/2 = 5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2E-11",
+      "key": [
+        "3"
+      ],
+      "solver_a": {
+        "answer": "3",
+        "work": "Subtracting the equations gives 1 mango = 2 dollars, so pineapple = 5 - 2 = 3."
+      },
+      "solver_b": {
+        "answer": "3",
+        "work": "Subtracting gives mango = 2, then pineapple = 5 - 2 = 3. Check: 2(2) + 3 = 7."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2E-12",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The starting area is 200 and it is multiplied by 3 every week, so after t weeks it has been multiplied by 3 a total of t times. That is A(t) = 200(3)^t; check t = 1 gives 600."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "I tested t = 0 and t = 1: the area should be 200 then 600. Only 200(3)^t gives both; choice 1 gives 3 at t = 0, choice 2 gives 203 at t = 1, and choice 3 gives 260."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M2E-13",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Original mean 60/6 = 10, median (9 + 11)/2 = 10. New mean 57/5 = 11.4, median of 8, 9, 11, 14, 15 is 11. Both increase."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "All 6: mean 60/6 = 10, median (9 + 11)/2 = 10. Remaining 5: mean 57/5 = 11.4, median 11. Both increase, so only choice 3 fits."
+      },
+      "agree": true,
+      "notes": "Rewritten after round 1 because its data set and question nearly matched S18-M2E-10. Solvers A and B here are two fresh blind solvers on the rewritten item."
+    },
+    {
+      "id": "S14-M2E-14",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Right triangle with hypotenuse 75 and leg 45: height = sqrt(5625 - 2025) = sqrt(3600) = 60."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Height = sqrt(75^2 - 45^2) = sqrt(3600) = 60. Check: 3-4-5 triangle scaled by 15."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2E-15",
+      "key": [
+        "25"
+      ],
+      "solver_a": {
+        "answer": "25",
+        "work": "500 - 180 = 320 dollars remain; 320/12.50 = 25.6, so at most 25 tickets."
+      },
+      "solver_b": {
+        "answer": "25",
+        "work": "(500 - 180)/12.5 = 25.6, so at most 25 tickets. Check: 25 tickets cost 312.50 and 26 cost 325 > 320."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2E-16",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Treat it as a difference of squares: (x + 4)² − 3² = (x + 4 − 3)(x + 4 + 3) = (x + 1)(x + 7). Check by expanding both: x² + 8x + 7."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "I plugged in x = 0: (4)^2 - 9 = 7, which fits choices 0, 2 and 3. Then x = 1 gives 25 - 9 = 16, and only (2)(8) = 16 matches; it is also the difference of squares (x + 4 - 3)(x + 4 + 3)."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M2E-17",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Moving from x = 2 to x = -1 changes x by -3, so f changes by (-3)(-3) = 9: f(-1) = 18."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "f(-1) = 9 + (-3)(-1 - 2) = 9 + 9 = 18. Check: f(x) = -3x + 15 gives f(2) = 9."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2E-18",
+      "key": [
+        "4"
+      ],
+      "solver_a": {
+        "answer": "4",
+        "work": "-16t^2 + 48t + 64 = 0 gives t^2 - 3t - 4 = (t - 4)(t + 1) = 0; positive root t = 4."
+      },
+      "solver_b": {
+        "answer": "4",
+        "work": "-16(t^2 - 3t - 4) = 0 gives (t - 4)(t + 1) = 0, so t = 4 (positive). Check: -256 + 192 + 64 = 0."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2E-19",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Circumference is 26 pi, so 5 turns cover 130 pi inches."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Circumference 26pi, times 5 turns = 130pi. Check: about 408 inches, reasonable for 5 turns of a 26 inch wheel."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2E-20",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Zeros are 3, -2, and -1/2 (from 2x + 1 = 0); only -1/2 is listed."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Zeros are 3, -2, and -1/2. Check: 2(-1/2) + 1 = 0."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2E-21",
+      "key": [
+        "0.5",
+        "1/2"
+      ],
+      "solver_a": {
+        "answer": "1/2",
+        "work": "(2x + 3)^2 - 1 = 15 gives (2x + 3)^2 = 16, so 2x + 3 = 4 or -4, giving x = 1/2 or -7/2. With x > 0, x = 1/2."
+      },
+      "solver_b": {
+        "answer": "1/2",
+        "work": "(2x + 3)^2 - 1 = 15 gives 2x + 3 = 4 or -4, so x = 1/2 or -7/2; x > 0 gives 1/2. Check: g(0.5) = 4, f(4) = 15."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2E-22",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "1 square cm represents 5^2 = 25 square km, so 6(25) = 150 square km."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "1 square cm represents 5 x 5 = 25 square km, so 6 x 25 = 150. Check: a 2 by 3 cm rectangle is 10 by 15 km = 150."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2H-01",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Set h = 41: 41 = 1.5w + 14, so 1.5w = 27 and w = 18. Check: 1.5(18) + 14 = 27 + 14 = 41."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "I back-substituted w = 18: 1.5 x 18 + 14 = 27 + 14 = 41, which matches. Choice 27 is just 41 - 14 without dividing by 1.5."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M2H-02",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "A power raised to a power multiplies exponents, so (x^(1/2))³ = x^(3/2). Multiplying by x^(3/2) adds the exponents: 3/2 + 3/2 = 3, giving x³."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "I tested x = 4: 4^(3/2) = 8 and (4^(1/2))^3 = 8, product 64 = 4^3. By exponents, 3/2 + 3/2 = 3 as well."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M2H-03",
+      "key": [
+        "300"
+      ],
+      "solver_a": {
+        "answer": "300",
+        "work": "2024 count = x(1.2)(0.75) = 0.9x = 270, so x = 300."
+      },
+      "solver_b": {
+        "answer": "300",
+        "work": "Net factor is 1.2 times 0.75 = 0.9, so 0.9x = 270 and x = 300. Check: 300 to 360 to 270."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2H-04",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "The second equation's left side is 3 times the first, so the lines coincide when c = 3(7) = 21, giving infinitely many solutions; otherwise there is no solution."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The second equation's left side is 3 times the first, so c = 21 makes the equations identical, giving infinitely many solutions. For other c the lines are parallel with no solution, ruling out the other choices."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2H-05",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Set 400(1/2)^(t/6) = 50, so (1/2)^(t/6) = 1/8 = (1/2)³. Then t/6 = 3 and t = 18."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Going from 400 to 50 is three halvings (400, 200, 100, 50). Each halving takes 6 days, so 18 days; check: 400(1/2)^3 = 50."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M2H-06",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "sin x = cos y when x + y = 90, so x + 2x - 30 = 90 and x = 40; then 2x - 30 = 50, which is valid."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "sin x = cos(90 minus x), so 2x minus 30 = 90 minus x, giving x = 40. Check: cos(50) = sin(40); the other branch gives x = -60, outside the range."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2H-07",
+      "key": [
+        "8.5",
+        "17/2"
+      ],
+      "solver_a": {
+        "answer": "8.5",
+        "work": "She needs 42 - 7.5 - 9 = 25.5 more miles over 3 days, so 25.5/3 = 8.5 miles per day."
+      },
+      "solver_b": {
+        "answer": "8.5",
+        "work": "Remaining miles needed: 42 minus 16.5 = 25.5, divided by 3 days is 8.5. Check: 7.5 + 9 + 3(8.5) = 42."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2H-08",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Write 16 as 2⁴, so 16^x = 2^(4x) and the exponents must match: x² = 4x. That gives x(x − 4) = 0, and since x is not 0, x = 4. Check: 2^16 = 16^4 = 65,536."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "I tested the choices: x = 4 gives 2^16 on the left and 16^4 = 2^16 on the right. x = 2 gives 16 versus 256, so it fails; algebraically x^2 = 4x with x nonzero gives x = 4."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M2H-09",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "A sample estimate with margin of error supports a plausible range of 18% plus or minus 5% for this preserve only, so 13% to 23% is plausible."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "A margin of error gives a plausible range 18 plus or minus 5 for the sampled population, the preserve only. The other choices claim exactness, overgeneralize, or predict spread."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2H-10",
+      "key": [
+        "26"
+      ],
+      "solver_a": {
+        "answer": "26",
+        "work": "g(10) corresponds to 2x = 10, so x = 5 and g(10) = 6(5) - 4 = 26."
+      },
+      "solver_b": {
+        "answer": "26",
+        "work": "Set 2x = 10, so x = 5 and g(10) = 30 minus 4 = 26. Check: g(u) = 3u minus 4 gives g(10) = 26."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2H-11",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Multiply the top and bottom by x²: the numerator becomes x² − 9 = (x − 3)(x + 3) and the denominator becomes x² + 3x = x(x + 3). Cancelling x + 3 leaves (x − 3)/x."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "I plugged in x = 1: (1 - 9) / (1 + 3) = -2. Among the choices only (x - 3)/x and x - 3 give -2 at x = 1, so I tried x = 3: the original is 0 and both still agree, then x = 2 gives (1 - 9/4)/(1 + 3/2) = -1/2, which matches (x - 3)/x and not x - 3."
+      },
+      "agree": true,
+      "notes": "Rewritten after round 1 because its rational-expression setup matched S07-M2H-10 with only the numbers changed. Solvers A and B here are two fresh blind solvers on the rewritten item. Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M2H-12",
+      "key": [
+        "13.5",
+        "27/2"
+      ],
+      "solver_a": {
+        "answer": "13.5",
+        "work": "Cube volume is 6^3 = 216, so 16h = 216 and h = 13.5."
+      },
+      "solver_b": {
+        "answer": "13.5",
+        "work": "Cube volume 216; prism volume 16h = 216 gives h = 13.5. Check: 4 times 4 times 13.5 = 216."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2H-13",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Let a be 6-egg cartons and b be 12-egg cartons: a + b = 52 and 6a + 12b = 456, or a + 2b = 76. Subtracting gives b = 24 and a = 28, so the difference is 28 − 24 = 4. Check: 168 + 288 = 456."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "If all 52 cartons held 6 eggs that would be 312 eggs, 144 short of 456. Each 12-egg carton adds 6, so there are 24 of them and 28 six-egg cartons; check 168 + 288 = 456, and 28 - 24 = 4."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M2H-14",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "f(x - 3) shifts right 3 and +2 shifts up 2, so the minimum moves from (4, -5) to (7, -3)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Shift right 3 and up 2 moves the minimum (4, -5) to (7, -3). Check: g(7) = f(4) + 2 = -3."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2H-15",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "(2, 3): 3 is at most -2 + 5 = 3 and 3 > 3(2) - 7 = -1, so it works; (3, 2) fails the strict inequality, and (4, 2) and (-1, 7) fail the first."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "(2, 3): 3 is at most 3 and 3 > -1, so it satisfies both. (3, 2) fails the strict inequality 2 > 2, (4, 2) and (-1, 7) fail the first inequality."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2H-16",
+      "key": [
+        "5"
+      ],
+      "solver_a": {
+        "answer": "5",
+        "work": "Square both sides: 5x − 4 = x², so x² − 5x + 4 = 0 and (x − 1)(x − 4) = 0. Both x = 1 and x = 4 check in the original equation (√1 = 1 and √16 = 4), so the sum is 5."
+      },
+      "solver_b": {
+        "answer": "5",
+        "work": "Squaring gives x^2 - 5x + 4 = 0, so x = 1 or x = 4. I checked both in the original: sqrt(1) = 1 and sqrt(16) = 4 both hold, so the sum is 5."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M2H-17",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "(72/360)(pi r^2) = 20 pi gives r^2/5 = 20, so r^2 = 100 and r = 10."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "72/360 = 1/5, so the full circle area is 100 pi and r = 10. Check: (1/5)(100 pi) = 20 pi."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2H-18",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "h = a(t - 2)^2 + 82 with h(0) = 4a + 82 = 18 gives a = -16, so h(3) = -16 + 82 = 66."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "h = a(t minus 2)^2 + 82 with h(0) = 4a + 82 = 18 gives a = -16, so h(3) = 66. Check by symmetry: h(1) = h(3) = 66."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2H-19",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "The equation becomes (a - 3)x + 2a = 7x + 10; no solution requires a - 3 = 7, so a = 10, and then 20 is not 10, confirming no solution."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Rewrite as (a minus 3)x + 2a = 7x + 10; no solution needs a minus 3 = 7, so a = 10, and then 20 is not 10. Check: a = 10 gives 7x + 20 = 7x + 10, impossible."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2H-20",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Lemon then cherry has probability (5/12)(7/11) = 35/132, and cherry then lemon has (7/12)(5/11) = 35/132. Adding both orders gives 70/132 = 35/66."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "I counted pairs: there are 5 x 7 = 35 mixed pairs out of 12 choose 2 = 66 total pairs, giving 35/66. The ordered way agrees: 2 x (5/12)(7/11) = 70/132 = 35/66."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves by two independent solvers after the merge-lead review of PR 185."
+    },
+    {
+      "id": "S14-M2H-21",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "f has vertex at x = 4 with f(4) = (3)(-3) = -9; exactly one x-intercept needs the vertex on the x-axis, so -9 + k = 0 and k = 9."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "The vertex of f is at x = 4 with f(4) = -9, so k = 9 lifts the vertex to the x-axis. Check: g(x) = x^2 minus 8x + 16 = (x minus 4)^2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S14-M2H-22",
+      "key": [
+        "250"
+      ],
+      "solver_a": {
+        "answer": "250",
+        "work": "Surface area ratio 9:25 means a linear ratio of 3:5 and a volume ratio of 27:125, so k = 54(125/27) = 250."
+      },
+      "solver_b": {
+        "answer": "250",
+        "work": "Area ratio 9:25 means length ratio 3:5 and volume ratio 27:125, so k = 54 times 125/27 = 250. Check: 54/250 = 27/125."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
