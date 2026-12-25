@@ -1,0 +1,591 @@
+{
+  "slug": "sat-rw-choosing-a-finding-that-supports-or-weakens-a-claim",
+  "title": "Choosing a finding that supports or weakens a claim",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "SAT-RW-U01",
+  "skill_ids": [
+    "SAT-RW-U01-S01"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "passage_annotator"
+  ],
+  "videos": [
+    "SAT-RW-U01-S01-EXP-01",
+    "SAT-RW-U01-S01-TRAP-01",
+    "SAT-RW-U01-S01-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Right topic, wrong direction.",
+      "code": "opposite_effect",
+      "body": "A support question asks which finding would back a claim. The trap choice is about exactly the right things, so it feels on target, but its result points the other way. Claim: students who sleep at least eight hours remember more new vocabulary the next day.",
+      "wrong": [
+        {
+          "m": "Students who slept eight hours or more recalled fewer new words than students who slept six.",
+          "note": "right variables, opposite result"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "Students who slept eight hours or more recalled more new words than students who slept six.",
+          "note": "same direction as the claim"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Say the claim as a pattern",
+          "d": "more sleep, more words remembered"
+        },
+        {
+          "t": "Predict before you read the choices",
+          "d": "what would a supporting result look like?"
+        },
+        {
+          "t": "Check the direction",
+          "d": "support goes with the pattern; weaken goes against it"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Predict the result, then find it.",
+      "body": [
+        "In this lesson, each question gives a short passage with a claim, a hypothesis or a conclusion in it, and asks which finding, **\"if true,\"** would most directly **support** it, or which would most directly **weaken** it.",
+        "**1. Find the claim.** Look for words like \"hypothesizes,\" \"argues\" or \"concluded.\"",
+        "**2. Shrink it to its parts:** what causes what (or goes with what), and for whom. Note every part; a claim that says \"both\" has two.",
+        "**3. Predict.** A supporter is a result you'd expect only if the claim were true. A weakener shows the cause is missing, the result points the other way, or something else explains it.",
+        "**4. Match every part.** The answer covers the whole claim, in the right direction, about the right group."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Wrong choice",
+            "What's wrong with it"
+          ],
+          "rows": [
+            [
+              "Opposite direction",
+              "it would weaken when you need support, or the reverse"
+            ],
+            [
+              "Half the claim",
+              "it backs one part and skips the other"
+            ],
+            [
+              "Off topic",
+              "it sounds reasonable but is about something the claim doesn't mention"
+            ],
+            [
+              "Different claim",
+              "it backs a nearby idea, not this one"
+            ]
+          ]
+        }
+      },
+      "aside": "**\"If true\" means accept it.** Don't ask whether the finding really happened. Ask what it would prove.",
+      "after": [
+        "**On the SAT:** every Reading and Writing question comes with its own passage and four answer choices, so you rebuild the claim fresh each time."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Choosing a finding that supports or weakens a claim",
+      "provider": "mux",
+      "video_id": "SAT-RW-U01-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Find the claim (look for \"hypothesizes,\" \"argues\" or \"concluded\") and break it into its parts.",
+        "Predict what a supporting or weakening result would look like before reading the choices.",
+        "Cross out choices that are off topic, cover half the claim, or point the wrong way.",
+        "Pick the finding that matches every part of the claim in the right direction."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Trap: Evidence that points the other way",
+      "provider": "mux",
+      "video_id": "SAT-RW-U01-S01-TRAP-01",
+      "minutes": 2,
+      "steps": [
+        "The trap choice names the right variables but has the opposite result.",
+        "Say the claim as a pattern, then check that the finding goes the same way (support) or the other way (weaken)."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Support: predict, then match.",
+      "setup": {
+        "quote": "(This passage describes a made-up study written for practice. The people and results are invented.) Biologist Ren Ishida studies a small fish that lives in streams. She noticed that fish from streams with many predators have shorter fins than fish from streams with few predators. Ishida hypothesizes that shorter fins help the fish turn quickly, which helps them escape predators.\nWhich finding, if true, would most directly support Ishida's hypothesis?\nA. Fish from streams with few predators grow larger than fish from streams with many predators.\nB. In tank tests, short-finned fish turned faster and escaped a model predator more often than long-finned fish did.\nC. In tank tests, long-finned fish turned faster than short-finned fish did.\nD. The streams with many predators are colder than the streams with few predators."
+      },
+      "steps": [
+        {
+          "t": "Find and shrink the claim.",
+          "m": "short fins, faster turns, more escapes"
+        },
+        {
+          "t": "Predict a supporter.",
+          "m": "short-finned fish turn faster and escape more"
+        },
+        {
+          "t": "Cross out.",
+          "m": "A is about size. C points the other way. D is about water temperature."
+        },
+        {
+          "t": "Match every part.",
+          "m": "B: faster turns and more escapes. Answer: B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Weaken: something else explains it.",
+      "setup": {
+        "quote": "(This passage describes a made-up study written for practice. The people and results are invented.) Coffee farmers in a highland region report that plants grown in the shade of taller trees produce beans that sell for higher prices. Agronomist Paulo Arce concluded that the shade itself improves bean quality, because beans ripen more slowly in cooler, shaded conditions.\nWhich finding, if true, would most directly weaken Arce's conclusion?\nA. Shaded plants in the region produced fewer beans per plant than unshaded plants did.\nB. Beans from shaded plants ripened more slowly than beans from unshaded plants.\nC. When unshaded plants were covered with cloth that kept them as cool as shaded plants, their beans ripened more slowly and sold for higher prices.\nD. Farmers who grow shaded coffee mostly use a bean variety that sells for higher prices even when it is grown in full sun."
+      },
+      "steps": [
+        {
+          "t": "Shrink the claim.",
+          "m": "shade, cooler and slower ripening, better beans, higher price"
+        },
+        {
+          "t": "Predict a weakener.",
+          "m": "the higher price comes from something other than the shade"
+        },
+        {
+          "t": "Cross out supporters.",
+          "m": "B and C both fit Arce's reasoning, so they support it"
+        },
+        {
+          "t": "Cross out the off-topic choice.",
+          "m": "A is about how many beans, not how good they are"
+        },
+        {
+          "t": "Answer.",
+          "m": "D: the bean variety, not the shade, could explain the prices"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Findings that support or weaken a claim: worked problem 1",
+      "provider": "mux",
+      "video_id": "SAT-RW-U01-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Read the claim and break it into parts.",
+        "Predict the result that would support it.",
+        "Test each choice for topic, direction and every part of the claim.",
+        "Pick the one finding that fits all three."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u01-s01-check-hummingbirds"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u01-s01-check-bike-lanes"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u01-s01-check-method-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u01-s01-check-dog-walking"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Support or weaken check",
+      "skills": [
+        "SAT-RW-U01-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Findings that support or weaken a claim",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Find",
+              "d": "the claim, hypothesis or conclusion: look for \"hypothesizes,\" \"argues,\" \"concluded\""
+            },
+            {
+              "t": "Shrink",
+              "d": "it to its parts: what causes or goes with what, for whom",
+              "ex": "short fins, faster turns, more escapes"
+            },
+            {
+              "t": "Predict",
+              "d": "the result you need before reading the choices"
+            },
+            {
+              "t": "Support",
+              "d": "a result you'd expect only if the claim is true"
+            },
+            {
+              "t": "Weaken",
+              "d": "the cause is missing, the result goes the other way, or something else explains it"
+            },
+            {
+              "t": "Cross out",
+              "d": "wrong direction, half the claim, off topic, a different claim"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "SAT-RW-U01-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s01-check-hummingbirds",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 70,
+      "prompt": "Which finding, if true, would most directly support Quiroga's hypothesis?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Ecologist Marta Quiroga noticed that hummingbirds in her study garden visited red feeders far more often than blue ones, even though both held the same sugar water. She hypothesizes that the birds prefer red because red flowers in the region tend to hold more nectar than flowers of other colors, so the birds have learned to link red with food.",
+      "choices": [
+        "Hummingbirds in Quiroga's garden visited the red feeders more often in the morning than in the afternoon.",
+        "In a region where blue flowers hold more nectar than red flowers, hummingbirds visited blue feeders more often than red ones.",
+        "Hummingbirds in Quiroga's region also visit red flowers more often than blue flowers.",
+        "In a region where red flowers hold more nectar than blue flowers, hummingbirds visited blue feeders more often than red ones."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "out_of_scope",
+        "2": "partial_support",
+        "3": "opposite_effect"
+      },
+      "explanation": "The hypothesis says the birds learned to link a color with nectar. If birds in a place where blue flowers hold more nectar prefer blue, the preference follows the nectar, just as the hypothesis predicts.",
+      "feedback": {
+        "0": "Time of day isn't part of the hypothesis. It says nothing about why the birds prefer red.",
+        "2": "This shows the birds like red, which Quiroga already saw. It doesn't test her reason: that the preference follows the nectar.",
+        "3": "Right topic, wrong direction. If birds in a red-nectar region chose blue, the color link would look wrong."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U01-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s01-check-bike-lanes",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 75,
+      "prompt": "A city planner claims that adding bike lanes to Harlow Street reduced car traffic on that street. Match each finding to what it would do to the planner's claim.",
+      "passage": "(Harlow Street is a made-up street, and these findings are invented for practice.)",
+      "explanation": "A drop on Harlow Street alone, with no drop elsewhere, points to the lanes. A rise goes against the claim. A drop that happened everywhere suggests something other than the lanes caused it. The paint color has nothing to do with traffic.",
+      "data": {
+        "left": [
+          "After the lanes opened, car counts on Harlow Street fell by a third, while car counts on nearby streets without new lanes stayed the same.",
+          "After the lanes opened, car counts on Harlow Street rose.",
+          "After the lanes opened, car counts fell by the same amount on nearby streets that got no new lanes.",
+          "The new bike lanes on Harlow Street are painted green."
+        ],
+        "right": [
+          "Supports the claim",
+          "Weakens the claim",
+          "Neither"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "trap": "opposite_effect"
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U01-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s01-check-method-order",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Put the steps for a support or weaken question in order.",
+      "explanation": "Find the claim, break it into its parts, predict the result you need, cross out what's off topic or backward, and pick the choice that covers the whole claim.",
+      "data": {
+        "items": [
+          "Predict what a supporting (or weakening) result would look like",
+          "Find the claim: look for a word like \"hypothesizes\" or \"concluded\"",
+          "Pick the choice that matches every part, in the right direction",
+          "Shrink the claim to its parts: what causes or goes with what",
+          "Cross out choices that are off topic or point the wrong way"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          4,
+          2
+        ],
+        "trap": "opposite_effect"
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U01-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s01-check-dog-walking",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "Which finding, if true, would most directly weaken Whitcomb's argument?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) In a survey of 400 adults, people who owned a dog reported walking an average of 25 more minutes per day than people who did not. Public health researcher Dana Whitcomb argues that getting a dog causes people to walk more.",
+      "choices": [
+        "People in the survey who owned a dog also reported sleeping slightly longer than people who did not.",
+        "Survey participants who adopted a dog during the study walked more after the adoption than before it.",
+        "In a follow-up study, adults who adopted a dog walked no more in the year after the adoption than in the year before it.",
+        "Dog owners in the survey walked more on weekends than on weekdays."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "out_of_scope",
+        "1": "opposite_effect",
+        "3": "out_of_scope"
+      },
+      "explanation": "Whitcomb says getting a dog causes more walking. If people walk no more after they get a dog than before, the dog isn't causing the extra walking; dog owners may simply have walked more to begin with.",
+      "feedback": {
+        "0": "Sleep isn't part of the argument, which is about walking.",
+        "1": "This backs the argument: walking went up after getting a dog. The question asks for a weakener.",
+        "3": "Weekend and weekday walking doesn't tell you whether the dog caused the walking."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U01-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s01-mastery-caffeine-bees",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "Which finding, if true, would most directly support Morrow's hypothesis?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Some flowering plants produce nectar that contains small amounts of caffeine. Ecologist Hana Morrow hypothesizes that the caffeine helps these plants by making bees remember their flowers, so the bees return to them more often than to similar flowers whose nectar has no caffeine.",
+      "choices": [
+        "Bees that fed on caffeinated nectar in a lab went back to that nectar's scent more often a day later than bees that fed on nectar with no caffeine.",
+        "Over a week in a garden, bees visited flowers with caffeinated nectar and flowers without it equally often.",
+        "Plants with caffeinated nectar grow on several continents.",
+        "Bees that fed on caffeinated nectar flew faster than bees that fed on plain nectar."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "opposite_effect",
+        "2": "out_of_scope",
+        "3": "wrong_claim"
+      },
+      "explanation": "The hypothesis has two links: caffeine helps bees remember, and so they return more. Bees that fed on caffeine returning to the scent more often a day later shows both.",
+      "feedback": {
+        "1": "Equal visits would mean the caffeine made no difference, which works against the hypothesis.",
+        "2": "Where the plants grow says nothing about bees remembering flowers.",
+        "3": "Flying speed is a different effect. The hypothesis is about memory and return visits."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U01-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s01-mastery-finance-course",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "Which finding, if true, would most directly weaken Benn's claim?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) At Lakeview High School, students who took a new elective course in personal finance had higher savings account balances two years later than students who did not take it. The school's principal, Gloria Benn, claims that the course caused the higher balances.",
+      "choices": [
+        "Students who took the course said in a survey that they found it useful.",
+        "Students who took the course scored higher on a test of money skills at the end of the course than at the start.",
+        "The course was taught by two different teachers over the two years.",
+        "Before the course began, the students who chose to take it already had higher savings balances than students who did not."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "out_of_scope",
+        "1": "opposite_effect",
+        "2": "out_of_scope"
+      },
+      "explanation": "If the course takers already had more savings before the course, their higher balances two years later could have nothing to do with the course. That weakens the claim that the course caused them.",
+      "feedback": {
+        "0": "Liking a course doesn't show whether it changed anyone's savings.",
+        "1": "Learning from the course fits the claim. It doesn't weaken it.",
+        "2": "Who taught it doesn't bear on whether the course caused higher balances."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U01-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s01-mastery-city-crows",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 70,
+      "prompt": "Which finding, if true, would most directly support Reyes's claim?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Urban ecologist Tomas Reyes studied crows living in cities and crows living in nearby farmland. He claims that city crows are both bolder around people and quicker to solve new food puzzles than farmland crows are.",
+      "choices": [
+        "City crows came closer to a person standing near food sooner than farmland crows did.",
+        "Farmland crows opened a new kind of puzzle box faster than city crows did.",
+        "City crows came closer to a person standing near food sooner than farmland crows did, and they also opened a new kind of puzzle box faster.",
+        "City crows and farmland crows ate mostly the same kinds of food."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_support",
+        "1": "opposite_effect",
+        "3": "out_of_scope"
+      },
+      "explanation": "The claim has two parts: bolder around people and quicker at new puzzles. Only this finding shows both.",
+      "feedback": {
+        "0": "This shows boldness only. The claim also says city crows solve new puzzles faster.",
+        "1": "This points the other way on the puzzle half of the claim.",
+        "3": "Diet isn't part of the claim."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U01-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s01-mastery-clay-beads",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "Which finding, if true, would most directly weaken Odum's conclusion?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Archaeologists found hundreds of clay beads at a site where people lived about 3,000 years ago. Because the beads are made from a clay that was thought to occur only in a river valley 200 kilometers away, archaeologist Leah Odum concluded that people at the site traded with communities in that valley.",
+      "choices": [
+        "Pottery made in the river valley has also been found at the site.",
+        "A deposit of the same clay was recently found just 2 kilometers from the site.",
+        "The beads at the site come in many different shapes and sizes.",
+        "People at the site also made tools from local stone."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "opposite_effect",
+        "2": "out_of_scope",
+        "3": "out_of_scope"
+      },
+      "explanation": "Odum's reasoning is that the clay exists only in the faraway valley. If the same clay lies 2 kilometers from the site, the people could have made the beads themselves, so trade is no longer needed to explain them.",
+      "feedback": {
+        "0": "More goods from the valley would make trade look more likely, not less.",
+        "2": "Bead shapes don't tell you where the clay came from.",
+        "3": "Local tools don't speak to whether the beads were traded."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U01-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s01-mastery-tomato-stems",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 85,
+      "prompt": "Which finding, if true, would most directly support Carvalho's hypothesis?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Plant biologist Ines Carvalho grew tomato seedlings in two rooms. In one room, a fan gently shook the seedlings for a few minutes each day; in the other, the air was still. Seedlings in the fan room grew thicker, sturdier stems. Carvalho hypothesizes that the shaking itself, and not the moving air, triggers the thicker stems.",
+      "choices": [
+        "Seedlings that were shaken by hand for a few minutes each day, in still air, also grew thicker stems than seedlings that were not shaken.",
+        "Seedlings in the fan room grew thicker stems than seedlings in the still room.",
+        "Seedlings kept in moving air inside a mesh cage that stopped them from shaking also grew thicker stems.",
+        "Tomato seedlings grown outdoors usually have thicker stems than seedlings grown indoors."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_claim",
+        "2": "opposite_effect",
+        "3": "out_of_scope"
+      },
+      "explanation": "The hypothesis separates two causes: the shaking and the moving air. Shaking without moving air still gave thicker stems, so the shaking alone is enough. That's exactly what the hypothesis predicts.",
+      "feedback": {
+        "1": "That's the result Carvalho already has. It fits both shaking and moving air, so it can't support shaking over air.",
+        "2": "This would point to the moving air, not the shaking, so it weakens the hypothesis.",
+        "3": "Indoor and outdoor growing isn't what the hypothesis compares."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U01-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s01-mastery-local-language",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 85,
+      "prompt": "Which finding, if true, would most directly weaken Haddad's argument?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Linguist Omar Haddad studied a town where many older residents speak both a local language and the national language, but most children speak only the national language. Haddad argues that the local language is declining mainly because the town's schools teach only in the national language.",
+      "choices": [
+        "Children in the town who attend a weekend class in the local language speak it better than children who do not.",
+        "Most older residents of the town learned the national language as adults.",
+        "The town's schools have taught only in the national language for about forty years, about as long as the decline has lasted.",
+        "In a nearby town whose schools teach in both languages, children are just as unlikely to speak the local language."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "opposite_effect",
+        "1": "out_of_scope",
+        "2": "opposite_effect"
+      },
+      "explanation": "Haddad says the schools are the main cause. If a town whose schools do teach the local language sees the same decline, the schools probably aren't the main cause.",
+      "feedback": {
+        "0": "This suggests schooling in the language helps, which fits Haddad's argument.",
+        "1": "How older residents learned the national language doesn't test the cause of the decline.",
+        "2": "The timing lines up with the schools, which supports the argument."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What does \"if true\" mean in a support or weaken question?",
+      "back": "Accept the finding as fact and ask what it would prove."
+    },
+    {
+      "front": "How do you spot the claim?",
+      "back": "Look for words like \"hypothesizes,\" \"argues\" or \"concluded.\""
+    },
+    {
+      "front": "What does a weakener do?",
+      "back": "Shows the cause is missing, the result goes the other way, or something else explains it."
+    },
+    {
+      "front": "The claim says \"both.\" What must the finding show?",
+      "back": "Both parts. A finding that shows one is a trap."
+    },
+    {
+      "front": "A choice uses the right variables. Is it the answer?",
+      "back": "Only if its result points the right way. Check the direction."
+    }
+  ]
+}

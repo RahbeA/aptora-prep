@@ -4,7 +4,7 @@ Full-length, adaptive SAT practice tests, one folder per form. The format follow
 
 Check the forms with `python3 -I backend/learning/content/sat/forms/validate_forms.py` (stdlib only, no database). Pass form codes to check only those: `validate_forms.py S01 S02`. The tests are in `test_validate_forms.py`, and they run in the Django suite, so CI fails on a broken form. `load_sat_forms` loads the forms (Lane 2 adds it in the runner PR).
 
-Everything here is original. Never use official College Board questions or passages, or close paraphrases. Questions in these forms must not repeat SAT-DX1's, the ACT forms', `practice.py`'s, the course drafts' or another form's. `python3 -I content/videos/check_originality.py --deep` scans every form here against the rest of `backend/learning/content` (the forms themselves are left out of what it compares against).
+Everything here is original. Never use official College Board questions or passages, or close paraphrases. Questions in these forms must not repeat SAT-DX1's, the ACT forms', `practice.py`'s, the course drafts' or another form's. `python3 -I content/videos/check_originality.py --deep` scans every form's passages, stems and choices against the rest of `backend/learning/content` (the forms themselves are left out of what it compares against). Stock SAT question wording ("Which choice best states the main idea of the text?", the notes stem and the like) and equations under 12 characters don't count; the rest of a stem, every passage and every choice do.
 
 ## Files
 ```

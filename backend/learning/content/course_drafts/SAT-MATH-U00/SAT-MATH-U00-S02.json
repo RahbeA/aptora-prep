@@ -1,0 +1,518 @@
+{
+  "slug": "sat-math-student-produced-response-entry-rules",
+  "title": "Student-produced response entry rules",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "SAT-MATH-U00",
+  "skill_ids": [
+    "SAT-MATH-U00-S02"
+  ],
+  "behaviors": [
+    "careless_errors",
+    "blanks_left"
+  ],
+  "interactives": [
+    "new-strategy-picker"
+  ],
+  "videos": [
+    "SAT-MATH-U00-S02-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "Right answer, wrong entry.",
+      "body": [
+        "On a student-produced response question, you type your own answer. Students solve correctly and then lose the point by entering it in a form that doesn't count.",
+        "Say the answer is 5/7. The fraction fits, so 5/7 is fine. As a decimal it's 0.714285... and a decimal has to fill the space."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Entry",
+            "Credit?"
+          ],
+          "rows": [
+            [
+              "5/7",
+              "yes"
+            ],
+            [
+              ".7142 or .7143",
+              "yes"
+            ],
+            [
+              "0.714",
+              "yes"
+            ],
+            [
+              "0.71 or .71",
+              "no: too short"
+            ]
+          ]
+        }
+      },
+      "aside": "**When in doubt, enter the fraction.** If it fits, it's exact."
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "The entry rules.",
+      "body": [
+        "About a quarter of SAT Math questions are **student-produced responses**: no choices, you type the answer. The entry directions are shown with each one, but you save time by knowing them already.",
+        "**One answer.** If more than one answer works, enter just one.",
+        "**Length:** a positive answer gets at most **5 characters**. A negative answer gets **6**, and the minus sign is one of them.",
+        "**Fractions:** enter one that fits as it is. If it doesn't fit, enter the decimal.",
+        "**Decimals:** if one doesn't fit, truncate or round at the fourth digit. Use the room you have; a shorter decimal doesn't count.",
+        "**Mixed numbers:** 3 1/2 goes in as 7/2 or 3.5. Typed as 31/2, it means thirty-one halves.",
+        "**No symbols:** no percent sign, comma or dollar sign."
+      ],
+      "aside": "**Bluebook shows a preview** of what you typed. Read it before you move on."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Student-produced response entry rules",
+      "provider": "mux",
+      "video_id": "SAT-MATH-U00-S02-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Enter one answer, even if several work.",
+        "Positive answers: 5 characters at most. Negative answers: 6, sign included.",
+        "Fractions that fit go in as they are; long decimals fill the space.",
+        "Mixed numbers become improper fractions; no %, $ or commas."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A mixed number.",
+      "setup": {
+        "lines": [
+          "You solve a question and get 1 3/4.",
+          "How do you enter it?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Mixed numbers aren't accepted.",
+          "m": "1 3/4 can't go in as it is"
+        },
+        {
+          "t": "Change to an improper fraction.",
+          "m": "1 3/4 = 7/4"
+        },
+        {
+          "t": "Or use the decimal.",
+          "m": "7/4 = 1.75"
+        },
+        {
+          "t": "Never type it as 13/4.",
+          "m": "That's thirteen fourths, 3.25"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A negative fraction that repeats.",
+      "setup": {
+        "lines": [
+          "You solve a question and get -5/12.",
+          "What entries get credit?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Check the fraction's length.",
+          "m": "-5/12 is 5 characters; a negative answer can use 6, so it fits"
+        },
+        {
+          "t": "As a decimal it repeats.",
+          "m": "-5/12 = -0.41666..."
+        },
+        {
+          "t": "A decimal must fill the 6 characters.",
+          "m": "-.4166 or -.4167, or -0.416 or -0.417"
+        },
+        {
+          "t": "Too short doesn't count.",
+          "m": "-0.42 gets no credit"
+        },
+        {
+          "t": "Simplest choice.",
+          "m": "Enter -5/12"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-math-u00-s02-check-mixed-number"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-math-u00-s02-check-entry-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-math-u00-s02-check-spot-rounding"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-math-u00-s02-check-negative-length"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Entry rules check",
+      "skills": [
+        "SAT-MATH-U00-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Student-produced response entry rules",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "One answer",
+              "d": "if several work, enter one"
+            },
+            {
+              "t": "Length",
+              "d": "5 characters positive, 6 negative (sign included)"
+            },
+            {
+              "t": "Fractions",
+              "d": "enter as is if they fit",
+              "ex": "8/11"
+            },
+            {
+              "t": "Decimals",
+              "d": "fill the space: truncate or round at the fourth digit",
+              "ex": "2/7: .2857 or 0.286, not 0.29"
+            },
+            {
+              "t": "Mixed numbers",
+              "d": "improper fraction or decimal",
+              "ex": "1 3/4: 7/4 or 1.75"
+            },
+            {
+              "t": "No symbols",
+              "d": "no %, $ or commas",
+              "ex": "$1,500: 1500"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "SAT-MATH-U00-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s02-check-mixed-number",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Your answer to a student-produced response question is 3 1/4. Which entry gets credit?",
+      "choices": [
+        "31/4",
+        "13/4",
+        "3 1/4",
+        "3.2"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "spr_entry_format",
+        "2": "spr_entry_format",
+        "3": "spr_entry_format"
+      },
+      "explanation": "Enter a mixed number as an improper fraction or a decimal: 3 1/4 = 13/4 = 3.25.",
+      "feedback": {
+        "0": "Bluebook reads this as thirty-one fourths, which is 7.75.",
+        "2": "Mixed numbers aren't accepted. Enter an improper fraction or a decimal.",
+        "3": "3.25 fits in the space, so 3.2 is just a different number."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s02-check-entry-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each answer to the way you'd enter it in Bluebook.",
+      "explanation": "No symbols: no dollar sign, comma or percent sign. A negative answer gets its sign. A mixed number becomes an improper fraction (or 6.5).",
+      "data": {
+        "left": [
+          "1,500 dollars",
+          "45 percent",
+          "negative two ninths",
+          "six and a half"
+        ],
+        "right": [
+          "1500",
+          "45",
+          "-2/9",
+          "13/2"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s02-check-spot-rounding",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "explanation": "A fraction that fits can go in as it is. A decimal has to use the room you have; 0.73 is too short to count.",
+      "data": {
+        "setup": {
+          "lines": [
+            "A student-produced response question has the answer x = 8/11."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Solve the equation.",
+            "m": "x = 8/11"
+          },
+          {
+            "t": "Check the length.",
+            "m": "8/11 is 4 characters, so it fits"
+          },
+          {
+            "t": "Enter it as a decimal rounded to two places, to be safe.",
+            "m": "0.73"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "8/11 already fits, so enter 8/11. If you use a decimal, fill the space: .7272, .7273 or 0.727. A short decimal like 0.73 doesn't get credit."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s02-check-negative-length",
+      "kind": "spr",
+      "difficulty": 1,
+      "est_seconds": 25,
+      "prompt": "Counting the negative sign, how many characters can a negative student-produced response answer have?",
+      "explanation": "A negative answer can use up to 6 characters, including the sign. A positive answer can use up to 5.",
+      "spr_answers": [
+        "6"
+      ]
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s02-mastery-not-credited",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The answer to a question is 2/7. Which of these entries does NOT get credit?",
+      "choices": [
+        "2/7",
+        ".2857",
+        "0.286",
+        "0.29"
+      ],
+      "answer": 3,
+      "explanation": "2/7 = 0.285714... A decimal must fill the space: .2857 and 0.286 do. 0.29 is too short, so it doesn't get credit.",
+      "feedback": {
+        "0": "The fraction fits, so it's fine.",
+        "1": "Five characters, truncated at the fourth digit. That's accepted.",
+        "2": "Five characters, rounded. That's accepted."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s02-mastery-negative-fraction",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The answer to a question is -7/3. Which entry gets credit?",
+      "choices": [
+        "-2 1/3",
+        "-2.33",
+        "-7/3",
+        "-21/3"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "spr_entry_format",
+        "1": "spr_entry_format",
+        "3": "spr_entry_format"
+      },
+      "explanation": "-7/3 is 4 characters, well inside the 6 allowed for a negative answer. As a decimal it would need to be -2.333.",
+      "feedback": {
+        "0": "Mixed numbers aren't accepted.",
+        "1": "A negative answer has 6 characters, and -2.333 fits. -2.33 is too short.",
+        "3": "This is -7, not -7/3."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s02-mastery-dollars",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 70,
+      "prompt": "After a 30% discount, a shirt costs $24.50. What was the original price, in dollars? Choose the entry that gets credit.",
+      "choices": [
+        "35",
+        "$35",
+        "35%",
+        "$35.00"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "spr_entry_format",
+        "2": "spr_entry_format",
+        "3": "spr_entry_format"
+      },
+      "explanation": "The sale price is 70% of the original: 24.50 / 0.70 = 35. Enter it with no symbols: 35.",
+      "feedback": {
+        "1": "No dollar signs. Enter the number only.",
+        "2": "No percent signs, and the answer is a price, not a percent.",
+        "3": "No dollar signs, and with one it's 6 characters, over the 5 allowed."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s02-mastery-two-solutions",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "You solve a student-produced response question and find that x = 3 and x = -5 both work. What should you enter?",
+      "choices": [
+        "3, -5",
+        "Only one of them, such as 3",
+        "3 or -5",
+        "Nothing, since the question has no single answer"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "spr_entry_format",
+        "2": "spr_entry_format"
+      },
+      "explanation": "When more than one answer is correct, enter only one. Either 3 or -5 gets credit.",
+      "feedback": {
+        "0": "Only one answer goes in, and commas aren't allowed.",
+        "2": "The field takes one number, not words.",
+        "3": "A blank can't earn credit. Either solution counts."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s02-mastery-enter-fraction",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "If x/6 = 5/9, what is the value of x? Enter your answer the way Bluebook would accept it.",
+      "explanation": "Multiply both sides by 6: x = 30/9 = 10/3. Enter 10/3 (or 3.333). 3.33 is too short to get credit.",
+      "spr_answers": [
+        "10/3",
+        "3.333"
+      ]
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s02-mastery-small-decimal",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "The answer to a question is 1/16. Which entry gets credit?",
+      "choices": [
+        "0.0625",
+        "1/16",
+        "0.06",
+        "6.25%"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "spr_entry_format",
+        "2": "spr_entry_format",
+        "3": "spr_entry_format"
+      },
+      "explanation": "1/16 fits as it is (4 characters). As a decimal it's .0625. Writing 0.0625 takes 6 characters, one more than a positive answer allows.",
+      "feedback": {
+        "0": "That's 6 characters. A positive answer can use only 5, so use .0625 or the fraction.",
+        "2": "Too short: the exact value .0625 fits in the space.",
+        "3": "No percent signs, and 6.25 is not 1/16."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Character limit for a positive SPR answer?",
+      "back": "5"
+    },
+    {
+      "front": "Character limit for a negative SPR answer?",
+      "back": "6, counting the negative sign"
+    },
+    {
+      "front": "How do you enter 2 1/2?",
+      "back": "5/2 or 2.5 (never 21/2)"
+    },
+    {
+      "front": "Can you enter a percent sign or dollar sign?",
+      "back": "No. Numbers only."
+    },
+    {
+      "front": "Two answers work. What do you enter?",
+      "back": "Just one of them."
+    },
+    {
+      "front": "Your decimal is too long. What now?",
+      "back": "Truncate or round at the fourth digit so it fills the space."
+    }
+  ]
+}

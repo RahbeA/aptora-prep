@@ -1,0 +1,583 @@
+{
+  "slug": "sat-rw-choosing-a-quotation-that-illustrates-a-claim",
+  "title": "Choosing a quotation that illustrates a claim",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "SAT-RW-U01",
+  "skill_ids": [
+    "SAT-RW-U01-S02"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "passage_annotator"
+  ],
+  "videos": [
+    "SAT-RW-U01-S02-EXP-01",
+    "SAT-RW-U01-S01-TRAP-02",
+    "SAT-RW-U01-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Half the claim isn't enough.",
+      "code": "partial_support",
+      "body": "A claim about a character or speaker may have two parts. (The novel and Wen are made up for practice.) Claim: in the novel, Wen is impatient with her grandfather but secretly admires him. A quotation that only shows her impatience is tempting, because it does match the claim. It just matches half of it.",
+      "wrong": [
+        {
+          "m": "\"Wen tapped her foot while her grandfather searched for his glasses.\"",
+          "note": "impatience only"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "\"Wen rolled her eyes at his slow stories, then wrote every one of them down that night.\"",
+          "note": "impatient and admiring"
+        }
+      ],
+      "fix": [
+        "Split the claim into its parts before you read the choices",
+        {
+          "t": "Test each quotation against every part",
+          "d": "a line that shows one part is the trap"
+        },
+        {
+          "t": "Match the feeling, not just the topic",
+          "d": "a line about the sea isn't a line about fearing the sea"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Find the claim's key words, then the line that shows them.",
+      "body": [
+        "These questions describe a claim about a text (a poem, novel, play, speech, essay or letters) and ask which quotation **most effectively illustrates** it. Every choice is a quotation, so the question is never whether a line sounds real. It's whether the line shows the claim.",
+        "**1. Find the claim.** Look for the sentence that states it, with a word like \"claims,\" \"argues\" or \"suggests.\"",
+        "**2. Mark the key words:** who, what they feel or do, and any contrast or change (\"but,\" \"both,\" \"at first... later,\" \"more than\").",
+        "**3. Paraphrase each quotation** in a few plain words, then test it against every key word.",
+        "**4. Pick the line that shows the whole claim.** A line can be about the right person and still show the wrong trait."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "If the claim says...",
+            "the quotation must show..."
+          ],
+          "rows": [
+            [
+              "\"both X and Y\"",
+              "X and Y, not one of them"
+            ],
+            [
+              "\"at first... later\"",
+              "the change: before and after"
+            ],
+            [
+              "\"more than\"",
+              "a choice of one thing over the other"
+            ],
+            [
+              "a feeling (pride, regret, fear)",
+              "that feeling, not just the topic"
+            ]
+          ]
+        }
+      },
+      "aside": "**The topic is not the claim.** A line that mentions winter doesn't illustrate \"the speaker comes to accept winter\" unless it shows the acceptance."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Choosing a quotation that illustrates a claim",
+      "provider": "mux",
+      "video_id": "SAT-RW-U01-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Find the claim: look for a word like \"claims,\" \"argues\" or \"suggests.\"",
+        "Mark its key words: who, what they feel or do, and any contrast or change.",
+        "Paraphrase each quotation in plain words.",
+        "Pick the one that shows every key word, not just the topic."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Trap: Supports only half the claim",
+      "provider": "mux",
+      "video_id": "SAT-RW-U01-S01-TRAP-02",
+      "minutes": 2,
+      "steps": [
+        "Two-part claims have a trap that shows one part.",
+        "Split the claim, then check every choice against both parts."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "One trait, one line.",
+      "setup": {
+        "quote": "(This passage describes a made-up novel written for practice. The author and lines are invented.) In the novel The Salt Road by Ama Kesse, a young cook named Femi is described as being proud of his skill in the kitchen.\nWhich quotation from the novel most effectively illustrates this description?\nA. \"Femi woke before dawn and walked to the market in the cold.\"\nB. \"Femi set the bowl on the table and stepped back, waiting for the guests to notice that no one in the city made a stew like his.\"\nC. \"Femi had learned to cook from his aunt, who ran a stall near the harbor.\"\nD. \"The kitchen was small, with one window that looked out on the road.\""
+      },
+      "steps": [
+        {
+          "t": "Mark the key words.",
+          "m": "Femi, proud, his cooking skill"
+        },
+        {
+          "t": "Paraphrase each choice.",
+          "m": "A: up early. B: sure his stew is the best. C: who taught him. D: the kitchen."
+        },
+        {
+          "t": "Test against \"proud of his skill.\"",
+          "m": "Only B shows pride in what he cooked."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A two-part claim.",
+      "setup": {
+        "quote": "(This passage describes a made-up poem written for practice. The poet and lines are invented.) In the poem \"Late Orchard\" by Celia Marsh, the speaker looks at an old apple orchard. A student claims that the speaker sees the orchard as both worn down by age and still full of life.\nWhich quotation from the poem most effectively illustrates the student's claim?\nA. \"The rows run crooked to the hill's gray edge, / and every trunk is split and leaning now.\"\nB. \"Bent branches, black with years, still hold / a crowd of small red apples in the wind.\"\nC. \"I came here first when I was nine years old, / my father's hand around my wrist.\"\nD. \"The apples hang so thick the branches sing, / and bees go stumbling heavy through the grass.\""
+      },
+      "steps": [
+        {
+          "t": "Split the claim.",
+          "m": "part 1: worn down by age; part 2: still full of life"
+        },
+        {
+          "t": "Test A.",
+          "m": "split, leaning trunks: age only"
+        },
+        {
+          "t": "Test D.",
+          "m": "thick apples, busy bees: life only"
+        },
+        {
+          "t": "Test C.",
+          "m": "a childhood memory: neither"
+        },
+        {
+          "t": "Test B.",
+          "m": "\"black with years\" (age) and \"still hold\" apples (life). Answer: B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Choosing a quotation that illustrates a claim: worked problem 1",
+      "provider": "mux",
+      "video_id": "SAT-RW-U01-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Split the claim into its key words.",
+        "Paraphrase each quotation.",
+        "Cross out lines that show only one part, or only the topic.",
+        "Pick the line that shows the whole claim."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u01-s02-check-ten-minute-rule"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u01-s02-check-old-horse"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u01-s02-check-city-poem"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u01-s02-check-river-speech"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Quotation check",
+      "skills": [
+        "SAT-RW-U01-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Quotations that illustrate a claim",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Find",
+              "d": "the claim: look for \"claims,\" \"argues\" or \"suggests\""
+            },
+            {
+              "t": "Mark",
+              "d": "who, the trait or feeling, and any contrast or change",
+              "ex": "\"at first afraid... later trusts\""
+            },
+            {
+              "t": "Paraphrase",
+              "d": "each quotation in a few plain words"
+            },
+            {
+              "t": "Every part",
+              "d": "a two-part claim needs a line that shows both"
+            },
+            {
+              "t": "Feeling over topic",
+              "d": "the line must show the trait, not just mention the subject"
+            },
+            {
+              "t": "Right speaker",
+              "d": "in a play, check who is talking"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "SAT-RW-U01-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s02-check-ten-minute-rule",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Which sentence from the essay most effectively illustrates Lind's claim?",
+      "passage": "(This passage describes a made-up essay written for practice. The writer and lines are invented.) In her essay \"The Ten-Minute Rule,\" Rosa Lind argues that small daily habits matter more than big goals.",
+      "explanation": "The claim compares two things: small daily habits matter more than big goals. Only the third sentence shows both sides, a small nightly habit beating the grand plans. The first two show only the plans failing, and the last is about reading in general.",
+      "data": {
+        "prompt": "Tap the sentence that best illustrates the claim.",
+        "sentences": [
+          "Every January, I used to write a list of grand plans for the year.",
+          "Most of those lists were lost by March.",
+          "What finally changed my life was not a plan at all but ten minutes of reading each night, done without fail.",
+          "Reading is one of the oldest pleasures people have."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "partial_support"
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U01-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s02-check-old-horse",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Which quotation from the novel most effectively illustrates this description?",
+      "passage": "(This passage describes a made-up novel written for practice. The author and lines are invented.) In the novel Dry Creek Summer by Owen Pike, the narrator, a boy named Teo, is at first afraid of his uncle's old horse but comes to trust it by the end of the summer.",
+      "choices": [
+        "\"The horse was older than I was, and gray around the eyes.\"",
+        "\"In June I would not stand within ten feet of her; by August I fell asleep in the shade with my back against her side.\"",
+        "\"In June I would not stand within ten feet of her, and I watched from the fence while my uncle brushed her.\"",
+        "\"My uncle said the horse had carried him across the creek every spring for twenty years.\""
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "out_of_scope",
+        "2": "partial_support",
+        "3": "wrong_claim"
+      },
+      "explanation": "The description has a change: afraid at first, trusting by the end of the summer. Only this line shows both ends of it, keeping away in June and sleeping against the horse in August.",
+      "feedback": {
+        "0": "This describes the horse. It shows nothing about Teo's fear or trust.",
+        "2": "This shows the fear at the start but not the trust that comes later.",
+        "3": "This is about the uncle's history with the horse, not Teo's change."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U01-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s02-check-city-poem",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 75,
+      "prompt": "A student claims that the speaker of the poem misses the city but is glad to have left it. Match each line to what it shows.",
+      "passage": "(This passage describes a made-up poem written for practice. The poet and lines are invented.) In the poem \"Country Hours\" by Lise Marlow, the speaker has moved from a big city to a farm.",
+      "explanation": "Listening for trains shows missing the city. Hearing your own thoughts in the quiet shows being glad to be away. The third line names both feelings. The farmhouse line describes a place and shows neither.",
+      "data": {
+        "left": [
+          "\"I still wake at night and listen for the trains.\"",
+          "\"Here the quiet lets me hear my own thoughts at last.\"",
+          "\"I miss the bright, loud streets, but I would not trade this silence back for them.\"",
+          "\"The farmhouse has a red door and a crooked chimney.\""
+        ],
+        "right": [
+          "Missing the city only",
+          "Being glad to have left only",
+          "Both parts of the claim",
+          "Neither part"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "partial_support"
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U01-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s02-check-river-speech",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 70,
+      "prompt": "Which quotation from the speech most effectively illustrates Okafor's claim?",
+      "passage": "(This passage describes a made-up speech written for practice. The people and lines are invented.) In a speech to her town council, environmental organizer June Okafor argued that the river cleanup succeeded because of volunteers rather than because of government money.",
+      "choices": [
+        "\"The river is cleaner today than it has been in fifty years.\"",
+        "\"The council's grant paid for two trucks and a season of water testing, and without it we could not have begun.\"",
+        "\"The grant was small and arrived late; what cleared the riverbanks was four hundred neighbors giving up their Saturdays.\"",
+        "\"Next year, we hope to plant trees along the eastern bank.\""
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_claim",
+        "1": "opposite_effect",
+        "3": "out_of_scope"
+      },
+      "explanation": "The claim is that volunteers, not government money, made the cleanup work. This line downplays the grant and credits the neighbors, so it shows both halves.",
+      "feedback": {
+        "0": "This shows the cleanup worked, but not why. The claim is about volunteers rather than money.",
+        "1": "This credits the government money, which is the opposite of Okafor's claim.",
+        "3": "Future plans don't speak to why the cleanup succeeded."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U01-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s02-mastery-generous-mother",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 70,
+      "prompt": "Which quotation from the novel most effectively illustrates the narrator's description of Ida?",
+      "passage": "(This passage describes a made-up novel written for practice. The author and lines are invented.) In the novel The Lamplighter's Daughter by Ruth Abara, the narrator describes her mother, Ida, as someone who is generous even when she has very little herself.",
+      "choices": [
+        "\"When the neighbor's boy came to our door hungry, my mother gave him half of the only loaf we had, and we ate thin soup that night.\"",
+        "\"My mother kept a jar of coins on the shelf, and she counted it every Sunday night.\"",
+        "\"My mother gave bread to anyone who knocked, since the bakery paid her in more loaves than we could ever eat.\"",
+        "\"My mother worked long hours at the mill and came home with gray dust in her hair.\""
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_claim",
+        "2": "partial_support",
+        "3": "out_of_scope"
+      },
+      "explanation": "The description has two parts: generous, and even when she has very little. Giving away half of the only loaf, so the family eats thin soup, shows both.",
+      "feedback": {
+        "1": "Counting coins shows care with money, not generosity.",
+        "2": "This is generous, but she has plenty here. The claim is about giving when she has very little.",
+        "3": "Hard work isn't the trait in the claim."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U01-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s02-mastery-harbor-light",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 70,
+      "prompt": "Which quotation from \"Harbor Light\" most effectively illustrates the claim?",
+      "passage": "(This passage describes a made-up poem written for practice. The poet and lines are invented.) In the poem \"Harbor Light\" by Teresa Vole, the speaker presents the sea as beautiful yet dangerous.",
+      "choices": [
+        "\"The water turns to silver at the dusk, / and gulls ride on it softly into night.\"",
+        "\"My grandfather mended nets along this shore / and taught me every knot his father knew.\"",
+        "\"The waves broke on the rocks with a sound like thunder, / and the boats stayed tied up all that week.\"",
+        "\"So green and glittering, it calls the boats / and swallows half of them before the spring.\""
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_support",
+        "1": "out_of_scope",
+        "2": "partial_support"
+      },
+      "explanation": "\"Green and glittering\" shows beauty, and swallowing half the boats shows danger. The claim needs both in the same view of the sea.",
+      "feedback": {
+        "0": "Beautiful, yes, but nothing here is dangerous.",
+        "1": "This is a family memory, not a view of the sea.",
+        "2": "This shows danger only. The claim also needs beauty."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U01-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s02-mastery-small-map",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 70,
+      "prompt": "Which quotation from Small Map most effectively illustrates Fujikawa's claim?",
+      "passage": "(This passage describes a made-up memoir written for practice. The author and lines are invented.) In her memoir Small Map, Lena Fujikawa writes that she found her hometown dull as a teenager but came to value it after she moved away.",
+      "choices": [
+        "\"At sixteen, I counted the days until I could leave, and I left the week after graduation.\"",
+        "\"Elm Street had one grocery store, two churches and a library that was open three days a week.\"",
+        "\"At sixteen, I thought nothing ever happened on Elm Street; it took ten years in a loud city before I understood how much its quiet had given me.\"",
+        "\"The city where I live now has more people than my whole home state.\""
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_support",
+        "1": "out_of_scope",
+        "3": "out_of_scope"
+      },
+      "explanation": "The claim is a change: dull as a teenager, valued after moving away. This line has both: \"nothing ever happened\" at sixteen and \"how much its quiet had given me\" after ten years away.",
+      "feedback": {
+        "0": "This shows the teenage view only. The claim also says she later came to value the town.",
+        "1": "A description of the street doesn't show how her feelings changed.",
+        "3": "This compares sizes. It says nothing about valuing her hometown."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U01-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s02-mastery-bridge-letters",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 70,
+      "prompt": "Which quotation from Velde's letters most effectively illustrates the historian's claim?",
+      "passage": "(This passage describes made-up letters written for practice. The people and lines are invented.) A historian claims that the letters of the engineer Mara Velde show that she cared more about the safety of her workers than about finishing the Corran River bridge quickly.",
+      "choices": [
+        "\"The bridge will be the longest in the province when it is finished.\"",
+        "\"I have stopped all work on the north tower until the new railings are in place, though the delay will cost us a month.\"",
+        "\"We must finish the north tower by June, or the company will lose its contract.\"",
+        "\"The men on the north tower have new railings, and they say they feel safer.\""
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "out_of_scope",
+        "2": "opposite_effect",
+        "3": "partial_support"
+      },
+      "explanation": "The claim compares two things: safety mattered more to Velde than speed. Stopping work and accepting a month's delay for railings shows her choosing safety over speed.",
+      "feedback": {
+        "0": "Pride in the bridge's length shows nothing about safety or speed.",
+        "2": "This puts speed first, the opposite of the claim.",
+        "3": "This mentions safety, but it doesn't show her choosing safety over finishing quickly."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U01-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s02-mastery-waiting-room",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 70,
+      "prompt": "Which quotation from the play most effectively illustrates the claim?",
+      "passage": "(This passage describes a made-up play written for practice. The playwright and lines are invented.) In the play The Waiting Room by Dev Arora, the character Nina hides her worry about her brother's surgery behind jokes.",
+      "choices": [
+        "NINA: I'm so scared. What if something goes wrong in there?",
+        "NINA: (laughing) That's the worst coffee I've ever had, and I've had a lot of bad coffee.",
+        "NINA: (laughing a little too loudly) If the doctors take any longer, I'll start charging them rent for this chair. (She checks the clock again.)",
+        "NURSE: Your brother is a strong young man. He'll be fine."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_support",
+        "1": "partial_support",
+        "3": "out_of_scope"
+      },
+      "explanation": "Hiding worry behind jokes needs both: a joke, and a sign of worry under it. Nina jokes about rent, but laughs \"a little too loudly\" and keeps checking the clock.",
+      "feedback": {
+        "0": "Nina shows her worry openly here. The claim is that she hides it behind jokes.",
+        "1": "A joke, but nothing hints at worry underneath it.",
+        "3": "This is the nurse speaking, not Nina."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U01-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u01-s02-mastery-first-snow",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 80,
+      "prompt": "Which quotation from \"First Snow\" most effectively illustrates the claim?",
+      "passage": "(This passage describes a made-up poem written for practice. The poet and lines are invented.) In the poem \"First Snow\" by Aran Hollis, the speaker's feeling about winter shifts from dread to quiet acceptance.",
+      "choices": [
+        "\"I hated how the dark came down at four, / how cold crept through the windows like a thief.\"",
+        "\"The snow is soft and bright on every roof, / and children's voices ring across the hill.\"",
+        "\"My mother used to knit us woolen hats / in colors brighter than the winter sky.\"",
+        "\"I dreaded every gray and frozen week, / but now I let the snow fill up the yard / and watch it, still, and do not wish it gone.\""
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_support",
+        "1": "wrong_claim",
+        "2": "out_of_scope"
+      },
+      "explanation": "The claim is a shift: from dread to quiet acceptance. These lines move from \"dreaded\" to watching the snow \"and do not wish it gone,\" which is acceptance, said quietly.",
+      "feedback": {
+        "0": "This shows the dread only. There's no shift to acceptance.",
+        "1": "This is cheerful, not quiet acceptance, and it shows no change from dread.",
+        "2": "A memory of hats says nothing about the speaker's feeling shifting."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What does \"most effectively illustrates\" ask for?",
+      "back": "The quotation that shows every part of the claim."
+    },
+    {
+      "front": "The claim has \"but\" or \"both.\" What must the line show?",
+      "back": "Both parts. A line with one part is the trap."
+    },
+    {
+      "front": "The claim describes a change. What must the line show?",
+      "back": "Before and after, not just one end."
+    },
+    {
+      "front": "A line mentions the topic of the claim. Enough?",
+      "back": "No. It has to show the trait or feeling the claim names."
+    },
+    {
+      "front": "First step on a quotation question?",
+      "back": "Find the claim and mark its key words."
+    }
+  ]
+}

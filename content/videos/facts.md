@@ -44,7 +44,7 @@ Checked 2026-12-24 against these College Board pages and PDFs:
 | Desmos is built into Bluebook, with graphing and scientific modes | College Board: Bluebook has "an embedded Desmos calculator with 2 options" (graphing and scientific; paraphrased around the quote) |
 | A calculator is allowed on the whole Math section, and not on Reading and Writing | "Students can toggle between scientific and graphing options at any point in the Math section"; "You may not use a calculator while working on the Reading and Writing section" |
 | Students may bring their own approved handheld calculator instead | "You may use your own approved handheld calculator or take advantage of the Desmos calculator embedded in Bluebook" |
-| Some SAT Math questions are student-produced responses (SPR): the student enters their own answer instead of choosing one | **SPR**: "you'll generate your own response and enter it into a response field" (the entry rules are in the **Bluebook directions**: see the SPR entry rules row below) |
+| Some SAT Math questions are student-produced responses (SPR): the student enters their own answer instead of choosing one | **SPR**: "you'll generate your own response and enter it into a response field" (this page gives no entry rules; state them only from the Bluebook directions row below) |
 | Two sections: Reading and Writing (54 questions, 64 minutes) and Math (44 questions, 70 minutes); 2 hours 14 minutes in all | **Structure**: "You have 64 minutes to complete the Reading and Writing section and 70 minutes to complete the Math section", "for a total of 2 hours and 14 minutes"; question counts from its table |
 | Each section has two modules: Reading and Writing 27 questions in 32 minutes per module, Math 22 questions in 35 minutes per module | **Bluebook directions**: "Each module has 27 questions" (RW) and "Each module has 22 questions" (Math); **Structure** table: two 32-minute RW modules and two 35-minute Math modules. **Spec overview** Table 1: each module includes 2 pretest questions (25 + 2 in RW, 20 + 2 in Math); don't say which ones |
 | There is a 10-minute break between the Reading and Writing section and the Math section | **Structure**: "there is a 10-minute break between the Reading and Writing section and the Math section" |
@@ -69,3 +69,20 @@ Checked 2026-12-24 against these College Board pages and PDFs:
 - SAT: the order of the four RW domains within a module.
 - SAT: which questions are pretest questions.
 - SAT: how many points a question is worth, or how module 2 limits the score, beyond the Structure quote.
+
+## SAT Math format (added 2026-12-24 for SAT-MATH-U00)
+
+Rows here add to the SAT table above; they don't repeat it. Checked 2026-12-24 against the **Bluebook directions**, **Spec overview**, **Framework** and **SPR** sources listed above, plus:
+- **Scoring:** "How SAT scores are calculated", https://satsuite.collegeboard.org/sat/scores/understanding-scores/how-scores-are-calculated
+
+| Fact | Source and wording |
+|---|---|
+| Average pace: 35 minutes = 2,100 seconds; 2,100 / 22 is about 95 seconds per Math question | Arithmetic on the module facts above |
+| Pretest questions look like the others and don't affect the score (the count per module is in the SAT table above) | **Spec overview**: "A small number of indistinguishable, unscored items are included in each section". **Scoring**: "Student responses to these pretest questions don't affect their scores." |
+| Math questions in each module are arranged from easiest to hardest | **Spec overview**: "Across each module, questions are arranged from easiest to hardest" |
+| Math multiple-choice questions have 4 choices and one correct answer; about 75% of Math questions are multiple choice and the rest are SPR | **SPR**: "Approximately 75% of questions in the Math section use the same 4-option multiple-choice format"; **Bluebook directions**: "Each multiple-choice question has a single correct answer." |
+| Unless a question says otherwise: all variables and expressions are real numbers, figures are drawn to scale, and figures lie in a plane | **Bluebook directions**, Math Module Directions list |
+| SPR examples from the directions: 3.5 can be entered as 3.5, 3.50 or 7/2 (not 31/2 or 3 1/2); 2/3 as 2/3, .6666, .6667, 0.666 or 0.667 (not 0.66, .66, 0.67 or .67); -1/3 as -1/3, -.3333 or -0.333 (not -.33 or -0.33). So a decimal must fill the space | **Bluebook directions**, examples table under the SPR rules. Restate with our own numbers |
+| Bluebook shows a preview of a typed SPR answer so the student can check it | **Framework**: the student "is presented with a preview of their typed response so that they can verify" it is what they meant to enter |
+| Reference sheet contents: A = pi r^2 and C = 2 pi r (circle); A = lw (rectangle); A = (1/2)bh (triangle); c^2 = a^2 + b^2; the 30-60-90 (x, x root 3, 2x) and 45-45-90 (s, s, s root 2) special right triangles; V = lwh (box); V = pi r^2 h (cylinder); V = (4/3) pi r^3 (sphere); V = (1/3) pi r^2 h (cone); V = (1/3) lwh (pyramid); a circle has 360 degrees and 2 pi radians of arc; a triangle's angles add to 180 degrees | **Bluebook directions**, "Reference Sheet" page |
+| For most students, guessing beats a blank | **Scoring**: "For most students who are trying their best on every question, it's better to guess than leave a question blank" |
