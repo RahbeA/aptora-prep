@@ -1,0 +1,168 @@
+{
+ "unit_id": "ACT-SCI-U02",
+ "skill_id": "ACT-SCI-U02-S08",
+ "lesson_slug": "act-sci-engineering-and-design-goals-constraints-and-tradeoffs",
+ "questions": [
+  {
+   "slug": "act-sci-u02-s08-check-cover",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "C fails the mass limit (2.4 kg). Of A, B and D, which all meet both constraints, B is quietest at 58 dB."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "C fails mass (2.4 kg). Of A, B, D (all OK), B is quietest at 58 dB."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s08-check-match",
+   "key": {
+    "pairs": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "solver_a": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    "work": "Lowest sound is the goal, the $30 limit is a constraint, rubber cutting noise but adding mass/cost is a tradeoff; control group is a decoy."
+   },
+   "solver_b": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    "work": "Lowest sound = goal; cost cap = constraint; rubber cuts noise but adds mass/cost = tradeoff; control group decoy."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s08-check-quieter",
+   "key": [
+    "6"
+   ],
+   "solver_a": {
+    "answer": "6",
+    "work": "64 - 58 = 6 dB."
+   },
+   "solver_b": {
+    "answer": "6",
+    "work": "64-58 = 6 dB."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s08-mastery-best",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "Screens 1, 2 and 4 meet both constraints (3 lets through only 35%, 5 costs $6). Of these, Screen 2 has the smallest rise, 6 C."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Screen 3 fails light (35%), Screen 5 fails cost ($6). Of 1, 2, 4, Screen 2 has smallest rise (6 C)."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s08-mastery-light",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Screen 3 lets through 35% light (fails) but costs $5 (meets). Screen 5 fails cost only; 1 and 4 pass both."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Screen 3: 35% light fails, cost $5 is allowed."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s08-mastery-tradeoff",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Going from Screen 1 to 2 to 3, the rise fell 12, 6, 3 and the light fell 80, 60, 35 (cost rose)."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Rise 12->6->3 drops, light 80->60->35 also drops."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s08-mastery-relax",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "With a 30% limit Screen 3 (35%, $5) now qualifies and has the smallest rise, 3 C. Screen 5 still fails cost."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Screen 3 (35%, $5) now qualifies with smallest rise 3 C; Screen 5 still fails cost."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s08-mastery-count",
+   "key": [
+    "3"
+   ],
+   "solver_a": {
+    "answer": "3",
+    "work": "Screens 1, 2 and 4 meet both constraints; 3 fails light and 5 fails cost."
+   },
+   "solver_b": {
+    "answer": "3",
+    "work": "Screens 1, 2, 4 meet both constraints."
+   },
+   "agree": true,
+   "notes": ""
+  }
+ ]
+}

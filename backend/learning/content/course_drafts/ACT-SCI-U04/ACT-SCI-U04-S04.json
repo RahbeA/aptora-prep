@@ -1,0 +1,509 @@
+{
+  "slug": "act-sci-ecology-and-evolution",
+  "title": "Ecology and evolution",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U04",
+  "skill_ids": [
+    "ACT-SCI-U04-S04"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-science-sprint"
+  ],
+  "videos": [
+    "ACT-SCI-U04-S04-EXP-01",
+    "ACT-SCI-U04-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Animals don't evolve because they need to.",
+      "code": "science_misconception",
+      "body": "A common wrong idea is that an animal changes because it needs to or tries to, and then passes the change on. Natural selection works on traits that already vary and are inherited.",
+      "wrong": [
+        {
+          "m": "Rabbits in a snowy place needed to hide,"
+        },
+        {
+          "m": "so their fur turned white and their babies were born white.",
+          "note": "a need doesn't change DNA"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Some rabbits were born with lighter fur than others."
+        },
+        {
+          "m": "Predators caught them less, so they had more babies and passed the trait on."
+        }
+      ],
+      "fix": [
+        "Variation: individuals already differ",
+        "Inheritance: the trait passes from parent to offspring",
+        {
+          "t": "Selection",
+          "d": "individuals with the helpful trait survive and reproduce more"
+        },
+        "Populations change over generations; individuals don't evolve during their lives"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Energy flow, populations and natural selection.",
+      "body": [
+        "A few Science questions expect basic science you already know, which the passage doesn't give. Here is the ecology and evolution to know.",
+        "**Food chains and webs:** arrows point in the direction energy flows, from the thing eaten to the thing that eats it (grass → rabbit → fox).",
+        "**Producers** (plants, algae) make food from sunlight. **Consumers** eat other living things: herbivores eat producers, and carnivores eat animals. **Decomposers** (fungi, bacteria) break down dead matter and return nutrients to the soil.",
+        "**Energy pyramid:** only about 10% of the energy at one level passes to the next, so each higher level has less energy and usually fewer organisms.",
+        "**Populations** grow until they reach the **carrying capacity**, the largest population the environment can support. Predator and prey numbers often rise and fall in cycles, with the predator's peak coming after the prey's.",
+        "**Relationships:** mutualism (both benefit), commensalism (one benefits, the other isn't affected), parasitism (one benefits, the other is harmed).",
+        "**Natural selection:** individuals vary; some of that variation is inherited; those with helpful traits survive and reproduce more; over many generations the population changes. **Populations evolve, individuals don't.**"
+      ],
+      "aside": "**Arrows follow the energy:** from the eaten to the eater."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Ecology and evolution",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U04-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Food web arrows point from the thing eaten to the thing that eats it.",
+        "Producers, consumers and decomposers each have a role.",
+        "About 10% of the energy passes up each level.",
+        "Populations level off at the carrying capacity; predator peaks follow prey peaks.",
+        "Natural selection: variation, inheritance, and more survival and reproduction for helpful traits."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Who makes the food, and who gets the least?",
+      "setup": {
+        "lines": [
+          "Food chain: grass → grasshopper → frog → hawk.",
+          "Which organism is the producer, and which gets the least energy?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Producer.",
+          "m": "Grass: it makes food from sunlight"
+        },
+        {
+          "t": "About 90% of the energy is lost at each step.",
+          "m": "The last link gets the least"
+        },
+        {
+          "t": "Answer.",
+          "m": "Producer: grass. Least energy: hawk."
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "The 10% rule.",
+      "setup": {
+        "lines": [
+          "Grass → grasshopper → frog.",
+          "The grass stores 50,000 units of energy. About how much reaches the frog?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Grass to grasshopper: about 10%.",
+          "m": "50,000 × 0.1 = 5,000"
+        },
+        {
+          "t": "Grasshopper to frog: about 10%.",
+          "m": "5,000 × 0.1 = 500"
+        },
+        {
+          "t": "Answer.",
+          "m": "About 500 units"
+        },
+        {
+          "t": "Trap to skip.",
+          "m": "5,000 is only one step up"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Ecology and evolution: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U04-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a graph shows hare and lynx numbers over 20 years.",
+        "Hare numbers rise first; lynx numbers rise a little later.",
+        "More prey feeds more predators; then the predators eat down the prey and later decline.",
+        "So the lynx peaks come after the hare peaks."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s04-check-selection-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s04-check-relations-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s04-check-arrow"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Ecology and evolution check",
+      "skills": [
+        "ACT-SCI-U04-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Ecology and evolution",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Food web arrows",
+              "d": "from the eaten to the eater"
+            },
+            {
+              "t": "Roles",
+              "d": "producers make food; consumers eat; decomposers recycle"
+            },
+            {
+              "t": "10% rule",
+              "d": "about 10% of energy passes up each level",
+              "ex": "50,000 → 5,000 → 500"
+            },
+            {
+              "t": "Carrying capacity",
+              "d": "where a population levels off"
+            },
+            {
+              "t": "Relationships",
+              "d": "mutualism, commensalism, parasitism"
+            },
+            {
+              "t": "Natural selection",
+              "d": "variation, inheritance, more survival and reproduction"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s04-check-selection-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Put the steps of natural selection in order.",
+      "explanation": "Variation comes first, then more survival and reproduction for the helpful trait, then inheritance, and over generations the trait spreads.",
+      "data": {
+        "items": [
+          "Over many generations, the helpful trait becomes more common",
+          "Individuals in a population differ in a trait",
+          "Those with a helpful version survive and reproduce more",
+          "They pass the trait to their offspring"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          2,
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s04-check-relations-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each pair to the relationship it shows.",
+      "explanation": "Both benefit: mutualism. One benefits and one is harmed: parasitism. One benefits and the other isn't affected: commensalism.",
+      "data": {
+        "left": [
+          "Bees get nectar, and the flowers get pollinated",
+          "A tick feeds on a deer's blood",
+          "A bird nests in a tree, which isn't affected"
+        ],
+        "right": [
+          "Mutualism",
+          "Parasitism",
+          "Commensalism",
+          "Competition"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "trap": "term_mixup"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s04-check-arrow",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "In a food web, an arrow points from mice to owls. This means:",
+      "explanation": "Food web arrows show energy flow, from the thing eaten (mouse) to the eater (owl).",
+      "choices": [
+        "mice eat owls.",
+        "owls and mice compete for the same food.",
+        "energy moves from mice to owls when owls eat mice.",
+        "mice get their energy from owls."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "science_misconception",
+        "1": "term_mixup",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "0": "Arrows point toward the eater, so the owl eats the mouse.",
+        "1": "An arrow shows who eats whom, not competition.",
+        "3": "Energy moves the way the arrow points: to the owl."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s04-mastery-energy",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "In a pond, algae capture 20,000 units of energy. About how much reaches a fish in the chain algae → insects → fish?",
+      "explanation": "Two steps at about 10% each: 20,000 × 0.1 = 2,000, then 2,000 × 0.1 = 200.",
+      "choices": [
+        "20 units",
+        "200 units",
+        "2,000 units",
+        "18,000 units"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "science_misconception",
+        "2": "science_misconception",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "0": "That takes 10% three times; there are only two steps.",
+        "2": "That's only one step, to the insects.",
+        "3": "About 90% is lost at each step, not kept."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s04-mastery-foxes",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "In a meadow, foxes eat rabbits and rabbits eat clover. If all the foxes are removed, what will most likely happen over the next few years?",
+      "explanation": "With no foxes, more rabbits survive. More rabbits eat more clover, so the clover decreases.",
+      "choices": [
+        "The rabbit population will fall.",
+        "Nothing will change, because foxes don't eat clover.",
+        "The clover will increase.",
+        "The rabbit population will rise, and then the clover will decrease."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "opposite_effect",
+        "1": "science_misconception",
+        "2": "opposite_effect"
+      },
+      "feedback": {
+        "0": "Fewer predators means more rabbits survive.",
+        "1": "Removing a predator affects its prey, and the prey's food.",
+        "2": "More rabbits will eat more clover."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s04-mastery-ash",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which change in the beetle population is most likely over the next several generations?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nA volcano covers an island's pale sandy ground with dark ash. In a ground beetle species on the island, shell color ranges from light to dark and is inherited. Birds that eat the beetles find them by sight.",
+      "explanation": "On dark ash, birds spot light beetles more easily. Dark beetles survive and reproduce more and pass on their shell color, so dark shells become more common.",
+      "choices": [
+        "Dark shells will become more common.",
+        "Each beetle will darken its shell to match the ash.",
+        "Light shells will become more common.",
+        "Shell color won't change, because beetles can't choose their traits."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "science_misconception",
+        "2": "opposite_effect",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "1": "A beetle can't change its inherited shell color by trying or needing to.",
+        "2": "Light shells stand out on dark ash, so birds eat more of them.",
+        "3": "Selection doesn't need choice; dark beetles survive and reproduce more."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s04-mastery-capacity",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "The carrying capacity of the reserve for deer is about:",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nRangers counted the deer on a fenced nature reserve each year.",
+      "table": {
+        "headers": [
+          "Year",
+          "Deer counted"
+        ],
+        "rows": [
+          [
+            "1",
+            "40"
+          ],
+          [
+            "2",
+            "80"
+          ],
+          [
+            "3",
+            "140"
+          ],
+          [
+            "4",
+            "190"
+          ],
+          [
+            "5",
+            "205"
+          ],
+          [
+            "6",
+            "200"
+          ]
+        ]
+      },
+      "explanation": "The population grew, then leveled off near 200 in years 5 and 6. That level is the carrying capacity.",
+      "choices": [
+        "40 deer",
+        "140 deer",
+        "200 deer",
+        "400 deer"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "misread_data",
+        "1": "misread_data",
+        "3": "assumes_trend"
+      },
+      "feedback": {
+        "0": "That's the starting population.",
+        "1": "In year 3 the population was still growing.",
+        "3": "The population leveled off; it didn't keep growing."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s04-mastery-decomposer",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Which organism returns nutrients from dead leaves to the soil?",
+      "explanation": "Mushrooms are fungi, which are decomposers: they break down dead matter and return nutrients to the soil.",
+      "choices": [
+        "An oak tree",
+        "A mushroom growing on a fallen log",
+        "A deer",
+        "A hawk"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "term_mixup",
+        "2": "term_mixup",
+        "3": "term_mixup"
+      },
+      "feedback": {
+        "0": "An oak tree is a producer.",
+        "2": "A deer is a consumer (an herbivore).",
+        "3": "A hawk is a consumer (a carnivore)."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Which way do food web arrows point?",
+      "back": "From the thing eaten to the thing that eats it"
+    },
+    {
+      "front": "About what share of energy passes up a level?",
+      "back": "About 10%"
+    },
+    {
+      "front": "What is carrying capacity?",
+      "back": "The largest population an environment can support"
+    },
+    {
+      "front": "Do individuals evolve?",
+      "back": "No: populations change over generations"
+    },
+    {
+      "front": "One benefits, the other isn't affected?",
+      "back": "Commensalism"
+    }
+  ]
+}

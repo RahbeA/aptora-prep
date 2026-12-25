@@ -1,0 +1,479 @@
+{
+  "slug": "act-sci-motion-forces-and-energy",
+  "title": "Motion, forces and energy",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U04",
+  "skill_ids": [
+    "ACT-SCI-U04-S07"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-science-sprint"
+  ],
+  "videos": [
+    "ACT-SCI-U04-S07-EXP-01",
+    "ACT-SCI-U04-S07-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Heavier objects don't fall faster.",
+      "code": "science_misconception",
+      "body": "With no air resistance, every object falls with the same acceleration, about 9.8 m/s² near Earth's surface. A bowling ball and a marble dropped together land together. Air resistance matters mainly for light, spread-out things like feathers or paper.",
+      "wrong": [
+        {
+          "m": "A 4 kg ball and a 1 kg ball are dropped from 20 m (no air resistance)."
+        },
+        {
+          "m": "The 4 kg ball lands first.",
+          "note": "mass doesn't change the fall"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Both accelerate at about 9.8 m/s²."
+        },
+        {
+          "m": "They land at the same time."
+        }
+      ],
+      "fix": [
+        "Gravity pulls harder on more mass, but more mass is harder to speed up, and the two cancel",
+        "In free fall, every mass has the same acceleration",
+        {
+          "t": "Air resistance",
+          "d": "count it only when the question says it matters, or for very light, wide objects"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Motion, Newton's laws and energy.",
+      "body": [
+        "A few Science questions expect basic science you already know, which the passage doesn't give. Here is the physics of motion to know.",
+        "**Speed** = distance ÷ time. **Velocity** is speed in a given direction. **Acceleration** = change in velocity ÷ time, in m/s².",
+        "**Newton's first law:** an object keeps moving at the same velocity, or stays still, unless a net force acts on it. No force is needed to keep something moving; friction is what slows it down.",
+        "**Newton's second law:** F = ma. More force means more acceleration; more mass means less acceleration for the same force.",
+        "**Newton's third law:** forces come in pairs. If you push on a wall, the wall pushes back on you just as hard.",
+        "**Mass vs weight:** mass (kg) is the amount of matter and is the same everywhere. Weight is the force of gravity on that mass (W = mg, in newtons), so it's smaller on the Moon.",
+        "**Energy:** kinetic energy KE = ½mv²; gravitational potential energy PE = mgh. As a ball falls, PE turns into KE. Energy is conserved, though friction turns some into heat.",
+        "**Work** = force × distance. **Power** = work ÷ time.",
+        "Learn these formulas. Don't count on a formula sheet (check act.org for your test). If a question gives you a formula, use the one it gives."
+      ],
+      "aside": "**Mass stays; weight changes.** A trip to the Moon doesn't change your mass."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Motion, forces and energy",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U04-S07-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Speed = distance ÷ time; velocity adds direction; acceleration is change in velocity per second.",
+        "Newton's laws: objects keep moving unless a force acts; F = ma; forces come in equal and opposite pairs.",
+        "Mass is the same everywhere; weight = mg changes with gravity.",
+        "KE = ½mv² and PE = mgh; energy is conserved.",
+        "Work = force × distance; power = work ÷ time."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Average speed.",
+      "setup": {
+        "lines": [
+          "A cart rolls 30 m in 6 s. What is its average speed?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Speed = distance ÷ time.",
+          "m": "30 ÷ 6"
+        },
+        {
+          "t": "Answer.",
+          "m": "5 m/s"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Falling energy.",
+      "setup": {
+        "lines": [
+          "A 2 kg ball is dropped from 5 m. Ignore air resistance and use g = 10 m/s².",
+          "Question: How much kinetic energy does the ball have just before it hits the ground, and how fast is it going?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Potential energy at the top.",
+          "m": "PE = mgh = 2 × 10 × 5 = 100 J"
+        },
+        {
+          "t": "All of it becomes kinetic energy.",
+          "m": "KE = 100 J"
+        },
+        {
+          "t": "Use KE = ½mv².",
+          "m": "100 = ½ × 2 × v², so v² = 100"
+        },
+        {
+          "t": "Answer.",
+          "m": "100 J, at 10 m/s"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Motion, forces and energy: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U04-S07-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a 1,000 kg car speeds up at 3 m/s². What net force acts on it?",
+        "Use F = ma.",
+        "1,000 × 3 = 3,000 N.",
+        "With twice the mass and the same force, the acceleration would be half as big."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s07-check-accel"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s07-check-mass-weight-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s07-check-puck"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Motion, forces and energy check",
+      "skills": [
+        "ACT-SCI-U04-S07"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Motion, forces and energy",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Speed",
+              "d": "distance ÷ time; velocity adds direction"
+            },
+            {
+              "t": "Newton 1",
+              "d": "no net force, no change in motion"
+            },
+            {
+              "t": "Newton 2",
+              "d": "F = ma",
+              "ex": "20 N on 4 kg: 5 m/s²"
+            },
+            {
+              "t": "Newton 3",
+              "d": "equal and opposite force pairs"
+            },
+            {
+              "t": "Mass vs weight",
+              "d": "mass never changes; W = mg"
+            },
+            {
+              "t": "Energy",
+              "d": "KE = ½mv², PE = mgh; work = F × d; power = work ÷ time"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U04-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s07-check-accel",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "A net force of 20 N acts on a 4 kg box. What is the box's acceleration in m/s²?",
+      "explanation": "F = ma, so a = F ÷ m = 20 ÷ 4 = 5 m/s².",
+      "spr_answers": [
+        "5"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s07-check-mass-weight-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Match each description to the quantity.",
+      "explanation": "Mass is the amount of matter and doesn't change. Weight depends on gravity, which is weaker on the Moon. Velocity is speed with a direction.",
+      "data": {
+        "left": [
+          "The same on Earth and on the Moon",
+          "Smaller on the Moon than on Earth",
+          "Speed in a given direction"
+        ],
+        "right": [
+          "Mass",
+          "Weight",
+          "Velocity",
+          "Acceleration"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "trap": "term_mixup"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s07-check-puck",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "A hockey puck slides across ice after it's hit and slowly comes to a stop. Why does it stop?",
+      "explanation": "Friction from the ice acts against the puck's motion and slows it. With no friction, it would keep sliding.",
+      "choices": [
+        "The force from the hit runs out.",
+        "Friction acts against its motion.",
+        "Objects naturally stop when nothing pushes them.",
+        "Gravity pulls it backward."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "science_misconception",
+        "2": "science_misconception",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "0": "A moving object doesn't carry a force that gets used up.",
+        "2": "By Newton's first law, it would keep moving if no force acted.",
+        "3": "Gravity pulls down, not backward."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s07-mastery-moon",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "An astronaut has a mass of 70 kg on Earth. On the Moon, where gravity is about 1/6 as strong, her mass is:",
+      "explanation": "Mass is the amount of matter, which is the same everywhere: 70 kg. Her weight is what drops.",
+      "choices": [
+        "0 kg",
+        "about 12 kg",
+        "70 kg",
+        "about 420 kg"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "science_misconception",
+        "1": "term_mixup",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "0": "She still has all her matter on the Moon.",
+        "1": "Her weight drops to about 1/6, but her mass doesn't change.",
+        "3": "That multiplies by 6; neither mass nor weight goes up on the Moon."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s07-mastery-swimmer",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A swimmer pushes backward on the water. Which force moves her forward?",
+      "explanation": "By Newton's third law, the water pushes forward on her as hard as she pushes back on it.",
+      "choices": [
+        "The water pushing forward on her, with an equal and opposite force",
+        "Her push on the water",
+        "Gravity pulling her forward",
+        "No force; she moves forward by inertia alone"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "term_mixup",
+        "2": "science_misconception",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "1": "Her push acts on the water, not on her.",
+        "2": "Gravity pulls down, not forward.",
+        "3": "She moves forward against the water's drag, so a forward force must act on her."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s07-mastery-ke-double",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 40,
+      "prompt": "A cart's speed doubles. Its kinetic energy:",
+      "explanation": "KE = ½mv². Doubling v multiplies v² by 2 × 2 = 4.",
+      "choices": [
+        "is cut in half.",
+        "stays the same.",
+        "doubles.",
+        "becomes 4 times as large."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "opposite_effect",
+        "1": "science_misconception",
+        "2": "formula_mixup"
+      },
+      "feedback": {
+        "0": "More speed means more kinetic energy, not less.",
+        "1": "Kinetic energy depends on speed.",
+        "2": "KE depends on v², not v."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s07-mastery-drop-times",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which conclusion do the results best support?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nStudents dropped three small, heavy balls of different masses from a height of 2 m and timed each fall.",
+      "table": {
+        "headers": [
+          "Mass (kg)",
+          "Fall time (s)"
+        ],
+        "rows": [
+          [
+            "0.1",
+            "0.64"
+          ],
+          [
+            "0.5",
+            "0.64"
+          ],
+          [
+            "2.0",
+            "0.63"
+          ]
+        ]
+      },
+      "explanation": "Masses from 0.1 to 2.0 kg all fell in about 0.64 s. With little air resistance, mass doesn't change the fall.",
+      "choices": [
+        "Heavier balls fell much faster.",
+        "Lighter balls fell faster.",
+        "The fall time hardly depended on mass.",
+        "The fall time doubled when the mass doubled."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "science_misconception",
+        "1": "misread_data",
+        "3": "misread_trend"
+      },
+      "feedback": {
+        "0": "A 20 times heavier ball took nearly the same time.",
+        "1": "The times are nearly equal.",
+        "3": "The times barely changed while the mass went up 20 times."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s07-mastery-power",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Two students lift identical boxes onto the same shelf. Student A takes 2 s, and Student B takes 4 s. Which statement is true?",
+      "explanation": "Work = force × distance is the same for both. Power = work ÷ time, so A, with less time, has twice the power.",
+      "choices": [
+        "Both do the same work, and A has more power.",
+        "A does more work and has more power.",
+        "Both do the same work and have the same power.",
+        "B does more work, because B took longer."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "term_mixup",
+        "2": "term_mixup",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "1": "Same force over the same distance means the same work.",
+        "2": "A does the work in less time, so A's power is greater.",
+        "3": "Work doesn't depend on time."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "No air resistance: do heavier objects fall faster?",
+      "back": "No: same acceleration"
+    },
+    {
+      "front": "F = ?",
+      "back": "ma"
+    },
+    {
+      "front": "Mass on the Moon?",
+      "back": "The same as on Earth"
+    },
+    {
+      "front": "Speed doubles. Kinetic energy?",
+      "back": "4 times as large"
+    },
+    {
+      "front": "Power = ?",
+      "back": "Work ÷ time"
+    }
+  ]
+}
