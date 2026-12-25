@@ -342,7 +342,7 @@ function SettingsBody() {
             <ToggleRow title="Larger text" desc="Makes text and controls about 12% larger" checked={on("large_text")} onChange={toggle("large_text")} />
             <ToggleRow title="Reduce motion" desc="Turns off animations, including Ace's" checked={on("reduce_motion")} onChange={toggle("reduce_motion")} />
             <ToggleRow title="Dyslexia-friendly passages" desc="Plainer font and wider spacing in reading passages" checked={on("dyslexia")} onChange={toggle("dyslexia")} />
-            <ToggleRow title="Extended time" desc="Adds 50% time to timed practice sets (not official accommodations)" checked={on("extended_time")} onChange={toggle("extended_time")} />
+            <ToggleRow title="Extended time" desc="Adds 50% time to timed practice sets, practice tests and diagnostics you start after turning it on (not an official accommodation)" checked={on("extended_time")} onChange={toggle("extended_time")} />
           </div>
         </Card>
 
