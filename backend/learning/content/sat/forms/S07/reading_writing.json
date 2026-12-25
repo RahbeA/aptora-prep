@@ -329,20 +329,20 @@
           "passage": "S07-RW1-P01",
           "stem": "Which choice completes the text with the most logical and precise word or phrase?",
           "choices": [
+            "gathers",
             "paints",
             "ignores",
-            "gathers",
             "cooks"
           ],
-          "answer": 2,
+          "answer": 0,
           "explanation": "Picking dozens of samples to study later is gathering them. Painting and cooking the mushrooms have nothing to do with picking samples for the microscope, and she clearly does not ignore mushrooms she collects.",
           "skill": "craft.words_in_context",
           "skill_id": "BOTH-READ-U02-S01",
           "secondary_skill_ids": [],
           "difficulty": 1,
           "trap_codes": {
-            "0": "wrong_meaning",
-            "1": "contradicts_text",
+            "1": "wrong_meaning",
+            "2": "contradicts_text",
             "3": "wrong_meaning"
           },
           "desmos_able": false,
@@ -356,19 +356,19 @@
           "passage": "S07-RW1-P02",
           "stem": "Which choice completes the text with the most logical and precise word or phrase?",
           "choices": [
-            "obscured",
             "brightened",
+            "obscured",
             "copied",
             "labeled"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "A blue sky that looks muddy green under yellowed varnish has had its color hidden, or obscured. Brightened says the reverse of what happened, and varnish cannot copy or label colors.",
           "skill": "craft.words_in_context",
           "skill_id": "BOTH-READ-U02-S01",
           "secondary_skill_ids": [],
           "difficulty": 2,
           "trap_codes": {
-            "1": "opposite_meaning",
+            "0": "opposite_meaning",
             "2": "wrong_meaning",
             "3": "wrong_meaning"
           },
@@ -385,10 +385,10 @@
           "choices": [
             "simple",
             "tragic",
-            "ancient",
-            "nuanced"
+            "nuanced",
+            "ancient"
           ],
-          "answer": 3,
+          "answer": 2,
           "explanation": "The collars showed that the foxes neither avoid roads nor cross them freely: they cross often, but at one particular time. That is a more nuanced picture than Oyelaran's expectation. Simple is the opposite, nothing in the text is tragic, and ancient makes no sense for tracking data.",
           "skill": "craft.words_in_context",
           "skill_id": "BOTH-READ-U02-S01",
@@ -397,7 +397,7 @@
           "trap_codes": {
             "0": "opposite_meaning",
             "1": "wrong_meaning",
-            "2": "wrong_meaning"
+            "3": "wrong_meaning"
           },
           "desmos_able": false,
           "est_seconds": 50,
@@ -411,11 +411,11 @@
           "stem": "Which choice completes the text with the most logical and precise word or phrase?",
           "choices": [
             "definitive",
-            "transitional",
             "controversial",
+            "transitional",
             "extravagant"
           ],
-          "answer": 1,
+          "answer": 2,
           "explanation": "Works valued mainly as steps on the way to something later are being treated as transitional. Definitive is close to Mensah Lund's own view, the opposite of the critics' view. Nothing suggests the critics found the films controversial or extravagant.",
           "skill": "craft.words_in_context",
           "skill_id": "BOTH-READ-U02-S01",
@@ -423,7 +423,7 @@
           "difficulty": 4,
           "trap_codes": {
             "0": "opposite_meaning",
-            "2": "wrong_meaning",
+            "1": "wrong_meaning",
             "3": "wrong_meaning"
           },
           "desmos_able": false,
@@ -466,10 +466,10 @@
           "choices": [
             "It states the interpretation of the tokens that Dagher ultimately accepts.",
             "It explains why the tokens were made in several different shapes.",
-            "It presents evidence that Dagher uses to challenge an interpretation mentioned earlier in the text.",
-            "It admits that the tokens may have been used as game pieces after all."
+            "It admits that the tokens may have been used as game pieces after all.",
+            "It presents evidence that Dagher uses to challenge an interpretation mentioned earlier in the text."
           ],
-          "answer": 2,
+          "answer": 3,
           "explanation": "The second sentence gives the game piece view, and the third sentence, beginning with \"however,\" lays out where the tokens were found and how their numbers match the bins: evidence against that view. Dagher's own interpretation comes in the fourth sentence, the shapes are never explained, and the third sentence argues against the game piece idea rather than admitting it.",
           "skill": "craft.text_structure",
           "skill_id": "BOTH-READ-U02-S03",
@@ -478,7 +478,7 @@
           "trap_codes": {
             "0": "wrong_part",
             "1": "not_in_passage",
-            "3": "contradicts_text"
+            "2": "contradicts_text"
           },
           "desmos_able": false,
           "est_seconds": 75,
@@ -491,20 +491,20 @@
           "passage": "S07-RW1-P07",
           "stem": "Based on the texts, how would Ekwueme (Text 2) most likely respond to Brandt's claim (Text 1)?",
           "choices": [
-            "He would say that her claim may hold for structures that develop only small cracks but overstates the benefit for bridges where wide cracks and cold weather are common.",
             "He would argue that the bacteria in self-healing concrete cannot produce limestone at all.",
             "He would claim that ordinary concrete costs less to build with than self-healing concrete does.",
+            "He would say that her claim may hold for structures that develop only small cracks but overstates the benefit for bridges where wide cracks and cold weather are common.",
             "He would agree that self-healing concrete removes the need for maintenance on every bridge."
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "Ekwueme's trials show the material does seal narrow cracks, so he accepts part of Brandt's reasoning, but wide cracks and cold weather limit it, so he doubts the large maintenance savings for cold climate bridges. His trials show the material sealing cracks, so he would not deny that the bacteria make limestone. Cost never comes up, and he limits the benefit rather than extending it to every bridge.",
           "skill": "craft.cross_text",
           "skill_id": "BOTH-READ-U03-S01",
           "secondary_skill_ids": [],
           "difficulty": 4,
           "trap_codes": {
-            "1": "contradicts_text",
-            "2": "out_of_scope",
+            "0": "contradicts_text",
+            "1": "out_of_scope",
             "3": "extreme"
           },
           "desmos_able": false,
@@ -520,10 +520,10 @@
           "choices": [
             "Odile is disappointed to find that the harbor looks exactly as she remembered it.",
             "Odile decides to reopen the fish market that her father once ran.",
-            "Odile notices that the café near the pier has striped awnings.",
-            "Odile finds that much of her hometown has changed, though one familiar sound gives her some comfort."
+            "Odile finds that much of her hometown has changed, though one familiar sound gives her some comfort.",
+            "Odile notices that the café near the pier has striped awnings."
           ],
-          "answer": 3,
+          "answer": 2,
           "explanation": "The market has become a café and the boats are unfamiliar, so the harbor has \"grown away from her,\" but she is relieved to hear the unchanged bell buoy. The harbor has changed rather than staying the same, she makes no plan about the market, and the awnings are one small detail rather than the main idea.",
           "skill": "info.central_ideas",
           "skill_id": "BOTH-READ-U01-S01",
@@ -532,7 +532,7 @@
           "trap_codes": {
             "0": "contradicts_text",
             "1": "out_of_scope",
-            "2": "too_narrow"
+            "3": "too_narrow"
           },
           "desmos_able": false,
           "est_seconds": 75,
@@ -543,22 +543,22 @@
           "num": 9,
           "type": "mcq",
           "passage": "S07-RW1-P09",
-          "stem": "Which finding, if true, would most directly support Brannigan's hypothesis?",
+          "stem": "Which result, if it were observed, would give the clearest support to Brannigan's hypothesis?",
           "choices": [
+            "In a park where half the streetlights were left off for a season, moths gathered only around the lit lamps, and the spiders built their webs near those lamps rather than near the dark ones.",
             "Webs near streetlights caught no more moths than webs in dark corners of the same parks.",
             "Spiders in the fields outside Fallowmere built larger webs than spiders in the city's parks.",
-            "In a park where half the streetlights were left off for a season, moths gathered only around the lit lamps, and the spiders built their webs near those lamps rather than near the dark ones.",
             "Spiders in Fallowmere's parks lived about as long as spiders in the countryside."
           ],
-          "answer": 2,
+          "answer": 0,
           "explanation": "If the spiders follow the moths, they should favor lamps only when the lamps are lit and drawing moths, which is what the switched off lamps show. Equal moth catches near and away from lights would undercut the hypothesis, and web size outside the city and spider lifespans say nothing about why the spiders pick lamp sites.",
           "skill": "info.textual_evidence",
           "skill_id": "SAT-RW-U01-S01",
           "secondary_skill_ids": [],
           "difficulty": 2,
           "trap_codes": {
-            "0": "opposite_effect",
-            "1": "wrong_claim",
+            "1": "opposite_effect",
+            "2": "wrong_claim",
             "3": "out_of_scope"
           },
           "desmos_able": false,
@@ -600,11 +600,11 @@
           "stem": "Which choice best describes data from the table that support Feldmann's conclusion?",
           "choices": [
             "Seedlings grown with no fungi averaged 11.2 centimeters, the shortest of any group.",
-            "Seedlings grown with both fungi averaged 19.6 centimeters, compared with 15.8 centimeters with fungus R only and 14.1 centimeters with fungus T only.",
             "Seedlings grown with fungus R only were taller than seedlings grown with fungus T only.",
+            "Seedlings grown with both fungi averaged 19.6 centimeters, compared with 15.8 centimeters with fungus R only and 14.1 centimeters with fungus T only.",
             "Seedlings grown with both fungi averaged 15.8 centimeters."
           ],
-          "answer": 1,
+          "answer": 2,
           "explanation": "The conclusion compares both fungi with each fungus alone, so the support must give all three: 19.6 against 15.8 and 14.1. The no fungi group alone doesn't show that two fungi beat one, comparing fungus R with fungus T says nothing about having both, and 15.8 is the fungus R only figure.",
           "skill": "info.quantitative_evidence",
           "skill_id": "BOTH-READ-U03-S02",
@@ -612,7 +612,7 @@
           "difficulty": 3,
           "trap_codes": {
             "0": "partial_data",
-            "2": "wrong_claim",
+            "1": "wrong_claim",
             "3": "wrong_table_value"
           },
           "desmos_able": false,
@@ -626,21 +626,21 @@
           "passage": "S07-RW1-P12",
           "stem": "Which choice best describes data from the table that support Onwuachi's conclusion?",
           "choices": [
+            "Paintings with a short story label, about 40 words long, held visitors for 24 seconds on average, while paintings with a technical description three times as long held them for only 13 seconds.",
             "Paintings with no label were viewed for 9 seconds on average, less than paintings with any kind of label.",
             "Paintings with a title and date label were viewed for 11 seconds on average, and 38% of visitors stopped at them.",
-            "More visitors stopped at paintings with a technical description than at paintings with a short story label.",
-            "Paintings with a short story label, about 40 words long, held visitors for 24 seconds on average, while paintings with a technical description three times as long held them for only 13 seconds."
+            "More visitors stopped at paintings with a technical description than at paintings with a short story label."
           ],
-          "answer": 3,
+          "answer": 0,
           "explanation": "To show that a story matters more than length, the data must compare a short story label with a longer label that doesn't tell a story: 24 seconds for about 40 words against 13 seconds for about 120 words. No label versus any label only shows labels help, the title and date row doesn't address stories at all, and the table shows 44% stopping for technical descriptions against 55% for stories, so that claim misreads it.",
           "skill": "info.quantitative_evidence",
           "skill_id": "BOTH-READ-U03-S02",
           "secondary_skill_ids": [],
           "difficulty": 4,
           "trap_codes": {
-            "0": "partial_data",
-            "1": "wrong_row",
-            "2": "misread_data"
+            "1": "partial_data",
+            "2": "wrong_row",
+            "3": "misread_data"
           },
           "desmos_able": false,
           "est_seconds": 85,
@@ -682,10 +682,10 @@
           "choices": [
             "every manuscript written in iron gall ink will eventually develop holes, whatever recipe was used.",
             "pages written with recipes that had more gall acid than iron will show the worst damage.",
-            "pages written by scribes who used iron-heavy recipes will tend to show more severe damage than pages written with recipes that used more galls.",
-            "parchment from different regions will weaken at different rates because of differences in its thickness."
+            "parchment from different regions will weaken at different rates because of differences in its thickness.",
+            "pages written by scribes who used iron-heavy recipes will tend to show more severe damage than pages written with recipes that used more galls."
           ],
-          "answer": 2,
+          "answer": 3,
           "explanation": "Damage comes from iron left over after the gall acids have bound what they can, so recipes with a lot of iron relative to galls should leave more leftover iron and more damage. The text links damage to the recipe, so it does not predict holes in every manuscript. Recipes rich in gall acid would leave little extra iron, so they should be the least damaged, not the worst, and parchment thickness is never discussed.",
           "skill": "info.inferences",
           "skill_id": "BOTH-READ-U01-S03",
@@ -694,7 +694,7 @@
           "trap_codes": {
             "0": "extreme",
             "1": "reversed_logic",
-            "3": "out_of_scope"
+            "2": "out_of_scope"
           },
           "desmos_able": false,
           "est_seconds": 95,
@@ -705,14 +705,14 @@
           "num": 15,
           "type": "mcq",
           "passage": "S07-RW1-P15",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
             "caps, females",
-            "caps; females",
             "caps females",
+            "caps; females",
             "caps, and, females"
           ],
-          "answer": 1,
+          "answer": 2,
           "explanation": "Both parts are complete sentences, and a semicolon can join them. A comma alone makes a comma splice, no punctuation runs the sentences together, and the comma after \"and\" is not needed.",
           "skill": "conv.boundaries",
           "skill_id": "BOTH-ENG-U02-S03",
@@ -720,7 +720,7 @@
           "difficulty": 1,
           "trap_codes": {
             "0": "comma_splice",
-            "2": "run_on",
+            "1": "run_on",
             "3": "unneeded_comma"
           },
           "desmos_able": false,
@@ -732,7 +732,7 @@
           "num": 16,
           "type": "mcq",
           "passage": "S07-RW1-P16",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
             "contain",
             "are containing",
@@ -759,22 +759,22 @@
           "num": 17,
           "type": "mcq",
           "passage": "S07-RW1-P17",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
-            "legend,",
             "legend",
             "legend;",
+            "legend,",
             "legend:"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "The phrase \"a retelling of an old fishing village legend\" renames the work and opens with a comma, so it must close with a comma too. Leaving the comma out leaves the pair unbalanced, and a semicolon or colon would cut the subject off from its verb \"uses.\"",
           "skill": "conv.boundaries",
           "skill_id": "BOTH-ENG-U03-S03",
           "secondary_skill_ids": [],
           "difficulty": 3,
           "trap_codes": {
-            "1": "unbalanced_commas",
-            "2": "semicolon_misuse",
+            "0": "unbalanced_commas",
+            "1": "semicolon_misuse",
             "3": "colon_misuse"
           },
           "desmos_able": false,
@@ -786,14 +786,14 @@
           "num": 18,
           "type": "mcq",
           "passage": "S07-RW1-P18",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
             "restorers finally uncovered the mural's bright figures",
-            "the restorers' work finally uncovered the mural's bright figures",
             "the mural's bright figures were finally uncovered by restorers",
+            "the restorers' work finally uncovered the mural's bright figures",
             "finally, restorers uncovered the mural's bright figures"
           ],
-          "answer": 2,
+          "answer": 1,
           "explanation": "The opening phrase describes what was hidden under the paint, the mural's figures, so that noun must come right after the comma. The other choices put restorers or their work right after the phrase, saying that the restorers were hidden under the paint.",
           "skill": "conv.form_structure",
           "skill_id": "BOTH-ENG-U06-S01",
@@ -801,7 +801,7 @@
           "difficulty": 3,
           "trap_codes": {
             "0": "dangling_modifier",
-            "1": "dangling_modifier",
+            "2": "dangling_modifier",
             "3": "dangling_modifier"
           },
           "desmos_able": false,
@@ -813,7 +813,7 @@
           "num": 19,
           "type": "mcq",
           "passage": "S07-RW1-P19",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
             "twigs,",
             "twigs;",
@@ -840,7 +840,7 @@
           "num": 20,
           "type": "mcq",
           "passage": "S07-RW1-P20",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
             "museums'",
             "museum's",
@@ -867,23 +867,23 @@
           "num": 21,
           "type": "mcq",
           "passage": "S07-RW1-P21",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
+            "air;",
             "air,",
             "air",
-            "air: and",
-            "air;"
+            "air: and"
           ],
-          "answer": 3,
+          "answer": 0,
           "explanation": "\"Therefore\" begins a new independent clause, so the clause before it needs a semicolon, with a comma after \"therefore.\" A comma alone makes a comma splice, no punctuation runs the clauses together, and a colon followed by \"and\" is not a standard way to join the clauses.",
           "skill": "conv.boundaries",
           "skill_id": "BOTH-ENG-U02-S06",
           "secondary_skill_ids": [],
           "difficulty": 5,
           "trap_codes": {
-            "0": "comma_splice",
-            "1": "run_on",
-            "2": "colon_misuse"
+            "1": "comma_splice",
+            "2": "run_on",
+            "3": "colon_misuse"
           },
           "desmos_able": false,
           "est_seconds": 70,
@@ -894,14 +894,14 @@
           "num": 22,
           "type": "mcq",
           "passage": "S07-RW1-P22",
-          "stem": "Which choice completes the text with the most logical transition?",
+          "stem": "Which transition fits best here?",
           "choices": [
             "for example,",
-            "therefore,",
             "however,",
+            "therefore,",
             "similarly,"
           ],
-          "answer": 2,
+          "answer": 1,
           "explanation": "The sunset moth breaks the pattern of night flying, dull moths, so a contrast word is needed. \"For example\" and \"similarly\" would make it fit the pattern, and \"therefore\" would make its daytime flight a result of the first sentence.",
           "skill": "expr.transitions",
           "skill_id": "BOTH-ENG-U01-S01",
@@ -909,7 +909,7 @@
           "difficulty": 2,
           "trap_codes": {
             "0": "wrong_transition",
-            "1": "wrong_transition",
+            "2": "wrong_transition",
             "3": "wrong_transition"
           },
           "desmos_able": false,
@@ -921,14 +921,14 @@
           "num": 23,
           "type": "mcq",
           "passage": "S07-RW1-P23",
-          "stem": "Which choice completes the text with the most logical transition?",
+          "stem": "Which transition fits best here?",
           "choices": [
             "Even so,",
-            "For instance,",
             "On the other hand,",
-            "Before then,"
+            "Before then,",
+            "For instance,"
           ],
-          "answer": 1,
+          "answer": 3,
           "explanation": "Lending an actor out without consent is an example of the studios' control over careers. \"Even so\" and \"On the other hand\" signal a contrast that isn't there, and \"Before then\" would wrongly place the practice before the contracts it depends on.",
           "skill": "expr.transitions",
           "skill_id": "BOTH-ENG-U01-S01",
@@ -936,8 +936,8 @@
           "difficulty": 3,
           "trap_codes": {
             "0": "wrong_transition",
-            "2": "wrong_transition",
-            "3": "wrong_transition"
+            "1": "wrong_transition",
+            "2": "wrong_transition"
           },
           "desmos_able": false,
           "est_seconds": 50,
@@ -948,21 +948,21 @@
           "num": 24,
           "type": "mcq",
           "passage": "S07-RW1-P24",
-          "stem": "Which choice completes the text with the most logical transition?",
+          "stem": "Which transition fits best here?",
           "choices": [
-            "Specifically,",
             "Still,",
+            "Specifically,",
             "Conversely,",
             "As expected,"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "The last sentence spells out what the unplanned benefit is, so \"Specifically\" fits. \"Still\" and \"Conversely\" signal a contrast with the benefit rather than a description of it, and \"As expected\" contradicts the point that no one planned for this benefit.",
           "skill": "expr.transitions",
           "skill_id": "BOTH-ENG-U01-S01",
           "secondary_skill_ids": [],
           "difficulty": 4,
           "trap_codes": {
-            "1": "wrong_transition",
+            "0": "wrong_transition",
             "2": "wrong_transition",
             "3": "wrong_transition"
           },
@@ -1006,10 +1006,10 @@
           "choices": [
             "Lysenko linked a change in the swallows' arrival to warmer spring temperatures along their route.",
             "Karin Lysenko studied barn swallows that nest in the village of Dellow.",
-            "Barn swallows reached Dellow on April 9 on average in 2024, nearly two weeks earlier than their April 22 average in 2005.",
-            "In 2024, barn swallows arrived in Dellow on April 9, on average."
+            "In 2024, barn swallows arrived in Dellow on April 9, on average.",
+            "Barn swallows reached Dellow on April 9 on average in 2024, nearly two weeks earlier than their April 22 average in 2005."
           ],
-          "answer": 2,
+          "answer": 3,
           "explanation": "Showing how much the date changed needs both dates and the size of the gap, which only the first choice gives. The cause, the study's subject, and the 2024 date alone don't show the amount of change.",
           "skill": "expr.rhetorical_synthesis",
           "skill_id": "SAT-RW-U02-S01",
@@ -1018,7 +1018,7 @@
           "trap_codes": {
             "0": "partial_support",
             "1": "misses_goal",
-            "3": "partial_support"
+            "2": "partial_support"
           },
           "desmos_able": false,
           "est_seconds": 55,
@@ -1365,20 +1365,20 @@
           "passage": "S07-RW2E-P01",
           "stem": "Which choice completes the text with the most logical and precise word or phrase?",
           "choices": [
+            "prunes",
             "polishes",
             "plants",
-            "prunes",
             "waters"
           ],
-          "answer": 2,
+          "answer": 0,
           "explanation": "Cutting old branches back is pruning them. Polishing and watering branches do not remove them, and the text describes cutting branches off, not planting them.",
           "skill": "craft.words_in_context",
           "skill_id": "BOTH-READ-U02-S01",
           "secondary_skill_ids": [],
           "difficulty": 1,
           "trap_codes": {
-            "0": "wrong_meaning",
-            "1": "contradicts_text",
+            "1": "wrong_meaning",
+            "2": "contradicts_text",
             "3": "wrong_meaning"
           },
           "desmos_able": false,
@@ -1420,11 +1420,11 @@
           "stem": "Which choice completes the text with the most logical and precise word or phrase?",
           "choices": [
             "enhanced",
+            "diminished",
             "measured",
-            "predicted",
-            "diminished"
+            "predicted"
           ],
-          "answer": 3,
+          "answer": 1,
           "explanation": "The finding is \"the opposite\" of making sprinters faster, and the muscles end up less ready, so the stretches diminished performance. Enhanced is what the sprinters wrongly assumed, and stretching neither measures nor predicts a performance.",
           "skill": "craft.words_in_context",
           "skill_id": "BOTH-READ-U02-S01",
@@ -1432,8 +1432,8 @@
           "difficulty": 2,
           "trap_codes": {
             "0": "opposite_meaning",
-            "1": "wrong_meaning",
-            "2": "wrong_meaning"
+            "2": "wrong_meaning",
+            "3": "wrong_meaning"
           },
           "desmos_able": false,
           "est_seconds": 50,
@@ -1447,11 +1447,11 @@
           "stem": "Which choice completes the text with the most logical and precise word or phrase?",
           "choices": [
             "confirm",
-            "undermine",
             "summarize",
+            "undermine",
             "celebrate"
           ],
-          "answer": 1,
+          "answer": 2,
           "explanation": "The letters show six households, not one family, founded the town, so they weaken the old account: they undermine it. They do the opposite of confirming it, and showing that an account is wrong is neither summarizing nor celebrating it.",
           "skill": "craft.words_in_context",
           "skill_id": "BOTH-READ-U02-S01",
@@ -1459,7 +1459,7 @@
           "difficulty": 3,
           "trap_codes": {
             "0": "opposite_meaning",
-            "2": "wrong_meaning",
+            "1": "wrong_meaning",
             "3": "wrong_meaning"
           },
           "desmos_able": false,
@@ -1473,19 +1473,19 @@
           "passage": "S07-RW2E-P05",
           "stem": "Which choice best states the main purpose of the text?",
           "choices": [
-            "To argue that every appliance maker ignores the needs of left-handed users",
             "To describe how a designer decides where to place the buttons on appliances",
+            "To argue that every appliance maker ignores the needs of left-handed users",
             "To explain how a microwave oven heats food",
             "To report how long volunteers needed to find one particular button"
           ],
-          "answer": 1,
+          "answer": 0,
           "explanation": "The text is about how Lund chooses button positions: where hands naturally land and timed tests with volunteers. It never claims all makers ignore left-handed people, it says nothing about how microwaves heat food, and it gives no particular search time, only her method of timing.",
           "skill": "craft.text_structure",
           "skill_id": "BOTH-READ-U02-S02",
           "secondary_skill_ids": [],
           "difficulty": 2,
           "trap_codes": {
-            "0": "extreme",
+            "1": "extreme",
             "2": "not_in_passage",
             "3": "too_narrow"
           },
@@ -1501,11 +1501,11 @@
           "stem": "Which choice best describes the function of the second sentence in the overall structure of the text?",
           "choices": [
             "It explains why Corlay cuts her shoots in winter rather than in summer.",
-            "It states a claim that the final sentence shows to be mistaken.",
             "It presents a problem that Corlay's method, described in the following sentences, is meant to solve.",
+            "It states a claim that the final sentence shows to be mistaken.",
             "It describes the result of Corlay's drying and soaking method."
           ],
-          "answer": 2,
+          "answer": 1,
           "explanation": "The second sentence explains that fresh shoots shrink and loosen a basket, and the next sentences describe how drying and then soaking avoids that. The text never explains the choice of winter, the final sentence agrees with the second rather than correcting it, and the result of the method comes in the last sentence, not the second.",
           "skill": "craft.text_structure",
           "skill_id": "BOTH-READ-U02-S03",
@@ -1513,7 +1513,7 @@
           "difficulty": 3,
           "trap_codes": {
             "0": "not_in_passage",
-            "1": "contradicts_text",
+            "2": "contradicts_text",
             "3": "wrong_part"
           },
           "desmos_able": false,
@@ -1527,20 +1527,20 @@
           "passage": "S07-RW2E-P07",
           "stem": "Based on the texts, how would Pell (Text 2) most likely respond to Morrow's argument (Text 1)?",
           "choices": [
-            "He would agree that unplowed fields hold moisture better but point out that switching can lower harvests on some farms, at least at first.",
             "He would reject the idea that leaving fields unplowed has any benefit for the soil.",
             "He would argue that plowing helps soil keep more moisture than leaving it unplowed does.",
+            "He would agree that unplowed fields hold moisture better but point out that switching can lower harvests on some farms, at least at first.",
             "He would claim that most farmers in the northern valley have gone back to plowing."
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "Pell found that nearly every unplowed farm kept more moisture, which matches Morrow's reasoning, but cold clay farms had smaller harvests for three years, which undercuts her claim that any farm will see larger harvests. He does see a benefit, his moisture results go against the claim that plowing keeps more water, and he never says whether farmers went back to plowing.",
           "skill": "craft.cross_text",
           "skill_id": "BOTH-READ-U03-S01",
           "secondary_skill_ids": [],
           "difficulty": 3,
           "trap_codes": {
-            "1": "extreme",
-            "2": "contradicts_text",
+            "0": "extreme",
+            "1": "contradicts_text",
             "3": "out_of_scope"
           },
           "desmos_able": false,
@@ -1555,11 +1555,11 @@
           "stem": "Which choice best states the main idea of the text?",
           "choices": [
             "Osei's choir needed more practice time in order to stay on pitch.",
+            "Osei found that her choir sang more accurately once she reduced the strain on the singers' voices rather than adding practice.",
             "Humming is the single most important skill a choir singer can learn.",
-            "Osei's singers preferred short rehearsals to long ones.",
-            "Osei found that her choir sang more accurately once she reduced the strain on the singers' voices rather than adding practice."
+            "Osei's singers preferred short rehearsals to long ones."
           ],
-          "answer": 3,
+          "answer": 1,
           "explanation": "Osei shortened rehearsals and ended with gentle humming, the choir's pitch improved, and she blamed tired voices rather than a lack of practice. The text says the opposite of needing more practice, it never ranks humming above every other skill, and it says nothing about what the singers preferred.",
           "skill": "info.central_ideas",
           "skill_id": "BOTH-READ-U01-S01",
@@ -1567,8 +1567,8 @@
           "difficulty": 2,
           "trap_codes": {
             "0": "contradicts_text",
-            "1": "extreme",
-            "2": "out_of_scope"
+            "2": "extreme",
+            "3": "out_of_scope"
           },
           "desmos_able": false,
           "est_seconds": 60,
@@ -1579,14 +1579,14 @@
           "num": 9,
           "type": "mcq",
           "passage": "S07-RW2E-P09",
-          "stem": "Which finding, if true, would most directly support Ibarra's belief?",
+          "stem": "Which finding, if true, would best support Ibarra's belief?",
           "choices": [
             "Over a season, swimmers who trained in one long daily session cut more time from their race results than swimmers who trained twice a day.",
-            "Most swimmers at the club said that they enjoyed morning practices more than evening practices.",
             "Over a season, swimmers who trained in two short daily sessions cut more time from their race results than swimmers who trained for the same total time in one daily session.",
+            "Most swimmers at the club said that they enjoyed morning practices more than evening practices.",
             "Swimmers who trained twice a day spent more total time in the pool than swimmers who trained once a day."
           ],
-          "answer": 2,
+          "answer": 1,
           "explanation": "Ibarra's belief is that two short sessions lead to faster improvement than one long session of the same total length, so the support is that the two-session swimmers cut more time. One long session doing better would weaken the belief, enjoyment of morning practices isn't about improvement, and more total pool time says nothing about which schedule improves swimmers faster.",
           "skill": "info.textual_evidence",
           "skill_id": "SAT-RW-U01-S01",
@@ -1594,7 +1594,7 @@
           "difficulty": 2,
           "trap_codes": {
             "0": "opposite_effect",
-            "1": "out_of_scope",
+            "2": "out_of_scope",
             "3": "wrong_claim"
           },
           "desmos_able": false,
@@ -1608,21 +1608,21 @@
           "passage": "S07-RW2E-P10",
           "stem": "Which quotation from The Lamplighter's Year most effectively illustrates the claim?",
           "choices": [
-            "\"When the county offered to run electric lines into Merrow, the town council voted to keep its oil lamps, just as their grandparents had.\"",
             "\"Merrow's main street was wide and lined with elms that turned gold every October.\"",
             "\"The new bakery on Pell Street drew a line of customers on its very first morning, and by noon its shelves were bare.\"",
-            "\"Old Mr. Danby still walked to the post office every morning, though his knees ached in the cold.\""
+            "\"Old Mr. Danby still walked to the post office every morning, though his knees ached in the cold.\"",
+            "\"When the county offered to run electric lines into Merrow, the town council voted to keep its oil lamps, just as their grandparents had.\""
           ],
-          "answer": 0,
+          "answer": 3,
           "explanation": "The claim needs residents turning down something better to keep an old habit, and the council's vote to keep oil lamps instead of electric lines shows exactly that. The elms describe the street, the eager bakery customers show residents embracing something new, and Mr. Danby's walk is a habit but involves no better option that he turns down.",
           "skill": "info.textual_evidence",
           "skill_id": "SAT-RW-U01-S02",
           "secondary_skill_ids": [],
           "difficulty": 3,
           "trap_codes": {
-            "1": "out_of_scope",
-            "2": "opposite_effect",
-            "3": "partial_support"
+            "0": "out_of_scope",
+            "1": "opposite_effect",
+            "2": "partial_support"
           },
           "desmos_able": false,
           "est_seconds": 70,
@@ -1636,11 +1636,11 @@
           "stem": "Which choice best describes data from the table that support Brassard's finding?",
           "choices": [
             "Field Queen plants produced an average of 3.8 kilograms of tomatoes.",
-            "Red Lantern plants produced an average of 4.6 kilograms of tomatoes, more than any other variety.",
             "Early Dawn plants produced the smallest average harvest, 2.4 kilograms.",
+            "Red Lantern plants produced an average of 4.6 kilograms of tomatoes, more than any other variety.",
             "Red Lantern plants produced an average of 3.8 kilograms of tomatoes, more than Sun Gold Mini plants."
           ],
-          "answer": 1,
+          "answer": 2,
           "explanation": "The finding is that Red Lantern produced the most, and its 4.6 kilograms is the largest value in the table. Field Queen's figure alone doesn't show which variety led, Early Dawn's figure is about the smallest harvest, and 3.8 kilograms is Field Queen's value, not Red Lantern's.",
           "skill": "info.quantitative_evidence",
           "skill_id": "BOTH-READ-U03-S02",
@@ -1648,7 +1648,7 @@
           "difficulty": 2,
           "trap_codes": {
             "0": "partial_data",
-            "2": "wrong_row",
+            "1": "wrong_row",
             "3": "wrong_table_value"
           },
           "desmos_able": false,
@@ -1663,11 +1663,11 @@
           "stem": "Which choice best describes data from the table that weaken the director's claim?",
           "choices": [
             "Violin students who used the app practiced 41 minutes a day on average, while violin students who did not use it practiced 30 minutes.",
+            "Guitar students who used the app practiced 22 minutes a day on average, while guitar students who did not use it practiced 24 minutes.",
             "Piano students who used the app practiced more minutes a day on average than flute students who used it.",
-            "Flute students who did not use the app practiced 21 minutes a day on average, the least of any group.",
-            "Guitar students who used the app practiced 22 minutes a day on average, while guitar students who did not use it practiced 24 minutes."
+            "Flute students who did not use the app practiced 21 minutes a day on average, the least of any group."
           ],
-          "answer": 3,
+          "answer": 1,
           "explanation": "The claim covers every instrument, so one instrument where app users practiced less weakens it: guitar students with the app averaged 22 minutes, fewer than the 24 of those without it. The violin figures support the claim, comparing piano with flute says nothing about the app's link, and the flute figure alone gives no comparison with app users and in fact fits the claim.",
           "skill": "info.quantitative_evidence",
           "skill_id": "BOTH-READ-U03-S02",
@@ -1675,8 +1675,8 @@
           "difficulty": 3,
           "trap_codes": {
             "0": "wrong_claim",
-            "1": "misread_data",
-            "2": "partial_data"
+            "2": "misread_data",
+            "3": "partial_data"
           },
           "desmos_able": false,
           "est_seconds": 75,
@@ -1689,20 +1689,20 @@
           "passage": "S07-RW2E-P13",
           "stem": "Which choice most logically completes the text?",
           "choices": [
-            "the ash in her glaze had come at least partly from pine rather than only from oak.",
             "oak ash always gives a deep brown glaze.",
             "no potter in Aldmere uses oak ash anymore.",
+            "the ash in her glaze had come at least partly from pine rather than only from oak.",
             "she had brushed too little glaze onto the bowls."
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "Pine ash gives deep brown and oak ash gives pale green, so unexpected brown bowls point to pine ash in the glaze. The text says oak gives pale green, one batch says nothing about every potter in the village, and the text never links color to how much glaze is used.",
           "skill": "info.inferences",
           "skill_id": "BOTH-READ-U01-S03",
           "secondary_skill_ids": [],
           "difficulty": 2,
           "trap_codes": {
-            "1": "contradicts_text",
-            "2": "extreme",
+            "0": "contradicts_text",
+            "1": "extreme",
             "3": "out_of_scope"
           },
           "desmos_able": false,
@@ -1718,10 +1718,10 @@
           "choices": [
             "come down from altitude several months before the race.",
             "avoid training at high altitude altogether.",
-            "come down from altitude only a short time before the race.",
-            "hold the race at a high altitude instead."
+            "hold the race at a high altitude instead.",
+            "come down from altitude only a short time before the race."
           ],
-          "answer": 2,
+          "answer": 3,
           "explanation": "The extra red blood cells fade within a few weeks at lower ground, so a runner keeps the benefit only by racing soon after leaving altitude. Coming down months early would let the boost fade, skipping altitude training throws away the benefit the runners want, and the race is described as near sea level, which the runners don't control.",
           "skill": "info.inferences",
           "skill_id": "BOTH-READ-U01-S03",
@@ -1730,7 +1730,7 @@
           "trap_codes": {
             "0": "reversed_logic",
             "1": "contradicts_text",
-            "3": "out_of_scope"
+            "2": "out_of_scope"
           },
           "desmos_able": false,
           "est_seconds": 70,
@@ -1741,14 +1741,14 @@
           "num": 15,
           "type": "mcq",
           "passage": "S07-RW2E-P15",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
             "morning, its",
-            "morning; its",
             "morning its",
-            "morning, and, its"
+            "morning, and, its",
+            "morning; its"
           ],
-          "answer": 1,
+          "answer": 3,
           "explanation": "\"The bakery on the corner opens at five in the morning\" and \"its first loaves of rye bread come out of the oven an hour later\" are both complete sentences, and a semicolon can join them. A comma alone makes a comma splice, no punctuation runs them together, and the comma after \"and\" is not needed.",
           "skill": "conv.boundaries",
           "skill_id": "BOTH-ENG-U02-S03",
@@ -1756,8 +1756,8 @@
           "difficulty": 1,
           "trap_codes": {
             "0": "comma_splice",
-            "2": "run_on",
-            "3": "unneeded_comma"
+            "1": "run_on",
+            "2": "unneeded_comma"
           },
           "desmos_able": false,
           "est_seconds": 35,
@@ -1768,23 +1768,23 @@
           "num": 16,
           "type": "mcq",
           "passage": "S07-RW2E-P16",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
+            "holds",
             "hold",
             "are holding",
-            "have held",
-            "holds"
+            "have held"
           ],
-          "answer": 3,
+          "answer": 0,
           "explanation": "The subject is the singular \"collection,\" not \"flutes,\" so the verb is the singular \"holds.\" \"Hold,\" \"are holding\" and \"have held\" are plural forms that agree with the nearby noun \"flutes\" instead.",
           "skill": "conv.form_structure",
           "skill_id": "BOTH-ENG-U04-S01",
           "secondary_skill_ids": [],
           "difficulty": 2,
           "trap_codes": {
-            "0": "agreement_intervening",
             "1": "agreement_intervening",
-            "2": "agreement_intervening"
+            "2": "agreement_intervening",
+            "3": "agreement_intervening"
           },
           "desmos_able": false,
           "est_seconds": 45,
@@ -1795,22 +1795,22 @@
           "num": 17,
           "type": "mcq",
           "passage": "S07-RW2E-P17",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
-            "shells;",
             "shells,",
             "shells:",
+            "shells;",
             "shells"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "The list items already contain commas (\"maple, for drum shells\"), so semicolons separate the items, as the semicolon after \"drumsticks\" shows. A comma would blur where the items break, a colon can't separate list items, and no punctuation runs the first two items together.",
           "skill": "conv.boundaries",
           "skill_id": "BOTH-ENG-U03-S02",
           "secondary_skill_ids": [],
           "difficulty": 2,
           "trap_codes": {
-            "1": "list_punctuation",
-            "2": "colon_misuse",
+            "0": "list_punctuation",
+            "1": "colon_misuse",
             "3": "missing_comma"
           },
           "desmos_able": false,
@@ -1822,22 +1822,22 @@
           "num": 18,
           "type": "mcq",
           "passage": "S07-RW2E-P18",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
+            "built",
             "build",
             "will build",
-            "built",
             "are building"
           ],
-          "answer": 2,
+          "answer": 0,
           "explanation": "\"In 1898\" places the action in the past, so the past tense \"built\" is needed. \"Build\" and \"are building\" are present tense, and \"will build\" is future tense.",
           "skill": "conv.form_structure",
           "skill_id": "BOTH-ENG-U05-S01",
           "secondary_skill_ids": [],
           "difficulty": 2,
           "trap_codes": {
-            "0": "tense_shift",
             "1": "tense_shift",
+            "2": "tense_shift",
             "3": "tense_shift"
           },
           "desmos_able": false,
@@ -1849,14 +1849,14 @@
           "num": 19,
           "type": "mcq",
           "passage": "S07-RW2E-P19",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
             "author, sports nutritionist Halima Okafor",
-            "author, sports nutritionist Halima Okafor,",
             "author sports nutritionist Halima Okafor,",
+            "author, sports nutritionist Halima Okafor,",
             "author; sports nutritionist Halima Okafor,"
           ],
-          "answer": 1,
+          "answer": 2,
           "explanation": "\"Sports nutritionist Halima Okafor\" renames \"the study's lead author,\" so it is set off with a comma on each side. Leaving out either comma unbalances the pair, and a semicolon can't separate a subject from the rest of its sentence.",
           "skill": "conv.boundaries",
           "skill_id": "BOTH-ENG-U03-S03",
@@ -1864,7 +1864,7 @@
           "difficulty": 3,
           "trap_codes": {
             "0": "unbalanced_commas",
-            "2": "unbalanced_commas",
+            "1": "unbalanced_commas",
             "3": "semicolon_misuse"
           },
           "desmos_able": false,
@@ -1876,7 +1876,7 @@
           "num": 20,
           "type": "mcq",
           "passage": "S07-RW2E-P20",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
             "growers'",
             "grower's",
@@ -1903,7 +1903,7 @@
           "num": 21,
           "type": "mcq",
           "passage": "S07-RW2E-P21",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
             "smoke, consequently,",
             "smoke consequently,",
@@ -1930,14 +1930,14 @@
           "num": 22,
           "type": "mcq",
           "passage": "S07-RW2E-P22",
-          "stem": "Which choice completes the text with the most logical transition?",
+          "stem": "Which transition fits best here?",
           "choices": [
             "For instance,",
-            "Similarly,",
             "Today,",
+            "Similarly,",
             "Nevertheless,"
           ],
-          "answer": 2,
+          "answer": 1,
           "explanation": "The text moves from what the market sold when it opened to what it sells now, so \"Today\" fits. The second sentence is not an example of the first, it doesn't describe something similar, and it isn't true in spite of the first.",
           "skill": "expr.transitions",
           "skill_id": "BOTH-ENG-U01-S01",
@@ -1945,7 +1945,7 @@
           "difficulty": 1,
           "trap_codes": {
             "0": "wrong_transition",
-            "1": "wrong_transition",
+            "2": "wrong_transition",
             "3": "wrong_transition"
           },
           "desmos_able": false,
@@ -1957,7 +1957,7 @@
           "num": 23,
           "type": "mcq",
           "passage": "S07-RW2E-P23",
-          "stem": "Which choice completes the text with the most logical transition?",
+          "stem": "Which transition fits best here?",
           "choices": [
             "Therefore,",
             "By contrast,",
@@ -1984,23 +1984,23 @@
           "num": 24,
           "type": "mcq",
           "passage": "S07-RW2E-P24",
-          "stem": "Which choice completes the text with the most logical transition?",
+          "stem": "Which transition fits best here?",
           "choices": [
-            "However,",
             "Similarly,",
             "As a result,",
-            "In other words,"
+            "In other words,",
+            "However,"
           ],
-          "answer": 0,
+          "answer": 3,
           "explanation": "The farmhouse timber from 1784 is older than the 1802 mill, so the dating goes against the society's assumption: \"However\" marks that contrast. The finding isn't similar to the assumption, it isn't caused by it, and it doesn't restate it.",
           "skill": "expr.transitions",
           "skill_id": "BOTH-ENG-U01-S01",
           "secondary_skill_ids": [],
           "difficulty": 3,
           "trap_codes": {
+            "0": "wrong_transition",
             "1": "wrong_transition",
-            "2": "wrong_transition",
-            "3": "wrong_transition"
+            "2": "wrong_transition"
           },
           "desmos_able": false,
           "est_seconds": 55,
@@ -2013,21 +2013,21 @@
           "passage": "S07-RW2E-P25",
           "stem": "The student wants to explain how Benning's lunch pail kept food warm. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
           "choices": [
+            "Benning's 1931 lunch pail had a double wall, and the air trapped between the walls slowed the loss of heat.",
             "Benning's lunch pail sold more than 50,000 copies in its first ten years.",
             "Clara Benning, who grew up on a farm near Rusk, designed a lunch pail in 1931.",
-            "Benning's lunch pail let farmworkers eat warm soup in the fields at noon.",
-            "Benning's 1931 lunch pail had a double wall, and the air trapped between the walls slowed the loss of heat."
+            "Benning's lunch pail let farmworkers eat warm soup in the fields at noon."
           ],
-          "answer": 3,
+          "answer": 0,
           "explanation": "Explaining how the pail kept food warm needs the double wall and the trapped air that slowed heat loss, which only that choice gives. Sales figures and Benning's background don't explain the design, and warm soup at noon shows that the pail worked without saying how.",
           "skill": "expr.rhetorical_synthesis",
           "skill_id": "SAT-RW-U02-S01",
           "secondary_skill_ids": [],
           "difficulty": 2,
           "trap_codes": {
-            "0": "misses_goal",
             "1": "misses_goal",
-            "2": "partial_support"
+            "2": "misses_goal",
+            "3": "partial_support"
           },
           "desmos_able": false,
           "est_seconds": 50,
@@ -2068,11 +2068,11 @@
           "stem": "The student wants to present the study's main result and the researchers' conclusion. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
           "choices": [
             "Researchers at the Danvers Sports Lab studied 60 college basketball players for five weeks.",
-            "After five weeks of extra sleep, basketball players at the Danvers Sports Lab made 9 percent more of their free throws, leading researchers to conclude that more sleep can improve shooting accuracy.",
             "Half of the 60 players in the study slept at least nine hours a night, while the other half kept their usual sleep schedule.",
-            "The players in the study who kept their usual sleep schedule showed no change in their free throw results."
+            "The players in the study who kept their usual sleep schedule showed no change in their free throw results.",
+            "After five weeks of extra sleep, basketball players at the Danvers Sports Lab made 9 percent more of their free throws, leading researchers to conclude that more sleep can improve shooting accuracy."
           ],
-          "answer": 1,
+          "answer": 3,
           "explanation": "The goal needs both the result (9 percent more free throws after extra sleep) and the conclusion about accuracy, and only that choice gives both. The study's size and its two groups describe the setup, and the unchanged group is only part of the result, with no conclusion.",
           "skill": "expr.rhetorical_synthesis",
           "skill_id": "SAT-RW-U02-S01",
@@ -2080,8 +2080,8 @@
           "difficulty": 3,
           "trap_codes": {
             "0": "misses_goal",
-            "2": "misses_goal",
-            "3": "partial_support"
+            "1": "misses_goal",
+            "2": "partial_support"
           },
           "desmos_able": false,
           "est_seconds": 60,
@@ -2444,21 +2444,21 @@
           "passage": "S07-RW2H-P02",
           "stem": "Which choice completes the text with the most logical and precise word or phrase?",
           "choices": [
-            "waning",
             "flourishing",
             "audible",
-            "misspelled"
+            "misspelled",
+            "waning"
           ],
-          "answer": 0,
+          "answer": 3,
           "explanation": "Younger residents mostly use a different word and only a few still recognize \"brack,\" so the word's use is waning, or fading. Flourishing says the opposite. Audible plays on the idea of hearing the word, but the point is how often it is used, and spelling never comes up.",
           "skill": "craft.words_in_context",
           "skill_id": "BOTH-READ-U02-S01",
           "secondary_skill_ids": [],
           "difficulty": 3,
           "trap_codes": {
-            "1": "opposite_meaning",
-            "2": "literal_meaning",
-            "3": "wrong_meaning"
+            "0": "opposite_meaning",
+            "1": "literal_meaning",
+            "2": "wrong_meaning"
           },
           "desmos_able": false,
           "est_seconds": 60,
@@ -2471,21 +2471,21 @@
           "passage": "S07-RW2H-P03",
           "stem": "Which choice completes the text with the most logical and precise word or phrase?",
           "choices": [
+            "reflect",
             "remedy",
             "conceal",
-            "outlast",
-            "reflect"
+            "outlast"
           ],
-          "answer": 3,
+          "answer": 0,
           "explanation": "Halloway is saying the wage rise may be a sign of, or reflect, a temporary shortage rather than a lasting change. The rise does not remedy, or fix, the imbalance; it is caused by it. Conceal would mean the rise hides the imbalance, the reverse of her point, and outlast makes no sense for a rise she calls passing.",
           "skill": "craft.words_in_context",
           "skill_id": "BOTH-READ-U02-S01",
           "secondary_skill_ids": [],
           "difficulty": 4,
           "trap_codes": {
-            "0": "wrong_meaning",
-            "1": "opposite_meaning",
-            "2": "wrong_meaning"
+            "1": "wrong_meaning",
+            "2": "opposite_meaning",
+            "3": "wrong_meaning"
           },
           "desmos_able": false,
           "est_seconds": 70,
@@ -2499,11 +2499,11 @@
           "stem": "Which choice completes the text with the most logical and precise word or phrase?",
           "choices": [
             "resignation",
-            "buoyancy",
             "bitterness",
+            "buoyancy",
             "pedantry"
           ],
-          "answer": 1,
+          "answer": 2,
           "explanation": "Osei rejects the gloomy reading, and her example shows a narrator finding something hopeful in a loss, so the narrators show buoyancy, a light, resilient spirit. Resignation is tempting because the narrator accepts the loss, but it suggests the very gloom Osei argues against. Bitterness is the opposite of the remark's tone, and pedantry (fussiness about small details) does not fit.",
           "skill": "craft.words_in_context",
           "skill_id": "BOTH-READ-U02-S01",
@@ -2511,7 +2511,7 @@
           "difficulty": 5,
           "trap_codes": {
             "0": "contradicts_text",
-            "2": "opposite_meaning",
+            "1": "opposite_meaning",
             "3": "wrong_meaning"
           },
           "desmos_able": false,
@@ -2553,11 +2553,11 @@
           "stem": "Which choice best describes the function of the final sentence in the overall structure of the text?",
           "choices": [
             "It introduces a new problem that Restrepo's design was unable to solve.",
-            "It explains why the residents of Varena wanted large windows in their library.",
             "It sums up how the design feature described earlier resolves the conflict introduced at the start of the text.",
+            "It explains why the residents of Varena wanted large windows in their library.",
             "It suggests that deep-set windows are the best design for any building in a hot climate."
           ],
-          "answer": 2,
+          "answer": 1,
           "explanation": "The first sentence sets out two competing wishes (light and coolness), the middle sentences describe the deep-set windows, and the last sentence concludes that this one feature satisfies both. It reports a success, not a new problem. The residents' wish for light comes in the first sentence, not the last, and the text never claims the design suits every hot place.",
           "skill": "craft.text_structure",
           "skill_id": "BOTH-READ-U02-S03",
@@ -2565,7 +2565,7 @@
           "difficulty": 4,
           "trap_codes": {
             "0": "contradicts_text",
-            "1": "wrong_part",
+            "2": "wrong_part",
             "3": "extreme"
           },
           "desmos_able": false,
@@ -2579,20 +2579,20 @@
           "passage": "S07-RW2H-P07",
           "stem": "Based on the texts, how would Del Valle (Text 2) most likely respond to Kirov's argument (Text 1)?",
           "choices": [
-            "He would agree that glaciers moved many of the boulders but argue that her explanation does not account for all of them.",
             "He would reject the idea that glaciers ever covered the Tarrow Basin.",
             "He would argue that the grooves in the bedrock were carved by rivers rather than by ice.",
+            "He would agree that glaciers moved many of the boulders but argue that her explanation does not account for all of them.",
             "He would claim that falling rock from cliffs explains every boulder in the basin."
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "Kirov says all the boulders came by glacier. Del Valle grants that ice covered the basin and moved many boulders, but his eastern ridge cluster sits on soil younger than the ice and matches the cliffs above, so he would say her account leaves some boulders out. He accepts the glaciers, never mentions rivers or the grooves, and limits the cliff explanation to one cluster.",
           "skill": "craft.cross_text",
           "skill_id": "BOTH-READ-U03-S01",
           "secondary_skill_ids": [],
           "difficulty": 4,
           "trap_codes": {
-            "1": "contradicts_text",
-            "2": "not_in_passage",
+            "0": "contradicts_text",
+            "1": "not_in_passage",
             "3": "extreme"
           },
           "desmos_able": false,
@@ -2631,22 +2631,22 @@
           "num": 9,
           "type": "mcq",
           "passage": "S07-RW2H-P09",
-          "stem": "Which finding, if true, would most directly support Rao's hypothesis?",
+          "stem": "If it were found to be true, which result would most strongly back Rao's hypothesis?",
           "choices": [
+            "In laboratory dishes, the sheath blight fungus grew far more slowly when placed near the bacterium than when it was grown alone.",
             "Rice plants in the Merrow wetlands grow taller, on average, than rice plants grown in drier regions.",
             "The sheath blight fungus spread just as quickly in soil that contained the bacterium as in soil that did not.",
-            "In laboratory dishes, the sheath blight fungus grew far more slowly when placed near the bacterium than when it was grown alone.",
             "The bacterium is also common in wetlands that are far from any rice fields."
           ],
-          "answer": 2,
+          "answer": 0,
           "explanation": "Rao's hypothesis is that the bacterium slows the fungus, so a test showing the fungus grows more slowly near the bacterium supports it directly. Plant height says nothing about the fungus. Equal spread with or without the bacterium would weaken the hypothesis. Where else the bacterium lives does not show whether it slows the fungus.",
           "skill": "info.textual_evidence",
           "skill_id": "SAT-RW-U01-S01",
           "secondary_skill_ids": [],
           "difficulty": 3,
           "trap_codes": {
-            "0": "out_of_scope",
-            "1": "opposite_effect",
+            "1": "out_of_scope",
+            "2": "opposite_effect",
             "3": "wrong_claim"
           },
           "desmos_able": false,
@@ -2661,11 +2661,11 @@
           "stem": "Which quotation from \"Night Ferry\" most effectively illustrates the claim?",
           "choices": [
             "\"The deckhand coiled the rope and lit his pipe, / and gulls slept on the railings, row on row.\"",
-            "\"The harbor lights were twenty minutes off, / and yet we rode a year across the dark.\"",
             "\"We reached the farther pier before I knew / the town behind us had gone out of sight.\"",
-            "\"The water, black as slate, gave back no stars, / though overhead the sky was crowded with them.\""
+            "\"The water, black as slate, gave back no stars, / though overhead the sky was crowded with them.\"",
+            "\"The harbor lights were twenty minutes off, / and yet we rode a year across the dark.\""
           ],
-          "answer": 1,
+          "answer": 3,
           "explanation": "The claim has two parts: the crossing is short, and it feels much longer. Only the lines contrasting a twenty minute distance with riding \"a year across the dark\" show both. The deckhand and gulls are scenery, the arrival before the speaker noticed makes the trip feel quick, and the starless water describes the night rather than the length of the crossing.",
           "skill": "info.textual_evidence",
           "skill_id": "SAT-RW-U01-S02",
@@ -2673,8 +2673,8 @@
           "difficulty": 4,
           "trap_codes": {
             "0": "wrong_claim",
-            "2": "opposite_effect",
-            "3": "out_of_scope"
+            "1": "opposite_effect",
+            "2": "out_of_scope"
           },
           "desmos_able": false,
           "est_seconds": 85,
@@ -2687,20 +2687,20 @@
           "passage": "S07-RW2H-P11",
           "stem": "Which choice best describes data from the table that support Ekwueme's statement?",
           "choices": [
-            "Comet Aster-Kell has an orbital period of 76.2 years and comes within 0.3 AU of the Sun, closer than any other comet in the table.",
             "Comet Halvorsen has the shortest orbital period of the four comets, 5.4 years.",
             "Comet Brindle has an orbital period of 13.0 years and comes within 0.9 AU of the Sun.",
+            "Comet Aster-Kell has an orbital period of 76.2 years and comes within 0.3 AU of the Sun, closer than any other comet in the table.",
             "Comet Aster-Kell has an orbital period of 76.2 years and comes within 0.6 AU of the Sun."
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "The statement links the longest period with the closest approach. Aster-Kell has the longest period (76.2 years) and the smallest distance (0.3 AU), so it shows both. Halvorsen's short period says nothing about which comet comes closest, Brindle is neither the longest period nor the closest, and 0.6 AU is Marisol's distance, not Aster-Kell's.",
           "skill": "info.quantitative_evidence",
           "skill_id": "BOTH-READ-U03-S02",
           "secondary_skill_ids": [],
           "difficulty": 3,
           "trap_codes": {
-            "1": "partial_data",
-            "2": "wrong_row",
+            "0": "partial_data",
+            "1": "wrong_row",
             "3": "wrong_table_value"
           },
           "desmos_able": false,
@@ -2714,21 +2714,21 @@
           "passage": "S07-RW2H-P12",
           "stem": "Which choice most effectively uses data from the table to complete the text?",
           "choices": [
+            "the Brayford workshop, where weekly earnings fell from $10.00 to $9.40 as weekly hours dropped from 62 to 54.",
             "the Garrick workshop, where weekly hours dropped from 60 to 50.",
             "the Ostrander workshop, which paid the lowest weekly earnings of the four workshops in 1910.",
-            "the Lintel & Sons workshop, where weekly earnings fell from $10.25 to $8.50.",
-            "the Brayford workshop, where weekly earnings fell from $10.00 to $9.40 as weekly hours dropped from 62 to 54."
+            "the Lintel & Sons workshop, where weekly earnings fell from $10.25 to $8.50."
           ],
-          "answer": 3,
+          "answer": 0,
           "explanation": "The exception must be a workshop where weekly earnings did not rise. Only Brayford's earnings fell, from $10.00 to $9.40. Hours dropped everywhere, so Garrick's drop in hours is not an exception, and its earnings rose. Ostrander's low 1910 pay does not make it an exception, since its earnings rose. Lintel & Sons went from $8.50 to $10.25, a rise; the choice reads the years backward.",
           "skill": "info.quantitative_evidence",
           "skill_id": "BOTH-READ-U03-S02",
           "secondary_skill_ids": [],
           "difficulty": 4,
           "trap_codes": {
-            "0": "partial_data",
-            "1": "misread_data",
-            "2": "wrong_row"
+            "1": "partial_data",
+            "2": "misread_data",
+            "3": "wrong_row"
           },
           "desmos_able": false,
           "est_seconds": 100,
@@ -2741,19 +2741,19 @@
           "passage": "S07-RW2H-P13",
           "stem": "Which choice most logically completes the text?",
           "choices": [
-            "the mainland language will eventually adopt Teluvan's two separate words for \"we.\"",
             "a grammatical distinction learned early in life can stay intact even when a speaker seldom uses the language that has it.",
+            "the mainland language will eventually adopt Teluvan's two separate words for \"we.\"",
             "Teluvan speakers who move to the mainland soon lose the ability to tell the two words apart.",
             "every language spoken on an island has more than one word for \"we.\""
           ],
-          "answer": 1,
+          "answer": 0,
           "explanation": "Speakers who rarely use Teluvan still keep its two words for \"we\" apart, so the distinction survived years of disuse. Nothing suggests the mainland language is changing, the speakers kept the distinction rather than losing it, and one island language cannot show what every island language does.",
           "skill": "info.inferences",
           "skill_id": "BOTH-READ-U01-S03",
           "secondary_skill_ids": [],
           "difficulty": 4,
           "trap_codes": {
-            "0": "out_of_scope",
+            "1": "out_of_scope",
             "2": "contradicts_text",
             "3": "extreme"
           },
@@ -2793,22 +2793,22 @@
           "num": 15,
           "type": "mcq",
           "passage": "S07-RW2H-P15",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
-            "1872; excavations",
             "1872, excavations",
             "1872 excavations",
+            "1872; excavations",
             "1872, and, excavations"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "Both parts are complete sentences, and a semicolon can join them. A comma alone makes a comma splice, no punctuation runs the two sentences together, and the comma after \"and\" is not needed.",
           "skill": "conv.boundaries",
           "skill_id": "BOTH-ENG-U02-S03",
           "secondary_skill_ids": [],
           "difficulty": 2,
           "trap_codes": {
-            "1": "comma_splice",
-            "2": "run_on",
+            "0": "comma_splice",
+            "1": "run_on",
             "3": "unneeded_comma"
           },
           "desmos_able": false,
@@ -2820,23 +2820,23 @@
           "num": 16,
           "type": "mcq",
           "passage": "S07-RW2H-P16",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
+            "includes",
             "include",
             "are including",
-            "have included",
-            "includes"
+            "have included"
           ],
-          "answer": 3,
+          "answer": 0,
           "explanation": "The subject is the singular \"collection,\" not \"tablets\" or \"scholars,\" so the verb must be singular: \"includes.\" The other choices are plural verbs that agree with a noun in the phrases between the subject and the verb.",
           "skill": "conv.form_structure",
           "skill_id": "BOTH-ENG-U04-S01",
           "secondary_skill_ids": [],
           "difficulty": 3,
           "trap_codes": {
-            "0": "agreement_intervening",
             "1": "agreement_intervening",
-            "2": "agreement_intervening"
+            "2": "agreement_intervening",
+            "3": "agreement_intervening"
           },
           "desmos_able": false,
           "est_seconds": 55,
@@ -2847,22 +2847,22 @@
           "num": 17,
           "type": "mcq",
           "passage": "S07-RW2H-P17",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
+            "Vell: thin",
             "Vell; thin",
             "Vell. Thin",
-            "Vell: thin",
             "Vell, these are thin"
           ],
-          "answer": 2,
+          "answer": 0,
           "explanation": "The words after the blank name the sign that the first part of the sentence announces, and a colon introduces that explanation after a complete sentence. A semicolon needs a complete sentence on both sides, a period leaves \"Thin, branching channels...\" as a fragment, and \"these are thin...\" is a complete sentence joined with only a comma.",
           "skill": "conv.boundaries",
           "skill_id": "BOTH-ENG-U02-S04",
           "secondary_skill_ids": [],
           "difficulty": 3,
           "trap_codes": {
-            "0": "semicolon_misuse",
-            "1": "fragment",
+            "1": "semicolon_misuse",
+            "2": "fragment",
             "3": "comma_splice"
           },
           "desmos_able": false,
@@ -2874,14 +2874,14 @@
           "num": 18,
           "type": "mcq",
           "passage": "S07-RW2H-P18",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
             "the villagers of Tirsk say that their school stays cool through the summer without air conditioning.",
-            "the village school in Tirsk stays cool through the summer without air conditioning.",
             "summer heat rarely reaches the classrooms of the village school in Tirsk.",
-            "air conditioning is unnecessary at the village school in Tirsk, even in summer."
+            "air conditioning is unnecessary at the village school in Tirsk, even in summer.",
+            "the village school in Tirsk stays cool through the summer without air conditioning."
           ],
-          "answer": 1,
+          "answer": 3,
           "explanation": "The opening phrase describes something built from rammed earth and roofed with slate, so the school must come right after the comma. The other choices place the villagers, the summer heat, or air conditioning there, which says that one of those was built from rammed earth.",
           "skill": "conv.form_structure",
           "skill_id": "BOTH-ENG-U06-S01",
@@ -2889,8 +2889,8 @@
           "difficulty": 4,
           "trap_codes": {
             "0": "dangling_modifier",
-            "2": "dangling_modifier",
-            "3": "dangling_modifier"
+            "1": "dangling_modifier",
+            "2": "dangling_modifier"
           },
           "desmos_able": false,
           "est_seconds": 65,
@@ -2901,21 +2901,21 @@
           "num": 19,
           "type": "mcq",
           "passage": "S07-RW2H-P19",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
-            "Halloran—was",
             "Halloran, was",
+            "Halloran—was",
             "Halloran; was",
             "Halloran was"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "The phrase describing the paper opens with a dash, so it must close with a dash before the sentence continues with \"was rejected.\" A comma does not match the opening dash, a semicolon cuts the subject off from its verb, and no punctuation leaves the interruption unclosed.",
           "skill": "conv.boundaries",
           "skill_id": "BOTH-ENG-U03-S06",
           "secondary_skill_ids": [],
           "difficulty": 4,
           "trap_codes": {
-            "1": "unbalanced_commas",
+            "0": "unbalanced_commas",
             "2": "semicolon_misuse",
             "3": "unbalanced_commas"
           },
@@ -2928,7 +2928,7 @@
           "num": 20,
           "type": "mcq",
           "passage": "S07-RW2H-P20",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
             "wonders",
             "will wonder",
@@ -2955,14 +2955,14 @@
           "num": 21,
           "type": "mcq",
           "passage": "S07-RW2H-P21",
-          "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "stem": "Which choice correctly completes the text?",
           "choices": [
             "damage, however,",
-            "damage, however;",
             "damage; however,",
+            "damage, however;",
             "damage however,"
           ],
-          "answer": 2,
+          "answer": 1,
           "explanation": "Both parts are complete sentences, and \"however\" belongs to the second one, so a semicolon goes before it and a comma after it. Commas alone make a comma splice, a semicolon after \"however\" attaches it to the wrong sentence, and no punctuation before it runs the sentences together.",
           "skill": "conv.boundaries",
           "skill_id": "BOTH-ENG-U02-S06",
@@ -2970,7 +2970,7 @@
           "difficulty": 5,
           "trap_codes": {
             "0": "comma_splice",
-            "1": "semicolon_misuse",
+            "2": "semicolon_misuse",
             "3": "run_on"
           },
           "desmos_able": false,
@@ -2982,7 +2982,7 @@
           "num": 22,
           "type": "mcq",
           "passage": "S07-RW2H-P22",
-          "stem": "Which choice completes the text with the most logical transition?",
+          "stem": "Which transition fits best here?",
           "choices": [
             "For instance,",
             "However,",
@@ -3009,23 +3009,23 @@
           "num": 23,
           "type": "mcq",
           "passage": "S07-RW2H-P23",
-          "stem": "Which choice completes the text with the most logical transition?",
+          "stem": "Which transition fits best here?",
           "choices": [
-            "In the long run, though,",
             "As a result,",
             "Similarly,",
-            "In other words,"
+            "In other words,",
+            "In the long run, though,"
           ],
-          "answer": 0,
+          "answer": 3,
           "explanation": "The second sentence reports an early drop in jobs, and the third reports a later rise past the old level, so the transition must signal a later turn in the opposite direction. \"As a result\" would make the rise a consequence of the drop, \"Similarly\" calls it a matching point, and \"In other words\" calls it a restatement.",
           "skill": "expr.transitions",
           "skill_id": "BOTH-ENG-U01-S01",
           "secondary_skill_ids": [],
           "difficulty": 4,
           "trap_codes": {
+            "0": "wrong_transition",
             "1": "wrong_transition",
-            "2": "wrong_transition",
-            "3": "wrong_transition"
+            "2": "wrong_transition"
           },
           "desmos_able": false,
           "est_seconds": 60,
@@ -3036,14 +3036,14 @@
           "num": 24,
           "type": "mcq",
           "passage": "S07-RW2H-P24",
-          "stem": "Which choice completes the text with the most logical transition?",
+          "stem": "Which transition fits best here?",
           "choices": [
             "consequently,",
-            "for example,",
             "by contrast,",
+            "for example,",
             "in addition,"
           ],
-          "answer": 2,
+          "answer": 1,
           "explanation": "The stone bridges have stood unchanged, while the wooden bridge has been rebuilt again and again, so the sentence sets up a contrast. Nothing about the stone bridges causes the rebuilding, the wooden bridge is not an example of unchanged stone bridges, and \"in addition\" treats a difference as more of the same.",
           "skill": "expr.transitions",
           "skill_id": "BOTH-ENG-U01-S01",
@@ -3051,7 +3051,7 @@
           "difficulty": 4,
           "trap_codes": {
             "0": "wrong_transition",
-            "1": "wrong_transition",
+            "2": "wrong_transition",
             "3": "wrong_transition"
           },
           "desmos_able": false,
@@ -3065,21 +3065,21 @@
           "passage": "S07-RW2H-P25",
           "stem": "While researching a topic, a student has taken the following notes: The student wants to explain why the Hallam Crater is unusually well preserved. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
           "choices": [
+            "Because the Seravin Desert gets almost no rain, the 50,000-year-old Hallam Crater has escaped much of the wear that hides many craters, and its rim is still sharp.",
             "The Hallam Crater, about 1.2 kilometers wide, formed about 50,000 years ago in what is now the Seravin Desert.",
             "Geologists visit the Hallam Crater in the Seravin Desert to study how impacts shape rock.",
-            "The rim of the Hallam Crater, in the Seravin Desert, is still sharp and well preserved.",
-            "Because the Seravin Desert gets almost no rain, the 50,000-year-old Hallam Crater has escaped much of the wear that hides many craters, and its rim is still sharp."
+            "The rim of the Hallam Crater, in the Seravin Desert, is still sharp and well preserved."
           ],
-          "answer": 3,
+          "answer": 0,
           "explanation": "Explaining why the crater is well preserved needs both the cause (almost no rain, so little wear) and the result (a sharp rim). Only the first choice gives both. The size and age, and the geologists' visits, do not address preservation, and the sharp rim alone states the result without the reason.",
           "skill": "expr.rhetorical_synthesis",
           "skill_id": "SAT-RW-U02-S01",
           "secondary_skill_ids": [],
           "difficulty": 3,
           "trap_codes": {
-            "0": "misses_goal",
             "1": "misses_goal",
-            "2": "partial_support"
+            "2": "misses_goal",
+            "3": "partial_support"
           },
           "desmos_able": false,
           "est_seconds": 60,
@@ -3092,20 +3092,20 @@
           "passage": "S07-RW2H-P26",
           "stem": "While researching a topic, a student has taken the following notes: The student wants to emphasize a difference in how the two languages form number words. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
           "choices": [
-            "Orvish names 47 as \"four tens and seven,\" whereas Tamlic, which counts in twenties instead of tens, names it \"two twenties and seven.\"",
             "Researchers compared the number words of two languages, Orvish and Tamlic.",
             "Orvish builds its number words from groups of ten, just as English does.",
+            "Orvish names 47 as \"four tens and seven,\" whereas Tamlic, which counts in twenties instead of tens, names it \"two twenties and seven.\"",
             "In Tamlic, the word for 47 translates as \"two twenties and seven.\""
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "A difference needs both languages side by side. Only the first choice contrasts the Orvish and Tamlic words for the same number and names the reason (tens versus twenties). The second choice names the languages without any difference, and the last two each describe only one language.",
           "skill": "expr.rhetorical_synthesis",
           "skill_id": "SAT-RW-U02-S01",
           "secondary_skill_ids": [],
           "difficulty": 4,
           "trap_codes": {
-            "1": "misses_goal",
-            "2": "partial_support",
+            "0": "misses_goal",
+            "1": "partial_support",
             "3": "partial_support"
           },
           "desmos_able": false,
