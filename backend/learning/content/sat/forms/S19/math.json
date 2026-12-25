@@ -52,7 +52,7 @@
      "id": "S19-M1-02",
      "num": 2,
      "type": "mcq",
-     "stem": "A label printer produces 138 labels in 6 minutes. At this rate, how many labels does the printer produce in 15 minutes?",
+     "stem": "A garden sprinkler system delivers 138 liters of water in 6 minutes. At this rate, how many liters of water does the system deliver in 15 minutes?",
      "choices": [
       "147",
       "345",
@@ -60,7 +60,7 @@
       "23"
      ],
      "answer": 1,
-     "explanation": "The rate is 138/6 = 23 labels per minute, so in 15 minutes the printer makes 23 × 15 = 345 labels. Adding 9 to 138 because 15 is 9 more than 6 gives 147. Multiplying 138 by 15 gives 2,070, which ignores that 138 labels took 6 minutes. 23 is the number made in one minute.",
+     "explanation": "The rate is 138/6 = 23 liters per minute, so in 15 minutes the system delivers 23 × 15 = 345 liters. Adding 9 to 138 because 15 is 9 more than 6 gives 147. Multiplying 138 by 15 gives 2,070, which ignores that 138 liters took 6 minutes. 23 is the amount delivered in one minute.",
      "skill": "data.ratios_rates",
      "skill_id": "BOTH-MATH-U07-S02",
      "secondary_skill_ids": [],
@@ -470,15 +470,15 @@
      "id": "S19-M1-17",
      "num": 17,
      "type": "mcq",
-     "stem": "Reservoir A holds 1,800 liters of water and is being drained at a constant rate of 45 liters per minute. At the same time, reservoir B holds 600 liters and is being filled at a constant rate of 30 liters per minute. After how many minutes will the two reservoirs hold the same amount of water?",
+     "stem": "Candle A is 30 centimeters tall and burns down at a constant rate of 1.5 centimeters per hour. Candle B is 18 centimeters tall and burns down at a constant rate of 0.75 centimeter per hour. Both candles are lit at the same time. After how many hours will the two candles be the same height?",
      "choices": [
       "8",
-      "40",
-      "80",
+      "24",
+      "20",
       "16"
      ],
      "answer": 3,
-     "explanation": "After t minutes, A holds 1,800 − 45t liters and B holds 600 + 30t liters. Setting them equal gives 1,200 = 75t, so t = 16. Dividing 600 by 75 gives 8. Using only B's rate gives 1,200/30 = 40. Subtracting the rates instead of adding them gives 1,200/15 = 80, but the gap closes from both sides at once.",
+     "explanation": "After t hours, candle A is 30 − 1.5t centimeters tall and candle B is 18 − 0.75t centimeters tall. Setting them equal gives 12 = 0.75t, so t = 16, when both are 6 centimeters tall. Dividing the 12-centimeter gap by A's rate alone gives 8. 24 is when candle B would burn out, and 20 is when candle A would burn out.",
      "skill": "lin.one_var",
      "skill_id": "BOTH-MATH-U01-S04",
      "secondary_skill_ids": [
@@ -486,9 +486,9 @@
      ],
      "difficulty": 4,
      "trap_codes": {
-      "0": "wrong_quantity",
-      "1": "dropped_term",
-      "2": "sign_error"
+      "0": "dropped_term",
+      "1": "wrong_quantity",
+      "2": "wrong_quantity"
      },
      "desmos_able": true,
      "est_seconds": 100,
@@ -578,18 +578,17 @@
      "id": "S19-M1-21",
      "num": 21,
      "type": "spr",
-     "stem": "An exponential function f is defined by f(x) = ab^x, where a and b are positive constants. If f(2) = 50 and f(5) = 400, what is the value of f(0) ?",
+     "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(3)/f(1) = 16 and f(0) + f(1) = 15, what is the value of f(2) ?",
      "choices": null,
      "answer": null,
      "spr_answers": [
-      "12.5",
-      "25/2"
+      "48"
      ],
      "common_wrong": {
-      "25": "partial_step",
-      "100": "wrong_operation"
+      "12": "partial_step",
+      "192": "wrong_quantity"
      },
-     "explanation": "Dividing, f(5)/f(2) = b³ = 400/50 = 8, so b = 2. Then f(2) = a(2)² = 4a = 50, so a = 12.5, and f(0) = a = 12.5. Stepping back only one step from f(2) gives f(1) = 25. Multiplying by 2 instead of dividing gives 100, which is f(3).",
+     "explanation": "f(3)/f(1) = ab³/(ab) = b² = 16, so b = 4, since b is positive. Then f(0) + f(1) = a + 4a = 5a = 15, so a = 3, and f(2) = 3(4²) = 48. 12 is f(1), one step short, and 192 is f(3).",
      "skill": "adv.nonlinear_functions",
      "skill_id": "BOTH-MATH-U06-S02",
      "secondary_skill_ids": [],
@@ -641,15 +640,15 @@
      "id": "S19-M2E-01",
      "num": 1,
      "type": "mcq",
-     "stem": "If x/4 + 3 = 10, what is the value of x ?",
+     "stem": "If 3(x − 4) = 27, what is the value of x ?",
      "choices": [
-      "7",
-      "28",
-      "52",
-      "40"
+      "9",
+      "13",
+      "5",
+      "31/3"
      ],
      "answer": 1,
-     "explanation": "Subtract 3 to get x/4 = 7, then multiply by 4 to get x = 28. Stopping at 7 skips the last step. Adding 3 instead of subtracting gives x/4 = 13 and x = 52. Multiplying 10 by 4 without first subtracting 3 gives 40.",
+     "explanation": "Divide both sides by 3 to get x − 4 = 9, then add 4 to get x = 13. Stopping at 9 skips the last step. Subtracting 4 instead of adding gives 5. Multiplying only the x by 3 gives 3x − 4 = 27 and x = 31/3.",
      "skill": "lin.one_var",
      "skill_id": "BOTH-MATH-U01-S01",
      "secondary_skill_ids": [],
@@ -657,7 +656,7 @@
      "trap_codes": {
       "0": "partial_step",
       "2": "sign_error",
-      "3": "dropped_term"
+      "3": "distribution_error"
      },
      "desmos_able": true,
      "est_seconds": 35,
@@ -743,15 +742,15 @@
      "id": "S19-M2E-05",
      "num": 5,
      "type": "mcq",
-     "stem": "The function f is defined by f(x) = 5x − 8. For what value of x does f(x) = 27 ?",
+     "stem": "The function f is defined by f(x) = 4x + 9. For what value of x does f(x) = 37 ?",
      "choices": [
-      "127",
-      "19/5",
-      "35",
+      "157",
+      "23/2",
+      "28",
       "7"
      ],
      "answer": 3,
-     "explanation": "Set 5x − 8 = 27, so 5x = 35 and x = 7. 127 is f(27), not the input that gives 27. Subtracting 8 instead of adding gives 5x = 19. 35 is the value of 5x.",
+     "explanation": "Set 4x + 9 = 37, so 4x = 28 and x = 7. 157 is f(37), not the input that gives 37. Adding 9 instead of subtracting gives 4x = 46 and x = 23/2. 28 is the value of 4x.",
      "skill": "lin.functions",
      "skill_id": "BOTH-MATH-U06-S01",
      "secondary_skill_ids": [],
@@ -873,7 +872,7 @@
      "id": "S19-M2E-10",
      "num": 10,
      "type": "mcq",
-     "stem": "Data set A consists of the values 12, 15, 15, 18, and 20. Data set B is formed by adding 7 to every value in data set A. Which statement about the two data sets is true?",
+     "stem": "Data set A consists of the values 31, 34, 34, 40, and 46. Data set B is formed by adding 7 to every value in data set A. Which statement about the two data sets is true?",
      "choices": [
       "The range of data set B is 7 greater than the range of data set A.",
       "The two data sets have the same mean.",
@@ -881,7 +880,7 @@
       "The standard deviation of data set B is greater than that of data set A."
      ],
      "answer": 2,
-     "explanation": "Adding the same number to every value shifts the whole set without spreading it out. The range of each set is 20 − 12 = 8 (for B, 27 − 19 = 8), so the ranges are equal. The range does not grow by 7. The mean of B is 7 greater than the mean of A. The standard deviation, like the range, stays the same.",
+     "explanation": "Adding the same number to every value shifts the whole set without spreading it out. The range of A is 46 − 31 = 15, and the range of B is 53 − 38 = 15, so the ranges are equal. The range does not grow by 7. The mean of B is 7 greater than the mean of A. The standard deviation, like the range, stays the same.",
      "skill": "data.one_var_data",
      "skill_id": "BOTH-MATH-U08-S02",
      "secondary_skill_ids": [
@@ -1109,49 +1108,51 @@
      "id": "S19-M2E-19",
      "num": 19,
      "type": "mcq",
-     "stem": "In the xy-plane, a circle has the equation (x + 8)² + (y − 3)² = 36. What are the center and the radius of the circle?",
+     "stem": "In the xy-plane, a circle has its center at (−8, 3) and passes through the point (−2, 11). Which equation defines the circle?",
      "choices": [
-      "Center (8, −3), radius 6",
-      "Center (−8, 3), radius 36",
-      "Center (−8, 3), radius 6",
-      "Center (8, −3), radius 36"
+      "(x − 8)² + (y + 3)² = 100",
+      "(x + 8)² + (y − 3)² = 10",
+      "(x + 8)² + (y − 3)² = 100",
+      "(x + 2)² + (y − 11)² = 100"
      ],
      "answer": 2,
-     "explanation": "A circle (x − h)² + (y − k)² = r² has center (h, k) and radius r. Here x + 8 = x − (−8), so the center is (−8, 3), and r² = 36, so r = 6. Center (8, −3) flips the signs, and 36 is r², not r.",
+     "explanation": "The radius is the distance from the center to the point: √((−2 + 8)² + (11 − 3)²) = √(36 + 64) = 10. A circle with center (h, k) and radius r is (x − h)² + (y − k)² = r², so the equation is (x + 8)² + (y − 3)² = 100. Writing x − 8 and y + 3 flips the center's signs. Using 10 on the right side forgets to square the radius. The last choice centers the circle at the point on the circle instead of at the center.",
      "skill": "geom.circles",
      "skill_id": "BOTH-MATH-U11-S04",
-     "secondary_skill_ids": [],
+     "secondary_skill_ids": [
+      "BOTH-MATH-U10-S09"
+     ],
      "difficulty": 3,
      "trap_codes": {
       "0": "sign_error",
-      "1": "forgot_root",
-      "3": "sign_error"
+      "1": "forgot_square",
+      "3": "wrong_quantity"
      },
      "desmos_able": false,
-     "est_seconds": 55,
+     "est_seconds": 75,
      "test_format": "SAT"
     },
     {
      "id": "S19-M2E-20",
      "num": 20,
      "type": "mcq",
-     "stem": "In the xy-plane, line ℓ has the equation y = −(2/3)x + 4. Line m is perpendicular to line ℓ, and the point (4, 1) lies on line m. Which equation defines line m ?",
+     "stem": "In the xy-plane, line ℓ has the equation 2x + 5y = 10. Line m is parallel to line ℓ and passes through the point (−5, 6). What is the y-coordinate of the y-intercept of line m ?",
      "choices": [
-      "y = −(2/3)x + 11/3",
-      "y = −(3/2)x + 7",
-      "y = (3/2)x − 5",
-      "y = (3/2)x + 1"
+      "8",
+      "2",
+      "4",
+      "18.5"
      ],
      "answer": 2,
-     "explanation": "A perpendicular line has the negative reciprocal slope, 3/2. Through (4, 1): 1 = (3/2)(4) + b, so b = −5, and m is y = (3/2)x − 5. Slope −2/3 gives a parallel line. Slope −3/2 is the reciprocal without the sign change. y = (3/2)x + 1 has the right slope but does not pass through (4, 1).",
+     "explanation": "Solving 2x + 5y = 10 for y gives y = −(2/5)x + 2, so line ℓ has slope −2/5, and the parallel line m has the same slope. Through (−5, 6): 6 = −(2/5)(−5) + b = 2 + b, so b = 4. Getting 8 treats −(2/5)(−5) as −2. 2 is the y-intercept of line ℓ itself. 18.5 uses the perpendicular slope 5/2.",
      "skill": "lin.two_var",
      "skill_id": "BOTH-MATH-U02-S04",
      "secondary_skill_ids": [],
      "difficulty": 3,
      "trap_codes": {
-      "0": "slope_rule",
-      "1": "slope_rule",
-      "3": "substitution_error"
+      "0": "sign_error",
+      "1": "wrong_quantity",
+      "3": "slope_rule"
      },
      "desmos_able": true,
      "est_seconds": 75,
@@ -1161,17 +1162,17 @@
      "id": "S19-M2E-21",
      "num": 21,
      "type": "spr",
-     "stem": "The function f is defined by f(x) = −2x² + 12x − 7. What is the maximum value of f(x) ?",
+     "stem": "The function f is defined by f(x) = −2(x − 3)(x − 9). What is the maximum value of f(x) ?",
      "choices": null,
      "answer": null,
      "spr_answers": [
-      "11"
+      "18"
      ],
      "common_wrong": {
-      "3": "wrong_feature",
-      "-7": "wrong_feature"
+      "6": "wrong_feature",
+      "-54": "wrong_feature"
      },
-     "explanation": "The vertex is at x = −12/(2 × (−2)) = 3, and f(3) = −18 + 36 − 7 = 11. Since the leading coefficient is negative, this is the maximum. 3 is where the maximum occurs, not its value. −7 is the y-intercept.",
+     "explanation": "The zeros are 3 and 9, and a parabola's vertex lies halfway between its zeros, at x = 6. Then f(6) = −2(3)(−3) = 18. The leading coefficient is negative, so this is a maximum. 6 is where the maximum occurs, not its value, and −54 is f(0), the y-intercept.",
      "skill": "adv.nonlinear_functions",
      "skill_id": "BOTH-MATH-U05-S04",
      "secondary_skill_ids": [],
@@ -1377,17 +1378,17 @@
      "id": "S19-M2H-07",
      "num": 7,
      "type": "spr",
-     "stem": "A right circular cone is 15 centimeters tall, and its base has radius 6 centimeters. A right circular cylinder has the same base radius as the cone and holds the same volume. How tall, in centimeters, is the cylinder?",
+     "stem": "A solid metal sphere with a radius of 6 centimeters is melted down and recast, with no metal lost, as a solid right circular cylinder whose base has a radius of 4 centimeters. What is the height, in centimeters, of the cylinder?",
      "choices": null,
      "answer": null,
      "spr_answers": [
-      "5"
+      "18"
      ],
      "common_wrong": {
-      "15": "formula_error",
-      "45": "formula_error"
+      "13.5": "formula_error",
+      "72": "wrong_quantity"
      },
-     "explanation": "The cone's volume is (1/3)π(6²)(15) = 180π cubic centimeters. The cylinder's volume is π(6²)h = 36πh, so 36πh = 180π and h = 5. 15 ignores the 1/3 in the cone formula, and 45 multiplies by 3 instead of dividing.",
+     "explanation": "The sphere's volume is (4/3)π(6³) = (4/3)(216)π = 288π cubic centimeters. The cylinder's volume is π(4²)h = 16πh, so 16πh = 288π and h = 18. Leaving out the 4/3 gives 216/16 = 13.5. Dividing 288 by the radius 4 instead of by 4² gives 72.",
      "skill": "geom.area_volume",
      "skill_id": "BOTH-MATH-U10-S07",
      "secondary_skill_ids": [],
@@ -1429,15 +1430,15 @@
      "id": "S19-M2H-09",
      "num": 9,
      "type": "mcq",
-     "stem": "A researcher selected 300 adults at random from a city's list of registered voters. Each adult reported how many hours they usually sleep and whether they usually drink coffee after 3 p.m. The adults who drank coffee after 3 p.m. reported less sleep on average than those who did not. Which conclusion is best supported by the study?",
+     "stem": "A hospital chose 250 employees at random from its full staff list and asked each one how many night shifts they had worked in the past month and how many headaches they had had. Employees who had worked more night shifts tended to report more headaches. Which conclusion is best supported by the study?",
      "choices": [
-      "Drinking coffee after 3 p.m. causes the city's adults to sleep less.",
-      "Among all adults in the country, drinking coffee after 3 p.m. is associated with less sleep.",
-      "Drinking coffee after 3 p.m. is not related to the amount of sleep people get.",
-      "Among the city's registered voters, drinking coffee after 3 p.m. is associated with reporting less sleep."
+      "Working night shifts causes the hospital's employees to get more headaches.",
+      "Among all health care workers in the country, working more night shifts is associated with more headaches.",
+      "The number of night shifts worked is not related to the number of headaches reported.",
+      "Among the hospital's employees, working more night shifts is associated with reporting more headaches."
      ],
      "answer": 3,
-     "explanation": "The sample was chosen at random from the city's registered voters, so the result can be generalized to that group, but the study only observed habits, so it shows an association, not a cause. Claiming cause needs an experiment with random assignment. The whole country was never sampled. The study did find a difference in sleep, so it does not show that the two are unrelated.",
+     "explanation": "The sample was chosen at random from the hospital's whole staff, so the result can be generalized to that staff, but the study only observed shifts and headaches, so it shows an association, not a cause. Claiming cause needs an experiment with random assignment. Health care workers across the country were never sampled. The study did find a pattern, so it does not show that the two are unrelated.",
      "skill": "data.evaluating_claims",
      "skill_id": "BOTH-MATH-U08-S07",
      "secondary_skill_ids": [],
@@ -1531,17 +1532,17 @@
      "id": "S19-M2H-13",
      "num": 13,
      "type": "spr",
-     "stem": "In the xy-plane, line p passes through the points (−2, 7) and (4, −5). Line q is perpendicular to line p and passes through the point (6, 8). What is the y-coordinate of the y-intercept of line q ?",
+     "stem": "In the xy-plane, line p passes through the points (1, 9) and (5, −3). Line q is perpendicular to line p and passes through the point (9, 2). Line q meets the x-axis at the point (c, 0). What is the value of c ?",
      "choices": null,
      "answer": null,
      "spr_answers": [
-      "5"
+      "3"
      ],
      "common_wrong": {
-      "20": "slope_rule",
-      "-4": "slope_rule"
+      "-1": "wrong_quantity",
+      "29/3": "slope_rule"
      },
-     "explanation": "The slope of p is (−5 − 7)/(4 − (−2)) = −12/6 = −2, so q has slope 1/2. Through (6, 8): 8 = (1/2)(6) + b, so b = 5. Using slope −2 gives 8 = −12 + b and b = 20. Using slope 2 gives b = −4.",
+     "explanation": "The slope of p is (−3 − 9)/(5 − 1) = −12/4 = −3, so q has slope 1/3. Through (9, 2): 2 = (1/3)(9) + b, so b = −1 and q is y = (1/3)x − 1. Setting y = 0 gives x = 3. −1 is the y-intercept, not the x-intercept. Using slope −3 for q gives y = −3x + 29, which crosses the x-axis at 29/3.",
      "skill": "lin.two_var",
      "skill_id": "BOTH-MATH-U02-S04",
      "secondary_skill_ids": [],
@@ -1711,22 +1712,22 @@
      "id": "S19-M2H-20",
      "num": 20,
      "type": "mcq",
-     "stem": "In the xy-plane, the graph of y = f(x) passes through the point (3, −2). Which point must lie on the graph of y = f(x − 4) + 5 ?",
+     "stem": "In the xy-plane, the graph of y = f(x) passes through the point (3, −2). Which point must lie on the graph of y = −f(x + 1) ?",
      "choices": [
-      "(−1, 3)",
-      "(7, −7)",
-      "(7, 3)",
-      "(−1, −7)"
+      "(4, 2)",
+      "(2, −2)",
+      "(2, 2)",
+      "(4, −2)"
      ],
      "answer": 2,
-     "explanation": "Replacing x with x − 4 shifts the graph 4 units right, and adding 5 shifts it 5 units up, so (3, −2) moves to (3 + 4, −2 + 5) = (7, 3). Shifting left gives an x-coordinate of −1, and shifting down gives a y-coordinate of −7.",
+     "explanation": "Replacing x with x + 1 shifts the graph 1 unit left, so the x-coordinate becomes 3 − 1 = 2. The negative sign in front reflects the graph across the x-axis, so the y-coordinate becomes −(−2) = 2. The point is (2, 2). An x-coordinate of 4 shifts right instead of left, and a y-coordinate of −2 skips the reflection.",
      "skill": "adv.nonlinear_functions",
      "skill_id": "BOTH-MATH-U06-S06",
      "secondary_skill_ids": [],
      "difficulty": 4,
      "trap_codes": {
       "0": "wrong_direction",
-      "1": "wrong_direction",
+      "1": "sign_error",
       "3": "wrong_direction"
      },
      "desmos_able": false,

@@ -101,7 +101,7 @@
      "genre": "Informational: Science",
      "source": "Written for Aptora practice materials. The people, places, and studies described are fictional.",
      "paragraphs": [
-      "Agronomist Teo Rinaldi hypothesizes that planting rows of sunflowers along the edges of squash fields reduces damage from squash bugs. According to Rinaldi, the sunflowers attract predatory insects that eat the squash bugs."
+      "Entomologist Dara Kwan hypothesizes that female Palla moths avoid laying eggs on willow leaves that caterpillars have already chewed. According to Kwan, chewed willow leaves release a chemical that the moths can smell, and the moths steer away from that scent."
      ]
     },
     {
@@ -233,7 +233,7 @@
      "genre": "Informational: Humanities",
      "source": "Written for Aptora practice materials. The people, places, and studies described are fictional.",
      "paragraphs": [
-      "When the Orvel Bridge opened to traffic in 1934, it ______ the longest suspension span in the region, a title it held for nearly two decades."
+      "By the time the keeper of the Skerra Point lighthouse reached the rocks that morning, the overnight storm ______ two of the station's three lanterns, leaving only the smallest one still lit."
      ]
     },
     {
@@ -534,23 +534,23 @@
      "num": 9,
      "type": "mcq",
      "passage": "S19-RW1-P09",
-     "stem": "Which finding, if true, would most directly support Rinaldi's hypothesis?",
+     "stem": "Which finding, if true, would most directly support Kwan's hypothesis?",
      "choices": [
-      "Squash plants grown without sunflower borders produced fewer flowers in dry years than in wet years.",
-      "Fields bordered by sunflowers had more predatory insects and fewer squash bugs on the squash plants than fields without sunflower borders.",
-      "Predatory insects were more common in sunflower-bordered fields, but squash bugs were just as numerous there as in fields without borders.",
-      "Squash bugs that fed on sunflowers laid fewer eggs than squash bugs that fed on squash."
+      "Palla moth caterpillars grow faster when they feed on willow than when they feed on birch.",
+      "In a test, Palla moths laid far fewer eggs on undamaged willow leaves sprayed with the chemical than on undamaged willow leaves sprayed with water.",
+      "Palla moths laid fewer eggs on chewed willow leaves than on undamaged ones, but undamaged leaves sprayed with the chemical received as many eggs as untreated leaves.",
+      "Willow trees with many chewed leaves grew fewer new shoots the following spring."
      ],
      "answer": 1,
-     "explanation": "The hypothesis links sunflower borders to more predators and, through them, to fewer squash bugs. Finding both more predators and fewer bugs in bordered fields supports each step. Flower counts in dry and wet years say nothing about sunflowers or bugs. More predators with no drop in squash bugs supports only the first step and undercuts the second. Egg laying on sunflowers is a different mechanism from the one Rinaldi proposes.",
+     "explanation": "Kwan's hypothesis says the chemical itself is what drives moths away. Spraying the chemical on undamaged leaves and finding far fewer eggs isolates that cause, so it supports her. How fast caterpillars grow on different trees and how many shoots chewed willows grow say nothing about where moths lay eggs. If the chemical alone made no difference, the moths' avoidance of chewed leaves would have some other cause, which weakens the hypothesis.",
      "skill": "info.textual_evidence",
      "skill_id": "SAT-RW-U01-S01",
      "secondary_skill_ids": [],
      "difficulty": 3,
      "trap_codes": {
       "0": "out_of_scope",
-      "2": "partial_support",
-      "3": "wrong_claim"
+      "2": "opposite_effect",
+      "3": "out_of_scope"
      },
      "desmos_able": false,
      "est_seconds": 75,
@@ -806,13 +806,13 @@
      "passage": "S19-RW1-P19",
      "stem": "Which choice correctly completes the text?",
      "choices": [
-      "is",
-      "will be",
-      "was",
-      "has been"
+      "shatters",
+      "will shatter",
+      "had shattered",
+      "is shattering"
      ],
      "answer": 2,
-     "explanation": "The bridge opened in 1934 and held its title for two decades in the past, so the simple past was is right. Is and will be put the past event in the present and future. Has been suggests the bridge still holds the title, which the text says it held only for a time.",
+     "explanation": "The storm broke the lanterns before the keeper arrived, an event earlier than another past event, so the past perfect had shattered is right. Shatters and is shattering put the action in the present, and will shatter puts it in the future, all of which clash with reached.",
      "skill": "conv.form_structure",
      "skill_id": "BOTH-ENG-U05-S01",
      "secondary_skill_ids": [],
@@ -1090,7 +1090,7 @@
      "genre": "Informational: Social Science",
      "source": "Written for Aptora practice materials. The people, places, and studies described are fictional.",
      "paragraphs": [
-      "The Linden Public Library lends more than books. Since 2018, it has kept a cabinet of seed packets, from beans to sunflowers, that patrons can check out for free. At the end of the growing season, gardeners are asked to save seeds from their best plants and return them, so the collection grows each year with varieties suited to the local soil."
+      "Every day at noon, someone rings the single bell in the square of the town of Orlen. Since 1952, the bell has been rung by hand by a volunteer, and the town keeps a ledger in which each ringer signs their name after ringing it. The ledger now holds more than 4,000 signatures, including those of three generations of one family."
      ]
     },
     {
@@ -1464,20 +1464,20 @@
      "passage": "S19-RW2E-P05",
      "stem": "Which choice best describes the main purpose of the text?",
      "choices": [
-      "To argue that public libraries should stop lending books",
-      "To describe a library program that lends seeds and explain how the collection renews itself",
-      "To give instructions for saving seeds from bean plants",
-      "To compare gardening conditions in different regions"
+      "To argue that Orlen should replace its bell with an electric one",
+      "To describe a town tradition and the record that the tradition has produced",
+      "To explain how bells like Orlen's are cast and tuned",
+      "To compare Orlen's bell with the bells of other towns"
      ],
      "answer": 1,
-     "explanation": "The text introduces the library's seed cabinet and explains how returned seeds keep the collection growing. It says the library lends more than books, not that it should stop lending them. Beans are only one example of a seed, and no instructions are given. No other regions are mentioned.",
+     "explanation": "The text describes the daily hand ringing of Orlen's bell and the ledger of signatures that the custom has built up since 1952. Nothing argues for an electric bell. The text says nothing about how bells are made. No other town is mentioned.",
      "skill": "craft.text_structure",
      "skill_id": "BOTH-READ-U02-S02",
      "secondary_skill_ids": [],
      "difficulty": 2,
      "trap_codes": {
-      "0": "contradicts_text",
-      "2": "too_narrow",
+      "0": "not_in_passage",
+      "2": "out_of_scope",
       "3": "not_in_passage"
      },
      "desmos_able": false,
