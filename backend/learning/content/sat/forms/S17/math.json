@@ -4,7 +4,7 @@
   "section": "math",
   "version": 1,
   "status": "draft",
-  "notes": "Original Aptora form S17. Domain mix from the College Board Digital SAT Suite Specifications Overview (satsuite.collegeboard.org/media/pdf/digital-sat-test-spec-overview.pdf, Table 3, checked 2026-12-25), matching form S01: M1 has 8 Algebra, 7 Advanced Math, 4 Problem-Solving and Data Analysis and 3 Geometry and Trigonometry questions, and each module 2 has 7, 8, 3 and 4, so a student sees 15, 15, 7 and 7. 18 of 66 questions are student-produced responses. Keys and two blind solves are in solutions/.",
+  "notes": "Original questions written for Aptora (form S17). Each module uses our own domain mix for 22 questions, our own split of the section shares in content/videos/facts.md and the same split as form S01: Algebra 8, Advanced Math 7, Problem-Solving and Data Analysis 4, Geometry and Trigonometry 3 in M1; 7, 8, 3 and 4 in each module 2, so a student sees 15, 15, 7 and 7. 18 of 66 questions are student-produced responses. Keys and two blind solves are in solutions/.",
   "routing": {
     "after": "M1",
     "easy": "M2E",
@@ -373,15 +373,15 @@
           "id": "S17-M1-13",
           "num": 13,
           "type": "mcq",
-          "stem": "A closed storage tank is a right circular cylinder with a radius of 3 meters and a height of 8 meters, and it stands on one of its circular ends. A crew paints the curved side and the top of the tank but not the bottom, which rests on the ground. What is the area, in square meters, that the crew paints?",
+          "stem": "A closed storage tank is a right circular cylinder with a radius of 4 meters and a height of 5 meters, and it stands on one of its circular ends. A crew paints the curved side and the top of the tank but not the bottom, which rests on the ground. What is the area, in square meters, that the crew paints?",
           "choices": [
-            "33π",
-            "48π",
-            "57π",
-            "66π"
+            "36π",
+            "40π",
+            "56π",
+            "72π"
           ],
           "answer": 2,
-          "explanation": "The curved side has area 2π(3)(8) = 48π and the top has area π(3)² = 9π, for 57π in all. 48π leaves out the top, 66π also paints the bottom, and 33π uses π(3)(8) for the side.",
+          "explanation": "The curved side has area 2π(4)(5) = 40π and the top has area π(4)² = 16π, for 56π in all. 40π leaves out the top, 72π also paints the bottom, and 36π uses π(4)(5) for the side.",
           "skill": "geom.area_volume",
           "skill_id": "BOTH-MATH-U10-S07",
           "secondary_skill_ids": [

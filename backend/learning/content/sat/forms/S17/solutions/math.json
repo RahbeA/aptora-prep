@@ -49,14 +49,14 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "h(t) = 0 means height 0, the lower floor, which happens at t = 16 seconds."
+        "work": "h(t) = 0 means the height above the lower floor is zero, and 7.2 / 0.45 = 16 confirms t = 16 seconds. So the rider reaches the lower floor 16 seconds after stepping on."
       },
       "solver_b": {
         "answer": 1,
-        "work": "h(t)=0 means height 0, the lower floor, reached at t=16 s. Check: 7.2/0.45 = 16."
+        "work": "h(t) = 0 means the height above the lower floor is 0, so t = 16 is the time in seconds when the rider reaches the lower floor. Check: 7.2 - 0.45(16) = 0. The starting height is 7.2 m and the rate is 0.45 m per second, which rules out the other three choices."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
     },
     {
       "id": "S17-M1-05",
@@ -123,14 +123,14 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "x^2 + 6x - k = 0 has roots summing to -6. Other root = -6 - 2 = -8."
+        "work": "Plug in x = 2: k = 4 + 12 = 16, so x^2 + 6x minus 16 = 0, which factors as (x minus 2)(x + 8) = 0. The other solution is negative 8 (also, the roots must sum to negative 6)."
       },
       "solver_b": {
         "answer": 1,
-        "work": "x^2+6x-k=0 has root sum -6, so other root = -8. Check: k = 4+12 = 16, and 64-48 = 16."
+        "work": "Substituting x = 2 gives k = 4 + 12 = 16, so x^2 + 6x - 16 = (x - 2)(x + 8) = 0 and the other solution is -8. Check: the roots sum to -6, and 64 - 48 = 16."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
     },
     {
       "id": "S17-M1-10",
@@ -181,14 +181,14 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "Curved side 2pi(3)(8) = 48pi plus top pi(3^2) = 9pi gives 57pi."
+        "work": "Curved side area = 2 * pi * r * h = 2 * pi * 4 * 5 = 40 pi. Top area = pi * 4^2 = 16 pi. Total painted = 40 pi + 16 pi = 56 pi."
       },
       "solver_b": {
         "answer": 2,
-        "work": "Lateral 2pi(3)(8) = 48pi plus top pi(9) = 9pi gives 57pi. Check: total surface 66pi minus bottom 9pi = 57pi."
+        "work": "Curved side = 2π(4)(5) = 40π and top = π(4^2) = 16π, for a total of 56π. 40π omits the top and 72π wrongly includes the bottom."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
     },
     {
       "id": "S17-M1-14",
@@ -387,14 +387,14 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "15 + 1.5t = 30 gives t = 10; 15 + 1.5t = 75 gives t = 40. Difference is 30 minutes."
+        "work": "15 + 1.5t = 30 gives t = 10, and 15 + 1.5t = 75 gives t = 40, both inside the 0 to 50 domain. The difference is 40 minus 10 = 30 minutes (equivalently 45 percent / 1.5 percent per minute)."
       },
       "solver_b": {
         "answer": 2,
-        "work": "C = 30 at t = 10 and C = 75 at t = 40; 40 - 10 = 30 minutes. Check: 45 points / 1.5 per minute = 30."
+        "work": "C = 30 at t = 10 and C = 75 at t = 40, a difference of 30 minutes. Check by rate: a 45-point rise at 1.5 per minute is 30 minutes, and both times lie within 0 to 50."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
     },
     {
       "id": "S17-M2E-06",
@@ -577,14 +577,14 @@
       ],
       "solver_a": {
         "answer": "7",
-        "work": "2(2x + 1) = x + 23 gives 4x + 2 = x + 23, so x = 7."
+        "work": "Midpoint condition: 2x + 1 = (x + 23) / 2, so 4x + 2 = x + 23, 3x = 21, x = 7. Check: P = 7, Q = 15, R = 23, and 15 is halfway between 7 and 23."
       },
       "solver_b": {
         "answer": "7",
-        "work": "Midpoint: 2(2x + 1) = x + 23, so 3x = 21, x = 7. Check: P = 7, Q = 15, R = 23, and 15 is halfway."
+        "work": "Midpoint condition: 2x + 1 = (x + 23)/2, so 4x + 2 = x + 23 and x = 7. Check: P = 7, Q = 15, R = 23, and 15 is the midpoint of 7 and 23."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
     },
     {
       "id": "S17-M2E-19",
@@ -619,14 +619,14 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "Reversing changes the number by 9(b - a) = 27, so b - a = 3 with a + b = 11. Digits 4 and 7 (number 47, reversed 74), product 28."
+        "work": "Let the tens digit be a and the units digit be b. a + b = 11 and (10b + a) minus (10a + b) = 9(b minus a) = 27, so b minus a = 3, giving a = 4 and b = 7 (47 becomes 74, which is 27 more). The product is 4 * 7 = 28."
       },
       "solver_b": {
         "answer": 2,
-        "work": "Tens a, units b: a + b = 11 and 9(b - a) = 27 so b - a = 3; a = 4, b = 7. Number 47, reversed 74, difference 27; product 28."
+        "work": "With tens digit a and units digit b: a + b = 11 and 9(b - a) = 27, so b - a = 3, giving a = 4 and b = 7 and a product of 28. Check: 74 - 47 = 27."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
     },
     {
       "id": "S17-M2E-22",
@@ -708,14 +708,14 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "Volume ratio 64 means linear ratio 4, so surface area ratio is 4^2 = 16."
+        "work": "Volume scales with the cube of the radius, so the radius grows by the cube root of 64, which is 4. Surface area scales with the square of the radius, so it grows by 4^2 = 16."
       },
       "solver_b": {
         "answer": 2,
-        "work": "Volume ratio 64 means radius ratio cube root of 64 = 4, so area ratio is 4^2 = 16."
+        "work": "Volume scales with the cube of the radius, so the radius factor is the cube root of 64, which is 4. Surface area scales with the square of the radius, so the factor is 16."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
     },
     {
       "id": "S17-M2H-06",
@@ -736,14 +736,14 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "x-intercepts are -2 and 10, base 12. Lines meet at x = 2, y = 8, so area = (1/2)(12)(8) = 48."
+        "work": "The x intercepts are x = negative 2 (from 2x + 4 = 0) and x = 10 (from 10 minus x = 0), so the base is 12. The lines meet where 2x + 4 = 10 minus x, so x = 2 and y = 8, the height. Area = (1/2) * 12 * 8 = 48."
       },
       "solver_b": {
         "answer": 1,
-        "work": "Lines meet where 2x+4 = -x+10, x=2, y=8. x-intercepts are -2 and 10, base 12. Area = 12*8/2 = 48."
+        "work": "The x-intercepts are (-2, 0) and (10, 0), so the base is 12. The lines meet where 2x + 4 = -x + 10, at (2, 8), so the height is 8 and the area is (1/2)(12)(8) = 48."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
     },
     {
       "id": "S17-M2H-08",
@@ -853,14 +853,14 @@
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "There are 20 multiples of 6 in 1 to 120, and 10 of them are multiples of 12 (lcm of 4 and 6). Probability is 10/20 = 1/2."
+        "work": "There are 120 / 6 = 20 multiples of 6 from 1 to 120. Those that are also multiples of 4 are multiples of 12, and there are 120 / 12 = 10 of them. Probability = 10 / 20 = 1/2."
       },
       "solver_b": {
         "answer": 0,
-        "work": "Multiples of 6 in 1..120: 20. Those also multiples of 4 are multiples of 12: 10. Probability 10/20 = 1/2."
+        "work": "There are 20 multiples of 6 from 1 to 120. Those that are also multiples of 4 are the multiples of 12, of which there are 10, so the probability is 10/20 = 1/2."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
     },
     {
       "id": "S17-M2H-16",
@@ -869,14 +869,14 @@
       ],
       "solver_a": {
         "answer": "60",
-        "work": "Sector area = (1/2)(r)(arc), so 54pi = 3pi r and r = 18. Angle = arc/r = pi/3 radians = 60 degrees."
+        "work": "Sector area = (1/2) * r * arc length, so 54 pi = (1/2) * r * 6 pi and r = 18. The angle in radians is arc / r = 6 pi / 18 = pi / 3, which is 60 degrees. Check: (60/360) * pi * 18^2 = 54 pi."
       },
       "solver_b": {
         "answer": "60",
-        "work": "Sector area = (1/2) r s: 54pi = (1/2) r (6pi), r = 18. Angle = s/r = pi/3 rad = 60 degrees. Check: (60/360) pi 18^2 = 54pi and (60/360) 2pi 18 = 6pi."
+        "work": "Sector area = (1/2)(radius)(arc length), so 54π = (1/2)(r)(6π) and r = 18. The angle is arc/radius = 6π/18 = π/3 radians = 60 degrees. Check: (60/360)(π)(18^2) = 54π and (60/360)(2π)(18) = 6π."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
     },
     {
       "id": "S17-M2H-17",
@@ -927,14 +927,14 @@
       ],
       "solver_a": {
         "answer": "50",
-        "work": "Let angle C = c; AD = AC gives angle ADC = c, and AD = BD gives angle B = angle BAD = c/2 (exterior angle). Angle DAC = 180 - 2c, so c/2 + 180 - 2c = 105 gives c = 50. Check: angles 105, 25, 50."
+        "work": "Let angle B = b. Since AD = BD, angle BAD = b, and the exterior angle ADC = 2b. Since AD = AC, angle ACD = angle ADC = 2b. Triangle ABC gives b + 2b + 105 = 180, so b = 25 and angle ACB = 50. Check: angle DAC = 180 minus 100 = 80, and 25 + 80 = 105."
       },
       "solver_b": {
         "answer": "50",
-        "work": "Let angle B = b. AD = BD gives angle BAD = b, so exterior angle ADC = 2b. AD = AC gives angle ACB = angle ADC = 2b. Then 105 + b + 2b = 180, b = 25, angle ACB = 50. Check triangle ADC: angle DAC = 105-25 = 80, and 80+50+50 = 180."
+        "work": "Let angle B = b. AD = BD gives angle BAD = b, so exterior angle ADC = 2b, and AD = AC gives angle ACD = 2b. The triangle's angle sum is 105 + b + 2b = 180, so b = 25 and angle ACB = 50. Check: angle DAC = 180 - 100 = 80, and 25 + 80 = 105."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
     },
     {
       "id": "S17-M2H-21",
