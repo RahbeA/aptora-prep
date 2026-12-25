@@ -42,14 +42,14 @@ function Player({ step: m, index, lesson }: { step: MasteryStep; index: number; 
       </div>
       {m.last && (
         <p className="flex flex-wrap items-center gap-x-2 rounded-xl border border-line bg-white p-3.5 text-[15px]">
-          <span>Last try: <strong>{m.last.passed ? "Passed" : "Not yet"}</strong>, {m.last.right} of {m.last.total} right.</span>
-          <Link to={`/app/practice/session/${m.last.session}`} className="font-semibold text-blue-deep underline underline-offset-2">See that result</Link>
+          <span>Last try: <strong>{m.last.passed ? "Passed" : "Not there yet"}</strong>, {m.last.right} of {m.last.total} right.</span>
+          <Link to={`/app/practice/session/${m.last.session}`} className="inline-flex min-h-11 items-center font-semibold text-blue-deep underline underline-offset-2">See that result</Link>
         </p>
       )}
       <ul className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-white px-4">
-        <li className="flex min-h-12 items-center gap-3 text-[15px]"><Clock className="size-[18px] shrink-0 text-blue-deep" aria-hidden="true" />No timer.</li>
+        <li className="flex min-h-12 items-center gap-3 text-[15px]"><Clock className="size-[18px] shrink-0 text-blue-deep" aria-hidden="true" />No timer and no clock on screen. Take the time you need.</li>
         <li className="flex min-h-12 items-center gap-3 text-[15px]"><Lightbulb className="size-[18px] shrink-0 text-blue-deep" aria-hidden="true" />{FEATURE_TUTOR ? "Hints and Ask Ace are off" : "Hints are off"}, and answers show at the end, so the result means something.</li>
-        <li className="flex min-h-12 items-center gap-3 text-[15px]"><RotateCcw className="size-[18px] shrink-0 text-blue-deep" aria-hidden="true" />Not passing costs nothing. It doesn't hold up the lesson, and you can try again.</li>
+        <li className="flex min-h-12 items-center gap-3 text-[15px]"><RotateCcw className="size-[18px] shrink-0 text-blue-deep" aria-hidden="true" />Not passing costs nothing. You come straight back to the lesson after, and you can try again.</li>
       </ul>
     </div>
   );
