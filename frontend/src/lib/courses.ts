@@ -234,11 +234,14 @@ export type SkillDetail = {
 };
 
 const L = "learning";
+const inCourse = (course?: string | null) => (course && course !== "map" ? `?course=${encodeURIComponent(course)}` : "");
+
 export const courses = {
   index: () => api<CourseIndex>(`${L}/courses/`),
   course: (slug: string) => api<Course>(`${L}/courses/${slug}/`),
-  unit: (slug: string) => api<Unit>(`${L}/units/${slug}/`),
-  chapter: (slug: string) => api<Chapter>(`${L}/chapters/${slug}/`),
+  // `course`: the course the page was opened from. A unit shared by the ACT and SAT courses links back to that one.
+  unit: (slug: string, course?: string) => api<Unit>(`${L}/units/${slug}/${inCourse(course)}`),
+  chapter: (slug: string, course?: string) => api<Chapter>(`${L}/chapters/${slug}/${inCourse(course)}`),
   lesson: (slug: string) => api<Lesson>(`${L}/lessons/${slug}/`),
   progress: (slug: string, data: { step?: number; elapsed?: number; bookmarked?: boolean; notes?: string; watched?: number }) =>
     api<{ ok: true; step: number; bookmarked: boolean }>(`${L}/lessons/${slug}/progress/`, data),
