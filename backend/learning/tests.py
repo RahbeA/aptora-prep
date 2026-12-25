@@ -1881,6 +1881,43 @@ class LessonBlockTests(TestCase):
         self.assertEqual({sk["slug"] for sk in done["skills"]} <= skills, True)
         self.assertEqual(self.step("mastery")[1]["last"], {"session": sid, "right": right, "total": 5, "passed": True})
 
+    def test_mastery_check_leaves_out_questions_the_lesson_already_asked(self):
+        """The lesson's own check questions (answers already shown) stay out of its mastery check when the skill
+        has enough others, and only fill the gaps when it doesn't: the check is never short."""
+        from django.db.models import Count
+
+        from learning import practice
+        from learning.models import Lesson, PracticeSession
+
+        skill_id = practice.bank(None).values("skill_id").annotate(c=Count("id")).order_by("-c", "skill_id").values_list("skill_id", flat=True).first()
+        skill = Skill.objects.get(id=skill_id)
+        pool = practice.choose(self.user, sections=None, skills=[skill], n=1000, focus="any")
+        self.assertGreaterEqual(len(pool), 4)
+
+        def start(slug, asked, count):
+            steps = [{"kind": "check", "label": "Knowledge check", "question": q.slug} for q in asked]
+            steps.append({"kind": "mastery", "title": "M", "skills": [skill.slug], "count": count, "pass_pct": 60})
+            lesson = Lesson.objects.create(chapter=self.lesson.chapter, slug=slug, title=slug, order=90, minutes=5, steps=steps)
+            lesson.skills.add(skill)
+            r = self.client.post("/api/learning/practice/sessions/", {"mode": "mastery", "lesson": slug, "step": len(steps) - 1},
+                                 content_type="application/json")
+            self.assertEqual(r.status_code, 201, r.content)
+            return PracticeSession.objects.get(id=r.json()["id"]).question_ids
+
+        # Enough others: the two questions a plain pick would lead with are the lesson's checks, and neither is used.
+        asked = pool[:2]
+        count = min(5, len(pool) - 2)
+        ids = start("mastery-skips-asked", asked, count)
+        self.assertEqual(len(ids), count)
+        self.assertFalse(set(ids) & {q.id for q in asked})
+        self.assertEqual(ids, [q.id for q in pool[2:2 + count]])
+        # Too few others (two): both are used, and one already-asked question fills the check.
+        asked = pool[:-2]
+        ids = start("mastery-fills-from-asked", asked, 3)
+        self.assertEqual(len(ids), 3)
+        self.assertEqual(set(ids[:2]), {q.id for q in pool[-2:]})
+        self.assertIn(ids[2], {q.id for q in asked})
+
     def test_mastery_needs_a_mastery_step(self):
         r = self.client.post("/api/learning/practice/sessions/", {"mode": "mastery", "lesson": "course-kit-example", "step": 0},
                              content_type="application/json")

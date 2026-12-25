@@ -428,7 +428,15 @@ def start_session(user, profile, data):
         n = step["count"]
         sections = {sk.domain.section for sk in skills}
         # A course-map skill has no section: then don't filter by section at all (the skills already narrow it).
-        questions = choose(user, sections=None if None in sections else list(sections), skills=skills, n=n, focus="any")
+        # Leave out the questions this lesson has already asked with the answers shown (its checks, and its video
+        # and trap practice), unless the skills have too few others: then they fill the gaps, never a short check.
+        from .blocks import question_refs
+        from .courses import step_questions
+
+        asked = set(question_refs(lesson.steps))
+        asked |= {q.slug for j, st in enumerate(lesson.steps) if st.get("kind") == "trap" for q in step_questions(lesson, j)}
+        pool = choose(user, sections=None if None in sections else list(sections), skills=skills, n=n + len(asked), focus="any")
+        questions = ([q for q in pool if q.slug not in asked] + [q for q in pool if q.slug in asked])[:n]
         title = step.get("title") or "Mastery check"
         config = {"lesson": lesson.slug, "step": i, "skills": step["skills"], "pass_pct": step["pass_pct"]}
     else:  # pick
