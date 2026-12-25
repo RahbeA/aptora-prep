@@ -1,0 +1,1820 @@
+{
+  "form": "S15",
+  "test": "SAT",
+  "section": "math",
+  "version": 1,
+  "status": "draft",
+  "notes": "Original questions written for Aptora. Each module uses our own domain mix for 22 questions: Algebra 8, Advanced Math 7, Problem-Solving and Data Analysis 4, Geometry and Trigonometry 3 in M1; 7, 8, 3 and 4 in M2E and M2H. Six questions a module (27%) are student-produced responses. Every key was solved twice by blind solvers (solutions/math.json).",
+  "routing": {
+    "after": "M1",
+    "easy": "M2E",
+    "hard": "M2H",
+    "hard_if_score_at_least": 12
+  },
+  "modules": [
+    {
+      "id": "M1",
+      "section": "math",
+      "stage": 1,
+      "tier": null,
+      "title": "Math, module 1",
+      "time_minutes": 35,
+      "directions": "Choose the best answer, or enter your own answer where there are no choices. A calculator is allowed for the whole Math section.",
+      "passages": [],
+      "items": [
+        {
+          "id": "S15-M1-01",
+          "num": 1,
+          "type": "mcq",
+          "stem": "A parking garage charges a flat fee of $6 plus $2.50 for each hour a car is parked. Mara paid $21 to park her car. For how many hours was she charged?",
+          "choices": [
+            "6",
+            "8.4",
+            "10.8",
+            "15"
+          ],
+          "answer": 0,
+          "explanation": "Write 6 + 2.50h = 21, so 2.50h = 15 and h = 6 hours. Dividing 21 by 2.50 ignores the flat fee (8.4), adding the fee instead of subtracting it gives 27 / 2.50 = 10.8, and 15 is the dollar amount left after the fee, not the hours.",
+          "skill": "lin.one_var",
+          "skill_id": "BOTH-MATH-U01-S04",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U01-S01"
+          ],
+          "difficulty": 1,
+          "trap_codes": {
+            "1": "dropped_term",
+            "2": "sign_error",
+            "3": "partial_step"
+          },
+          "desmos_able": false,
+          "est_seconds": 65,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-02",
+          "num": 2,
+          "type": "mcq",
+          "stem": "A label printer produces 18 labels every 45 seconds. At this rate, how many labels does it produce in 5 minutes?",
+          "choices": [
+            "90",
+            "108",
+            "120",
+            "750"
+          ],
+          "answer": 2,
+          "explanation": "Five minutes is 300 seconds, which is 300 / 45 = 20/3 groups of 45 seconds, so the printer makes 18 × 20/3 = 120 labels. Multiplying 18 by 5 treats each minute as one 45-second group (90), 108 uses 6 groups, and 750 comes from multiplying 300 by 2.5 seconds per label instead of dividing.",
+          "skill": "data.ratios_rates",
+          "skill_id": "BOTH-MATH-U07-S02",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U07-S03"
+          ],
+          "difficulty": 1,
+          "trap_codes": {
+            "0": "wrong_quantity",
+            "1": "off_by_one",
+            "3": "reversed_ratio"
+          },
+          "desmos_able": false,
+          "est_seconds": 65,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-03",
+          "num": 3,
+          "type": "mcq",
+          "stem": "The function g is defined by g(x) = −x² + 5x − 2. What is the value of g(3)?",
+          "choices": [
+            "−26",
+            "−11",
+            "4",
+            "22"
+          ],
+          "answer": 2,
+          "explanation": "g(3) = −(3²) + 5(3) − 2 = −9 + 15 − 2 = 4. Treating −x² as (−3)² = +9 gives 22, using −5x gives −26, and leaving out the 5x term gives −11.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U06-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "sign_error",
+            "1": "dropped_term",
+            "3": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-04",
+          "num": 4,
+          "type": "spr",
+          "stem": "A food truck sells tacos for $4 each and burritos for $8 each. On Saturday, the truck took in $520 from tacos and burritos and sold 40 burritos. How many tacos did it sell on Saturday?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "50"
+          ],
+          "common_wrong": {
+            "130": "dropped_term",
+            "25": "wrong_quantity"
+          },
+          "explanation": "Let t be the number of tacos: 4t + 8(40) = 520, so 4t = 200 and t = 50. Dividing all $520 by 4 ignores the burrito sales (130), and 25 divides the taco money by the burrito price.",
+          "skill": "lin.two_var",
+          "skill_id": "BOTH-MATH-U01-S04",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-05",
+          "num": 5,
+          "type": "mcq",
+          "stem": "Which expression is equivalent to (3x − 2)(x + 4)?",
+          "choices": [
+            "3x² − 8",
+            "3x² + 12x − 8",
+            "3x² + 14x − 8",
+            "3x² + 10x − 8"
+          ],
+          "answer": 3,
+          "explanation": "Multiply each term: 3x · x = 3x², 3x · 4 = 12x, −2 · x = −2x, and −2 · 4 = −8, so the product is 3x² + 10x − 8. Leaving out both middle terms gives 3x² − 8, leaving out −2x gives 12x, and adding 2x instead of subtracting gives 14x.",
+          "skill": "adv.equivalent_expressions",
+          "skill_id": "BOTH-MATH-U04-S02",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "dropped_term",
+            "1": "dropped_term",
+            "2": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-06",
+          "num": 6,
+          "type": "mcq",
+          "stem": "In triangle PQR, angle P measures 51°, and the measure of angle Q is twice the measure of angle R. What is the measure, in degrees, of angle Q?",
+          "choices": [
+            "43",
+            "64.5",
+            "86",
+            "129"
+          ],
+          "answer": 2,
+          "explanation": "Angles Q and R add to 180 − 51 = 129. With Q = 2R, 3R = 129, so R = 43 and Q = 86. The value 43 is angle R, 64.5 splits 129 equally, and 129 is the sum of both angles.",
+          "skill": "geom.lines_angles_triangles",
+          "skill_id": "BOTH-MATH-U10-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "wrong_quantity",
+            "1": "partial_step",
+            "3": "partial_step"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-07",
+          "num": 7,
+          "type": "mcq",
+          "stem": "A rain barrel holds 900 liters of water when full. When its tap is opened, water drains out at a constant rate of 15 liters per minute. Which function gives the volume V(t), in liters, left in a full barrel t minutes after the tap is opened?",
+          "choices": [
+            "V(t) = 900 − 15t",
+            "V(t) = 15t − 900",
+            "V(t) = 900t − 15",
+            "V(t) = 900 + 15t"
+          ],
+          "answer": 0,
+          "explanation": "The barrel starts at 900 liters and loses 15 liters each minute, so V(t) = 900 − 15t. The second choice is negative at t = 0, the third multiplies the starting volume by time, and the last adds water instead of draining it.",
+          "skill": "lin.functions",
+          "skill_id": "BOTH-MATH-U02-S05",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "1": "sign_error",
+            "2": "wrong_quantity",
+            "3": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-08",
+          "num": 8,
+          "type": "spr",
+          "stem": "If (xᵃ · x⁵) / x² = x¹¹ for all positive values of x, what is the value of a?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "8"
+          ],
+          "common_wrong": {
+            "6": "partial_step",
+            "4": "sign_error"
+          },
+          "explanation": "Multiplying adds exponents and dividing subtracts them, so a + 5 − 2 = 11 and a = 8. Answering 6 forgets the division by x², and 4 subtracts both exponents from 11 instead of adding back the 2.",
+          "skill": "adv.equivalent_expressions",
+          "skill_id": "BOTH-MATH-U04-S04",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-09",
+          "num": 9,
+          "type": "mcq",
+          "stem": "Nadia is filling a backyard pool that already holds 140 gallons of water. Her hose adds 12 gallons per minute, and she wants the pool to hold no more than 470 gallons so that it won't overflow when people get in. What is the greatest whole number of minutes she can run the hose?",
+          "choices": [
+            "27",
+            "28",
+            "30",
+            "39"
+          ],
+          "answer": 0,
+          "explanation": "Solve 140 + 12m ≤ 470: 12m ≤ 330, so m ≤ 27.5, and the greatest whole number of minutes is 27. Rounding 27.5 up to 28 overfills the pool, 30 uses a 500-gallon limit that the problem never gives, and 39 divides 470 by 12, ignoring the 140 gallons already in the pool.",
+          "skill": "lin.inequalities",
+          "skill_id": "BOTH-MATH-U01-S04",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U01-S03"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "1": "rounded_wrong_way",
+            "2": "wrong_quantity",
+            "3": "dropped_term"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-10",
+          "num": 10,
+          "type": "mcq",
+          "stem": "2x + 3y = 7\nx − y = 6\nIf (x, y) is the solution to the system of equations above, what is the value of x + y?",
+          "choices": [
+            "−1",
+            "4",
+            "5",
+            "6"
+          ],
+          "answer": 1,
+          "explanation": "From the second equation, x = y + 6. Substituting gives 2(y + 6) + 3y = 7, so 5y = −5, y = −1, and x = 5. Then x + y = 4. The values −1 and 5 are y and x alone, and 6 is x − y.",
+          "skill": "lin.systems",
+          "skill_id": "BOTH-MATH-U03-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "wrong_quantity",
+            "2": "wrong_quantity",
+            "3": "wrong_quantity"
+          },
+          "desmos_able": true,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-11",
+          "num": 11,
+          "type": "spr",
+          "stem": "A swimmer's mean time for her first 5 laps was 42 seconds. After she swam a sixth lap, the mean time for all 6 laps was 43.5 seconds. What was her time, in seconds, for the sixth lap?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "51"
+          ],
+          "common_wrong": {
+            "43.5": "wrong_quantity",
+            "1.5": "wrong_quantity"
+          },
+          "explanation": "The first 5 laps total 5 × 42 = 210 seconds and all 6 total 6 × 43.5 = 261 seconds, so the sixth lap took 261 − 210 = 51 seconds. The value 43.5 is the new mean, not the lap time, and 1.5 is only the rise in the mean.",
+          "skill": "data.one_var_data",
+          "skill_id": "BOTH-MATH-U08-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 4,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 125,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-12",
+          "num": 12,
+          "type": "mcq",
+          "stem": "One solution to x² − 5x − 24 = 0 is negative. What is the other solution?",
+          "choices": [
+            "3",
+            "5",
+            "8",
+            "24"
+          ],
+          "answer": 2,
+          "explanation": "Factor: (x − 8)(x + 3) = 0, so x = 8 or x = −3, and the positive solution is 8. Choosing 3 flips the sign of −3, while 5 and 24 are just the coefficients from the equation.",
+          "skill": "adv.nonlinear_equations",
+          "skill_id": "BOTH-MATH-U05-S01",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U04-S03"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "sign_error",
+            "1": "wrong_quantity",
+            "3": "wrong_quantity"
+          },
+          "desmos_able": true,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-13",
+          "num": 13,
+          "type": "mcq",
+          "stem": "A straight wheelchair ramp rises 1.2 meters over a horizontal distance of 3.5 meters. What is the length, in meters, of the ramp's surface?",
+          "choices": [
+            "2.3",
+            "3.7",
+            "4.7",
+            "13.69"
+          ],
+          "answer": 1,
+          "explanation": "The ramp is the hypotenuse of a right triangle with legs 1.2 and 3.5: √(1.44 + 12.25) = √13.69 = 3.7 meters. Subtracting or adding the legs gives 2.3 or 4.7, and 13.69 is the square of the length before taking the square root.",
+          "skill": "geom.right_triangles",
+          "skill_id": "BOTH-MATH-U10-S03",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "wrong_operation",
+            "2": "wrong_operation",
+            "3": "forgot_root"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-14",
+          "num": 14,
+          "type": "mcq",
+          "table": {
+            "headers": [
+              "Grade",
+              "Plays an instrument",
+              "Does not play an instrument",
+              "Total"
+            ],
+            "rows": [
+              [
+                "10",
+                "18",
+                "42",
+                "60"
+              ],
+              [
+                "11",
+                "27",
+                "33",
+                "60"
+              ],
+              [
+                "Total",
+                "45",
+                "75",
+                "120"
+              ]
+            ]
+          },
+          "stem": "The table shows the results of a survey of 120 students in grades 10 and 11 at a school. If one of the students who plays an instrument is selected at random, what is the probability that the student is in grade 11?",
+          "choices": [
+            "9/40",
+            "9/20",
+            "2/5",
+            "3/5"
+          ],
+          "answer": 3,
+          "explanation": "Only the 45 students who play an instrument count, and 27 of them are in grade 11, so the probability is 27/45 = 3/5. Dividing by all 120 students gives 9/40, dividing by the 60 grade 11 students gives 9/20, and 2/5 is the grade 10 share, 18/45.",
+          "skill": "data.probability",
+          "skill_id": "BOTH-MATH-U09-S02",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U08-S05"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "wrong_total",
+            "1": "wrong_condition",
+            "2": "wrong_table_value"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-15",
+          "num": 15,
+          "type": "spr",
+          "stem": "For a linear function g, g(−1) = 8 and g(3) = −4. For what value of x is g(x) = 0?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "5/3"
+          ],
+          "common_wrong": {
+            "5": "wrong_feature",
+            "-3": "wrong_quantity"
+          },
+          "explanation": "The slope is (−4 − 8) / (3 − (−1)) = −12/4 = −3, so g(x) = −3x + b, and 8 = 3 + b gives b = 5. Then −3x + 5 = 0 gives x = 5/3. The value 5 is the y-intercept, g(0), and −3 is the slope.",
+          "skill": "lin.functions",
+          "skill_id": "BOTH-MATH-U06-S01",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U02-S01"
+          ],
+          "difficulty": 3,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-16",
+          "num": 16,
+          "type": "mcq",
+          "stem": "A store raised the price of a jacket by 20%. Later, it lowered the new price by 25%. The final price is what percent of the original price?",
+          "choices": [
+            "75%",
+            "90%",
+            "95%",
+            "120%"
+          ],
+          "answer": 1,
+          "explanation": "Multiply the factors: 1.20 × 0.75 = 0.90, so the final price is 90% of the original. Combining the changes as 20% − 25% = −5% gives 95%, 75% applies only the decrease, and 120% applies only the increase.",
+          "skill": "data.percentages",
+          "skill_id": "BOTH-MATH-U07-S05",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "wrong_base",
+            "2": "combined_percents",
+            "3": "partial_step"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-17",
+          "num": 17,
+          "type": "mcq",
+          "stem": "What value of x satisfies the equation (2x − 1)/3 + (x + 4)/2 = 7?",
+          "choices": [
+            "−3/7",
+            "4",
+            "31/7",
+            "32/7"
+          ],
+          "answer": 3,
+          "explanation": "Multiply both sides by 6: 2(2x − 1) + 3(x + 4) = 42, so 4x − 2 + 3x + 12 = 42, 7x = 32, and x = 32/7. Forgetting to multiply the 7 by 6 gives −3/7, distributing −1 as +1 gives 4, and writing 2(2x − 1) as 4x − 1 gives 31/7.",
+          "skill": "lin.one_var",
+          "skill_id": "BOTH-MATH-U01-S01",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U04-S06"
+          ],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "partial_step",
+            "1": "sign_error",
+            "2": "distribution_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 125,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-18",
+          "num": 18,
+          "type": "spr",
+          "stem": "In the xy-plane, the graph of x² + y² + 6x − 8y − 11 = 0 is a circle. What is the radius of the circle?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "6"
+          ],
+          "common_wrong": {
+            "36": "forgot_root",
+            "11": "wrong_quantity"
+          },
+          "explanation": "Complete the square: (x² + 6x + 9) + (y² − 8y + 16) = 11 + 9 + 16, so (x + 3)² + (y − 4)² = 36. The radius is √36 = 6. Answering 36 gives the radius squared, and 11 is the constant from the original equation.",
+          "skill": "geom.circles",
+          "skill_id": "BOTH-MATH-U11-S04",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U05-S03"
+          ],
+          "difficulty": 4,
+          "trap_codes": {},
+          "desmos_able": true,
+          "est_seconds": 125,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-19",
+          "num": 19,
+          "type": "mcq",
+          "stem": "The population of a town is modeled by P(t) = 2,400(0.85)^(t/2), where t is the number of years since 2020. According to the model, by what percent does the population decrease every 2 years?",
+          "choices": [
+            "7.5%",
+            "30%",
+            "85%",
+            "15%"
+          ],
+          "answer": 3,
+          "explanation": "When t increases by 2, the exponent t/2 increases by 1, so the population is multiplied by 0.85, a 15% decrease every 2 years. Halving 15% to 7.5% treats the change as linear, 30% doubles it, and 85% is the factor that remains, not the decrease.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U06-S02",
+          "secondary_skill_ids": [],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "partial_step",
+            "1": "wrong_operation",
+            "2": "factor_vs_rate"
+          },
+          "desmos_able": false,
+          "est_seconds": 125,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-20",
+          "num": 20,
+          "type": "mcq",
+          "stem": "The system of equations kx + 3y = 9 and 4x − 6y = 5, where k is a constant, has no solution. What is the value of k?",
+          "choices": [
+            "−8",
+            "−2",
+            "2",
+            "8"
+          ],
+          "answer": 1,
+          "explanation": "No solution means parallel lines: the same slope but different intercepts. The second line has slope 4/6 = 2/3, and the first has slope −k/3, so −k/3 = 2/3 and k = −2. Then the first equation is −2x + 3y = 9, or 4x − 6y = −18, which differs from 4x − 6y = 5, so the lines never meet. The value 2 drops the sign, and ±8 come from setting up the ratio upside down.",
+          "skill": "lin.systems",
+          "skill_id": "BOTH-MATH-U03-S02",
+          "secondary_skill_ids": [],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "reversed_ratio",
+            "2": "sign_error",
+            "3": "reversed_ratio"
+          },
+          "desmos_able": false,
+          "est_seconds": 125,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-21",
+          "num": 21,
+          "type": "spr",
+          "stem": "The quadratic function f has a minimum value of 5, which occurs at x = 3, and f(5) = 17. What is the value of f(0)?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "32"
+          ],
+          "common_wrong": {
+            "17": "wrong_quantity",
+            "5": "wrong_feature"
+          },
+          "explanation": "The vertex is (3, 5), so f(x) = a(x − 3)² + 5. Using f(5) = 17: 4a + 5 = 17, so a = 3. Then f(0) = 3(0 − 3)² + 5 = 27 + 5 = 32. The value 17 is f(5) and f(1), and 5 is the minimum value.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U05-S04",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U06-S01"
+          ],
+          "difficulty": 5,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 145,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M1-22",
+          "num": 22,
+          "type": "mcq",
+          "stem": "A parabola with equation y = x² + 6x + 1 and a line with equation y = 2x + k, where k is a constant, meet at exactly one point in the xy-plane. What is the value of k?",
+          "choices": [
+            "−3",
+            "1",
+            "3",
+            "4"
+          ],
+          "answer": 0,
+          "explanation": "Set the expressions equal: x² + 4x + (1 − k) = 0. One meeting point means the discriminant is 0: 16 − 4(1 − k) = 0, so 12 + 4k = 0 and k = −3. Getting 3 drops the sign, 4 is the x-coefficient after combining terms, and 1 is the parabola's constant term.",
+          "skill": "adv.nonlinear_equations",
+          "skill_id": "BOTH-MATH-U03-S05",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U05-S02"
+          ],
+          "difficulty": 4,
+          "trap_codes": {
+            "1": "wrong_quantity",
+            "2": "sign_error",
+            "3": "wrong_quantity"
+          },
+          "desmos_able": true,
+          "est_seconds": 125,
+          "test_format": "SAT"
+        }
+      ]
+    },
+    {
+      "id": "M2E",
+      "section": "math",
+      "stage": 2,
+      "tier": "easier",
+      "title": "Math, module 2",
+      "time_minutes": 35,
+      "directions": "Choose the best answer, or enter your own answer where there are no choices. A calculator is allowed for the whole Math section.",
+      "passages": [],
+      "items": [
+        {
+          "id": "S15-M2E-01",
+          "num": 1,
+          "type": "mcq",
+          "stem": "If 5n + 9 = 44, what is the value of n?",
+          "choices": [
+            "7",
+            "8.8",
+            "10.6",
+            "35"
+          ],
+          "answer": 0,
+          "explanation": "Subtract 9 from both sides to get 5n = 35, then divide by 5: n = 7. Dividing 44 by 5 skips subtracting 9 (8.8), adding 9 gives 53 / 5 = 10.6, and 35 is 5n, not n.",
+          "skill": "lin.one_var",
+          "skill_id": "BOTH-MATH-U01-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 1,
+          "trap_codes": {
+            "1": "dropped_term",
+            "2": "sign_error",
+            "3": "partial_division"
+          },
+          "desmos_able": false,
+          "est_seconds": 65,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-02",
+          "num": 2,
+          "type": "mcq",
+          "stem": "A school's music club has a budget of $240 for the year. It plans to spend 35% of the budget on sheet music. How many dollars does the club plan to spend on sheet music?",
+          "choices": [
+            "8.4",
+            "84",
+            "156",
+            "205"
+          ],
+          "answer": 1,
+          "explanation": "35% of 240 is 0.35 × 240 = 84 dollars. The value 8.4 misplaces the decimal, 156 is the 65% left over, and 205 subtracts 35 dollars instead of 35%.",
+          "skill": "data.percentages",
+          "skill_id": "BOTH-MATH-U07-S04",
+          "secondary_skill_ids": [],
+          "difficulty": 1,
+          "trap_codes": {
+            "0": "arithmetic_error",
+            "2": "wrong_quantity",
+            "3": "wrong_operation"
+          },
+          "desmos_able": false,
+          "est_seconds": 65,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-03",
+          "num": 3,
+          "type": "spr",
+          "stem": "A taxi company charges F = 3m + 4 dollars for a ride of m miles. A rider paid $19 for one ride. How many miles long was the ride?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "5"
+          ],
+          "common_wrong": {
+            "61": "wrong_operation",
+            "23/3": "sign_error"
+          },
+          "explanation": "Set 3m + 4 = 19, so 3m = 15 and m = 5 miles. Substituting 19 for m gives 61 dollars, a fare rather than a distance, and adding 4 instead of subtracting gives 23/3.",
+          "skill": "lin.functions",
+          "skill_id": "BOTH-MATH-U02-S05",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U01-S01"
+          ],
+          "difficulty": 1,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 65,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-04",
+          "num": 4,
+          "type": "mcq",
+          "stem": "Which expression is equivalent to 4(2x − 3) − (x − 5)?",
+          "choices": [
+            "7x − 17",
+            "7x + 2",
+            "9x − 7",
+            "7x − 7"
+          ],
+          "answer": 3,
+          "explanation": "Distribute: 8x − 12 − x + 5 = 7x − 7. Writing −(x − 5) as −x − 5 gives 7x − 17, multiplying only the 2x by 4 gives 8x − 3 − x + 5 = 7x + 2, and adding x instead of subtracting it gives 9x.",
+          "skill": "adv.equivalent_expressions",
+          "skill_id": "BOTH-MATH-U04-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "sign_error",
+            "1": "distribution_error",
+            "2": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-05",
+          "num": 5,
+          "type": "mcq",
+          "stem": "A rectangular planter box is 6 feet long, 4 feet wide, and 2.5 feet deep. What is the volume, in cubic feet, of the planter box?",
+          "choices": [
+            "12.5",
+            "24",
+            "60",
+            "98"
+          ],
+          "answer": 2,
+          "explanation": "Volume is length × width × depth = 6 × 4 × 2.5 = 60 cubic feet. Adding the dimensions gives 12.5, 24 is only the area of the base, and 98 is the surface area, 2(24 + 15 + 10).",
+          "skill": "geom.area_volume",
+          "skill_id": "BOTH-MATH-U10-S07",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "wrong_operation",
+            "1": "partial_step",
+            "3": "formula_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-06",
+          "num": 6,
+          "type": "mcq",
+          "stem": "The function h is defined by h(x) = x²/2 + 3. What is the value of h(4)?",
+          "choices": [
+            "5",
+            "7",
+            "11",
+            "19"
+          ],
+          "answer": 2,
+          "explanation": "h(4) = 4²/2 + 3 = 16/2 + 3 = 8 + 3 = 11. Forgetting to square gives 4/2 + 3 = 5, dividing before squaring gives (4/2)² + 3 = 7, and forgetting to divide by 2 gives 19.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U06-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "forgot_square",
+            "1": "exponent_rule",
+            "3": "partial_step"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-07",
+          "num": 7,
+          "type": "spr",
+          "stem": "A recipe uses 3 cups of oats to make 24 granola bars. At this rate, how many cups of oats are needed to make 40 granola bars?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "5"
+          ],
+          "common_wrong": {
+            "320": "reversed_ratio"
+          },
+          "explanation": "Each cup makes 24 / 3 = 8 bars, so 40 bars need 40 / 8 = 5 cups. Multiplying 40 by 8 gives 320, which flips the ratio.",
+          "skill": "data.ratios_rates",
+          "skill_id": "BOTH-MATH-U07-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-08",
+          "num": 8,
+          "type": "mcq",
+          "stem": "A plumber uses the equation C = 45h + 60 to find the cost C, in dollars, of a job that takes h hours. What is the best interpretation of the number 60 in this equation?",
+          "choices": [
+            "The cost for each hour of work",
+            "The number of hours a typical job takes",
+            "A fixed charge added to every job, no matter how long it takes",
+            "The total cost of a job that takes 1 hour"
+          ],
+          "answer": 2,
+          "explanation": "When h = 0, C = 60, so 60 is a charge paid regardless of the hours: a fixed fee. The hourly cost is 45, 60 isn't a number of hours, and a 1-hour job costs 45 + 60 = 105.",
+          "skill": "lin.functions",
+          "skill_id": "BOTH-MATH-U02-S05",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "wrong_feature",
+            "1": "wrong_feature",
+            "3": "wrong_quantity"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-09",
+          "num": 9,
+          "type": "mcq",
+          "stem": "If 3x² = 75 and x > 0, what is the value of x?",
+          "choices": [
+            "5",
+            "12.5",
+            "25",
+            "72"
+          ],
+          "answer": 0,
+          "explanation": "Divide by 3: x² = 25, so x = 5 (the positive root). The value 25 is x², 12.5 divides 75 by 6, and 72 subtracts 3 instead of dividing.",
+          "skill": "adv.nonlinear_equations",
+          "skill_id": "BOTH-MATH-U05-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "1": "partial_division",
+            "2": "forgot_root",
+            "3": "wrong_operation"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-10",
+          "num": 10,
+          "type": "spr",
+          "stem": "x + y = 19\nx − y = 5\nIf (x, y) is the solution to the system of equations above, what is the value of x?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "12"
+          ],
+          "common_wrong": {
+            "7": "wrong_quantity",
+            "24": "partial_step"
+          },
+          "explanation": "Add the equations: 2x = 24, so x = 12 (and y = 7). The value 7 is y, and 24 is 2x before dividing by 2.",
+          "skill": "lin.systems",
+          "skill_id": "BOTH-MATH-U03-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-11",
+          "num": 11,
+          "type": "mcq",
+          "stem": "Lines m and n are parallel and are cut by a transversal. One of the two interior angles on the same side of the transversal measures 118°. What is the measure of the other interior angle on that side of the transversal?",
+          "choices": [
+            "28°",
+            "62°",
+            "118°",
+            "242°"
+          ],
+          "answer": 1,
+          "explanation": "Interior angles on the same side of a transversal between parallel lines are supplementary, so the other angle is 180° − 118° = 62°. Using 90° gives 28°, 118° would be true of alternate interior angles, and 242° subtracts from 360°.",
+          "skill": "geom.lines_angles_triangles",
+          "skill_id": "BOTH-MATH-U10-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "wrong_angle",
+            "2": "wrong_angle",
+            "3": "wrong_total"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-12",
+          "num": 12,
+          "type": "mcq",
+          "stem": "Which expression is equivalent to x² − 49?",
+          "choices": [
+            "(x − 7)²",
+            "(x + 7)²",
+            "(x − 49)(x + 1)",
+            "(x − 7)(x + 7)"
+          ],
+          "answer": 3,
+          "explanation": "x² − 49 is a difference of squares, x² − 7², which factors as (x − 7)(x + 7). Squaring a single binomial produces a middle term (±14x), and (x − 49)(x + 1) expands to x² − 48x − 49.",
+          "skill": "adv.equivalent_expressions",
+          "skill_id": "BOTH-MATH-U04-S03",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "forgot_double",
+            "1": "forgot_double",
+            "2": "wrong_operation"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-13",
+          "num": 13,
+          "type": "mcq",
+          "stem": "A runner recorded the number of kilometers she ran on each of six days: 12, 7, 15, 9, 20, 11. What is the median of these distances, in kilometers?",
+          "choices": [
+            "11",
+            "11.5",
+            "12",
+            "13"
+          ],
+          "answer": 1,
+          "explanation": "In order the distances are 7, 9, 11, 12, 15, 20, so the median is the mean of the middle two: (11 + 12) / 2 = 11.5. Taking the middle of the unsorted list gives (15 + 9) / 2 = 12, 11 uses only one middle value, and 13 is the range.",
+          "skill": "data.one_var_data",
+          "skill_id": "BOTH-MATH-U08-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "off_by_one",
+            "2": "unsorted_median",
+            "3": "wrong_statistic"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-14",
+          "num": 14,
+          "type": "spr",
+          "stem": "The function f is defined by f(x) = 3^x + 7. What is the value of f(4)?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "88"
+          ],
+          "common_wrong": {
+            "19": "linear_vs_exponential",
+            "34": "off_by_one"
+          },
+          "explanation": "f(4) = 3⁴ + 7 = 81 + 7 = 88. Treating 3^x as 3x gives 19, and using 3³ = 27 gives 34.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U06-S02",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U04-S04"
+          ],
+          "difficulty": 3,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-15",
+          "num": 15,
+          "type": "mcq",
+          "stem": "Which inequality describes all solutions to −3x + 7 > 22?",
+          "choices": [
+            "x > −5",
+            "x > 5",
+            "x < 5",
+            "x < −5"
+          ],
+          "answer": 3,
+          "explanation": "Subtract 7: −3x > 15. Dividing by −3 reverses the inequality, so x < −5. Keeping the direction gives x > −5, and the choices with 5 drop the negative sign.",
+          "skill": "lin.inequalities",
+          "skill_id": "BOTH-MATH-U01-S03",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "inequality_flip",
+            "1": "sign_error",
+            "2": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-16",
+          "num": 16,
+          "type": "mcq",
+          "stem": "A 15-foot ladder leans against a vertical wall, with its base on level ground 9 feet from the wall. What is the sine of the angle the ladder makes with the ground?",
+          "choices": [
+            "3/5",
+            "4/5",
+            "3/4",
+            "4/3"
+          ],
+          "answer": 1,
+          "explanation": "The ladder is the hypotenuse, 15, and the ground leg is 9, so the wall leg is √(225 − 81) = 12. The side opposite the ground angle is the wall leg, so the sine is 12/15 = 4/5. The value 3/5 is the cosine, 4/3 is the tangent, and 3/4 is the tangent of the angle at the top of the ladder.",
+          "skill": "geom.trigonometry",
+          "skill_id": "BOTH-MATH-U10-S05",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U10-S03"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "wrong_ratio",
+            "2": "wrong_angle",
+            "3": "wrong_ratio"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-17",
+          "num": 17,
+          "type": "spr",
+          "stem": "The equation (x − 2)(x + 5) = 0 has two solutions. What is their sum?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "-3"
+          ],
+          "common_wrong": {
+            "3": "sign_error",
+            "7": "sign_error"
+          },
+          "explanation": "The solutions are x = 2 and x = −5, so their sum is −3. Reading the solutions as −2 and 5 gives 3, and adding 2 and 5 gives 7.",
+          "skill": "adv.nonlinear_equations",
+          "skill_id": "BOTH-MATH-U05-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-18",
+          "num": 18,
+          "type": "mcq",
+          "stem": "In the xy-plane, a line with slope −2 passes through the point (−2, 5) and meets the x-axis at the point (r, 0). What is the value of r?",
+          "choices": [
+            "1/2",
+            "−1/2",
+            "1",
+            "5/2"
+          ],
+          "answer": 0,
+          "explanation": "The line is y − 5 = −2(x + 2), so y = −2x + 1. Setting y = 0 gives r = 1/2. The value −1/2 has the wrong sign, 1 is the y-intercept, and 5/2 divides 5 by 2 without using the point's x-coordinate.",
+          "skill": "lin.two_var",
+          "skill_id": "BOTH-MATH-U02-S03",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "1": "sign_error",
+            "2": "wrong_feature",
+            "3": "substitution_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-19",
+          "num": 19,
+          "type": "mcq",
+          "stem": "What is the minimum value of y = 2(x + 1)² − 8?",
+          "choices": [
+            "−8",
+            "−1",
+            "2",
+            "8"
+          ],
+          "answer": 0,
+          "explanation": "The squared term is never negative and equals 0 at x = −1, so the smallest y is 2(0) − 8 = −8. The value −1 is the x-value where the minimum occurs, 2 is the leading coefficient, and 8 drops the sign.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U05-S04",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "1": "wrong_feature",
+            "2": "wrong_quantity",
+            "3": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-20",
+          "num": 20,
+          "type": "spr",
+          "stem": "A circle has an area of 81π square centimeters. What is the diameter, in centimeters, of the circle?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "18"
+          ],
+          "common_wrong": {
+            "9": "wrong_quantity",
+            "40.5": "formula_error"
+          },
+          "explanation": "Area is πr², so r² = 81 and r = 9 centimeters. The diameter is 2r = 18. Answering 9 gives the radius, and 40.5 halves 81 instead of taking its square root.",
+          "skill": "geom.circles",
+          "skill_id": "BOTH-MATH-U11-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-21",
+          "num": 21,
+          "type": "mcq",
+          "stem": "A theater sold 30 tickets for a matinee. Adult tickets cost $12 and child tickets cost $7, and the theater collected $290 in all. How many adult tickets did it sell?",
+          "choices": [
+            "14",
+            "15",
+            "16",
+            "24"
+          ],
+          "answer": 2,
+          "explanation": "Let a be adult tickets: 12a + 7(30 − a) = 290, so 5a + 210 = 290 and a = 16. The value 14 is the number of child tickets, 15 splits the tickets evenly, and 24 comes from 290 / 12 ignoring the child tickets.",
+          "skill": "lin.systems",
+          "skill_id": "BOTH-MATH-U03-S03",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U03-S01"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "wrong_quantity",
+            "1": "partial_step",
+            "3": "dropped_term"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2E-22",
+          "num": 22,
+          "type": "mcq",
+          "stem": "The graph of g(x) = x² − 8x + c, where c is a constant, touches the x-axis at exactly one point. What is the value of c?",
+          "choices": [
+            "−16",
+            "4",
+            "8",
+            "16"
+          ],
+          "answer": 3,
+          "explanation": "One x-intercept means the discriminant is 0: (−8)² − 4c = 0, so c = 16 (and g(x) = (x − 4)²). The value −16 has the wrong sign, 4 is where the graph touches the axis, and 8 is half of 16.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U05-S02",
+          "secondary_skill_ids": [],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "sign_error",
+            "1": "wrong_quantity",
+            "2": "partial_step"
+          },
+          "desmos_able": false,
+          "est_seconds": 125,
+          "test_format": "SAT"
+        }
+      ]
+    },
+    {
+      "id": "M2H",
+      "section": "math",
+      "stage": 2,
+      "tier": "harder",
+      "title": "Math, module 2",
+      "time_minutes": 35,
+      "directions": "Choose the best answer, or enter your own answer where there are no choices. A calculator is allowed for the whole Math section.",
+      "passages": [],
+      "items": [
+        {
+          "id": "S15-M2H-01",
+          "num": 1,
+          "type": "mcq",
+          "stem": "If 7 − 2(x − 3) = 4x − 11, what is the value of x?",
+          "choices": [
+            "2",
+            "2.5",
+            "4",
+            "24"
+          ],
+          "answer": 2,
+          "explanation": "Distribute: 7 − 2x + 6 = 4x − 11, so 13 − 2x = 4x − 11, 24 = 6x, and x = 4. Writing −2(x − 3) as −2x − 6 gives 12 = 6x and x = 2, writing it as −2x − 3 gives 15 = 6x and x = 2.5, and 24 is 6x before dividing.",
+          "skill": "lin.one_var",
+          "skill_id": "BOTH-MATH-U01-S01",
+          "secondary_skill_ids": [],
+          "difficulty": 2,
+          "trap_codes": {
+            "0": "sign_error",
+            "1": "distribution_error",
+            "3": "partial_division"
+          },
+          "desmos_able": false,
+          "est_seconds": 85,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-02",
+          "num": 2,
+          "type": "spr",
+          "stem": "A delivery drone flies at a constant speed of 18 meters per second. What is the drone's speed in kilometers per hour? (1 kilometer = 1,000 meters)",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "64.8",
+            "324/5"
+          ],
+          "common_wrong": {
+            "5": "reversed_ratio",
+            "1.08": "wrong_operation"
+          },
+          "explanation": "In one hour (3,600 seconds) the drone flies 18 × 3,600 = 64,800 meters, which is 64.8 kilometers, so its speed is 64.8 kilometers per hour. Dividing 18 by 3.6 gives 5, and multiplying by 60 instead of 3,600 gives 1.08.",
+          "skill": "data.ratios_rates",
+          "skill_id": "BOTH-MATH-U07-S03",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U07-S02"
+          ],
+          "difficulty": 3,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-03",
+          "num": 3,
+          "type": "mcq",
+          "stem": "Which expression is equivalent to (2x³y)² · 3xy⁴?",
+          "choices": [
+            "6x⁷y⁶",
+            "12x⁷y⁶",
+            "12x⁶y⁸",
+            "4x⁷y⁶"
+          ],
+          "answer": 1,
+          "explanation": "(2x³y)² = 4x⁶y², and multiplying by 3xy⁴ gives 12x⁷y⁶. Doubling 2 instead of squaring it gives the 6, multiplying exponents instead of adding them gives x⁶y⁸, and 4x⁷y⁶ leaves out the 3.",
+          "skill": "adv.equivalent_expressions",
+          "skill_id": "BOTH-MATH-U04-S04",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "exponent_rule",
+            "2": "exponent_rule",
+            "3": "dropped_term"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-04",
+          "num": 4,
+          "type": "mcq",
+          "table": {
+            "headers": [
+              "x",
+              "1",
+              "3",
+              "5",
+              "7"
+            ],
+            "rows": [
+              [
+                "f(x)",
+                "4",
+                "10",
+                "16",
+                "22"
+              ]
+            ]
+          },
+          "stem": "Some values of the linear function f are shown in the table. For what value of x is f(x) = 49?",
+          "choices": [
+            "16",
+            "17",
+            "49/3",
+            "148"
+          ],
+          "answer": 0,
+          "explanation": "Each increase of 2 in x raises f(x) by 6, so the slope is 3, and 4 = 3(1) + b gives b = 1: f(x) = 3x + 1. Then 3x + 1 = 49 gives x = 16. Adding 1 instead of subtracting it gives 17, leaving out the intercept gives 49/3, and 148 is f(49), not the x that makes f(x) = 49.",
+          "skill": "lin.functions",
+          "skill_id": "BOTH-MATH-U02-S03",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U02-S01"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "1": "sign_error",
+            "2": "dropped_term",
+            "3": "substitution_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-05",
+          "num": 5,
+          "type": "mcq",
+          "stem": "In a right triangle with angles of 30°, 60°, and 90°, the longer leg has length 9. What is the length of the hypotenuse?",
+          "choices": [
+            "3√3",
+            "9√2",
+            "18",
+            "6√3"
+          ],
+          "answer": 3,
+          "explanation": "The longer leg is √3 times the shorter leg, so the shorter leg is 9/√3 = 3√3 and the hypotenuse is twice that, 6√3. The value 3√3 is the shorter leg, 9√2 uses the 45-45-90 ratio, and 18 doubles the longer leg instead of the shorter one.",
+          "skill": "geom.right_triangles",
+          "skill_id": "BOTH-MATH-U10-S04",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "wrong_quantity",
+            "1": "special_ratio_mixup",
+            "2": "swapped_special_sides"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-06",
+          "num": 6,
+          "type": "spr",
+          "stem": "The function f is defined by f(x) = x² − 4x. If f(t + 2) = 21 and t > 0, what is the value of t?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "5"
+          ],
+          "common_wrong": {
+            "7": "wrong_quantity",
+            "-5": "sign_error"
+          },
+          "explanation": "f(t + 2) = (t + 2)² − 4(t + 2) = t² + 4t + 4 − 4t − 8 = t² − 4. Setting t² − 4 = 21 gives t² = 25, and since t > 0, t = 5. The value 7 is t + 2, and −5 is ruled out by t > 0.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U06-S01",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U04-S02"
+          ],
+          "difficulty": 3,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-07",
+          "num": 7,
+          "type": "mcq",
+          "stem": "For a sample of coffee shops, the line of best fit y = −0.6x + 48 models the number of iced drinks y sold in a day when the price of an iced drink is x dollars. Which choice is the best interpretation of −0.6 in this context?",
+          "choices": [
+            "The predicted number of iced drinks sold in a day when the price is $0 is 0.6.",
+            "Each additional iced drink sold is associated with a $0.60 decrease in price.",
+            "Every coffee shop in the sample sells exactly 0.6 fewer iced drinks each day.",
+            "Each $1 increase in price is associated with a decrease of 0.6 in the predicted number of iced drinks sold in a day."
+          ],
+          "answer": 3,
+          "explanation": "The slope is the change in predicted y for each 1-unit increase in x, so each extra dollar of price predicts 0.6 fewer drinks a day. The prediction at $0 is the intercept, 48. The second choice reverses the variables, and the third treats a model's prediction as an exact fact about every shop.",
+          "skill": "data.two_var_data",
+          "skill_id": "BOTH-MATH-U08-S04",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "wrong_feature",
+            "1": "misread_slope",
+            "2": "misread_association"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-08",
+          "num": 8,
+          "type": "mcq",
+          "stem": "3x − 2y = 4\n6x − 4y = c\nIn the system of equations above, c is a constant. For what value of c does the system have infinitely many solutions?",
+          "choices": [
+            "2",
+            "4",
+            "8",
+            "16"
+          ],
+          "answer": 2,
+          "explanation": "The second equation's x and y coefficients are twice the first's, so the equations describe the same line only if c = 2 × 4 = 8. The value 2 halves 4, 4 keeps the first equation's constant, and 16 multiplies by 4 instead of 2.",
+          "skill": "lin.systems",
+          "skill_id": "BOTH-MATH-U03-S02",
+          "secondary_skill_ids": [],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "reversed_ratio",
+            "1": "partial_step",
+            "3": "wrong_operation"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-09",
+          "num": 9,
+          "type": "spr",
+          "stem": "What is the solution to the equation √(2x + 7) = x + 2?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "1"
+          ],
+          "common_wrong": {
+            "-3": "extraneous_root"
+          },
+          "explanation": "Square both sides: 2x + 7 = x² + 4x + 4, so x² + 2x − 3 = 0 and (x + 3)(x − 1) = 0. Check: x = 1 gives √9 = 3 = 1 + 2, which works. x = −3 gives √1 = 1 but −3 + 2 = −1, so it is extraneous. The only solution is 1.",
+          "skill": "adv.nonlinear_equations",
+          "skill_id": "BOTH-MATH-U06-S05",
+          "secondary_skill_ids": [],
+          "difficulty": 4,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 125,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-10",
+          "num": 10,
+          "type": "mcq",
+          "stem": "A city surveyed a random sample of 400 of its adult residents about a proposed bike lane. Of those surveyed, 38% supported the proposal. The margin of error for the estimate is 4 percentage points. Which conclusion is best supported by these results?",
+          "choices": [
+            "Exactly 38% of the city's adult residents support the proposal.",
+            "Between 34% and 42% of the 400 residents surveyed support the proposal.",
+            "Adults in the neighboring towns are likely to support the proposal at a rate between 34% and 42%.",
+            "It is plausible that between 34% and 42% of all the city's adult residents support the proposal."
+          ],
+          "answer": 3,
+          "explanation": "The margin of error gives a plausible range, 38% ± 4%, for the whole population the sample came from: the city's adult residents. The sample's own rate is exactly 38%, so the range isn't about the 400 surveyed. Calling the population value exactly 38% ignores the margin, and other towns weren't sampled.",
+          "skill": "data.inference",
+          "skill_id": "BOTH-MATH-U08-S06",
+          "secondary_skill_ids": [],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "ignores_margin",
+            "1": "wrong_population",
+            "2": "wrong_population"
+          },
+          "desmos_able": false,
+          "est_seconds": 125,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-11",
+          "num": 11,
+          "type": "mcq",
+          "stem": "y > 2x − 3\nx + y ≤ 4\nWhich point (x, y) is a solution to the system of inequalities above?",
+          "choices": [
+            "(3, 2)",
+            "(4, −1)",
+            "(1, 3)",
+            "(2, 3)"
+          ],
+          "answer": 2,
+          "explanation": "For (1, 3): 3 > 2(1) − 3 = −1 is true, and 1 + 3 = 4 ≤ 4 is true. For (3, 2), 2 > 3 is false. For (4, −1), −1 > 5 is false. For (2, 3), the first inequality holds but 2 + 3 = 5 is greater than 4.",
+          "skill": "lin.inequalities",
+          "skill_id": "BOTH-MATH-U03-S04",
+          "secondary_skill_ids": [],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "partial_check",
+            "1": "wrong_inequality",
+            "3": "partial_check"
+          },
+          "desmos_able": true,
+          "est_seconds": 125,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-12",
+          "num": 12,
+          "type": "mcq",
+          "stem": "Which expression is equivalent to (x² − 16)/(x² + 7x + 12), for x ≠ −3 and x ≠ −4?",
+          "choices": [
+            "(x − 4)/(x + 3)",
+            "(x + 4)/(x + 3)",
+            "−16/(7x + 12)",
+            "(x − 4)/(x + 4)"
+          ],
+          "answer": 0,
+          "explanation": "Factor: (x − 4)(x + 4) / ((x + 3)(x + 4)). Cancel the common factor x + 4 to get (x − 4)/(x + 3). Cancelling the wrong factor gives (x + 4)/(x + 3) or (x − 4)/(x + 4), and −16/(7x + 12) cancels the x² terms, which are not factors.",
+          "skill": "adv.equivalent_expressions",
+          "skill_id": "BOTH-MATH-U04-S06",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U04-S03"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "1": "cancelled_terms",
+            "2": "cancelled_terms",
+            "3": "cancelled_terms"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-13",
+          "num": 13,
+          "type": "mcq",
+          "stem": "A circular running track has a radius of 12 meters. A jogger runs along the track from point P to point Q along the shorter of the two arcs between them, an arc with a central angle of 150°. How many meters does the jogger run?",
+          "choices": [
+            "5π",
+            "24π",
+            "10π",
+            "60π"
+          ],
+          "answer": 2,
+          "explanation": "The arc is 150/360 = 5/12 of the circumference, 24π meters, so the jogger runs (5/12)(24π) = 10π meters. Using πr instead of 2πr gives 5π, 24π is the whole circumference, and 60π is the sector's area.",
+          "skill": "geom.circles",
+          "skill_id": "BOTH-MATH-U11-S02",
+          "secondary_skill_ids": [],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "forgot_double",
+            "1": "partial_step",
+            "3": "formula_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 125,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-14",
+          "num": 14,
+          "type": "mcq",
+          "stem": "The number of fruit flies in a lab jar t days after the jar was set up is modeled by N(t) = a · bᵗ, where a and b are positive constants. The jar held 12 flies after 1 day and 108 flies after 3 days. According to the model, how many flies were in the jar when it was set up?",
+          "choices": [
+            "3",
+            "4",
+            "9",
+            "36"
+          ],
+          "answer": 1,
+          "explanation": "Divide: N(3)/N(1) = b² = 108/12 = 9, so b = 3. The jar's starting count is N(0) = a, and a · 3 = 12 gives a = 4. The value 3 is the daily growth factor b, 9 is b², and 36 is N(2).",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U06-S02",
+          "secondary_skill_ids": [],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "wrong_quantity",
+            "2": "wrong_quantity",
+            "3": "wrong_quantity"
+          },
+          "desmos_able": false,
+          "est_seconds": 125,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-15",
+          "num": 15,
+          "type": "spr",
+          "stem": "Two lines in the xy-plane meet at a right angle at the point (4, 2). One of the lines has the equation 3x − 2y = 8. What is the y-coordinate of the point where the other line crosses the y-axis?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "14/3"
+          ],
+          "common_wrong": {
+            "-4": "slope_rule",
+            "-2/3": "wrong_feature"
+          },
+          "explanation": "The line 3x − 2y = 8 is y = (3/2)x − 4, with slope 3/2, so the other line has slope −2/3. Through (4, 2): y − 2 = −(2/3)(x − 4), so y = −(2/3)x + 8/3 + 2 = −(2/3)x + 14/3. The y-intercept is 14/3. The value −4 is the given line's own y-intercept, and −2/3 is the slope, not the intercept.",
+          "skill": "lin.two_var",
+          "skill_id": "BOTH-MATH-U02-S04",
+          "secondary_skill_ids": [],
+          "difficulty": 4,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 125,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-16",
+          "num": 16,
+          "type": "mcq",
+          "stem": "A cone has a volume of 54 cubic centimeters. A second cone has a radius and a height that are each 2/3 of the first cone's. What is the volume, in cubic centimeters, of the second cone?",
+          "choices": [
+            "16",
+            "24",
+            "36",
+            "81"
+          ],
+          "answer": 0,
+          "explanation": "Volume scales by the cube of the scale factor: (2/3)³ = 8/27, and 54 × 8/27 = 16. Using (2/3)² gives 24, scaling by 2/3 once gives 36, and multiplying by 3/2 gives 81.",
+          "skill": "geom.area_volume",
+          "skill_id": "BOTH-MATH-U10-S08",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U10-S07"
+          ],
+          "difficulty": 4,
+          "trap_codes": {
+            "1": "partial_step",
+            "2": "formula_error",
+            "3": "reversed_ratio"
+          },
+          "desmos_able": false,
+          "est_seconds": 125,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-17",
+          "num": 17,
+          "type": "mcq",
+          "stem": "The equation x² + kx + 25 = 0, where k is a constant, has no real solutions. Which of the following describes all possible values of k?",
+          "choices": [
+            "−5 < k < 5",
+            "k < −10 or k > 10",
+            "k > 10 only",
+            "−10 < k < 10"
+          ],
+          "answer": 3,
+          "explanation": "No real solutions means the discriminant is negative: k² − 100 < 0, so k² < 100 and −10 < k < 10. The choice k < −10 or k > 10 gives two real solutions, −5 < k < 5 uses √25 instead of √100, and k > 10 only is half of the two-solution case.",
+          "skill": "adv.nonlinear_equations",
+          "skill_id": "BOTH-MATH-U05-S02",
+          "secondary_skill_ids": [],
+          "difficulty": 4,
+          "trap_codes": {
+            "0": "partial_step",
+            "1": "solution_count",
+            "2": "solution_count"
+          },
+          "desmos_able": false,
+          "est_seconds": 125,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-18",
+          "num": 18,
+          "type": "spr",
+          "stem": "A chemist mixes a 20% acid solution with a 50% acid solution to make 30 liters of a 40% acid solution. How many liters of the 20% solution does the chemist use?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "10"
+          ],
+          "common_wrong": {
+            "20": "wrong_quantity",
+            "15": "unweighted_mean"
+          },
+          "explanation": "Let a be liters of the 20% solution, so 30 − a liters are 50%. The acid adds up: 0.20a + 0.50(30 − a) = 0.40(30) = 12, so 15 − 0.30a = 12 and a = 10. The value 20 is the liters of 50% solution, and 15 splits the mixture evenly, which would give 35%, not 40%.",
+          "skill": "lin.systems",
+          "skill_id": "BOTH-MATH-U03-S03",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U01-S04"
+          ],
+          "difficulty": 4,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 125,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-19",
+          "num": 19,
+          "type": "mcq",
+          "stem": "In a right triangle, the two acute angles measure x° and (2x − 30)°. What is the value of x?",
+          "choices": [
+            "30",
+            "40",
+            "50",
+            "70"
+          ],
+          "answer": 1,
+          "explanation": "The acute angles of a right triangle add to 90°, so x + 2x − 30 = 90, 3x = 120, and x = 40. Setting the angles equal gives 30, 50 is the other angle (2 × 40 − 30), and 70 uses 180° instead of 90°.",
+          "skill": "geom.trigonometry",
+          "skill_id": "BOTH-MATH-U10-S01",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U10-S05"
+          ],
+          "difficulty": 3,
+          "trap_codes": {
+            "0": "wrong_quantity",
+            "2": "wrong_angle",
+            "3": "wrong_total"
+          },
+          "desmos_able": false,
+          "est_seconds": 105,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-20",
+          "num": 20,
+          "type": "spr",
+          "stem": "The function p is defined by p(x) = (x − 3)(x + k), where k is a constant. In the xy-plane, the vertex of the graph of y = p(x) has an x-coordinate of −1.5. What is the value of k?",
+          "choices": null,
+          "answer": null,
+          "spr_answers": [
+            "6"
+          ],
+          "common_wrong": {
+            "-6": "sign_error"
+          },
+          "explanation": "The zeros are 3 and −k, and the vertex lies halfway between them: (3 + (−k))/2 = −1.5. So 3 − k = −3 and k = 6. Taking the zero as k instead of −k gives −6.",
+          "skill": "adv.nonlinear_functions",
+          "skill_id": "BOTH-MATH-U05-S04",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U06-S04"
+          ],
+          "difficulty": 5,
+          "trap_codes": {},
+          "desmos_able": false,
+          "est_seconds": 145,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-21",
+          "num": 21,
+          "type": "mcq",
+          "stem": "If x² + y² = 29, xy = 10, and x − y > 0, what is the value of x − y?",
+          "choices": [
+            "3",
+            "7",
+            "9",
+            "19"
+          ],
+          "answer": 0,
+          "explanation": "(x − y)² = x² + y² − 2xy = 29 − 20 = 9, and since x − y > 0, x − y = 3. The value 7 is x + y, 9 is (x − y)², and 19 subtracts xy only once.",
+          "skill": "adv.equivalent_expressions",
+          "skill_id": "BOTH-MATH-U04-S02",
+          "secondary_skill_ids": [],
+          "difficulty": 5,
+          "trap_codes": {
+            "1": "wrong_quantity",
+            "2": "forgot_root",
+            "3": "forgot_double"
+          },
+          "desmos_able": false,
+          "est_seconds": 145,
+          "test_format": "SAT"
+        },
+        {
+          "id": "S15-M2H-22",
+          "num": 22,
+          "type": "mcq",
+          "stem": "In the equation 4(x − c) + 2x = bx + 18, b and c are constants. If the equation has infinitely many solutions, what is the value of b + c?",
+          "choices": [
+            "−10.5",
+            "1.5",
+            "6",
+            "10.5"
+          ],
+          "answer": 1,
+          "explanation": "Expand the left side: 6x − 4c = bx + 18. Infinitely many solutions means both sides are identical, so b = 6 and −4c = 18, which gives c = −4.5. Then b + c = 1.5. Taking c = 4.5 gives 10.5, making both b and c negative gives −10.5, and 6 is b alone.",
+          "skill": "lin.one_var",
+          "skill_id": "BOTH-MATH-U01-S02",
+          "secondary_skill_ids": [],
+          "difficulty": 5,
+          "trap_codes": {
+            "0": "sign_error",
+            "2": "wrong_quantity",
+            "3": "sign_error"
+          },
+          "desmos_able": false,
+          "est_seconds": 145,
+          "test_format": "SAT"
+        }
+      ]
+    }
+  ]
+}
