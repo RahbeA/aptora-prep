@@ -566,7 +566,7 @@
           "id": "S16-M1-19",
           "num": 19,
           "type": "mcq",
-          "stem": "Which expression is equivalent to (x + 5)/(x^2 - 4) - 2/(x - 2), for x not equal to 2 and x not equal to -2 ?",
+          "stem": "For x not equal to 2 and x not equal to -2, the expression (x + 5)/(x^2 - 4) - 2/(x - 2) is equal to which of these?",
           "choices": [
             "(x + 3)/(x^2 - 4)",
             "(9 - x)/(x^2 - 4)",
@@ -742,7 +742,7 @@
           "id": "S16-M2E-03",
           "num": 3,
           "type": "mcq",
-          "stem": "Which of the following expressions is equivalent to 4(2x + 3) - (x - 5) ?",
+          "stem": "The expression 4(2x + 3) - (x - 5) is equivalent to which of these?",
           "choices": [
             "7x + 7",
             "7x + 8",
@@ -820,23 +820,23 @@
           "id": "S16-M2E-06",
           "num": 6,
           "type": "mcq",
-          "stem": "The function f is defined by f(x) = 2x^2 - 3x + 4. What is the value of f(-2) ?",
+          "stem": "The function g is defined by g(t) = 3t^2 - 5. If g(t) = 70 and t > 0, what is the value of t ?",
           "choices": [
-            "2",
-            "6",
-            "26",
-            "18"
+            "25",
+            "sqrt(65/3)",
+            "205",
+            "5"
           ],
           "answer": 3,
-          "explanation": "Substitute -2: f(-2) = 2(-2)^2 - 3(-2) + 4 = 2(4) + 6 + 4 = 18. Treating (-2)^2 as -4 gives -8 + 6 + 4 = 2. Writing -3(-2) as -6 gives 8 - 6 + 4 = 6. Multiplying 2 by -2 before squaring gives 16 + 6 + 4 = 26.",
+          "explanation": "Set 3t^2 - 5 = 70, so 3t^2 = 75, t^2 = 25, and t = 5 (t > 0). Stopping at t^2 = 25 gives 25. Subtracting 5 instead of adding it gives 3t^2 = 65 and sqrt(65/3). Putting 70 in for t instead of for g(t) gives 3(70) - 5 = 205, which also skips the square.",
           "skill": "adv.nonlinear_functions",
           "skill_id": "BOTH-MATH-U06-S01",
           "secondary_skill_ids": [],
           "difficulty": 2,
           "trap_codes": {
-            "0": "exponent_rule",
+            "0": "forgot_root",
             "1": "sign_error",
-            "2": "wrong_order"
+            "2": "substitution_error"
           },
           "desmos_able": false,
           "est_seconds": 55,
@@ -846,7 +846,7 @@
           "id": "S16-M2E-07",
           "num": 7,
           "type": "mcq",
-          "stem": "A quilt shop sells a quilt made of 30 identical square fabric patches sewn together with no gaps or overlaps. Each patch has a side length of 8 inches. What is the area, in square inches, of the quilt?",
+          "stem": "A quilt shop sells a quilt made of 30 identical square fabric patches sewn together with no gaps or overlaps. Each patch has a side length of 8 inches. What is the total area of the quilt, in square inches?",
           "choices": [
             "240",
             "960",
@@ -898,15 +898,15 @@
           "id": "S16-M2E-09",
           "num": 9,
           "type": "mcq",
-          "stem": "What is the positive solution to the equation x^2 + 4x = 45 ?",
+          "stem": "If x > 0 and x^2 + 6x = 55, what is the value of x ?",
           "choices": [
-            "9",
-            "-9",
+            "11",
+            "-11",
             "5",
-            "41"
+            "49"
           ],
           "answer": 2,
-          "explanation": "Rewrite as x^2 + 4x - 45 = 0, which factors as (x + 9)(x - 5) = 0. The solutions are -9 and 5, so the positive solution is 5. Check: 25 + 20 = 45. The value 9 comes from flipping the signs of the factors, -9 is the negative solution, and 41 comes from treating x(x + 4) = 45 as x + 4 = 45.",
+          "explanation": "Rewrite as x^2 + 6x - 55 = 0, which factors as (x + 11)(x - 5) = 0. The solutions are -11 and 5, and only 5 is positive. Check: 25 + 30 = 55. The value 11 comes from flipping the signs of the factors, -11 is the negative solution, and 49 comes from treating x(x + 6) = 55 as x + 6 = 55.",
           "skill": "adv.nonlinear_equations",
           "skill_id": "BOTH-MATH-U05-S01",
           "secondary_skill_ids": [],
@@ -1086,7 +1086,7 @@
           "id": "S16-M2E-16",
           "num": 16,
           "type": "mcq",
-          "stem": "Which of the following expressions is equivalent to (x^2 - 16)/(x^2 + 7x + 12), for x > 0 ?",
+          "stem": "For x > 0, the expression (x^2 - 16)/(x^2 + 7x + 12) is equivalent to which of these?",
           "choices": [
             "(x + 4)/(x + 3)",
             "-16/(7x + 12)",
@@ -1166,15 +1166,15 @@
           "id": "S16-M2E-19",
           "num": 19,
           "type": "mcq",
-          "stem": "In the xy-plane, a circle has its center at (-2, 5) and passes through the point (4, -3). Which of the following is an equation of the circle?",
+          "stem": "In the xy-plane, a circle has its center at (-3, 4) and passes through the point (-9, 12). Which equation describes this circle?",
           "choices": [
-            "(x + 2)^2 + (y - 5)^2 = 10",
-            "(x + 2)^2 + (y - 5)^2 = 100",
-            "(x - 2)^2 + (y + 5)^2 = 100",
-            "(x - 4)^2 + (y + 3)^2 = 100"
+            "(x + 3)^2 + (y - 4)^2 = 10",
+            "(x + 3)^2 + (y - 4)^2 = 100",
+            "(x - 3)^2 + (y + 4)^2 = 100",
+            "(x + 9)^2 + (y - 12)^2 = 100"
           ],
           "answer": 1,
-          "explanation": "The radius is the distance from (-2, 5) to (4, -3): sqrt(6^2 + 8^2) = sqrt(100) = 10. A circle with center (h, k) and radius r is (x - h)^2 + (y - k)^2 = r^2, so the equation is (x + 2)^2 + (y - 5)^2 = 100. Setting the right side to 10 uses r instead of r^2, the third choice flips the signs of the center, and the fourth uses the point on the circle as the center.",
+          "explanation": "The radius is the distance from (-3, 4) to (-9, 12): sqrt(6^2 + 8^2) = sqrt(100) = 10. A circle with center (h, k) and radius r is (x - h)^2 + (y - k)^2 = r^2, so the equation is (x + 3)^2 + (y - 4)^2 = 100. Setting the right side to 10 uses r instead of r^2, the third choice flips the signs of the center, and the fourth uses the point on the circle as the center.",
           "skill": "geom.circles",
           "skill_id": "BOTH-MATH-U11-S04",
           "secondary_skill_ids": [
@@ -1194,7 +1194,7 @@
           "id": "S16-M2E-20",
           "num": 20,
           "type": "mcq",
-          "stem": "In the xy-plane, line p passes through the points (-2, 5) and (4, -7). Line q is perpendicular to line p and passes through the point (6, 1). Which of the following is an equation of line q ?",
+          "stem": "In the xy-plane, line p passes through the points (-2, 5) and (4, -7). Line q is perpendicular to line p and passes through the point (6, 1). Which equation defines line q ?",
           "choices": [
             "y = -2x + 13",
             "y = (1/2)x - 2",
@@ -1583,7 +1583,7 @@
           "id": "S16-M2H-12",
           "num": 12,
           "type": "mcq",
-          "stem": "For x > 0, which of the following is equivalent to (8x^6)^(2/3) / sqrt(4x^2) ?",
+          "stem": "For x > 0, the expression (8x^6)^(2/3) / sqrt(4x^2) equals which of these?",
           "choices": [
             "4x^3",
             "2x^3",
@@ -1666,7 +1666,7 @@
           "id": "S16-M2H-15",
           "num": 15,
           "type": "mcq",
-          "stem": "In right triangle PQR, angle Q is a right angle. Point S lies on side PQ and point T lies on side PR so that segment ST is parallel to segment QR. If PS = 9, ST = 12, and SQ = 6, what is the length of PR ?",
+          "stem": "Triangle ABC has a right angle at B. Point D is on side AB and point E is on side AC, and segment DE is parallel to segment BC. If AD = 9, DB = 6, and DE = 12, what is the length of AC ?",
           "choices": [
             "25",
             "15",
@@ -1674,7 +1674,7 @@
             "10"
           ],
           "answer": 0,
-          "explanation": "Since ST is parallel to QR, angle PST is a right angle, and PT = sqrt(9^2 + 12^2) = 15. Triangle PST is similar to triangle PQR with scale factor PQ/PS = 15/9 = 5/3, so PR = 15(5/3) = 25. The value 15 is PT, 20 is QR, and 10 is only TR.",
+          "explanation": "Since DE is parallel to BC, angle ADE is a right angle, so AE = sqrt(9^2 + 12^2) = 15. Triangle ADE is similar to triangle ABC with scale factor AB/AD = 15/9 = 5/3, so AC = 15(5/3) = 25. The value 15 is AE, 20 is BC, and 10 is only EC.",
           "skill": "geom.right_triangles",
           "skill_id": "BOTH-MATH-U10-S03",
           "secondary_skill_ids": [
@@ -1777,15 +1777,15 @@
           "id": "S16-M2H-19",
           "num": 19,
           "type": "mcq",
-          "stem": "In the xy-plane, point P lies on the circle with equation x^2 + y^2 + 8x - 6y - 11 = 0. What is the greatest possible distance between point P and the origin?",
+          "stem": "In the xy-plane, point P lies on the circle x^2 + y^2 - 10x + 24y + 25 = 0. What is the greatest possible distance between point P and the origin?",
           "choices": [
             "1",
-            "11",
-            "6",
-            "41"
+            "25",
+            "12",
+            "157"
           ],
           "answer": 1,
-          "explanation": "Completing the square gives (x + 4)^2 + (y - 3)^2 = 11 + 16 + 9 = 36, so the center is (-4, 3) and the radius is 6. The center is sqrt(16 + 9) = 5 from the origin, so the farthest point of the circle is 5 + 6 = 11 away. The value 1 is the least distance, 6 is the radius, and 41 adds 5 to r^2 = 36 instead of to r.",
+          "explanation": "Completing the square gives (x - 5)^2 + (y + 12)^2 = -25 + 25 + 144 = 144, so the center is (5, -12) and the radius is 12. The center is sqrt(25 + 144) = 13 from the origin, so the farthest point of the circle is 13 + 12 = 25 away. The value 1 is the least distance, 12 is the radius, and 157 adds 13 to r^2 = 144 instead of to r.",
           "skill": "geom.circles",
           "skill_id": "BOTH-MATH-U11-S04",
           "secondary_skill_ids": [
@@ -1833,17 +1833,17 @@
           "id": "S16-M2H-21",
           "num": 21,
           "type": "spr",
-          "stem": "In the xy-plane, the graphs of y = x^2 - 6x + c and y = 2x - 7, where c is a constant, intersect at exactly one point. What is the value of c ?",
+          "stem": "The graphs of y = x^2 - 8x + c and y = 2x - 9 in the xy-plane meet at exactly one point, where c is a constant. What is the value of c ?",
           "choices": null,
           "answer": null,
           "spr_answers": [
-            "9"
+            "16"
           ],
           "common_wrong": {
-            "16": "dropped_term",
-            "4": "wrong_quantity"
+            "25": "dropped_term",
+            "5": "wrong_quantity"
           },
-          "explanation": "Set the expressions equal: x^2 - 6x + c = 2x - 7, so x^2 - 8x + (c + 7) = 0. Exactly one intersection means the discriminant is 0: 64 - 4(c + 7) = 0, so c + 7 = 16 and c = 9. Check: x^2 - 6x + 9 = 2x - 7 becomes (x - 4)^2 = 0. Entering 16 forgets to move the 7, and 4 is the x-coordinate of the point.",
+          "explanation": "Set the expressions equal: x^2 - 8x + c = 2x - 9, so x^2 - 10x + (c + 9) = 0. Exactly one intersection means the discriminant is 0: 100 - 4(c + 9) = 0, so c + 9 = 25 and c = 16. Check: x^2 - 8x + 16 = 2x - 9 becomes (x - 5)^2 = 0. Entering 25 forgets to move the 9, and 5 is the x-coordinate of the point.",
           "skill": "adv.nonlinear_equations",
           "skill_id": "BOTH-MATH-U03-S05",
           "secondary_skill_ids": [

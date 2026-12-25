@@ -269,14 +269,14 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "Common denominator x^2-4: (x+5-2(x+2))/(x^2-4)=(1-x)/(x^2-4)."
+        "work": "Rewrite 2/(x-2) as 2(x+2)/(x^2-4). Subtract: (x+5-2x-4)/(x^2-4) = (1-x)/(x^2-4)."
       },
       "solver_b": {
         "answer": 2,
-        "work": "Common denominator x^2-4: (x+5-2(x+2))/(x^2-4)=(1-x)/(x^2-4). Check x=0: -5/4+1=-1/4 = 1/(-4)."
+        "work": "Common denominator x^2-4: numerator (x+5) - 2(x+2) = 1 - x, so (1-x)/(x^2-4). Check x=0: 5/(-4) - 2/(-2) = -0.25 and (1-0)/(-4) = -0.25."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Stem reworded after the first solve so it no longer shares an 8-word run with existing Aptora content (check_originality). The math is unchanged; two fresh blind solvers solved the revised item."
     },
     {
       "id": "S16-M1-20",
@@ -355,14 +355,14 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "8x+12-x+5=7x+17."
+        "work": "4(2x+3) = 8x+12; minus (x-5) gives 8x+12-x+5 = 7x+17."
       },
       "solver_b": {
         "answer": 3,
-        "work": "8x+12-x+5 = 7x+17. Check x=1: 4*5-(-4)=24 = 7+17."
+        "work": "8x + 12 - x + 5 = 7x + 17. Check x=0: 4(3) - (-5) = 17, only 7x+17 gives 17."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Stem reworded after the first solve so it no longer shares an 8-word run with existing Aptora content (check_originality). The math is unchanged; two fresh blind solvers solved the revised item."
     },
     {
       "id": "S16-M2E-04",
@@ -399,28 +399,28 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "2(4)-3(-2)+4=8+6+4=18."
+        "work": "3t^2 - 5 = 70 gives 3t^2 = 75, so t^2 = 25 and t = 5 since t > 0. Choice 25 is t^2, not t."
       },
       "solver_b": {
         "answer": 3,
-        "work": "2(4) - 3(-2) + 4 = 8+6+4 = 18."
+        "work": "3t^2 - 5 = 70 gives t^2 = 25, so t = 5 with t > 0. Second route: plug choice 5 back in, 3(25) - 5 = 70; 25 gives 1870 and sqrt(65/3) gives 60, so neither works."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Rewritten after the first solve because its setup (evaluate a quadratic at a negative input) matched another form's with only the numbers changed. It now asks for the input that gives an output. Two fresh blind solvers solved the revised item."
     },
     {
       "id": "S16-M2E-07",
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "Each patch is 64 sq in; 30*64=1920."
+        "work": "Each patch is 8*8 = 64 sq in; 30*64 = 1,920."
       },
       "solver_b": {
         "answer": 2,
-        "work": "Each patch 8^2=64; 30*64 = 1920. 240 uses side not area."
+        "work": "Each patch is 8^2 = 64 sq in; 30 * 64 = 1,920. Estimate: 30*60=1800, so 1,920 fits."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Stem reworded after the first solve so it no longer shares an 8-word run with existing Aptora content (check_originality). The math is unchanged; two fresh blind solvers solved the revised item."
     },
     {
       "id": "S16-M2E-08",
@@ -443,14 +443,14 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "x^2+4x-45=(x+9)(x-5)=0; positive root 5."
+        "work": "x^2+6x-55 = (x+11)(x-5) = 0, so x = 5 or -11; x > 0 gives 5."
       },
       "solver_b": {
         "answer": 2,
-        "work": "x^2+4x-45 = (x+9)(x-5) = 0, positive root 5. Check 25+20=45."
+        "work": "x^2 + 6x - 55 = (x+11)(x-5) = 0, so x = 5 since x > 0. Substitution: 25 + 30 = 55."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Rewritten after the first solve because check_originality matched its equation or wording to existing Aptora content: new numbers, new choices and a reworded stem. Two fresh blind solvers solved the revised item."
     },
     {
       "id": "S16-M2E-10",
@@ -545,14 +545,14 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "(x-4)(x+4)/((x+3)(x+4)) = (x-4)/(x+3)."
+        "work": "Numerator (x-4)(x+4), denominator (x+3)(x+4); cancel x+4 to get (x-4)/(x+3)."
       },
       "solver_b": {
         "answer": 2,
-        "work": "(x-4)(x+4)/((x+3)(x+4)) = (x-4)/(x+3). Check x=1: -15/20 = -3/4 = -3/4."
+        "work": "(x-4)(x+4) / ((x+3)(x+4)) = (x-4)/(x+3). Check x=1: -15/20 = -0.75 = -3/4."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Stem reworded after the first solve so it no longer shares an 8-word run with existing Aptora content (check_originality). The math is unchanged; two fresh blind solvers solved the revised item."
     },
     {
       "id": "S16-M2E-17",
@@ -589,28 +589,28 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "r^2=(4+2)^2+(-3-5)^2=36+64=100; center (-2,5) gives (x+2)^2+(y-5)^2=100."
+        "work": "r^2 = (-9+3)^2 + (12-4)^2 = 36+64 = 100; center (-3,4) gives (x+3)^2+(y-4)^2 = 100."
       },
       "solver_b": {
         "answer": 1,
-        "work": "r^2 = 6^2 + 8^2 = 100, center (-2,5) gives (x+2)^2+(y-5)^2=100. Check point: 36+64=100."
+        "work": "r^2 = (-9+3)^2 + (12-4)^2 = 36 + 64 = 100, center (-3,4) gives (x+3)^2 + (y-4)^2 = 100. Substituting (-9,12): 36 + 64 = 100."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Rewritten after the first solve because check_originality matched its equation or wording to existing Aptora content: new numbers, new choices and a reworded stem. Two fresh blind solvers solved the revised item."
     },
     {
       "id": "S16-M2E-20",
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "Slope of p = -12/6 = -2, so q has slope 1/2; y-1=(1/2)(x-6) gives y=(1/2)x-2."
+        "work": "Slope of p = (-7-5)/(4+2) = -2, so q has slope 1/2. y-1 = (1/2)(x-6) gives y = (1/2)x - 2."
       },
       "solver_b": {
         "answer": 1,
-        "work": "Slope of p = -12/6 = -2, so q has slope 1/2; through (6,1): y = x/2 - 2. Check 3-2=1."
+        "work": "Slope of p = (-7-5)/(4+2) = -2, so q has slope 1/2; y - 1 = (1/2)(x - 6) gives y = (1/2)x - 2. Check (6,1): 3 - 2 = 1."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Stem reworded after the first solve so it no longer shares an 8-word run with existing Aptora content (check_originality). The math is unchanged; two fresh blind solvers solved the revised item."
     },
     {
       "id": "S16-M2E-21",
@@ -807,14 +807,14 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "(8x^6)^(2/3) = 4x^4; sqrt(4x^2) = 2x. Quotient 2x^3."
+        "work": "(8x^6)^(2/3) = 4x^4; sqrt(4x^2) = 2x for x>0; 4x^4/(2x) = 2x^3."
       },
       "solver_b": {
         "answer": 1,
-        "work": "(8x^6)^(2/3) = 4x^4; sqrt(4x^2) = 2x for x>0. Quotient 2x^3. Check x=1: 4/2 = 2."
+        "work": "(8x^6)^(2/3) = 4x^4 and sqrt(4x^2) = 2x for x>0, so 4x^4/(2x) = 2x^3. Check x=1: 8^(2/3)/2 = 4/2 = 2."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Stem reworded after the first solve so it no longer shares an 8-word run with existing Aptora content (check_originality). The math is unchanged; two fresh blind solvers solved the revised item."
     },
     {
       "id": "S16-M2H-13",
@@ -852,14 +852,14 @@
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "PQ = 15; similar triangles: QR = 12*15/9 = 20. PR = sqrt(15^2+20^2) = 25."
+        "work": "AB = 9 + 6 = 15. Triangles ADE and ABC are similar, so BC = 12 * 15/9 = 20. The right angle is at B, so AC = sqrt(15^2 + 20^2) = 25. Choice 20 is BC, not AC."
       },
       "solver_b": {
         "answer": 0,
-        "work": "PQ = 15; similar triangles give QR = 12(15/9) = 20. PR = sqrt(15^2 + 20^2) = 25. Check: PT = 15 scales by 15/9 to 25."
+        "work": "DE is parallel to BC, so triangle ADE is similar to ABC with ratio AD/AB = 9/15 = 3/5, which gives BC = 12*5/3 = 20 and AC = sqrt(15^2 + 20^2) = 25. Second route: the angle at D is a right angle, so AE = sqrt(9^2 + 12^2) = 15 and AC = 15*5/3 = 25. Choice 15 is AE (or AB), not AC."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Rewritten after the first solve because its wording and labels were close to another form's similar triangle item: new labels and stem. Two fresh blind solvers solved the revised item."
     },
     {
       "id": "S16-M2H-16",
@@ -910,14 +910,14 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "(x+4)^2+(y-3)^2 = 36: center (-4,3), radius 6. Center is 5 from origin, so max distance 5+6 = 11."
+        "work": "Complete squares: (x-5)^2+(y+12)^2 = 25+144-25 = 144, radius 12, center (5,-12) is 13 from origin. Max distance = 13+12 = 25."
       },
       "solver_b": {
         "answer": 1,
-        "work": "Complete squares: (x+4)^2 + (y-3)^2 = 36, center (-4,3), r = 6. Origin is 5 from center (inside), max distance 5 + 6 = 11."
+        "work": "Complete squares: (x-5)^2 + (y+12)^2 = 144, center (5,-12), r = 12. Origin is 13 from center, so max distance is 13 + 12 = 25 (min 1 is a trap)."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Rewritten after the first solve because check_originality matched its equation or wording to existing Aptora content: new numbers, new choices and a reworded stem. Two fresh blind solvers solved the revised item."
     },
     {
       "id": "S16-M2H-20",
@@ -936,18 +936,18 @@
     {
       "id": "S16-M2H-21",
       "key": [
-        "9"
+        "16"
       ],
       "solver_a": {
-        "answer": "9",
-        "work": "x^2-6x+c = 2x-7 gives x^2-8x+(c+7)=0; discriminant 64-4(c+7)=0, c=9."
+        "answer": "16",
+        "work": "Set equal: x^2-10x+c+9 = 0. One intersection means discriminant 100-4(c+9) = 0, so c = 16."
       },
       "solver_b": {
-        "answer": "9",
-        "work": "x^2 - 6x + c = 2x - 7 gives x^2 - 8x + (c+7) = 0; discriminant 64 - 4(c+7) = 0, c = 9. Check: (x-4)^2 = 0, single point."
+        "answer": "16",
+        "work": "Set equal: x^2 - 10x + (c + 9) = 0; one point needs discriminant 100 - 4(c+9) = 0, so c = 16. Check: x = 5 gives y = 1 on both curves (25 - 40 + 16 = 1)."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Rewritten after the first solve because check_originality matched its equation or wording to existing Aptora content: new numbers, new choices and a reworded stem. Two fresh blind solvers solved the revised item."
     },
     {
       "id": "S16-M2H-22",
