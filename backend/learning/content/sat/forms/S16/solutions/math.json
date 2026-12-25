@@ -153,11 +153,11 @@
       ],
       "solver_a": {
         "answer": "10",
-        "work": "Current sum 116. First 10 sorted values are at most 5, so for integer k>=6 the 11th value (median) is 6; mean (116+k)/21=6 gives k=10. k<=5 gives median 5 and k=-11 (impossible); median k would need k=5.8, not an integer."
+        "work": "Sum of 20 values = 3*4+5*6+6*4+8*5+10*1 = 116. With 21 values the median is the 11th; it is 5 if k<=5 and 6 if k>=6. Mean=median: (116+k)/21=5 gives k=-11 (invalid); (116+k)/21=6 gives k=10, which is >=6, so consistent."
       },
       "solver_b": {
         "answer": "10",
-        "work": "Sum of 20 = 12+30+24+40+10=116. With 21 members the median is the 11th value; for integer k>=6 it is 6, so (116+k)/21=6 gives k=10 (consistent). k<=5 would need median 5 and k=-11, impossible."
+        "work": "Sum = 3*4+5*6+6*4+8*5+10*1 = 116 over 20 members. With 21 values the median is the 11th: if k<=5 it is 5, else 6. Mean 5 needs k=-11 (invalid); mean 6 needs 116+k=126, k=10, which is >=6 so the median is indeed 6."
       },
       "agree": true,
       "notes": "After the first solve, both solvers noted that a non-integer k (5.8) also makes the mean equal the median. The stem now says k is a positive integer, and two fresh blind solvers solved the revised item."
