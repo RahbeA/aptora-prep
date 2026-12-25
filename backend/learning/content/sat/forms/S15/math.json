@@ -82,23 +82,23 @@
           "id": "S15-M1-03",
           "num": 3,
           "type": "mcq",
-          "stem": "The function f is defined by f(x) = 2x² − 3x + 1. What is the value of f(−2)?",
+          "stem": "The function g is defined by g(x) = −x² + 5x − 2. What is the value of g(3)?",
           "choices": [
-            "−1",
-            "3",
-            "15",
-            "23"
+            "−26",
+            "−11",
+            "4",
+            "22"
           ],
           "answer": 2,
-          "explanation": "f(−2) = 2(4) − 3(−2) + 1 = 8 + 6 + 1 = 15. Getting 3 treats −3(−2) as −6, getting −1 squares −2 as −4, and 23 squares 2x as a whole, (2 × −2)² = 16.",
+          "explanation": "g(3) = −(3²) + 5(3) − 2 = −9 + 15 − 2 = 4. Treating −x² as (−3)² = +9 gives 22, using −5x gives −26, and leaving out the 5x term gives −11.",
           "skill": "adv.nonlinear_functions",
           "skill_id": "BOTH-MATH-U06-S01",
           "secondary_skill_ids": [],
           "difficulty": 2,
           "trap_codes": {
-            "0": "exponent_rule",
-            "1": "sign_error",
-            "3": "exponent_rule"
+            "0": "sign_error",
+            "1": "dropped_term",
+            "3": "sign_error"
           },
           "desmos_able": false,
           "est_seconds": 85,
@@ -234,15 +234,15 @@
           "id": "S15-M1-09",
           "num": 9,
           "type": "mcq",
-          "stem": "A delivery van can carry at most 1,250 kilograms, including its driver. The driver weighs 80 kilograms, and each crate weighs 35 kilograms. What is the greatest number of crates the van can carry on one trip with the driver?",
+          "stem": "Nadia is filling a backyard pool that already holds 140 gallons of water. Her hose adds 12 gallons per minute, and she wants the pool to hold no more than 470 gallons so that it won't overflow when people get in. What is the greatest whole number of minutes she can run the hose?",
           "choices": [
-            "33",
-            "34",
-            "35",
-            "36"
+            "27",
+            "28",
+            "30",
+            "39"
           ],
           "answer": 0,
-          "explanation": "Solve 80 + 35c ≤ 1,250: 35c ≤ 1,170, so c ≤ 33.4, and the greatest whole number is 33. Rounding 33.4 up to 34 overloads the van, and 35 and 36 come from ignoring the driver (1,250 / 35 ≈ 35.7, rounded down or up).",
+          "explanation": "Solve 140 + 12m ≤ 470: 12m ≤ 330, so m ≤ 27.5, and the greatest whole number of minutes is 27. Rounding 27.5 up to 28 overfills the pool, 30 uses a 500-gallon limit that the problem never gives, and 39 divides 470 by 12, ignoring the 140 gallons already in the pool.",
           "skill": "lin.inequalities",
           "skill_id": "BOTH-MATH-U01-S04",
           "secondary_skill_ids": [
@@ -251,7 +251,7 @@
           "difficulty": 3,
           "trap_codes": {
             "1": "rounded_wrong_way",
-            "2": "dropped_term",
+            "2": "wrong_quantity",
             "3": "dropped_term"
           },
           "desmos_able": false,
@@ -312,7 +312,7 @@
           "id": "S15-M1-12",
           "num": 12,
           "type": "mcq",
-          "stem": "What is the positive solution to the equation x² − 5x − 24 = 0?",
+          "stem": "One solution to x² − 5x − 24 = 0 is negative. What is the other solution?",
           "choices": [
             "3",
             "5",
@@ -422,16 +422,17 @@
           "id": "S15-M1-15",
           "num": 15,
           "type": "spr",
-          "stem": "For the linear function g, g(2) = 11 and g(6) = 23. What is the value of g(10)?",
+          "stem": "For a linear function g, g(−1) = 8 and g(3) = −4. For what value of x is g(x) = 0?",
           "choices": null,
           "answer": null,
           "spr_answers": [
-            "35"
+            "5/3"
           ],
           "common_wrong": {
-            "3": "wrong_quantity"
+            "5": "wrong_feature",
+            "-3": "wrong_quantity"
           },
-          "explanation": "The slope is (23 − 11) / (6 − 2) = 3, so g rises 3 for each 1 that x increases. From x = 6 to x = 10, g rises 4 × 3 = 12, so g(10) = 23 + 12 = 35. The value 3 is the slope, not g(10).",
+          "explanation": "The slope is (−4 − 8) / (3 − (−1)) = −12/4 = −3, so g(x) = −3x + b, and 8 = 3 + b gives b = 5. Then −3x + 5 = 0 gives x = 5/3. The value 5 is the y-intercept, g(0), and −3 is the slope.",
           "skill": "lin.functions",
           "skill_id": "BOTH-MATH-U06-S01",
           "secondary_skill_ids": [
@@ -501,7 +502,7 @@
           "id": "S15-M1-18",
           "num": 18,
           "type": "spr",
-          "stem": "In the xy-plane, the graph of x² + y² − 10x + 4y − 7 = 0 is a circle. What is the radius of the circle?",
+          "stem": "In the xy-plane, the graph of x² + y² + 6x − 8y − 11 = 0 is a circle. What is the radius of the circle?",
           "choices": null,
           "answer": null,
           "spr_answers": [
@@ -509,9 +510,9 @@
           ],
           "common_wrong": {
             "36": "forgot_root",
-            "7": "wrong_quantity"
+            "11": "wrong_quantity"
           },
-          "explanation": "Complete the square: (x² − 10x + 25) + (y² + 4y + 4) = 7 + 25 + 4, so (x − 5)² + (y + 2)² = 36. The radius is √36 = 6. Answering 36 gives the radius squared, and 7 is the constant from the original equation.",
+          "explanation": "Complete the square: (x² + 6x + 9) + (y² − 8y + 16) = 11 + 9 + 16, so (x + 3)² + (y − 4)² = 36. The radius is √36 = 6. Answering 36 gives the radius squared, and 11 is the constant from the original equation.",
           "skill": "geom.circles",
           "skill_id": "BOTH-MATH-U11-S04",
           "secondary_skill_ids": [
@@ -553,7 +554,7 @@
           "id": "S15-M1-20",
           "num": 20,
           "type": "mcq",
-          "stem": "kx + 3y = 9\n4x − 6y = 5\nIn the system of equations above, k is a constant. For what value of k does the system have no solution?",
+          "stem": "The system of equations kx + 3y = 9 and 4x − 6y = 5, where k is a constant, has no solution. What is the value of k?",
           "choices": [
             "−8",
             "−2",
@@ -579,7 +580,7 @@
           "id": "S15-M1-21",
           "num": 21,
           "type": "spr",
-          "stem": "The graph of the quadratic function f in the xy-plane has its vertex at (3, 5) and passes through the point (5, 17). What is the value of f(0)?",
+          "stem": "The quadratic function f has a minimum value of 5, which occurs at x = 3, and f(5) = 17. What is the value of f(0)?",
           "choices": null,
           "answer": null,
           "spr_answers": [
@@ -589,7 +590,7 @@
             "17": "wrong_quantity",
             "5": "wrong_feature"
           },
-          "explanation": "In vertex form f(x) = a(x − 3)² + 5. Using (5, 17): 4a + 5 = 17, so a = 3. Then f(0) = 3(0 − 3)² + 5 = 27 + 5 = 32. The value 17 is f(5) and f(1), and 5 is the vertex's y-value.",
+          "explanation": "The vertex is (3, 5), so f(x) = a(x − 3)² + 5. Using f(5) = 17: 4a + 5 = 17, so a = 3. Then f(0) = 3(0 − 3)² + 5 = 27 + 5 = 32. The value 17 is f(5) and f(1), and 5 is the minimum value.",
           "skill": "adv.nonlinear_functions",
           "skill_id": "BOTH-MATH-U05-S04",
           "secondary_skill_ids": [
@@ -605,15 +606,15 @@
           "id": "S15-M1-22",
           "num": 22,
           "type": "mcq",
-          "stem": "In the xy-plane, the graphs of y = x² − 2x + 3 and y = 2x + k, where k is a constant, intersect at exactly one point. What is the value of k?",
+          "stem": "A parabola with equation y = x² + 6x + 1 and a line with equation y = 2x + k, where k is a constant, meet at exactly one point in the xy-plane. What is the value of k?",
           "choices": [
-            "−1",
-            "−4",
+            "−3",
             "1",
-            "3"
+            "3",
+            "4"
           ],
           "answer": 0,
-          "explanation": "Set the expressions equal: x² − 4x + (3 − k) = 0. One intersection means the discriminant is 0: 16 − 4(3 − k) = 0, so 4 + 4k = 0 and k = −1. Getting 1 drops the sign, −4 is the x-coefficient after combining terms, and 3 is the parabola's constant term.",
+          "explanation": "Set the expressions equal: x² + 4x + (1 − k) = 0. One meeting point means the discriminant is 0: 16 − 4(1 − k) = 0, so 12 + 4k = 0 and k = −3. Getting 3 drops the sign, 4 is the x-coefficient after combining terms, and 1 is the parabola's constant term.",
           "skill": "adv.nonlinear_equations",
           "skill_id": "BOTH-MATH-U03-S05",
           "secondary_skill_ids": [
@@ -697,20 +698,22 @@
           "id": "S15-M2E-03",
           "num": 3,
           "type": "spr",
-          "stem": "In the xy-plane, the point (4, k) lies on the line y = 3x − 5. What is the value of k?",
+          "stem": "A taxi company charges F = 3m + 4 dollars for a ride of m miles. A rider paid $19 for one ride. How many miles long was the ride?",
           "choices": null,
           "answer": null,
           "spr_answers": [
-            "7"
+            "5"
           ],
           "common_wrong": {
-            "17": "sign_error",
-            "-17": "substitution_error"
+            "61": "wrong_operation",
+            "23/3": "sign_error"
           },
-          "explanation": "Substitute x = 4: k = 3(4) − 5 = 12 − 5 = 7. Adding 5 instead of subtracting gives 17, and using x = −4 gives −17.",
-          "skill": "lin.two_var",
-          "skill_id": "BOTH-MATH-U02-S02",
-          "secondary_skill_ids": [],
+          "explanation": "Set 3m + 4 = 19, so 3m = 15 and m = 5 miles. Substituting 19 for m gives 61 dollars, a fare rather than a distance, and adding 4 instead of subtracting gives 23/3.",
+          "skill": "lin.functions",
+          "skill_id": "BOTH-MATH-U02-S05",
+          "secondary_skill_ids": [
+            "BOTH-MATH-U01-S01"
+          ],
           "difficulty": 1,
           "trap_codes": {},
           "desmos_able": false,
@@ -848,7 +851,7 @@
           "id": "S15-M2E-09",
           "num": 9,
           "type": "mcq",
-          "stem": "What is the positive solution to the equation 3x² = 75?",
+          "stem": "If 3x² = 75 and x > 0, what is the value of x?",
           "choices": [
             "5",
             "12.5",
@@ -976,20 +979,22 @@
           "id": "S15-M2E-14",
           "num": 14,
           "type": "spr",
-          "stem": "The function f is defined by f(x) = 5 · 2^x. What is the value of f(3)?",
+          "stem": "The function f is defined by f(x) = 3^x + 7. What is the value of f(4)?",
           "choices": null,
           "answer": null,
           "spr_answers": [
-            "40"
+            "88"
           ],
           "common_wrong": {
-            "1000": "exponent_rule",
-            "30": "linear_vs_exponential"
+            "19": "linear_vs_exponential",
+            "34": "off_by_one"
           },
-          "explanation": "f(3) = 5 · 2³ = 5 · 8 = 40. Raising 5 · 2 = 10 to the third power gives 1000, and 30 treats 2^x as 2x.",
+          "explanation": "f(4) = 3⁴ + 7 = 81 + 7 = 88. Treating 3^x as 3x gives 19, and using 3³ = 27 gives 34.",
           "skill": "adv.nonlinear_functions",
           "skill_id": "BOTH-MATH-U06-S02",
-          "secondary_skill_ids": [],
+          "secondary_skill_ids": [
+            "BOTH-MATH-U04-S04"
+          ],
           "difficulty": 3,
           "trap_codes": {},
           "desmos_able": false,
@@ -1026,15 +1031,15 @@
           "id": "S15-M2E-16",
           "num": 16,
           "type": "mcq",
-          "stem": "In right triangle ABC, angle C is the right angle, BC = 9, and AC = 12. What is the value of sin A?",
+          "stem": "A 15-foot ladder leans against a vertical wall, with its base on level ground 9 feet from the wall. What is the sine of the angle the ladder makes with the ground?",
           "choices": [
-            "3/4",
             "3/5",
             "4/5",
+            "3/4",
             "4/3"
           ],
           "answer": 1,
-          "explanation": "The hypotenuse AB is √(81 + 144) = 15. Side BC = 9 is opposite angle A, so sin A = 9/15 = 3/5. The value 3/4 is tan A, 4/5 is cos A, and 4/3 is tan B.",
+          "explanation": "The ladder is the hypotenuse, 15, and the ground leg is 9, so the wall leg is √(225 − 81) = 12. The side opposite the ground angle is the wall leg, so the sine is 12/15 = 4/5. The value 3/5 is the cosine, 4/3 is the tangent, and 3/4 is the tangent of the angle at the top of the ladder.",
           "skill": "geom.trigonometry",
           "skill_id": "BOTH-MATH-U10-S05",
           "secondary_skill_ids": [
@@ -1043,8 +1048,8 @@
           "difficulty": 3,
           "trap_codes": {
             "0": "wrong_ratio",
-            "2": "wrong_ratio",
-            "3": "wrong_angle"
+            "2": "wrong_angle",
+            "3": "wrong_ratio"
           },
           "desmos_able": false,
           "est_seconds": 105,
@@ -1054,7 +1059,7 @@
           "id": "S15-M2E-17",
           "num": 17,
           "type": "spr",
-          "stem": "What is the sum of the solutions to the equation (x − 2)(x + 5) = 0?",
+          "stem": "The equation (x − 2)(x + 5) = 0 has two solutions. What is their sum?",
           "choices": null,
           "answer": null,
           "spr_answers": [
@@ -1078,23 +1083,23 @@
           "id": "S15-M2E-18",
           "num": 18,
           "type": "mcq",
-          "stem": "A line in the xy-plane passes through the points (−2, 5) and (4, −7). What is the slope of the line?",
+          "stem": "In the xy-plane, a line with slope −2 passes through the point (−2, 5) and meets the x-axis at the point (r, 0). What is the value of r?",
           "choices": [
-            "−2",
-            "−1/2",
             "1/2",
-            "2"
+            "−1/2",
+            "1",
+            "5/2"
           ],
           "answer": 0,
-          "explanation": "Slope = (−7 − 5) / (4 − (−2)) = −12/6 = −2. Putting the change in x over the change in y gives −1/2, and the positive choices drop a sign.",
+          "explanation": "The line is y − 5 = −2(x + 2), so y = −2x + 1. Setting y = 0 gives r = 1/2. The value −1/2 has the wrong sign, 1 is the y-intercept, and 5/2 divides 5 by 2 without using the point's x-coordinate.",
           "skill": "lin.two_var",
-          "skill_id": "BOTH-MATH-U02-S01",
+          "skill_id": "BOTH-MATH-U02-S03",
           "secondary_skill_ids": [],
           "difficulty": 3,
           "trap_codes": {
-            "1": "reversed_ratio",
-            "2": "sign_error",
-            "3": "sign_error"
+            "1": "sign_error",
+            "2": "wrong_feature",
+            "3": "substitution_error"
           },
           "desmos_able": false,
           "est_seconds": 105,
@@ -1220,15 +1225,15 @@
           "id": "S15-M2H-01",
           "num": 1,
           "type": "mcq",
-          "stem": "If 3(2x − 5) = 4x + 9, what is the value of x?",
+          "stem": "If 7 − 2(x − 3) = 4x − 11, what is the value of x?",
           "choices": [
-            "−3",
-            "7",
-            "12",
+            "2",
+            "2.5",
+            "4",
             "24"
           ],
           "answer": 2,
-          "explanation": "Distribute: 6x − 15 = 4x + 9. Then 2x = 24 and x = 12. Writing 3(2x − 5) as 6x − 5 gives 2x = 14 and x = 7, moving −15 with the wrong sign gives 2x = −6 and x = −3, and 24 is 2x before dividing.",
+          "explanation": "Distribute: 7 − 2x + 6 = 4x − 11, so 13 − 2x = 4x − 11, 24 = 6x, and x = 4. Writing −2(x − 3) as −2x − 6 gives 12 = 6x and x = 2, writing it as −2x − 3 gives 15 = 6x and x = 2.5, and 24 is 6x before dividing.",
           "skill": "lin.one_var",
           "skill_id": "BOTH-MATH-U01-S01",
           "secondary_skill_ids": [],
@@ -1524,15 +1529,15 @@
           "id": "S15-M2H-12",
           "num": 12,
           "type": "mcq",
-          "stem": "Which expression is equivalent to (x² − 9)/(x² + 5x + 6), for x ≠ −2 and x ≠ −3?",
+          "stem": "Which expression is equivalent to (x² − 16)/(x² + 7x + 12), for x ≠ −3 and x ≠ −4?",
           "choices": [
-            "(x − 3)/(x + 2)",
-            "(x + 3)/(x + 2)",
-            "−9/(5x + 6)",
-            "(x − 3)/(x + 3)"
+            "(x − 4)/(x + 3)",
+            "(x + 4)/(x + 3)",
+            "−16/(7x + 12)",
+            "(x − 4)/(x + 4)"
           ],
           "answer": 0,
-          "explanation": "Factor: (x − 3)(x + 3) / ((x + 2)(x + 3)). Cancel the common factor x + 3 to get (x − 3)/(x + 2). Cancelling the wrong factor gives (x + 3)/(x + 2) or (x − 3)/(x + 3), and −9/(5x + 6) cancels the x² terms, which are not factors.",
+          "explanation": "Factor: (x − 4)(x + 4) / ((x + 3)(x + 4)). Cancel the common factor x + 4 to get (x − 4)/(x + 3). Cancelling the wrong factor gives (x + 4)/(x + 3) or (x − 4)/(x + 4), and −16/(7x + 12) cancels the x² terms, which are not factors.",
           "skill": "adv.equivalent_expressions",
           "skill_id": "BOTH-MATH-U04-S06",
           "secondary_skill_ids": [
@@ -1552,7 +1557,7 @@
           "id": "S15-M2H-13",
           "num": 13,
           "type": "mcq",
-          "stem": "A circle has a radius of 12 centimeters. What is the length, in centimeters, of an arc of the circle intercepted by a central angle of 150°?",
+          "stem": "A circular running track has a radius of 12 meters. A jogger runs along the track from point P to point Q along the shorter of the two arcs between them, an arc with a central angle of 150°. How many meters does the jogger run?",
           "choices": [
             "5π",
             "24π",
@@ -1560,7 +1565,7 @@
             "60π"
           ],
           "answer": 2,
-          "explanation": "The arc is 150/360 = 5/12 of the circumference, 24π, so its length is (5/12)(24π) = 10π. Using πr instead of 2πr gives 5π, 24π is the whole circumference, and 60π is the sector's area.",
+          "explanation": "The arc is 150/360 = 5/12 of the circumference, 24π meters, so the jogger runs (5/12)(24π) = 10π meters. Using πr instead of 2πr gives 5π, 24π is the whole circumference, and 60π is the sector's area.",
           "skill": "geom.circles",
           "skill_id": "BOTH-MATH-U11-S02",
           "secondary_skill_ids": [],
@@ -1578,7 +1583,7 @@
           "id": "S15-M2H-14",
           "num": 14,
           "type": "mcq",
-          "stem": "For the function f(x) = a · bˣ, where a and b are positive constants, f(1) = 12 and f(3) = 108. What is the value of a?",
+          "stem": "The number of fruit flies in a lab jar t days after the jar was set up is modeled by N(t) = a · bᵗ, where a and b are positive constants. The jar held 12 flies after 1 day and 108 flies after 3 days. According to the model, how many flies were in the jar when it was set up?",
           "choices": [
             "3",
             "4",
@@ -1586,7 +1591,7 @@
             "36"
           ],
           "answer": 1,
-          "explanation": "Divide: f(3)/f(1) = b² = 108/12 = 9, so b = 3. Then a · 3 = 12 gives a = 4. The value 3 is b, 9 is b², and 36 is f(2).",
+          "explanation": "Divide: N(3)/N(1) = b² = 108/12 = 9, so b = 3. The jar's starting count is N(0) = a, and a · 3 = 12 gives a = 4. The value 3 is the daily growth factor b, 9 is b², and 36 is N(2).",
           "skill": "adv.nonlinear_functions",
           "skill_id": "BOTH-MATH-U06-S02",
           "secondary_skill_ids": [],
@@ -1604,17 +1609,17 @@
           "id": "S15-M2H-15",
           "num": 15,
           "type": "spr",
-          "stem": "In the xy-plane, line ℓ passes through the point (6, 1) and is perpendicular to the line 3x − 2y = 8. What is the y-coordinate of the y-intercept of line ℓ?",
+          "stem": "Two lines in the xy-plane meet at a right angle at the point (4, 2). One of the lines has the equation 3x − 2y = 8. What is the y-coordinate of the point where the other line crosses the y-axis?",
           "choices": null,
           "answer": null,
           "spr_answers": [
-            "5"
+            "14/3"
           ],
           "common_wrong": {
-            "-8": "slope_rule",
-            "-3": "slope_rule"
+            "-4": "slope_rule",
+            "-2/3": "wrong_feature"
           },
-          "explanation": "The line 3x − 2y = 8 is y = (3/2)x − 4, with slope 3/2, so line ℓ has slope −2/3. Then y − 1 = −(2/3)(x − 6), so y = −(2/3)x + 5, and the y-intercept is 5. Using the same slope, 3/2, gives −8, and using 2/3 without the negative sign gives −3.",
+          "explanation": "The line 3x − 2y = 8 is y = (3/2)x − 4, with slope 3/2, so the other line has slope −2/3. Through (4, 2): y − 2 = −(2/3)(x − 4), so y = −(2/3)x + 8/3 + 2 = −(2/3)x + 14/3. The y-intercept is 14/3. The value −4 is the given line's own y-intercept, and −2/3 is the slope, not the intercept.",
           "skill": "lin.two_var",
           "skill_id": "BOTH-MATH-U02-S04",
           "secondary_skill_ids": [],
@@ -1656,15 +1661,15 @@
           "id": "S15-M2H-17",
           "num": 17,
           "type": "mcq",
-          "stem": "For which values of the constant k does the equation x² + kx + 16 = 0 have no real solutions?",
+          "stem": "The equation x² + kx + 25 = 0, where k is a constant, has no real solutions. Which of the following describes all possible values of k?",
           "choices": [
-            "−4 < k < 4",
-            "k < −8 or k > 8",
-            "k > 8 only",
-            "−8 < k < 8"
+            "−5 < k < 5",
+            "k < −10 or k > 10",
+            "k > 10 only",
+            "−10 < k < 10"
           ],
           "answer": 3,
-          "explanation": "No real solutions means the discriminant is negative: k² − 64 < 0, so k² < 64 and −8 < k < 8. The choice k < −8 or k > 8 gives two real solutions, −4 < k < 4 uses √16 instead of √64, and k > 8 only is half of the two-solution case.",
+          "explanation": "No real solutions means the discriminant is negative: k² − 100 < 0, so k² < 100 and −10 < k < 10. The choice k < −10 or k > 10 gives two real solutions, −5 < k < 5 uses √25 instead of √100, and k > 10 only is half of the two-solution case.",
           "skill": "adv.nonlinear_equations",
           "skill_id": "BOTH-MATH-U05-S02",
           "secondary_skill_ids": [],
@@ -1787,23 +1792,23 @@
           "id": "S15-M2H-22",
           "num": 22,
           "type": "mcq",
-          "stem": "In the equation a(x − 4) + 3x = 2x + 12, a is a constant. For what value of a does the equation have no solution?",
+          "stem": "In the equation 4(x − c) + 2x = bx + 18, b and c are constants. If the equation has infinitely many solutions, what is the value of b + c?",
           "choices": [
-            "−3",
-            "−1",
-            "1",
-            "3"
+            "−10.5",
+            "1.5",
+            "6",
+            "10.5"
           ],
           "answer": 1,
-          "explanation": "Collect terms: (a + 1)x = 12 + 4a. There is no solution when the x-coefficient is 0 but the constant isn't: a = −1 gives 0 = 8, which is never true. With a = −3 the right side is 0, but the coefficient is −2, so x = 0 is a solution. The values 1 and 3 each give exactly one solution.",
+          "explanation": "Expand the left side: 6x − 4c = bx + 18. Infinitely many solutions means both sides are identical, so b = 6 and −4c = 18, which gives c = −4.5. Then b + c = 1.5. Taking c = 4.5 gives 10.5, making both b and c negative gives −10.5, and 6 is b alone.",
           "skill": "lin.one_var",
           "skill_id": "BOTH-MATH-U01-S02",
           "secondary_skill_ids": [],
           "difficulty": 5,
           "trap_codes": {
-            "0": "solution_count",
-            "2": "sign_error",
-            "3": "wrong_quantity"
+            "0": "sign_error",
+            "2": "wrong_quantity",
+            "3": "sign_error"
           },
           "desmos_able": false,
           "est_seconds": 145,
