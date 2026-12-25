@@ -15,6 +15,7 @@ import { loadSummary } from "../../lib/learning";
 import { playSound } from "../../lib/sound";
 import { mmss, practiceApi, type Confidence, type Finish, type QResponse, type Reveal, type Session, type SessionQuestion } from "../../lib/practice";
 import { paths } from "../../routes";
+import { SummaryActions, SummaryStats } from "../../components/app/PracticeSummary";
 import NotFound from "../NotFound";
 import { useAskAce, useStartSession } from "./Practice";
 import { FEATURE_TUTOR } from "../../lib/features";
@@ -287,15 +288,8 @@ function Done({ session, result }: { session: Session; result: Finish }) {
       <div className="flex w-full max-w-[560px] flex-col items-center gap-[18px] text-center">
         <Ace skin="student" mood={result.correct >= result.total / 2 ? "proud" : "encouraging"} intro="celebrate" className="size-[110px] shrink-0" />
         <h1 className="text-4xl font-extrabold">Session complete</h1>
-        <div className="flex w-full gap-2.5">
-          {[["Correct", `${result.correct} / ${result.total}`], ["Time", mmss(result.seconds)], ["Flagged", String(result.flagged)]].map(([l, v]) => (
-            <div key={l} className="flex-1 rounded-[14px] border border-line p-4">
-              <p className="text-xs text-slate">{l}</p>
-              <p className="mt-1 font-display text-[28px] font-extrabold tabular-nums">{v}</p>
-            </div>
-          ))}
-        </div>
-        {result.bonus_xp > 0 && <span className="rounded-xl bg-[#fffaf0] px-3.5 py-2.5 text-sm font-semibold text-amber-700">+{result.bonus_xp} XP for today's question</span>}
+        <SummaryStats result={result} />
+        {result.bonus_xp > 0 && !(result.xp > 0) && <span className="rounded-xl bg-[#fffaf0] px-3.5 py-2.5 text-sm font-semibold text-amber-700">+{result.bonus_xp} XP for today's question</span>}
         <p className="leading-relaxed text-slate-600">
           {[
             result.answered < result.total && result.answered > 0 ? `You answered ${result.answered} of ${result.total}.` : "",
@@ -304,14 +298,7 @@ function Done({ session, result }: { session: Session; result: Finish }) {
           ].filter(Boolean).join(" ")}
         </p>
         {session.deferred || session.mode === "timed" ? <Answers result={result} /> : null}
-        <div className="flex flex-wrap justify-center gap-2.5">
-          {result.missed ? (
-            <Link to={paths.review} className="btn btn-primary min-h-[50px] px-[22px]">Review mistakes</Link>
-          ) : (
-            <button type="button" disabled={busy} onClick={() => start({ mode: "pick" })} className="btn btn-primary min-h-[50px] px-[22px]">Practice more</button>
-          )}
-          <Link to={paths.dashboard} className="btn btn-secondary min-h-[50px] px-5">Back to dashboard</Link>
-        </div>
+        <SummaryActions result={result} listed={session.deferred || session.mode === "timed"} busy={busy} onNext={() => start({ mode: "pick" })} />
       </div>
     </main>
   );

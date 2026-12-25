@@ -66,6 +66,12 @@ export type Finish = {
   flagged: number;
   missed: number;
   bonus_xp: number;
+  /** XP this session really paid out (right answers plus any daily bonus). */
+  xp: number;
+  /** This session's minutes, and today's total against the student's own daily goal. */
+  goal: { added_minutes: number; today_minutes: number; goal_minutes: number };
+  /** Right answers by skill, for the questions answered. */
+  skills: { slug: string; name: string; right: number; total: number }[];
   mode: string;
   results: { id: number; prompt: string; skill: string; correct: boolean | null; reveal: Reveal | null }[];
   mastery: MasteryResult | null;
@@ -80,7 +86,7 @@ export type MasteryResult = {
 export type PracticeHome = {
   exam_label: string;
   total: number;
-  pick: { skills: string[]; length: number };
+  pick: { skills: string[]; length: number; minutes: number };
   due: number;
   to_review: number;
   timed: { questions: number; minutes: number };

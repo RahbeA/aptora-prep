@@ -1,6 +1,7 @@
 """Practice sessions, grading, mistake review and the question bank."""
 from config.parsing import ascii_int
 import hashlib
+import random
 import re
 from collections import Counter, defaultdict
 from datetime import timedelta
@@ -18,6 +19,12 @@ DAILY_XP = 15
 REVIEW_CLEAR_AFTER = 2  # correct answers, on different days
 LENGTHS = (5, 10, 20)
 MAX_SESSION = 25
+PICK_LENGTH = 10
+PICK_WEAK = 3  # the weakest skills, which fill most of a picked set
+PICK_SKILLS = 8  # how far down the weak list a picked set may reach for variety
+PICK_PER_SKILL = 3  # at most this many questions from one skill in a picked set
+PICK_POSITION_SHARE = 0.4  # no answer letter is right on more than this share of a picked set
+MINUTES_PER_QUESTION = 1.2  # untimed practice, with time to read the explanation
 
 
 # ---------- Grading ----------
@@ -353,6 +360,88 @@ def choose(user, *, sections, skills=None, level="mixed", n=10, focus="weak"):
     return _interleave([_order(user, by_skill[sid]) for sid in order], n)
 
 
+def _pick_pool(user, sections):
+    """Questions a picked set may use: the live bank, minus anything the student already got right today.
+    (If that leaves nothing, today's right answers come back, so there is always something to practice.)"""
+    pool = list(bank(sections))
+    done = set(Answer.objects.filter(user=user, correct=True, created_at__date=timezone.localdate(), question__in=pool)
+               .values_list("question_id", flat=True))
+    fresh = [q for q in pool if q.id not in done]
+    return fresh or pool
+
+
+def pick_length(user, sections, n=PICK_LENGTH):
+    """How many questions the next picked set will have. The practice page promises exactly this."""
+    return min(n, len(_pick_pool(user, sections)))
+
+
+def pick_set(user, exam, sections, n=PICK_LENGTH, rng=None):
+    """The "picked for you" set: weak skills first, but varied.
+
+    At most PICK_PER_SKILL questions from one skill, nothing answered correctly today, unseen and missed questions
+    before ones already answered right, and the right answer spread across A to D (choices are never reordered:
+    explanations name choices by letter and "NO CHANGE" is always A, so the set is balanced instead). The caps give
+    way, position first, when the pool is too small to fill the set. The order is random per session and is
+    stored on the session, so a reload or resume shows the same order."""
+    rng = rng or random.Random()
+    pool = _pick_pool(user, sections)
+    ranked = [s.id for s in weakest_skills(user, exam, PICK_SKILLS, sections)]
+    by_skill = defaultdict(list)
+    for q in pool:
+        by_skill[q.skill_id].append(q)
+    rest = [sid for sid in by_skill if sid not in ranked]
+    rng.shuffle(rest)
+    order = [sid for sid in ranked if sid in by_skill] + rest
+
+    last = {}
+    for qid, ok, at in (Answer.objects.filter(user=user, question__in=pool).values_list("question_id", "correct", "created_at")
+                        .order_by("created_at")):
+        last[qid] = (ok, at)
+
+    def key(q):  # unseen, then last answered wrong, then right ones answered longest ago; random within a tier
+        if q.id not in last:
+            return (0, rng.random())
+        ok, at = last[q.id]
+        return (2, at.timestamp()) if ok else (1, rng.random())
+
+    queues = {sid: sorted(by_skill[sid], key=key) for sid in order}
+    position_cap = max(1, int(n * PICK_POSITION_SHARE))
+    chosen, per_skill, per_position = [], Counter(), Counter()
+
+    def position(q):
+        return q.answer if q.kind == Question.Kind.MCQ and not q.is_spr else None
+
+    def fill(sids, skill_cap, spread):
+        took = True
+        while took and len(chosen) < n:
+            took = False
+            for sid in sids:
+                if len(chosen) >= n:
+                    break
+                if skill_cap and per_skill[sid] >= skill_cap:
+                    continue
+                for q in queues[sid]:
+                    pos = position(q)
+                    if spread and pos is not None and per_position[pos] >= position_cap:
+                        continue
+                    queues[sid].remove(q)
+                    chosen.append(q)
+                    per_skill[sid] += 1
+                    if pos is not None:
+                        per_position[pos] += 1
+                    took = True
+                    break
+
+    weak = order[:PICK_WEAK]  # most of the set comes from here, as before; the rest adds variety
+    fill(weak, PICK_PER_SKILL, True)
+    fill(order, PICK_PER_SKILL, True)
+    fill(weak, PICK_PER_SKILL, False)
+    fill(order, PICK_PER_SKILL, False)
+    fill(order, None, False)
+    rng.shuffle(chosen)
+    return chosen
+
+
 def _sections_for(profile_exam, subject):
     """The sections a session draws from: one course when it's named, else every live course (never Science)."""
     secs = Section.objects.filter(exam=profile_exam)
@@ -433,7 +522,7 @@ def start_session(user, profile, data):
         config = {"lesson": lesson.slug, "step": i, "skills": step["skills"], "pass_pct": step["pass_pct"]}
     else:  # pick
         sections = _sections_for(exam, "both")
-        questions = choose(user, sections=sections, skills=_weak_or_any(user, exam, 3, sections), n=10)
+        questions = pick_set(user, exam, sections)
         title = "Weak skills mix"
     questions = questions[:MAX_SESSION]
     if not questions:
@@ -566,7 +655,24 @@ def finish(user, s, elapsed=0):
         if q:
             results.append({"id": qid, "prompt": tidy(texts(q)[0] or texts(q)[1], 140).replace("\n", " "), "skill": q.skill.name,
                             "correct": a["correct"] if a else None, "reveal": reveal(q, response=_response(q, a)) if a else None})
+    by_skill = {}
+    for qid in s.question_ids:
+        q, a = qs.get(qid), s.answers.get(str(qid))
+        if q and a:
+            row = by_skill.setdefault(q.skill_id, {"slug": q.skill.slug, "name": q.skill.name, "right": 0, "total": 0})
+            row["total"] += 1
+            row["right"] += 1 if a["correct"] else 0
+    from .models import DailyActivity
+
+    today = DailyActivity.objects.filter(user=user, date=timezone.localdate()).values_list("seconds", flat=True).first() or 0
+    right = sum(1 for a in answers if a["correct"])
     return {
+        # Real numbers only: XP is what answer() and the daily bonus already paid out, minutes are this session's
+        # share of today's study time against the student's own daily goal.
+        "xp": right * XP_PER_CORRECT + (DAILY_XP if s.mode == "daily" and right else 0),
+        "goal": {"added_minutes": s.seconds // 60, "today_minutes": today // 60,  # both floored, so they agree
+                 "goal_minutes": get_profile(user).daily_minutes},
+        "skills": list(by_skill.values()),
         "correct": sum(1 for a in answers if a["correct"]), "answered": len(s.answers), "total": len(s.question_ids),
         "seconds": s.seconds, "flagged": len(s.flagged), "missed": sum(1 for a in answers if not a["correct"]),
         "bonus_xp": bonus, "results": results, "mode": s.mode,
@@ -628,6 +734,7 @@ def home_payload(user, profile):
     sections = list(Section.objects.filter(exam=exam).order_by("order"))
     picks = weakest_skills(user, exam, 3, sections)
     live = live_sections(sections)  # the timed set's pace: Science is never in a mixed timed set
+    pick_n = pick_length(user, live)  # what Start will really deliver, so the card never over-promises
     levels = dict(SkillMastery.objects.filter(user=user).values_list("skill_id", "level"))
     counts = Counter(bank(sections).values_list("skill_id", flat=True))
     today = timezone.localdate()
@@ -640,7 +747,7 @@ def home_payload(user, profile):
         subjects.append({"slug": sec.slug, "title": course_title(sec), "skills": rows})
     return {
         "exam_label": exam_label(exam), "total": sum(counts.values()),
-        "pick": {"skills": [s.name for s in picks], "length": 10},
+        "pick": {"skills": [s.name for s in picks], "length": pick_n, "minutes": max(1, round(pick_n * MINUTES_PER_QUESTION))},
         "due": due_items(user).count(), "to_review": open_items(user).count(),
         "timed": {"questions": 10, "minutes": round(sum(sec.seconds_per_question for sec in live) / len(live) * 10 / 60) if live else 0},
         "subjects": subjects,
