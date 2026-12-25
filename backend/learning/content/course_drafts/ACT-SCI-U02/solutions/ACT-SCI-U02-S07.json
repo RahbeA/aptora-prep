@@ -1,0 +1,181 @@
+{
+ "unit_id": "ACT-SCI-U02",
+ "skill_id": "ACT-SCI-U02-S07",
+ "lesson_slug": "act-sci-precision-accuracy-and-measurement-error",
+ "questions": [
+  {
+   "slug": "act-sci-u02-s07-check-therm",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Q read 97.2, 97.1, 97.2, which are very close together (precise) but about 2.8 C below the true 100.0 C (not accurate). P is both precise and accurate, and R is scattered."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Q read 97.2, 97.1, 97.2 C (close together, so precise) but about 2.8 C below the true 100.0 C (not accurate)."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s07-check-match",
+   "key": {
+    "pairs": [
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "trap": "precision_accuracy_swap"
+   },
+   "solver_a": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    },
+    "work": "Readings close to the true value are accurate, and readings close to each other are precise. A consistent offset in one direction is systematic error, and scatter in both directions is random error."
+   },
+   "solver_b": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    },
+    "work": "Readings close to the true value are accurate. Readings close to each other are precise. A constant shift in one direction is systematic error. Scatter in both directions is random error."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s07-check-tare",
+   "key": [
+    "12.5"
+   ],
+   "solver_a": {
+    "answer": "12.5",
+    "work": "The balance reads 0.4 g too high with nothing on it. The true mass is 12.9 - 0.4 = 12.5 g."
+   },
+   "solver_b": {
+    "answer": "12.5",
+    "work": "The balance reads 0.4 g too high, so the true mass is 12.9 - 0.4 = 12.5 g."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s07-mastery-rod",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "Group 2 read 21.4 to 21.6 cm, a spread of only 0.2 cm, but averaged about 21.5 cm, 1.5 cm off the true 20.0 cm. Group 1 is accurate and precise, and Group 3 spreads from 18.2 to 21.9 cm."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Group 2 ranged from 21.4 to 21.6 cm (very tight) but averaged about 21.5 cm, 1.5 cm off the true 20.0 cm. Group 1 is precise and accurate, and Group 3 is scattered."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s07-mastery-cause",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "Group 2's readings were all about 1.5 cm too long and very consistent. That pattern points to a systematic error shifting every reading by about the same amount."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "Group 2's readings were all about 1.5 cm too high with little spread, which is a consistent (systematic) shift."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s07-mastery-random",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Group 3's readings scatter both above and below 20.0 cm (18.2 to 21.9 cm), which is random error. Taking more measurements and averaging lets the random errors cancel out."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Random error averages out over many measurements, so taking more readings and averaging helps. A uniform shift does not fix random scatter."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s07-mastery-marks",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Finer marks (0.1 C) let Y be read to a smaller unit than X (1 C), so Y can give more precise readings. Mark spacing alone says nothing about accuracy."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Finer marks (0.1 C) let Y be read to a smaller unit, so it can give more precise readings. Mark size says nothing about accuracy."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s07-mastery-stopwatch",
+   "key": [
+    "4.5"
+   ],
+   "solver_a": {
+    "answer": "4.5",
+    "work": "The recorded average is (4.1 + 4.3 + 4.2) / 3 = 4.2 s. Each time is 0.3 s too short, so the corrected average is 4.2 + 0.3 = 4.5 s."
+   },
+   "solver_b": {
+    "answer": "4.5",
+    "work": "The recorded average is (4.1 + 4.3 + 4.2)/3 = 4.2 s. Add the 0.3 s shortfall: 4.2 + 0.3 = 4.5 s."
+   },
+   "agree": true,
+   "notes": ""
+  }
+ ]
+}
