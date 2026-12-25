@@ -424,7 +424,7 @@ A due mistake review, a pacing timed set or a habit fix is real content, so any 
 
 `GET /api/knowledge/plan/` (students only) returns today's items filling the daily goal. While the ops feature flag `plan_v1` is off for the student, it returns `{"enabled": false, "items": []}` and the home hub shows the older rule-based plan (`learning.services.plan_for`). The flag check follows the same rollout rule as `/api/status/`: `knowledge/flags.py`.
 
-**On by default.** `plan_v1` is on for everyone. Migration `knowledge 0006_plan_v1_on` inserts the ops row enabled at 100%, or enables an existing row and rolls it out to 100%; it never deletes or edits anything else. A flag with no row uses `flags.DEFAULTS` (`plan_v1: True`), which a `KNOWLEDGE_FLAG_DEFAULTS` setting can override. A row always wins, so switching it off in the ops console turns plan v1 off.
+**On by default.** `plan_v1` is on for everyone. A flag with no ops row uses `flags.DEFAULTS` (`plan_v1: True`), which a `KNOWLEDGE_FLAG_DEFAULTS` setting can override. A row always wins: to turn plan v1 off, add a `plan_v1` flag in the ops console and leave it disabled (or give it a lower rollout). There is no data migration for it, because a row inserted by `migrate` would differ between the SQLite copy and the freshly migrated Postgres in the cutover (`pg_verify_cutover`).
 
 ```json
 {"enabled": true, "test": "ACT", "basis": "predicted_points", "daily_minutes": 20, "done_minutes": 0, "goal_met": false,
