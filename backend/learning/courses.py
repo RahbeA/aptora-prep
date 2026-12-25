@@ -470,20 +470,29 @@ def _passed(p):
     return sorted({i for i in (p.passed_steps or []) if isinstance(i, int)}) if p else []
 
 
-def trap_examples(step, section=None, n=2, exclude=()):
+def trap_examples(step, section=None, n=2, exclude=(), lesson=None):
     """The questions a trap spotlight practises: its own `examples`, or else up to two bank multiple-choice
-    questions whose wrong choices carry that trap code (same course first). Always the same ones, in order."""
+    questions whose wrong choices carry that trap code. The fallback stays on topic: questions on the lesson's
+    own skills, or failing that from the lesson's unit, or else none (a trap code alone is shared by unrelated
+    skills and courses). Always the same ones, in order. `section` is no longer used."""
+    from django.db.models import Q
+
     from .practice import in_practice_pool
 
     if step.get("examples"):
         found = {q.slug: q for q in Question.objects.filter(slug__in=step["examples"]).select_related("skill__domain__section")}
         return [found[x] for x in step["examples"] if x in found]
     code = step.get("code")
-    pool = Question.objects.filter(in_practice_pool(), kind=Question.Kind.MCQ).exclude(distractors={}).select_related("skill__domain__section").order_by("id")
+    if not code or lesson is None:
+        return []
+    own = set(lesson.skills.values_list("id", flat=True))
+    unit = lesson.chapter.domain_id
+    pool = (Question.objects.filter(in_practice_pool(), kind=Question.Kind.MCQ).exclude(distractors={})
+            .filter(Q(skill_id__in=own) | Q(map_skill_id__in=own) | Q(skill__domain_id=unit) | Q(map_skill__domain_id=unit))
+            .select_related("skill__domain__section").order_by("id"))
     hits = [q for q in pool if code in (q.distractors or {}).values() and q.slug not in exclude]
-    if section is not None:
-        hits.sort(key=lambda q: q.skill.domain.section_id != section.id)  # stable: same course first
-    return hits[:n]
+    mine = [q for q in hits if q.skill_id in own or q.map_skill_id in own]
+    return (mine or hits)[:n]
 
 
 def step_questions(lesson, i):
@@ -497,7 +506,7 @@ def step_questions(lesson, i):
     if s["kind"] == "trap":
         from .blocks import question_refs
 
-        return trap_examples(s, lesson.chapter.domain.section, exclude=set(question_refs(lesson.steps)))
+        return trap_examples(s, lesson.chapter.domain.section, exclude=set(question_refs(lesson.steps)), lesson=lesson)
     return []
 
 

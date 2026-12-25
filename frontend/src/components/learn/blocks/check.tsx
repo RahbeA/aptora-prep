@@ -7,6 +7,7 @@ import { useAskAce } from "../../../pages/app/Practice";
 import { FEATURE_TUTOR } from "../../../lib/features";
 import { AceEngine } from "../../Ace";
 import { field, inputCls } from "../../ops/ui";
+import { keyResponse } from "../questions/keyResponse";
 import { kindFor } from "../questions/registry";
 import { QuestionView } from "../questions/QuestionView";
 import type { BlockDef, PlayerProps } from "./types";
@@ -29,6 +30,27 @@ async function submit({ index, lesson, state, setState, onPassed }: PlayerProps<
     setTimeout(() => AceEngine.emit(res.correct ? "correct" : "incorrect", { target: "check" }), 30);
   } catch (e) {
     setState({ ...cur, busy: false, error: e instanceof ApiError && e.status < 500 && e.status !== 0 ? e.message : "Couldn't save your answer. Check your connection." });
+  }
+}
+
+/** After a miss the right answer is already marked and explained, and the miss is already recorded (only a
+ *  first attempt counts). So one tap passes the check with that marked answer and moves on, instead of Retry
+ *  and tapping it again. The server still grades it; if it can't be confirmed, the question resets as before. */
+async function gotIt({ index, lesson, state, setState, passed, onPassed, next }: PlayerProps<CheckStep>) {
+  const cur = get(state);
+  if (cur.busy || !cur.result) return;
+  if (passed) return next?.();
+  const key = keyResponse(cur.result);
+  if (!key) return setState({ ...EMPTY });
+  setState({ ...cur, busy: true, error: "" });
+  try {
+    const res = await courses.check(lesson.slug, index, key, null);
+    if (!res.correct) return setState({ ...EMPTY });
+    setState({ ...cur, busy: false, error: "" });
+    onPassed();
+    next?.();
+  } catch {
+    setState({ ...cur, busy: false, error: "Couldn't save that. Check your connection." });
   }
 }
 
@@ -66,7 +88,10 @@ export const check: BlockDef<CheckStep> = {
       return { primary: { label: "Submit answer", onClick: () => void submit(props), disabled: !kindFor(props.step.question.kind).ready(st.value, props.step.question), busy: st.busy } };
     }
     if (!st.result.correct) {
-      return { secondary: { label: "Retry", icon: "retry", onClick: () => props.setState({ ...EMPTY }) } };
+      // Typed answers aren't in the reveal in a gradable form, so those are still answered again.
+      if (!keyResponse(st.result)) return { secondary: { label: "Retry", icon: "retry", onClick: () => props.setState({ ...EMPTY }) } };
+      if (props.passed && !props.next) return null; // last step, already passed: the lesson's Finish button
+      return { primary: { label: props.next ? "Got it, continue" : "Got it", onClick: () => void gotIt(props), busy: st.busy } };
     }
     return null;
   },

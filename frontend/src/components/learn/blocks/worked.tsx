@@ -4,6 +4,7 @@ import { field, inputCls } from "../../ops/ui";
 import { BoxView, MathLine, Rich } from "../bits";
 import type { BlockDef, Data } from "./types";
 import { arr, lines, s, ta, toLines } from "./util";
+import { looksMath, splitQuote } from "./worked.text";
 
 export const worked: BlockDef<WorkedStep> = {
   kind: "worked",
@@ -12,19 +13,35 @@ export const worked: BlockDef<WorkedStep> = {
   gates: false,
   template: { kind: "worked", label: "Worked example", title: "", setup: { lines: [""] }, steps: [{ t: "", m: "" }] },
   // state: how many steps are revealed (starts at 2).
-  Player: ({ step: w, state, setState }) => {
+  Player: ({ step: w, lesson, state, setState }) => {
     const shown = typeof state === "number" ? state : Math.min(2, w.steps.length);
+    // A quote that packs passage, question and choices into one string is shown as three parts.
+    const parts = w.setup.quote && !w.setup.table ? splitQuote(w.setup.quote) : null;
     return (
       <>
         <h1 className="text-[clamp(26px,3vw,34px)] font-extrabold tracking-[-0.02em]">{w.title}</h1>
-        <BoxView box={w.setup} tone="soft" />
+        {parts ? (
+          <div className="flex flex-col gap-4 rounded-[14px] border border-line bg-canvas p-[18px]">
+            <blockquote className="whitespace-pre-line font-passage text-[18px] leading-[1.7] text-navy"><Rich text={parts.passage} /></blockquote>
+            <p className="border-t border-line pt-4 text-[17px] font-semibold leading-snug text-navy"><Rich text={parts.question} /></p>
+            <ol className="flex flex-col gap-2 text-[16px] leading-relaxed text-slate-700">
+              {parts.choices.map((c) => (
+                <li key={c.letter} className="flex gap-2.5"><span className="font-bold text-navy">{c.letter}</span><span className="min-w-0"><Rich text={c.text} /></span></li>
+              ))}
+            </ol>
+          </div>
+        ) : (
+          <BoxView box={w.setup} tone="soft" />
+        )}
         <ol className="flex flex-col gap-2.5" aria-live="polite">
           {w.steps.slice(0, shown).map((x, i) => (
             <li key={i} className="flex gap-3.5 rounded-xl border border-line bg-white p-3.5">
               <span className="grid size-7 shrink-0 place-items-center rounded-full bg-navy text-[13px] font-bold text-white">{i + 1}</span>
               <span className="flex min-w-0 flex-col gap-1">
                 <span className="font-semibold">{x.t}</span>
-                <span className="break-words font-mono text-slate-600">{x.m}</span>
+                {x.m && (lesson.math || looksMath(x.m)
+                  ? <span className="break-words font-mono text-slate-600">{x.m}</span>
+                  : <span className="break-words text-[16px] leading-relaxed text-slate-700">{x.m}</span>)}
               </span>
             </li>
           ))}

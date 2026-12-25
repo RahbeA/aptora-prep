@@ -1,6 +1,6 @@
 import { BookOpen, Check, ChevronDown, ChevronUp, MessageCircle, RotateCcw, Sparkles, TriangleAlert, X } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import type { Confidence as Conf, PQuestion, Reveal } from "../../../lib/practice";
 import { paths } from "../../../routes";
 import { Ace } from "../../Ace";
@@ -25,6 +25,9 @@ export function Feedback({ q, def, reveal, confidence, counted, onAsk, hideExpla
   onShowExplanation?: () => void;
 }) {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  // Inside that lesson already: a chip linking to this same page is noise.
+  const lessonLink = reveal.lesson && pathname.replace(/\/$/, "") !== paths.lesson(reveal.lesson.slug) ? reveal.lesson : null;
   const r = reveal.correct;
   const head = def.head ? def.head(reveal, q) : r ? "Correct" : "Incorrect";
   const conf = counted ? confidenceLine(confidence, r) : "";
@@ -74,9 +77,9 @@ export function Feedback({ q, def, reveal, confidence, counted, onAsk, hideExpla
         )}
         <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3.5 text-[13px] font-semibold">
           <Link to={paths.skill(q.skill.slug)} className="flex min-h-11 items-center rounded-[10px] bg-sky px-3 text-blue-deep">Skill: {q.skill.name}</Link>
-          {reveal.lesson && (
-            <Link to={paths.lesson(reveal.lesson.slug)} className="flex min-h-11 items-center gap-1.5 rounded-[10px] bg-slate-100 px-3 text-slate-700">
-              <BookOpen className="size-[15px]" aria-hidden="true" />{reveal.lesson.title}
+          {lessonLink && (
+            <Link to={paths.lesson(lessonLink.slug)} className="flex min-h-11 items-center gap-1.5 rounded-[10px] bg-slate-100 px-3 text-slate-700">
+              <BookOpen className="size-[15px]" aria-hidden="true" />{lessonLink.title}
             </Link>
           )}
           {FEATURE_TUTOR && onAsk && (
