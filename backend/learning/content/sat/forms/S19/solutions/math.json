@@ -1,0 +1,966 @@
+{
+ "form": "S19",
+ "section": "math",
+ "questions": [
+  {
+   "id": "S19-M1-01",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Subtract 4x from both sides and add 9 to get 3x = 24. So x = 8."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Subtract 4x and add 9 to get 3x = 24, so x = 8. Check: 7(8) minus 9 is 47 and 4(8) plus 15 is 47."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M1-02",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "The rate is 138/6 = 23 liters per minute. In 15 minutes that is 23 times 15 = 345 liters."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "The rate is 138/6 = 23 liters per minute, so 15 minutes gives 23(15) = 345. Check: 345/138 = 2.5 = 15/6."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M1-03",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "Start value is 1,200 and the multiplier is 3. One tripling happens every 2 days, so after d days there have been d/2 triplings. That gives N = 1,200(3)^(d/2). Check: d = 2 gives 3,600, which is triple the start."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "Check with a table: d=0 gives 1200, d=2 should give 3600, d=4 should give 10800. Choice 0 gives 1200*3^1 = 3600 at d=2 and 1200*3^2 = 10800 at d=4. Choice 1 gives 1200*81 at d=2, choice 2 gives about 1905, and choice 3 gives 1203, so all three fail."
+   },
+   "agree": true,
+   "notes": "Solved again on 2026-12-25 after review: these answers and write-ups are from two fresh blind solvers who saw only the question, with no key, explanation, traps or notes."
+  },
+  {
+   "id": "S19-M1-04",
+   "key": [
+    "10"
+   ],
+   "solver_a": {
+    "answer": "10",
+    "work": "Set y = 0: 3x = 24, so x = 8 and P = (8, 0). Set x = 0: -4y = 24, so y = -6 and Q = (0, -6). Distance = sqrt(8^2 + 6^2) = sqrt(100) = 10."
+   },
+   "solver_b": {
+    "answer": "10",
+    "work": "Set y=0 to get x=8, so P is (8,0). Set x=0 to get y=-6, so Q is (0,-6). The legs 8 and 6 form a 6-8-10 right triangle with the origin, so PQ = 10."
+   },
+   "agree": true,
+   "notes": "Solved again on 2026-12-25 after review: these answers and write-ups are from two fresh blind solvers who saw only the question, with no key, explanation, traps or notes."
+  },
+  {
+   "id": "S19-M1-05",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "Distribute to get 8a - 12b - 5a + 6b. Combine like terms to get 3a - 6b."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Distribute: 8a minus 12b minus 5a plus 6b equals 3a minus 6b. Check with a = 1, b = 1: 4(-1) minus (-1) = -3, and 3 minus 6 = -3."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M1-06",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "The soil depth is 30 - 6 = 24 cm. The volume is 80 times 25 times 24 = 48,000 cubic centimeters."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Soil depth is 30 minus 6 = 24 cm, so volume is 80(25)(24) = 48,000. Check: full box is 60,000 and 24/30 of that is 48,000."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M1-07",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "She starts with 88 pages read and adds 27 pages per day. Finishing means the total reaches 412, so 88 + 27d = 412."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Pages read after d days are 88 plus 27d, which must equal 412. Check: d = 12 gives 88 + 324 = 412."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M1-08",
+   "key": [
+    "-18"
+   ],
+   "solver_a": {
+    "answer": "-18",
+    "work": "Expanding gives 6x^2 + 21x - 10x - 35 = 6x^2 + 11x - 35. So a + b + c = 6 + 11 - 35 = -18."
+   },
+   "solver_b": {
+    "answer": "-18",
+    "work": "a + b + c equals the expression evaluated at x = 1: (3 minus 5)(2 + 7) = -18. Check by expansion: 6x^2 + 11x minus 35, sum -18."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M1-09",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "First g(5) = 3 - 5 = -2. Then f(-2) = (-2)^2 + 4(-2) = 4 - 8 = -4. So f(g(5)) = -4."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Inner first: g(5) = 3 - 5 = -2. Writing f(x) as x(x+4), f(-2) = (-2)(2) = -4. That is choice index 2."
+   },
+   "agree": true,
+   "notes": "Solved again on 2026-12-25 after review: these answers and write-ups are from two fresh blind solvers who saw only the question, with no key, explanation, traps or notes."
+  },
+  {
+   "id": "S19-M1-10",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "Let p be postcards and q be posters, with p + q = 85 and 2p + 9q = 310. Substituting p = 85 - q gives 170 + 7q = 310, so q = 20."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "With p postcards and q posters, p + q = 85 and 2p + 9q = 310, so 170 + 7q = 310 and q = 20. Check: 65(2) + 20(9) = 130 + 180 = 310."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M1-11",
+   "key": [
+    "19"
+   ],
+   "solver_a": {
+    "answer": "19",
+    "work": "The original sum is 8 times 15 = 120. Removing 9 and 11 leaves 100, and the new sum must be 7 times 17 = 119. So x = 19."
+   },
+   "solver_b": {
+    "answer": "19",
+    "work": "Original sum is 8(15) = 120; removing 9 and 11 leaves 100; new sum must be 7(17) = 119, so x = 19. Check: (100 + 19)/7 = 17."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M1-12",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Factor as (2x + 3)(x - 4) = 0, giving x = -3/2 or x = 4. The positive solution is 4."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Factor as (2x + 3)(x minus 4) = 0, so x = -3/2 or 4; the positive root is 4. Check: 32 minus 20 minus 12 = 0."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M1-13",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "The hypotenuse JL is sqrt(33^2 + 56^2) = 65. The side adjacent to angle J is JK = 33, so cos J = 33/65."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "The hypotenuse JL = sqrt(33^2 + 56^2) = sqrt(4225) = 65. cos J is adjacent JK over hypotenuse, 33/65. Check: 33-56-65 is a known Pythagorean triple."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M1-14",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "Of the 102 hikers who saw wildlife, 66 took Lakeshore. The probability is 66/102 = 11/17."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "Of the 102 hikers who saw wildlife, 66 took Lakeshore, so the probability is 66/102 = 11/17. Check: the denominator is the column total, not 200."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M1-15",
+   "key": [
+    "5"
+   ],
+   "solver_a": {
+    "answer": "5",
+    "work": "Rearranging gives 28 > 5n, so n < 5.6. The greatest integer is 5."
+   },
+   "solver_b": {
+    "answer": "5",
+    "work": "Rearranging gives 28 > 5n, so n < 5.6 and the greatest integer is 5. Check: n = 5 gives -10 > -13 (true), n = 6 gives -13 > -11 (false)."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M1-16",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "The marked price is 85 times 1.4 = 119. Taking 25% off gives 119 times 0.75 = 89.25."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Marked price is 85(1.40) = 119, and the sale price is 119(0.75) = 89.25. Check: the net factor is 1.05, and 85(1.05) = 89.25."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M1-17",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "Set 1800 - 45t equal to 600 + 30t. Then 1200 = 75t, so t = 16 minutes."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Set 1800 - 45t equal to 600 + 30t, so 1200 = 75t and t = 16. Check: at 16 minutes A is at 1800 - 720 = 1080 and B is at 600 + 480 = 1080."
+   },
+   "agree": true,
+   "notes": "Rewritten after the first full solve because its setup was too close to an item on another form; these answers are from two fresh blind solvers who saw only the new version."
+  },
+  {
+   "id": "S19-M1-18",
+   "key": [
+    "60"
+   ],
+   "solver_a": {
+    "answer": "60",
+    "work": "The full circle area is 144 pi. The sector is 150/360 of that, which is 60 pi, so k = 60."
+   },
+   "solver_b": {
+    "answer": "60",
+    "work": "Sector area is (150/360)(pi)(12^2) = (5/12)(144)pi = 60pi, so k = 60. Check: half the circle is 72pi and 150 degrees is a bit less than half."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M1-19",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "The numerator factors as (x - 3)(x + 3) and the denominator as (x + 2)(x + 3). Canceling x + 3 leaves (x - 3)/(x + 2)."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "Factor: (x minus 3)(x + 3) over (x + 2)(x + 3), which reduces to (x minus 3)/(x + 2). Check at x = 1: -8/12 = -2/3 and -2/3."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M1-20",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "From 4p + 2c = 42 we get c = 21 - 2p. Substituting into 3p + 5c = 49 gives -7p = -56, so p = 8 and c = 5. The difference is 3 dollars."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "From 4p + 2q = 42, q = 21 minus 2p; substituting into 3p + 5q = 49 gives p = 8, q = 5, difference 3. Check: 24 + 25 = 49 and 32 + 10 = 42."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M1-21",
+   "key": [
+    "320"
+   ],
+   "solver_a": {
+    "answer": "320",
+    "work": "ab^2 = 720 and ab^4 = 1620, so b^2 = 1620/720 = 2.25. Then a = 720/2.25 = 320, which is N(0)."
+   },
+   "solver_b": {
+    "answer": "320",
+    "work": "Dividing N(4) by N(2) gives b^2 = 1620/720 = 2.25, so b = 1.5. Then a = 720/2.25 = 320. Check: 320 times 1.5^4 = 320 times 5.0625 = 1620."
+   },
+   "agree": true,
+   "notes": "Rewritten after the first full solve because its setup was too close to an item on another form; these answers are from two fresh blind solvers who saw only the new version."
+  },
+  {
+   "id": "S19-M1-22",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "Squaring gives 2x + 7 = x^2 - 8x + 16, so x^2 - 10x + 9 = 0 and x = 1 or 9. The right side must be nonnegative, so x = 1 is extraneous and only 9 works."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Squaring gives x^2 minus 10x + 9 = 0, so x = 1 or 9. x = 1 gives 3 = -3, which is extraneous; x = 9 gives 5 = 5, so the set is {9}."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2E-01",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Add 2.5 to both sides to get 1.5x = 19.5. Divide by 1.5 to get x = 13."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Adding 2.5 gives 1.5x = 19.5, so x = 13. Check: 1.5(13) = 19.5 and 19.5 - 2.5 = 17."
+   },
+   "agree": true,
+   "notes": "Rewritten after the first full solve because its setup was too close to an item on another form; these answers are from two fresh blind solvers who saw only the final version."
+  },
+  {
+   "id": "S19-M2E-02",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "The increase is 62 minus 50, which is 12. 12 divided by 50 is 0.24, or 24%."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "The increase is 12 dollars, and 12 divided by the original 50 is 0.24, or 24 percent. Check: 50 times 1.24 is 62."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2E-03",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "Distribute to get 6y + 2y minus 10. Combine like terms to get 8y minus 10."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "Distribute to get 6y plus 2y minus 10, which is 8y minus 10. Check with y equal to 1: original gives 6 minus 8, or negative 2, and 8 minus 10 is also negative 2."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2E-04",
+   "key": [
+    "29"
+   ],
+   "solver_a": {
+    "answer": "29",
+    "work": "Let the smallest angle be s, so the largest is 3s. Then s + 3s + 64 = 180, so 4s = 116 and s = 29. The angles 29, 64, 87 are consistent with 87 being largest."
+   },
+   "solver_b": {
+    "answer": "29",
+    "work": "Let the smallest angle be s, so s plus 3s plus 64 equals 180, giving 4s equal to 116 and s equal to 29. Check: angles 29, 64, and 87 sum to 180, and 87 is indeed the largest."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2E-05",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "Set (x + 9)/4 = 7. Multiply both sides by 4 to get x + 9 = 28. Subtract 9 to get x = 19."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Test the choices in (x+9)/4. x=4 gives 3.25, x=37 gives 11.5, x=28 gives 9.25, x=19 gives 28/4 = 7. Only 19 works."
+   },
+   "agree": true,
+   "notes": "Solved again on 2026-12-25 after review: these answers and write-ups are from two fresh blind solvers who saw only the question, with no key, explanation, traps or notes."
+  },
+  {
+   "id": "S19-M2E-06",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "h(-2) = 4 + 12 + 11. That equals 27."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "h of negative 2 is 4 plus 12 plus 11, which is 27. Check: the vertex form (x minus 3) squared plus 2 gives 25 plus 2, also 27."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2E-07",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "The base is 3 meters across, so the radius is 1.5 meters. Volume is pi times 2.25 times 2, which is 4.5pi cubic meters."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "The base is 3 m across, so the radius is 1.5 m. V = pi(1.5)^2(2) = 4.5pi. Check: 2.25 times 2 is 4.5; using 3 as the radius would wrongly give 18pi."
+   },
+   "agree": true,
+   "notes": "Rewritten after the first full solve because its setup was too close to an item on another form; these answers are from two fresh blind solvers who saw only the final version."
+  },
+  {
+   "id": "S19-M2E-08",
+   "key": [
+    "2"
+   ],
+   "solver_a": {
+    "answer": "2",
+    "work": "Let plums cost p, so peaches cost p + 1. Then 3(p + 1) + 2p = 13, giving 5p = 10 and p = 2."
+   },
+   "solver_b": {
+    "answer": "2",
+    "work": "With plums at p dollars, 3(p plus 1) plus 2p equals 13, so 5p is 10 and p is 2. Check: peaches at 3 dollars give 9 plus 4, which is 13."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2E-09",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "Factor as (x + 7)(x minus 4) = 0. The solutions are x = -7 and x = 4."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "The quadratic factors as (x plus 7)(x minus 4), so x is negative 7 or 4. Check: 16 plus 12 minus 28 is 0."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2E-10",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Adding a constant to every value shifts the data without changing its spread. So the range and standard deviation stay the same while the mean rises by 7."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Adding a constant shifts every value, so spread measures like range and standard deviation stay the same while the mean rises by 7. Both ranges are 15, so C is true."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2E-11",
+   "key": [
+    "6"
+   ],
+   "solver_a": {
+    "answer": "6",
+    "work": "Expanding gives x squared + (4 minus k)x minus 4k. Matching terms, 4 minus k = -2 and -4k = -24, so k = 6."
+   },
+   "solver_b": {
+    "answer": "6",
+    "work": "Expanding gives x squared plus (4 minus k)x minus 4k, so 4 minus k equals negative 2 and k is 6. Check: negative 4 times 6 is negative 24, matching the constant term."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2E-12",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Total weight is the pack plus the bottles, 4.5 + 0.75b. At most 18 means less than or equal to 18."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Total weight is the empty pack plus 0.75 kg per bottle, which must be at most 18, giving 4.5 plus 0.75b at most 18. The other choices either reverse the inequality or swap the roles of the numbers."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2E-13",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "A 15% weekly decrease keeps 85% each week. So the area is 3,000 times 0.85 to the power w."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "A 15 percent weekly decrease leaves 85 percent each week, so the area is 3000 times 0.85 to the w. Check: after one week this gives 2550, which is 3000 minus 450."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2E-14",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "The diagonal is sqrt(1.2^2 + 0.9^2) = sqrt(1.44 + 0.81) = sqrt(2.25) = 1.5 meters."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "The path is the diagonal: sqrt(1.2^2 + 0.9^2) = sqrt(1.44 + 0.81) = sqrt(2.25) = 1.5 m. Check: this is a 3-4-5 triangle scaled by 0.3, so 5(0.3) = 1.5."
+   },
+   "agree": true,
+   "notes": "Rewritten after the first full solve because its setup was too close to an item on another form; these answers are from two fresh blind solvers who saw only the final version."
+  },
+  {
+   "id": "S19-M2E-15",
+   "key": [
+    "24"
+   ],
+   "solver_a": {
+    "answer": "24",
+    "work": "2 hours and 15 minutes is 2.25 hours. 54 divided by 2.25 is 24 kilometers per hour."
+   },
+   "solver_b": {
+    "answer": "24",
+    "work": "2 hours 15 minutes is 2.25 hours, and 54 divided by 2.25 is 24 km per hour. Check: 24 times 2.25 is 54."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2E-16",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "4x^2 - 49 is a difference of squares, (2x)^2 - 7^2. That factors as (2x - 7)(2x + 7). Expanding checks: 4x^2 + 14x - 14x - 49 = 4x^2 - 49."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "Plug in x=1: the original is 4 - 49 = -45. Choice 0 gives (-5)(9) = -45, choice 1 gives 25, choice 2 gives (-3)(8) = -24, choice 3 gives (-45)(2) = -90. Only choice 0 matches, and it is the difference of squares (2x)^2 - 7^2."
+   },
+   "agree": true,
+   "notes": "Solved again on 2026-12-25 after review: these answers and write-ups are from two fresh blind solvers who saw only the question, with no key, explanation, traps or notes."
+  },
+  {
+   "id": "S19-M2E-17",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Let b be the balcony seats, so b + (b + 160) = 400. Then 2b = 240 and b = 120."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "With b balcony seats, b plus (b plus 160) equals 400, so 2b is 240 and b is 120. Check: main floor 280 plus balcony 120 is 400, and the difference is 160."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2E-18",
+   "key": [
+    "5"
+   ],
+   "solver_a": {
+    "answer": "5",
+    "work": "Factor as (3x + 2)(x minus 5) = 0. The roots are -2/3 and 5, so the positive value is 5."
+   },
+   "solver_b": {
+    "answer": "5",
+    "work": "The quadratic factors as (3x plus 2)(x minus 5), so the roots are negative 2/3 and 5, and the positive one is 5. Check: 75 minus 65 minus 10 is 0."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2E-19",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "The original center is (-6, 4). Moving 3 left and 5 up gives (-9, 9), and the radius squared stays 49, so the equation is (x + 9)^2 + (y - 9)^2 = 49."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "The center starts at (-6, 4). Moving 3 left and 5 up gives (-9, 9), and the radius stays 7. So the equation is (x + 9)^2 + (y - 9)^2 = 49. Check: (-9, 16), which is 7 units above the new center, satisfies it."
+   },
+   "agree": true,
+   "notes": "Rewritten twice because its setup was too close to items on other forms (the second time against forms pushed later); these answers are from two fresh blind solvers who saw only the final version."
+  },
+  {
+   "id": "S19-M2E-20",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Rewrite 2x + 5y = 10 as y = -(2/5)x + 2, so the slope is -2/5. Line m has the same slope: 6 = -(2/5)(-5) + b = 2 + b. So b = 4."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "A parallel line keeps the same left side, so line m is 2x + 5y = c. Plugging (-5, 6) gives c = -10 + 30 = 20. At x=0, 5y = 20, so b = 4."
+   },
+   "agree": true,
+   "notes": "Solved again on 2026-12-25 after review: these answers and write-ups are from two fresh blind solvers who saw only the question, with no key, explanation, traps or notes."
+  },
+  {
+   "id": "S19-M2E-21",
+   "key": [
+    "25"
+   ],
+   "solver_a": {
+    "answer": "25",
+    "work": "The zeros are x = 2 and x = 12, so the vertex is at the midpoint x = 7. f(7) = -(7 - 2)(7 - 12) = -(5)(-5) = 25. The parabola opens downward, so 25 is the maximum."
+   },
+   "solver_b": {
+    "answer": "25",
+    "work": "The zeros are 2 and 12, and the parabola opens down, so the peak is midway at x=7. f(7) = -(5)(-5) = 25. Neighbors confirm: f(6) = f(8) = 24, which is lower."
+   },
+   "agree": true,
+   "notes": "Solved again on 2026-12-25 after review: these answers and write-ups are from two fresh blind solvers who saw only the question, with no key, explanation, traps or notes."
+  },
+  {
+   "id": "S19-M2E-22",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "The extra charge is 41.30 minus 25 = 16.30, which is 163 texts at 0.10 each. Adding the first 200 free texts gives 363."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "The extra charge is 41.30 minus 25, which is 16.30, and that covers 163 texts beyond the first 200, for a total of 363. Check: 25 plus 0.10 times 163 is 41.30."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2H-01",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "The equation is linear in d with slope negative 2.4. So the weight drops by 2.4 kilograms per day."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "The coefficient of d is the rate of change, so W drops by 2.4 kg per day. Check: W(1) minus W(0) is 83.6 minus 86, a loss of 2.4."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2H-02",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "The common denominator is (x - 2)(x + 2) = x^2 - 4. The numerator is 3(x + 2) + 5(x - 2) = 8x - 4."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "The common denominator is (x minus 2)(x plus 2), which is x squared minus 4. The numerator is 3(x plus 2) plus 5(x minus 2), which is 8x minus 4. Check at x = 3: 3 plus 1 = 4, and 20/5 = 4."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2H-03",
+   "key": [
+    "4"
+   ],
+   "solver_a": {
+    "answer": "4",
+    "work": "The left side simplifies to 5x + 10 - 6x + 3 = 13 - x. The right side is 4x - 12 + 5 = 4x - 7. Solving 13 - x = 4x - 7 gives 20 = 5x, so x = 4."
+   },
+   "solver_b": {
+    "answer": "4",
+    "work": "The left side simplifies to 5x + 10 - 6x + 3 = -x + 13, and the right side to 4x - 12 + 5 = 4x - 7. So 20 = 5x and x = 4. Check: the left side is 5(6) - 3(7) = 9 and the right side is 4(1) + 5 = 9."
+   },
+   "agree": true,
+   "notes": "Rewritten after the first full solve because its setup was too close to an item on another form; these answers are from two fresh blind solvers who saw only the final version."
+  },
+  {
+   "id": "S19-M2H-04",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "For no solution the coefficient ratios must match: 4/6 = -k/15, so k = -10. The constant ratio 9/12 is 0.75, which differs from 2/3, so the lines are parallel and distinct."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "For no solution the lines need equal slopes, so 4/6 = negative k/15, which gives k = negative 10. The constants are not in the same ratio (9/12 is not 4/6), so the lines are parallel and distinct, not the same line."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2H-05",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Predicted height at t = 15 is 0.38(15) + 1.2 = 5.7 + 1.2 = 6.9. Residual = actual minus predicted = 7.9 - 6.9 = 1.0. It is positive because the tree is taller than the line predicts."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Predicted height at t=15 is 0.38*15 + 1.2 = 5.7 + 1.2 = 6.9. Residual is actual minus predicted: 7.9 - 6.9 = 1.0. The tree sits above the line, so the sign is positive."
+   },
+   "agree": true,
+   "notes": "Solved again on 2026-12-25 after review: these answers and write-ups are from two fresh blind solvers who saw only the question, with no key, explanation, traps or notes."
+  },
+  {
+   "id": "S19-M2H-06",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "(1.08)^(4t) = ((1.08)^4)^t, and 1.08^4 is about 1.3605. So Q(t) is about 250(1.3605)^t."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "(1.08)^(4t) equals ((1.08)^4)^t, and 1.08^4 is about 1.3605. Checked with python3."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2H-07",
+   "key": [
+    "18"
+   ],
+   "solver_a": {
+    "answer": "18",
+    "work": "Sphere volume is (4/3)(pi)(6^3) = 288 pi. Cylinder volume is pi(4^2)h = 16 pi h. Setting equal gives h = 18."
+   },
+   "solver_b": {
+    "answer": "18",
+    "work": "The sphere's volume is (4/3)(pi)(216) = 288 pi. Setting 16 pi h = 288 pi gives h = 18. Check: 16 times 18 = 288."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2H-08",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "One solution means the discriminant k^2 - 144 = 0, so k = 12 since k is positive. The double root is k/2 = 6."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Exactly one solution means the discriminant is zero: k squared = 144, so k = 12 because k is positive. Then the equation is (x minus 6) squared = 0, so x = 6. Check: 36 minus 72 plus 36 = 0."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2H-09",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "Random sampling from the hospital staff allows generalizing to that hospital's employees only. It is an observational study, so only association, not causation, is supported."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "This is an observational study, so it cannot show cause and effect. The random sample came from this hospital's staff, so the result generalizes only to this hospital's employees, and it shows a positive association."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2H-10",
+   "key": [
+    "6"
+   ],
+   "solver_a": {
+    "answer": "6",
+    "work": "Expanding gives -2x + 14 < 3x - 11, so 25 < 5x and x > 5. The least integer is 6."
+   },
+   "solver_b": {
+    "answer": "6",
+    "work": "Distributing gives negative 2x plus 14 < 3x minus 11, so 25 < 5x and x > 5. The least integer is 6. Check: at x = 6, negative 2 < 7 is true; at x = 5, 4 < 4 is false."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2H-11",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "62 plus or minus 4 gives a plausible range of 58% to 66% for the county's households. The other choices claim exactness, the wrong population, or misstate the sample."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "62 plus or minus 4 gives a plausible range of 58% to 66% for the county's population. B wrongly extends the result to the whole country, and A and D misstate what the sample shows."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2H-12",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "The product is x^(5/3) times x^(1/2). Adding exponents gives 10/6 + 3/6 = 13/6."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Rewrite as x^(5/3) times x^(1/2). The exponents add to 10/6 plus 3/6 = 13/6. Check at x = 64: 1024 times 8 = 8192, and 64^(13/6) = 2^13 = 8192."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2H-13",
+   "key": [
+    "-16"
+   ],
+   "solver_a": {
+    "answer": "-16",
+    "work": "Line p has slope (-3 - 9)/(5 - 1) = -3, so y = -3x + 12 and at x = 2, y = 6. Line q has slope 1/3 through (2, 6): y - 6 = (1/3)(x - 2). Setting y = 0 gives x - 2 = -18, so c = -16."
+   },
+   "solver_b": {
+    "answer": "-16",
+    "work": "Line p has slope (-3 - 9)/(5 - 1) = -3, so at x = 2 it passes through (2, 6). Line q has slope 1/3 through (2, 6); setting y = 0 gives x - 2 = -18, so c = -16. Check: slope from (-16, 0) to (2, 6) is 6/18 = 1/3."
+   },
+   "agree": true,
+   "notes": "Rewritten after the first full solve because its setup was too close to an item on another form; these answers are from two fresh blind solvers who saw only the new version."
+  },
+  {
+   "id": "S19-M2H-14",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "6s + 4t = 370 and 3s + 7t = 445. Doubling the second gives 6s + 14t = 890; subtracting gives 10t = 520, so t = 52."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Doubling the second equation gives 6s plus 14t = 890. Subtracting the first gives 10t = 520, so t = 52 and s = 27. Check: 3(27) plus 7(52) = 81 plus 364 = 445."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2H-15",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "The longest rod is the space diagonal: sqrt(144 + 256 + 441) = sqrt(841) = 29."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "The longest rod is the space diagonal: the square root of 144 plus 256 plus 441, which is the square root of 841, or 29. Check: 29 squared is 841."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2H-16",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "Multiply both sides by (x - 4): x^2 - 12 = (x - 4) + 4 = x. So x^2 - x - 12 = 0, which factors as (x - 4)(x + 3) = 0, giving x = 4 or x = -3. x = 4 makes the denominators zero, so it is rejected and only x = -3 remains. Check: (9 - 12)/(-7) = 3/7 and 1 + 4/(-7) = 3/7."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Test values: x=4 makes the denominators zero, so it is not allowed, which removes choices 0 and 1. x=3 gives left (9-12)/(-1) = 3 but right 1 + 4/(-1) = -3, so it fails. x=-3 gives left (-3)/(-7) = 3/7 and right 1 - 4/7 = 3/7, so it works."
+   },
+   "agree": true,
+   "notes": "Rewritten with a new equation after review because it was too close to an item on another form. Solved again on 2026-12-25 after review: these answers and write-ups are from two fresh blind solvers who saw only the question, with no key, explanation, traps or notes."
+  },
+  {
+   "id": "S19-M2H-17",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Set x + 2 = 7, so x = 5. Then f(7) = 3(5) - 4 = 11."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "f(7) comes from x plus 2 = 7, so x = 5 and the value is 3(5) minus 4 = 11. Second route: f(u) = 3(u minus 2) minus 4 = 3u minus 10, so f(7) = 11."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2H-18",
+   "key": [
+    "5"
+   ],
+   "solver_a": {
+    "answer": "5",
+    "work": "The x^2 terms come from 2x^2 times 4 and -3x times x, giving 8x^2 - 3x^2 = 5x^2. So b = 5."
+   },
+   "solver_b": {
+    "answer": "5",
+    "work": "The x squared terms come from 2x squared times 4 and negative 3x times x, which give 8 minus 3 = 5. Full expansion check: 2x^3 plus 5x^2 minus 11x plus 4."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2H-19",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "Completing the square gives (x - 5)^2 + (y + 2)^2 = 20 + 25 + 4 = 49. The radius is 7."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "Completing the square gives (x minus 5) squared plus (y plus 2) squared = 20 plus 25 plus 4 = 49, so the radius is 7. Check: the point (12, negative 2) gives 144 plus 4 minus 120 minus 8 = 20."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2H-20",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "g(x) uses f at x + 4, so x + 4 = 6 gives x = 2. Then g(2) = -f(6) = -(-5) = 5, so (2, 5) is on the graph."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "We need x + 4 = 6, so x = 2, and then g(2) = -f(6) = -(-5) = 5. The point is (2, 5). Check: the graph shifts left 4 to (2, -5), then reflects over the x-axis to (2, 5)."
+   },
+   "agree": true,
+   "notes": "Rewritten twice because its setup was too close to items on other forms (the second time against forms pushed later); these answers are from two fresh blind solvers who saw only the final version."
+  },
+  {
+   "id": "S19-M2H-21",
+   "key": [
+    "1"
+   ],
+   "solver_a": {
+    "answer": "1",
+    "work": "Setting x^2 - 4x + 1 = 2x - 8 gives x^2 - 6x + 9 = 0, so x = 3. Then y = 2(3) - 8 = -2, and x + y = 1."
+   },
+   "solver_b": {
+    "answer": "1",
+    "work": "Setting the equations equal gives x squared minus 6x plus 9 = 0, so x = 3 (a double root) and y = 2(3) minus 8 = negative 2. Then x plus y = 1. Check: 9 minus 12 plus 1 = negative 2."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "id": "S19-M2H-22",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "cos B times tan B equals sin B. In a right triangle sin B = cos A, and cos A = 24/25 since sin A = 7/25."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "cos B times tan B = sin B, and sin B = cos A because A and B are complementary. With sin A = 7/25, cos A = 24/25. Check with a 7, 24, 25 triangle: cos B = 7/25, tan B = 24/7, and the product is 24/25."
+   },
+   "agree": true,
+   "notes": ""
+  }
+ ]
+}
