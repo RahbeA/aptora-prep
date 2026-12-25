@@ -272,7 +272,7 @@ def plan_for(user, profile, latest):
     lesson, resume = up_next(user, list(Section.objects.filter(exam=latest.exam)), weak_slugs=weak)
     items = []
     if lesson:
-        section = lesson.chapter.domain.section
+        section = getattr(lesson.chapter, "course", None) or lesson.chapter.domain.section
         items.append({
             "kind": "lesson", "title": f"{'Finish' if resume else 'Lesson'}: {lesson.title}",
             "meta": f"{(section.title or section.name) if section else course_info(lesson.chapter.domain)['title']} · {lesson.chapter.name} · about {lesson.minutes} min",

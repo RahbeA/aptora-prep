@@ -195,6 +195,18 @@ test.describe.serial("ACT-DX1 e2e", () => {
     const m2 = json.review.find((item: { section: string; num: number }) => item.section === "Math" && item.num === 2);
     expect(e7.category).toBe("Sentence structure");
     expect(m2.category).toBe("Algebra");
+    // The answer review and the skill list start closed; the review opens on the missed questions.
+    await expect(page.getByTestId("answer-review").locator("article")).toHaveCount(0);
+    await expect(page.getByTestId("all-skills")).toBeHidden();
+    await page.getByTestId("toggle-review").click();
+    const missedCount = json.review.filter((item: { correct: boolean }) => !item.correct).length;
+    if (missedCount > 0 && missedCount < json.review.length) {
+      await expect(page.getByTestId("answer-review").locator("article")).toHaveCount(missedCount);
+      await page.getByRole("button", { name: /^All \(/ }).click();
+    }
+    await expect(page.getByTestId("answer-review").locator("article")).toHaveCount(json.review.length);
+    await page.getByTestId("toggle-skills").click();
+    await expect(page.getByTestId("all-skills")).toBeVisible();
     await expect(page.getByTestId("review-english-q7")).toContainText("Sentence structure");
     await expect(page.getByTestId("review-math-q2")).toContainText("Algebra");
     await expect(page.getByTestId("categories")).toContainText("Sentence structure");
@@ -203,7 +215,7 @@ test.describe.serial("ACT-DX1 e2e", () => {
     const shots = path.resolve(ROOT, "e2e/artifacts/solid-scores");
     fs.mkdirSync(shots, { recursive: true });
     const banner = page.getByTestId("act-results").locator(":scope > section").first();
-    const grid = page.getByTestId("act-results").locator(":scope > section").nth(1);
+    const grid = page.getByTestId("section-scores");
     const b = await banner.boundingBox();
     const g = await grid.boundingBox();
     if (b && g) {
@@ -237,9 +249,12 @@ test.describe.serial("ACT-DX1 e2e", () => {
     await page.getByTestId("skip-dx").click();
     await expect(page.getByTestId("take-dx-card")).toBeVisible();
     await shot(page, "skip", "dashboard-card");
+    // Before the diagnostic the hero is the only "Start diagnostic" on the page: no plan list repeating it.
+    await expect(page.getByTestId("todays-plan")).toHaveCount(0);
+    // Setup is done, so the home button opens the first section's intro directly, not onboarding again.
     await page.getByRole("link", { name: /start diagnostic/i }).click();
-    await page.getByTestId("start-dx").click();
     await expect(page).toHaveURL(/act-diagnostic/);
+    await expect(page.getByTestId("start-section")).toBeVisible();
   });
 
   test("10 exam both choose-first; SAT unchanged", async ({ page }) => {

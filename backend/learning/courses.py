@@ -11,7 +11,7 @@ from django.utils import timezone
 
 from . import mastery
 from .mastery import LEVEL_NAMES, Learner
-from .models import Answer, Attempt, Chapter, Exam, Lesson, LessonProgress, Question, Section, Skill
+from .models import Answer, Attempt, Chapter, Domain, Exam, Lesson, LessonProgress, Question, Section, Skill, UnitPlacement
 
 logger = logging.getLogger(__name__)
 
@@ -47,17 +47,82 @@ def course_title(section):
     return section.title or f"{exam_label(section.exam)} {section.name}"
 
 
+def course_units(sections, prefetch=("chapters__skills", "chapters__lessons")):
+    """The units each course shows, in order: {section.id: [(n, unit), ...]}, n being the unit's number there.
+
+    Course-map units come first, in UnitPlacement.order, once they have a published lesson (drafts and archived
+    lessons don't count: the default manager skips them). When a course has any, its legacy units follow only if
+    a student can still open a lesson in them and they aren't a copy of a unit already shown (same name, or every
+    skill crosswalked into one). A course with no published course-map lesson shows its legacy units as before.
+    A handful of queries however many units there are."""
+    sections = list(sections)
+    out = {s.id: [] for s in sections}
+    exams = {s.id: s.exam for s in sections}
+    placements = (UnitPlacement.objects.filter(section__in=sections, unit__id__in=Lesson.objects.values("chapter__domain_id"))
+                  .select_related("unit").prefetch_related(*[f"unit__{p}" for p in prefetch]).order_by("order", "id"))
+    mapped = {s.id: [] for s in sections}
+    for p in placements:
+        if p.test.lower() == exams[p.section_id]:
+            mapped[p.section_id].append(p.unit)
+    legacy = {s.id: [] for s in sections}
+    for d in Domain.objects.filter(section__in=sections).select_related("section").prefetch_related(*prefetch).order_by("order", "id"):
+        legacy[d.section_id].append(d)
+    shown_ids = {u.id for units in mapped.values() for u in units}
+    # Legacy units with a skill that isn't crosswalked into a course-map unit on show: they still teach something.
+    own = set(Skill.objects.filter(domain__section__in=sections).exclude(map_skill__domain__in=shown_ids)
+              .values_list("domain_id", flat=True)) if shown_ids else set()
+    open_ids = set(Lesson.objects.filter(chapter__domain__section__in=sections)
+                   .values_list("chapter__domain_id", flat=True)) if shown_ids else set()
+    for s in sections:
+        if not mapped[s.id]:
+            out[s.id] = [(d.order + 1, d) for d in legacy[s.id]]
+            continue
+        names = {u.name.casefold() for u in mapped[s.id]}
+        extra = [d for d in legacy[s.id] if d.id in own and d.id in open_ids and d.name.casefold() not in names]
+        out[s.id] = [(i + 1, u) for i, u in enumerate(mapped[s.id] + extra)]
+    return out
+
+
+def unit_place(domain, user=None, course=None):
+    """(section, n): the course a unit's pages link back to, and its number there. A legacy unit has its own
+    section. A course-map unit sits in the course named by `course` (a Section slug, e.g. from the URL) when it
+    is placed there, else in the student's primary exam's course, else its first placement. (None, n) when it
+    isn't placed in any course."""
+    section = domain.section
+    if section is None:
+        placed = [p.section for p in domain.placements.select_related("section").order_by("id")
+                  if p.section is not None and p.test.lower() == p.section.exam]
+        if placed:
+            section = next((x for x in placed if x.slug == course), None)
+            if section is None and user is not None:
+                from .services import get_profile
+
+                exam = get_profile(user).primary_exam
+                section = next((x for x in placed if x.exam == exam), None)
+            section = section or placed[0]
+    if section is None:
+        return None, domain.order + 1
+    n = next((n for n, u in course_units([section], prefetch=())[section.id] if u.id == domain.id), domain.order + 1)
+    return section, n
+
+
 def ordered_chapters(sections):
-    return list(
-        Chapter.objects.filter(domain__section__in=sections)
-        .select_related("domain__section")
-        .prefetch_related("skills", "lessons")
-        .order_by("domain__section__order", "domain__order", "order")
-    )
+    """Every chapter of these courses in the order a student meets them. Each carries `course` (its Section
+    here) and `unit_n` (its unit's number in that course), since a course-map unit has no section of its own."""
+    sections = sorted(sections, key=lambda s: (s.order, s.id))
+    units = course_units(sections)
+    out = []
+    for s in sections:
+        for n, d in units[s.id]:
+            for ch in d.chapters.all():
+                ch.course, ch.unit_n = s, n
+                out.append(ch)
+    return out
 
 
-def chapter_number(ch):
-    return f"{ch.domain.order + 1}.{ch.order + 1}"
+def chapter_number(ch, unit_n=None):
+    n = unit_n or getattr(ch, "unit_n", None) or ch.domain.order + 1
+    return f"{n}.{ch.order + 1}"
 
 
 def latest_diagnostic(user, exam):
@@ -105,6 +170,7 @@ def up_next(user, sections, learner=None, weak_slugs=()):
         .select_related("lesson").order_by("-updated_at").first()
     )
     if started:
+        started.lesson.chapter = next(ch for ch in chapters if ch.id == started.lesson.chapter_id)  # carries course, unit_n
         return started.lesson, True
 
     def open_lesson(ch):
@@ -137,7 +203,10 @@ def weak_slugs(user, exam):
 
 def next_payload(user, lesson, resume, learner):
     ch = lesson.chapter
-    section = ch.domain.section
+    section, unit_n = getattr(ch, "course", None), getattr(ch, "unit_n", None)
+    if section is None:
+        section, unit_n = unit_place(ch.domain, user)
+    info = _course_info(section, ch.domain)
     p = learner.progress.get(lesson.id)
     steps = len(lesson.steps)
     skill = ch.skills.first()
@@ -145,9 +214,9 @@ def next_payload(user, lesson, resume, learner):
     return {
         "lesson": lesson.slug, "title": lesson.title, "minutes": lesson.minutes, "minutes_left": left, "resume": resume,
         "step": p.step if p else 0, "steps": steps,
-        "chapter": ch.slug, "chapter_name": ch.name, "chapter_n": chapter_number(ch),
-        "unit": ch.domain.slug, "unit_name": ch.domain.name, "unit_n": ch.domain.order + 1,
-        "course": section.slug, "course_title": course_title(section), "exam_label": exam_label(section.exam),
+        "chapter": ch.slug, "chapter_name": ch.name, "chapter_n": chapter_number(ch, unit_n),
+        "unit": ch.domain.slug, "unit_name": ch.domain.name, "unit_n": unit_n,
+        "course": info["slug"], "course_title": info["title"], "exam_label": info["exam_label"],
         "skill": skill.name if skill else ch.name, "objective": ch.objective,
     }
 
@@ -163,19 +232,20 @@ def course_pct(learner, skill_ids):
 
 def courses_index(user, profile):
     learner = Learner(user)
-    sections = list(Section.objects.prefetch_related("domains__skills"))
+    sections = list(Section.objects.all())
+    units = course_units(sections, prefetch=("skills",))
     primary = profile.primary_exam
     other = Exam.ACT if primary == Exam.SAT else Exam.SAT
     both = profile.exam == "both"
     out = []
     for exam in (primary, other):
         for s in [s for s in sections if s.exam == exam]:
-            ids = [k.id for d in s.domains.all() for k in d.skills.all()]
+            ids = [k.id for _, d in units[s.id] for k in d.skills.all()]
             out.append({"slug": s.slug, "title": course_title(s), "exam": s.exam, "exam_label": exam_label(s.exam),
                         "icon": s.icon, "pct": course_pct(learner, ids), "primary": exam == primary})
     # Default to the course holding the student's next lesson.
     lesson, _ = up_next(user, [s for s in sections if s.exam == primary], learner, weak_slugs(user, primary))
-    default = (course_info(lesson.chapter.domain)["slug"] if lesson else "") or next(c["slug"] for c in out)
+    default = (lesson.chapter.course.slug if lesson else "") or next(c["slug"] for c in out)
     return {"courses": out, "default": default, "primary_exam": primary,
             "groups": {primary: f"{exam_label(primary)} · {'your exams' if both else 'primary exam'}",
                        other: f"{exam_label(other)} · {'your exams' if both else 'exploring'}"}}
@@ -235,7 +305,9 @@ def course_payload(user, section):
     units = []
     all_skills = []
     lessons_total = lessons_done = minutes_left = 0
-    for d in section.domains.prefetch_related("chapters__skills", "chapters__lessons").order_by("order"):
+    for n, d in course_units([section])[section.id]:
+        for ch in d.chapters.all():
+            ch.unit_n = n
         rows = [_chapter_row(learner, ch, lesson) for ch in d.chapters.all()]
         skill_ids = [s.id for ch in d.chapters.all() for s in ch.skills.all()]
         all_skills += skill_ids
@@ -246,7 +318,7 @@ def course_payload(user, section):
                     lessons_done += 1
                 else:
                     minutes_left += l.minutes
-        units.append({"slug": d.slug, "n": d.order + 1, "name": d.name, "weight": d.weight, "description": d.description,
+        units.append({"slug": d.slug, "n": n, "name": d.name, "weight": d.weight, "description": d.description,
                       "pct": course_pct(learner, skill_ids), "current": any(r["status"] == "current" for r in rows),
                       "chapters": rows})
     levels = [learner.level(s) for s in all_skills]
@@ -266,10 +338,13 @@ def course_payload(user, section):
     }
 
 
-def unit_payload(user, domain):
+def unit_payload(user, domain, course=None):
     learner = Learner(user)
     section = domain.section
+    place, n = unit_place(domain, user, course)
     chapters = list(domain.chapters.prefetch_related("skills", "lessons"))
+    for ch in chapters:
+        ch.unit_n = n
     if section is not None:
         lesson, _ = up_next(user, [section], learner, weak_slugs(user, section.exam))
     else:  # a course-map unit: the first lesson in it the student hasn't finished
@@ -282,8 +357,8 @@ def unit_payload(user, domain):
     dx = _diagnostic_ref(user, section) if section is not None else None
     levels = [learner.level(s.id) for s in skills]
     return {
-        "course": _course_ref(section, domain, exam=True),
-        "slug": domain.slug, "code": domain.code, "n": domain.order + 1, "name": domain.name, "weight": domain.weight, "description": domain.description,
+        "course": _course_ref(place, domain, exam=True),
+        "slug": domain.slug, "code": domain.code, "n": n, "name": domain.name, "weight": domain.weight, "description": domain.description,
         "pct": course_pct(learner, list(ids)),
         "mastered_pct": round(100 * levels.count(3) / max(1, len(levels))),
         "learning_pct": round(100 * sum(1 for l in levels if 0 < l < 3) / max(1, len(levels))),
@@ -300,7 +375,11 @@ def course_info(domain):
     """The course a unit (and so its chapters, lessons, skills and questions) belongs to. A course-map unit has
     no legacy section yet, so it's named from the map's test and section codes, with no course page to link to
     (slug ""). Use this instead of reaching through domain.section, which is None for course-map units."""
-    section = domain.section
+    return _course_info(domain.section, domain)
+
+
+def _course_info(section, domain):
+    """course_info for a unit shown in `section` (unit_place), or by the map's codes when section is None."""
     if section is not None:
         return {"slug": section.slug, "title": course_title(section), "exam": section.exam,
                 "exam_label": exam_label(section.exam), "name": section.name, "order": section.order,
@@ -313,8 +392,6 @@ def course_info(domain):
 
 def units_with_pages():
     """Units a student can open: every legacy unit, and a course-map unit once it has a published lesson."""
-    from .models import Domain
-
     live = Lesson.objects.values("chapter__domain_id")
     return Domain.objects.filter(Q(section__isnull=False) | Q(id__in=live))
 
@@ -332,14 +409,15 @@ def _page_ids(ids):
 
 def _course_ref(section, domain, exam=False):
     """The {slug, title} (and exam_label) a payload links its course with."""
-    info = course_info(domain)
+    info = _course_info(section, domain)
     keys = ("slug", "title", "exam_label") if exam else ("slug", "title")
     return {k: info[k] for k in keys}
 
 
-def chapter_payload(user, chapter):
+def chapter_payload(user, chapter, course=None):
     learner = Learner(user)
-    domain, section = chapter.domain, chapter.domain.section
+    domain = chapter.domain
+    section, unit_n = unit_place(domain, user, course)
     skills = list(chapter.skills.all())
     lessons = list(chapter.lessons.all())
     blocking = sorted({p for s in skills for p in learner.blocking(s.id)})
@@ -357,8 +435,8 @@ def chapter_payload(user, chapter):
     idx = [s for s, _ in siblings].index(chapter.slug)
     return {
         "course": _course_ref(section, domain, exam=True),
-        "unit": {"slug": domain.slug, "n": domain.order + 1, "name": domain.name},
-        "slug": chapter.slug, "n": chapter_number(chapter), "name": chapter.name, "objective": chapter.objective,
+        "unit": {"slug": domain.slug, "n": unit_n, "name": domain.name},
+        "slug": chapter.slug, "n": chapter_number(chapter, unit_n), "name": chapter.name, "objective": chapter.objective,
         "description": skills[0].description if skills else "",
         "objectives": [o for s in skills for o in s.objectives],
         "locked": _chapter_locked(learner, chapter),
@@ -488,6 +566,7 @@ def lesson_payload(user, lesson):
     learner = Learner(user)
     ch = lesson.chapter
     domain, section = ch.domain, ch.domain.section
+    place, unit_n = unit_place(domain, user)
     checks = {q.slug: q for q in Question.objects.filter(slug__in=[s.get("question") for s in lesson.steps if s["kind"] == "check" and s.get("question")]).select_related("skill__domain__section")}
     p = learner.progress.get(lesson.id)
     bad = unavailable_checks(lesson)
@@ -503,10 +582,10 @@ def lesson_payload(user, lesson):
     skills = list(lesson.skills.all())
     return {
         "slug": lesson.slug, "title": lesson.title, "minutes": lesson.minutes, "xp": LESSON_XP,
-        "course": _course_ref(section, domain),
+        "course": _course_ref(place, domain),
         "math": course_info(domain)["math"],  # shows the Desmos calculator
         "unit": {"slug": domain.slug, "name": domain.name},
-        "chapter": {"slug": ch.slug, "n": chapter_number(ch), "name": ch.name},
+        "chapter": {"slug": ch.slug, "n": chapter_number(ch, unit_n), "name": ch.name},
         "steps": steps, "outline": outline,
         "skills": [{"slug": s.slug, "name": s.name, "level": learner.level(s.id)} for s in skills],
         "locked": _chapter_locked(learner, ch) and not p,
@@ -728,5 +807,5 @@ def unit_cheatsheet(user, domain):
     lessons = Lesson.objects.filter(chapter__domain=domain).select_related("chapter").order_by("chapter__order", "order")
     sheets = [{"lesson": l.slug, "lesson_title": l.title, "title": s.get("title", ""), "sections": s.get("sections") or []}
               for l in lessons for s in l.steps if isinstance(s, dict) and s.get("kind") == "cheatsheet"]
-    return {"unit": {"slug": domain.slug, "name": domain.name}, "course": _course_ref(domain.section, domain),
+    return {"unit": {"slug": domain.slug, "name": domain.name}, "course": _course_ref(unit_place(domain, user)[0], domain),
             "sheets": sheets}
