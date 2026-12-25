@@ -2,9 +2,9 @@
   "form": "S18",
   "test": "SAT",
   "section": "reading_writing",
-  "version": 1,
+  "version": 2,
   "status": "draft",
-  "notes": "Original questions written for Aptora. Each module uses our own domain mix for 27 questions: Craft and Structure 7, Information and Ideas 7, Standard English Conventions 7, Expression of Ideas 6, grouped by domain in that order. Within a domain, questions on the same skill run easiest to hardest, and the conventions block runs easiest to hardest as one block. The mix follows the ranges in the College Board Digital SAT Suite Specifications Overview, Table 2 (https://satsuite.collegeboard.org/media/pdf/digital-sat-test-spec-overview.pdf, checked 2026-12-24), a little heavier because our modules have no pretest questions. Explanations name choices by content, not by letter. Every key was solved twice by blind solvers (solutions/reading_writing.json).",
+  "notes": "Original questions written for Aptora. Each module uses our own domain mix for 27 questions: Craft and Structure 7, Information and Ideas 7, Standard English Conventions 7, Expression of Ideas 6, grouped by domain in that order. Explanations name choices by content, not by letter. Every key was solved twice by blind solvers (solutions/reading_writing.json).",
   "routing": {
     "after": "RW1",
     "easy": "RW2E",
@@ -34,7 +34,7 @@
           "genre": "Informational: Science",
           "source": "Written for Aptora practice materials.",
           "paragraphs": [
-            "Honeybees do not hibernate. In cold weather, the workers in a colony crowd together into a tight ball around the queen and shiver their flight muscles without moving their wings. The shivering produces heat, which lets the bees ______ the center of the cluster to about 35 degrees Celsius even when the air outside is below freezing."
+            "Honeybees do not hibernate. In cold weather, the workers in a colony crowd together into a tight ball around the queen and shiver their flight muscles without moving their wings. The shivering produces heat, which lets the bees ______ the center of the cluster, where the temperature can reach about 35 degrees Celsius even when the air outside is below freezing."
           ]
         },
         {
@@ -364,7 +364,7 @@
             "measure"
           ],
           "answer": 0,
-          "explanation": "The shivering makes heat, and the result is that the middle of the cluster stays near 35 degrees, so the bees warm it. Abandoning the center is the opposite of crowding into it, and decorating or measuring it has nothing to do with producing heat.",
+          "explanation": "The shivering makes heat, and the result is that the middle of the cluster can reach about 35 degrees while the air outside is below freezing, so the bees warm it. Abandoning the center is the opposite of crowding into it, and decorating or measuring it has nothing to do with producing heat.",
           "skill": "craft.words_in_context",
           "skill_id": "BOTH-READ-U02-S01",
           "secondary_skill_ids": [],
@@ -2391,10 +2391,10 @@
           "genre": "Student notes",
           "source": "Written for Aptora practice materials. The people, places, and studies described are fictional.",
           "notes": [
-            "Soil scientist Grace Mbeki studies earthworms in farm fields.",
-            "She compared fields that were plowed every year with fields left unplowed for ten years.",
-            "The unplowed fields had about four times as many earthworms.",
-            "Earthworm burrows help rainwater soak into soil."
+            "Coastal ecologist Dalia Marchetti studies oyster beds along the edges of salt marshes.",
+            "For six years, she compared stretches of marsh edge that had an oyster bed in front of them with stretches that had none.",
+            "The stretches with no oyster bed lost about three times as much ground to erosion.",
+            "Oysters filter particles out of the water as they feed."
           ]
         }
       ],
@@ -3108,15 +3108,15 @@
           "num": 27,
           "type": "mcq",
           "passage": "S18-RW2H-P27",
-          "stem": "While researching a topic, a student has taken the notes above. The student wants to present Mbeki's research to an audience unfamiliar with it, emphasizing what her results suggest about plowing. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+          "stem": "While researching a topic, a student has taken the notes above. The student wants to present Marchetti's research to an audience unfamiliar with it, emphasizing what her results suggest about oyster beds. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
           "choices": [
-            "Earthworm burrows help rainwater soak into soil, which is one reason Grace Mbeki studies earthworms.",
-            "Soil scientist Grace Mbeki found that farm fields left unplowed for ten years had about four times as many earthworms as fields plowed every year, suggesting that plowing reduces earthworm numbers.",
-            "Grace Mbeki compared farm fields that were plowed every year with fields left unplowed for ten years.",
-            "Unplowed fields had about four times as many earthworms as plowed fields."
+            "Dalia Marchetti studies oyster beds along salt marsh edges, and oysters filter particles out of the water as they feed.",
+            "Coastal ecologist Dalia Marchetti found that, over six years, stretches of salt marsh edge with no oyster bed in front of them lost about three times as much ground to erosion as stretches with one, suggesting that oyster beds help protect marsh edges from erosion.",
+            "Dalia Marchetti spent six years comparing stretches of marsh edge that had an oyster bed in front of them with stretches that had none.",
+            "Stretches of marsh edge with no oyster bed lost about three times as much ground to erosion."
           ],
           "answer": 1,
-          "explanation": "An unfamiliar audience needs to know who Mbeki is, what she compared, and what the comparison suggests about plowing, and only the first choice gives all three. The burrow sentence gives background, the comparison sentence leaves out the result, and the result sentence leaves out the researcher and what the result implies.",
+          "explanation": "An unfamiliar audience needs to know who Marchetti is, what she compared, and what the comparison suggests about oyster beds. Only the sentence that calls her a coastal ecologist, reports the erosion result and says that oyster beds help protect marsh edges does all three. The filtering sentence gives background, the comparison sentence leaves out the result, and the result sentence leaves out the researcher and what the result implies.",
           "skill": "expr.rhetorical_synthesis",
           "skill_id": "SAT-RW-U02-S01",
           "secondary_skill_ids": [],
