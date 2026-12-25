@@ -234,15 +234,15 @@
      "id": "S19-M1-09",
      "num": 9,
      "type": "mcq",
-     "stem": "The functions f and g are defined by f(x) = x² − 3x and g(x) = 2x + 1. What is the value of f(g(−2)) ?",
+     "stem": "The functions f and g are defined by f(x) = x² + 4x and g(x) = 3 − x. What is the value of f(g(5)) ?",
      "choices": [
-      "−3",
-      "0",
-      "18",
-      "21"
+      "−2",
+      "12",
+      "−4",
+      "−42"
      ],
      "answer": 2,
-     "explanation": "First, g(−2) = 2(−2) + 1 = −3. Then f(−3) = (−3)² − 3(−3) = 9 + 9 = 18. Stopping after the first step gives −3. Writing −3(−3) as −9 gives 0. Applying f first gives g(f(−2)) = g(10) = 21.",
+     "explanation": "First, g(5) = 3 − 5 = −2. Then f(−2) = (−2)² + 4(−2) = 4 − 8 = −4. Stopping after the first step gives −2. Writing 4(−2) as +8 gives 12. Applying f first gives g(f(5)) = g(45) = −42.",
      "skill": "lin.functions",
      "skill_id": "BOTH-MATH-U06-S01",
      "secondary_skill_ids": [],
@@ -640,26 +640,26 @@
      "id": "S19-M2E-01",
      "num": 1,
      "type": "mcq",
-     "stem": "If 3(x − 4) = 27, what is the value of x ?",
+     "stem": "If 1.5x − 2.5 = 17, what is the value of x ?",
      "choices": [
-      "9",
+      "19.5",
       "13",
-      "5",
-      "31/3"
+      "29.25",
+      "29/3"
      ],
      "answer": 1,
-     "explanation": "Divide both sides by 3 to get x − 4 = 9, then add 4 to get x = 13. Stopping at 9 skips the last step. Subtracting 4 instead of adding gives 5. Multiplying only the x by 3 gives 3x − 4 = 27 and x = 31/3.",
+     "explanation": "Add 2.5 to both sides to get 1.5x = 19.5, then divide by 1.5 to get x = 13. Stopping at 19.5 skips the division. Multiplying 19.5 by 1.5 instead of dividing gives 29.25. Subtracting 2.5 instead of adding gives 1.5x = 14.5 and x = 29/3.",
      "skill": "lin.one_var",
      "skill_id": "BOTH-MATH-U01-S01",
      "secondary_skill_ids": [],
      "difficulty": 1,
      "trap_codes": {
       "0": "partial_step",
-      "2": "sign_error",
-      "3": "distribution_error"
+      "2": "wrong_operation",
+      "3": "sign_error"
      },
      "desmos_able": true,
-     "est_seconds": 35,
+     "est_seconds": 40,
      "test_format": "SAT"
     },
     {
@@ -794,15 +794,15 @@
      "id": "S19-M2E-07",
      "num": 7,
      "type": "mcq",
-     "stem": "A candle shaped like a right circular cylinder is 10 centimeters tall, and its circular base is 8 centimeters across. How many cubic centimeters of wax does the candle contain?",
+     "stem": "A water tank is shaped like a right circular cylinder. The tank is 2 meters tall, and its circular base is 3 meters across. What is the volume of the tank, in cubic meters?",
      "choices": [
-      "80π",
-      "160π",
-      "320π",
-      "640π"
+      "3π",
+      "4.5π",
+      "9π",
+      "18π"
      ],
      "answer": 1,
-     "explanation": "The radius is half the diameter, 4 centimeters, so the volume is πr²h = π(4²)(10) = 160π. 80π uses the diameter without squaring. 320π doubles the correct volume. 640π uses the diameter, 8, as the radius.",
+     "explanation": "The radius is half of 3 meters, 1.5 meters, so the volume is πr²h = π(1.5²)(2) = π(2.25)(2) = 4.5π. 3π multiplies the radius by the height without squaring it. 9π doubles the correct volume. 18π uses the full 3 meters as the radius.",
      "skill": "geom.area_volume",
      "skill_id": "BOTH-MATH-U10-S07",
      "secondary_skill_ids": [],
@@ -976,7 +976,7 @@
      "id": "S19-M2E-14",
      "num": 14,
      "type": "mcq",
-     "stem": "A wooden gate is a rectangle 1.2 meters wide and 0.9 meter tall. A straight brace runs from one corner of the gate to the opposite corner. How long is the brace?",
+     "stem": "A rectangular rug is 1.2 meters wide and 0.9 meter long. A cat walks in a straight line from one corner of the rug to the opposite corner. How far does the cat walk?",
      "choices": [
       "2.1 meters",
       "0.3 meter",
@@ -984,7 +984,7 @@
       "1.5 meters"
      ],
      "answer": 3,
-     "explanation": "The brace is the diagonal, the hypotenuse of a right triangle with legs 1.2 and 0.9: √(1.44 + 0.81) = √2.25 = 1.5 meters. 2.1 adds the sides and 0.3 subtracts them. 2.25 is the square of the brace's length.",
+     "explanation": "The cat's path is the rug's diagonal, the hypotenuse of a right triangle with legs 1.2 and 0.9: √(1.44 + 0.81) = √2.25 = 1.5 meters. 2.1 adds the sides and 0.3 subtracts them. 2.25 is the square of the distance.",
      "skill": "geom.right_triangles",
      "skill_id": "BOTH-MATH-U10-S03",
      "secondary_skill_ids": [
@@ -1108,28 +1108,28 @@
      "id": "S19-M2E-19",
      "num": 19,
      "type": "mcq",
-     "stem": "In the xy-plane, the points (−14, 3) and (−2, 3) are the endpoints of a diameter of a circle. Which equation defines the circle?",
+     "stem": "In the xy-plane, the circle with equation (x + 6)² + (y − 4)² = 49 is moved 3 units left and 5 units up, without changing its size. Which equation describes the circle after the move?",
      "choices": [
-      "(x − 8)² + (y + 3)² = 36",
-      "(x + 8)² + (y − 3)² = 144",
-      "(x + 8)² + (y − 3)² = 36",
-      "(x + 8)² + (y − 3)² = 6"
+      "(x + 3)² + (y − 9)² = 49",
+      "(x + 9)² + (y + 1)² = 49",
+      "(x + 9)² + (y − 9)² = 49",
+      "(x + 3)² + (y + 1)² = 49"
      ],
      "answer": 2,
-     "explanation": "The center is the midpoint of the diameter, ((−14 + −2)/2, 3) = (−8, 3), and the diameter is 12 long, so the radius is 6. A circle with center (h, k) and radius r is (x − h)² + (y − k)² = r², so the equation is (x + 8)² + (y − 3)² = 36. Writing x − 8 and y + 3 flips the center's signs. 144 squares the diameter instead of the radius, and 6 forgets to square the radius.",
+     "explanation": "The original circle has center (−6, 4) and radius 7. Moving 3 units left and 5 units up puts the center at (−6 − 3, 4 + 5) = (−9, 9), and the radius stays 7, so the equation is (x + 9)² + (y − 9)² = 49. A center with x-coordinate −3 moves right instead of left. A center with y-coordinate −1 moves down instead of up.",
      "skill": "geom.circles",
      "skill_id": "BOTH-MATH-U11-S04",
      "secondary_skill_ids": [
-      "BOTH-MATH-U10-S09"
+      "BOTH-MATH-U06-S06"
      ],
      "difficulty": 3,
      "trap_codes": {
-      "0": "sign_error",
-      "1": "wrong_quantity",
-      "3": "forgot_square"
+      "0": "wrong_direction",
+      "1": "wrong_direction",
+      "3": "wrong_direction"
      },
      "desmos_able": false,
-     "est_seconds": 75,
+     "est_seconds": 70,
      "test_format": "SAT"
     },
     {
@@ -1276,17 +1276,17 @@
      "id": "S19-M2H-03",
      "num": 3,
      "type": "spr",
-     "stem": "If 3(2x − 5) − 4(x − 1) = 2(x + 3) − x, what is the value of x ?",
+     "stem": "If 5(x + 2) − 3(2x − 1) = 4(x − 3) + 5, what is the value of x ?",
      "choices": null,
      "answer": null,
      "spr_answers": [
-      "17"
+      "4"
      ],
      "common_wrong": {
-      "25": "sign_error",
-      "5": "distribution_error"
+      "2.8": "sign_error",
+      "-4": "sign_error"
      },
-     "explanation": "The left side is 6x − 15 − 4x + 4 = 2x − 11, and the right side is 2x + 6 − x = x + 6. So 2x − 11 = x + 6 and x = 17. Writing −4(x − 1) as −4x − 4 gives 2x − 19 = x + 6 and x = 25.",
+     "explanation": "The left side is 5x + 10 − 6x + 3 = −x + 13, and the right side is 4x − 12 + 5 = 4x − 7. So −x + 13 = 4x − 7, which gives 20 = 5x and x = 4. Writing −3(2x − 1) as −6x − 3 gives −x + 7 = 4x − 7 and x = 2.8.",
      "skill": "lin.one_var",
      "skill_id": "BOTH-MATH-U01-S01",
      "secondary_skill_ids": [],
@@ -1712,15 +1712,15 @@
      "id": "S19-M2H-20",
      "num": 20,
      "type": "mcq",
-     "stem": "The point (3, −2) lies on the graph of y = f(x) in the xy-plane. The function g is defined by g(x) = −f(x + 1). Which point must lie on the graph of y = g(x) ?",
+     "stem": "The graph of y = f(x) in the xy-plane contains the point (6, −5). The function g is defined by g(x) = −f(x + 4). Which point must be on the graph of y = g(x) ?",
      "choices": [
-      "(4, 2)",
-      "(2, −2)",
-      "(2, 2)",
-      "(4, −2)"
+      "(10, 5)",
+      "(2, −5)",
+      "(2, 5)",
+      "(10, −5)"
      ],
      "answer": 2,
-     "explanation": "Replacing x with x + 1 shifts the graph 1 unit left, so the x-coordinate becomes 3 − 1 = 2. The negative sign in front reflects the graph across the x-axis, so the y-coordinate becomes −(−2) = 2. The point is (2, 2). An x-coordinate of 4 shifts right instead of left, and a y-coordinate of −2 skips the reflection.",
+     "explanation": "Replacing x with x + 4 shifts the graph 4 units left, so the x-coordinate becomes 6 − 4 = 2. The negative sign in front reflects the graph across the x-axis, so the y-coordinate becomes −(−5) = 5. The point is (2, 5). An x-coordinate of 10 shifts right instead of left, and a y-coordinate of −5 skips the reflection.",
      "skill": "adv.nonlinear_functions",
      "skill_id": "BOTH-MATH-U06-S06",
      "secondary_skill_ids": [],
