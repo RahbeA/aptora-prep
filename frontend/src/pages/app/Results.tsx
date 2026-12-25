@@ -272,7 +272,7 @@ function ActResultsView({ r }: { r: ActDxResults }) {
         <ChevronRight className="size-3.5" aria-hidden="true" />
         <span className="font-semibold text-navy" aria-current="page">ACT diagnostic results</span>
       </nav>
-      <section className="sheet-dark flex flex-col gap-1.5 rounded-[20px] bg-navy p-5 text-white sm:p-7" data-testid="results-summary">
+      <section className="sheet-dark flex flex-col gap-1 rounded-[20px] bg-navy p-4 text-white sm:gap-1.5 sm:p-7" data-testid="results-summary">
         <span className="text-sm font-bold tracking-[0.05em] text-blue-300">ACT DIAGNOSTIC · ESTIMATE</span>
         <h1 className="font-display text-[clamp(24px,5vw,44px)] font-extrabold leading-tight tracking-[-0.02em]" data-testid="composite-score">
           {name ? `${name}, you're` : "You're"} at about {mid}.
@@ -293,22 +293,26 @@ function ActResultsView({ r }: { r: ActDxResults }) {
                   <span className="font-semibold">{p.label}</span>
                   {pick && <span className="text-sm text-blue-deep">{pickHeading(pick)}</span>}
                 </span>
-                <span className="shrink-0">+{p.est_section_gain} {titleCase(p.section)} points</span>
-                {pick && <ChevronRight className="size-4 shrink-0 text-slate-400" aria-hidden="true" />}
+                {/* On a phone the points sit on their own line under the names, so each row stays short. */}
+                <span className="order-last basis-full sm:order-none sm:shrink-0 sm:basis-auto">+{p.est_section_gain} {titleCase(p.section)} points</span>
+                {pick && <ChevronRight className="size-4 shrink-0 text-slate-400 sm:order-last" aria-hidden="true" />}
               </>
             );
             return (
               <li key={p.label}>
                 {pick ? (
-                  <PickLink pick={pick} testId="priority-link" className="flex min-h-11 flex-wrap items-center justify-between gap-2 rounded-xl border border-line px-3 py-2.5 text-sm text-navy hover:bg-slate-50">{row}</PickLink>
+                  <PickLink pick={pick} testId="priority-link" className="flex min-h-11 flex-wrap items-center justify-between gap-x-2 gap-y-0.5 rounded-xl border border-line px-3 py-2 text-sm text-navy hover:bg-slate-50 sm:gap-2 sm:py-2.5">{row}</PickLink>
                 ) : (
-                  <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-sm">{row}</div>
+                  <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-3 py-2 text-sm sm:gap-2 sm:py-2.5">{row}</div>
                 )}
               </li>
             );
           })}
         </ul>
-        <StartPlan first={firstStep} className="mt-3 w-full sm:w-auto" />
+        {/* Below 900px the bottom tabs (4rem tall, safe-area inset included) cover the page's foot: the button sticks
+            just above them while this card is on screen, so it is always fully visible. It stays in the flow,
+            so nothing ends up hidden behind it. */}
+        <StartPlan first={firstStep} className="mt-3 w-full sm:w-auto max-[899px]:sticky max-[899px]:bottom-[4.5rem] max-[899px]:z-10 max-[899px]:shadow-[0_3px_0_#1b46a8,0_0_0_6px_#fff]" />
         <p className="mt-2.5 text-sm text-slate">The points are likely gains, not guarantees.</p>
       </section>
       <section className="grid grid-cols-[repeat(auto-fit,minmax(96px,1fr))] gap-3" data-testid="section-scores">

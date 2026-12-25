@@ -81,8 +81,8 @@ test.describe.serial("next-up and plan v1", () => {
       await expect(reason).toHaveText(/^Why this: .+\.$/);
       const plan = page.getByTestId("todays-plan");
       await expect(plan).toHaveAttribute("data-source", "v1"); // plan v1 is on by default
-      const items = page.getByTestId("plan-item");
-      expect(await items.count()).toBeGreaterThan(0);
+      // The hero's item is shown once: the list holds the steps after it, or says the hero is the whole plan.
+      await expect(page.getByTestId("plan-item").or(page.getByTestId("plan-one-step")).first()).toBeVisible();
       // The hero's "why" sentence is said once: no plan row repeats it.
       const why = (await reason.innerText()).replace(/^Why this:\s*/, "");
       await expect(plan).not.toContainText(why);

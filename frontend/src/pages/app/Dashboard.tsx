@@ -8,6 +8,7 @@ import { CardSkeleton, ErrorState } from "../../components/ds/feedback";
 import { PickLink } from "../../components/app/PickLink";
 import { useAuth } from "../../lib/auth";
 import { knowledgeApi, PICK_CTA, pickHeading, type KnowledgePlan, type NextUp, type Pick } from "../../lib/knowledge";
+import { afterHero, pickCta } from "../../lib/homePlan";
 import { fmtDate, learning, monthCountdown, useSummary, type PlanItem, type Summary, type TestPreset } from "../../lib/learning";
 import { paths } from "../../routes";
 
@@ -96,7 +97,7 @@ function DashboardBody() {
   const start = dxStart(s);
   const next: { label: string; title: string; meta: string; to: string; cta: string; why?: string } =
     pick
-      ? { label: `Up next · ${s.exam_label}`, title: pickHeading(pick), meta: pick.minutes ? `About ${pick.minutes} min` : "", why: pick.reason, to: pick.to, cta: PICK_CTA[pick.kind] }
+      ? { label: `Up next · ${s.exam_label}`, title: pickHeading(pick), meta: pick.minutes ? `About ${pick.minutes} min` : "", why: pick.reason, to: pick.to, cta: pickCta(pick, PICK_CTA[pick.kind]) }
       : dx.status === "none"
       ? { label: "Start here", title: `Take your ${s.exam_label} diagnostic`, meta: "Find out where you stand so your plan starts in the right place.", to: "to" in start ? start.to : "", cta: "Start diagnostic" }
       : dx.status === "in_progress"
@@ -111,12 +112,14 @@ function DashboardBody() {
   const goalDone = dx.status === "submitted" && !!v1?.goal_met && !v1.items.length;
   const source: "v1" | "legacy" | "next" | "course" | "diagnostic" =
     dx.status !== "submitted" ? "diagnostic" : v1?.items.length ? "v1" : goalDone ? "v1" : s.plan.length ? "legacy" : pick ? "next" : "course";
-  const plan: Row[] =
+  const fullPlan: Row[] =
     source === "diagnostic" ? []
       : source === "v1" ? v1!.items.map((p) => pickRow(p, next.why))
         : source === "legacy" ? s.plan.map((p: PlanItem) => ({ title: p.title, meta: p.meta, to: p.to }))
           : source === "next" ? [pickRow(pick!, next.why)]
             : [{ title: "Explore your course", meta: "See every lesson that's ready now", to: paths.courses }];
+  // The hero already shows the plan's first item, so the list starts at the second one ("After that").
+  const { rows: plan, led } = afterHero(fullPlan, next);
   // Today's minutes live in one place, the Daily goal card. The hero's bar only shows diagnostic progress.
   const dxPct = dx.status === "in_progress" && dx.total ? Math.min(100, Math.round(((dx.done ?? 0) / dx.total) * 100)) : null;
   const met = goalMet(s.today_minutes, s.goal_minutes);
@@ -180,17 +183,19 @@ function DashboardBody() {
       {source !== "diagnostic" && (
       <section className="rounded-[20px] border border-line bg-white p-2" aria-labelledby="plan-title" data-testid="todays-plan" data-source={source}>
         <div className="flex items-center justify-between px-3.5 pb-1.5 pt-3">
-          <h2 id="plan-title" className="text-lg font-bold">Today's plan</h2>
+          <h2 id="plan-title" className="text-lg font-bold">{led && plan.length ? "After that" : "Today's plan"}</h2>
           <span className="text-[13px] text-slate">
-            {source === "v1" && v1 && !goalDone ? `About ${v1.total_minutes} min · ${plan.length} step${plan.length === 1 ? "" : "s"}` : goalDone ? "Done for today" : `${plan.length} step${plan.length === 1 ? "" : "s"}`}
+            {goalDone ? "Done for today" : source === "v1" && v1 ? `About ${v1.total_minutes} min today · ${fullPlan.length} step${fullPlan.length === 1 ? "" : "s"}` : `${fullPlan.length} step${fullPlan.length === 1 ? "" : "s"}`}
           </span>
         </div>
         {goalDone ? (
           <p className="px-3.5 pb-3.5 text-sm text-slate" data-testid="plan-goal-met">You met today's {v1!.daily_minutes}-minute goal. The pick above is optional if you want to keep going.</p>
+        ) : !plan.length ? (
+          <p className="px-3.5 pb-3.5 text-sm text-slate" data-testid="plan-one-step">The step above is today's whole plan.</p>
         ) : (
           <ol>
             {plan.map((p, i) => {
-              const now = i === 0;
+              const now = i === 0 && !led;
               const Icon = now ? Play : Circle;
               const cls = `flex items-center gap-3.5 rounded-[14px] px-3.5 py-3 text-navy hover:bg-slate-50 ${now ? "bg-[#f5f8ff]" : ""}`;
               const body = (

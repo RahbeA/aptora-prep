@@ -13,7 +13,7 @@ type Item = { label: string; short: string; Icon: LucideIcon; to: string; match:
 const STUDENT: Item[] = [
   { label: "Home", short: "Home", Icon: House, to: paths.dashboard, match: [paths.dashboard] },
   { label: "Learn", short: "Learn", Icon: Map, to: paths.courses, match: [paths.courses, "/app/chapters", "/app/lessons"] },
-  { label: "Practice", short: "Practice", Icon: PencilLine, to: paths.practice, match: [paths.practice, paths.review, paths.assessments, paths.flashcards, paths.games, "/app/results"] },
+  { label: "Practice", short: "Practice", Icon: PencilLine, to: paths.practice, match: [paths.practice, paths.review, paths.assessments, paths.flashcards, paths.games] },  // not /app/results: diagnostic results are reached from Home, so no tab claims them
   ...(FEATURE_TUTOR ? [{ label: "Ask Ace", short: "Ace", Icon: MessageCircle, to: paths.tutor, match: [paths.tutor] }] : []),
   { label: "Progress", short: "Progress", Icon: TrendingUp, to: paths.progress, match: [paths.progress, paths.skills, paths.goals, paths.achievements] },
 ];
