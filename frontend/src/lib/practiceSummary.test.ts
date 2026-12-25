@@ -25,3 +25,8 @@ test("skill lines read 'right of total', weakest first, and skip skills with not
     { name: "Possessives", score: "2 of 2", clean: true },
   ]);
 });
+
+test("a first session of under two minutes never reads as more added than done today", () => {
+  // The server floors both (100 s is 1 and 1), so the line can't say "+2 min ... 1 of 30".
+  assert.equal(goalLine({ added_minutes: 1, today_minutes: 1, goal_minutes: 30 }), "+1 min toward today's goal. 1 of 30 min so far today.");
+});

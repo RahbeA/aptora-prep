@@ -140,3 +140,11 @@ class PickSetTests(TestCase):
         self.assertEqual(sum(s["total"] for s in done["skills"]), 6)
         self.assertEqual(sum(s["right"] for s in done["skills"]), 4)
         self.assertTrue(all(s["name"].startswith("Skill ") for s in done["skills"]))
+
+    def test_goal_minutes_are_floored_so_added_never_exceeds_today(self):
+        build_bank()
+        sid, run = self.start()
+        q = Question.objects.get(id=run["questions"][0]["id"])
+        self.post(f"/api/learning/practice/sessions/{sid}/answer/", question=q.id, choice=q.answer, elapsed=100)
+        goal = self.post(f"/api/learning/practice/sessions/{sid}/finish/").json()["goal"]
+        self.assertEqual((goal["added_minutes"], goal["today_minutes"]), (1, 1))  # 100 s: never "+2 min, 1 of 30"

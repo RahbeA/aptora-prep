@@ -670,7 +670,7 @@ def finish(user, s, elapsed=0):
         # Real numbers only: XP is what answer() and the daily bonus already paid out, minutes are this session's
         # share of today's study time against the student's own daily goal.
         "xp": right * XP_PER_CORRECT + (DAILY_XP if s.mode == "daily" and right else 0),
-        "goal": {"added_minutes": round(s.seconds / 60), "today_minutes": today // 60,
+        "goal": {"added_minutes": s.seconds // 60, "today_minutes": today // 60,  # both floored, so they agree
                  "goal_minutes": get_profile(user).daily_minutes},
         "skills": list(by_skill.values()),
         "correct": sum(1 for a in answers if a["correct"]), "answered": len(s.answers), "total": len(s.question_ids),

@@ -289,7 +289,7 @@ function Done({ session, result }: { session: Session; result: Finish }) {
         <Ace skin="student" mood={result.correct >= result.total / 2 ? "proud" : "encouraging"} intro="celebrate" className="size-[110px] shrink-0" />
         <h1 className="text-4xl font-extrabold">Session complete</h1>
         <SummaryStats result={result} />
-        {result.bonus_xp > 0 && <span className="rounded-xl bg-[#fffaf0] px-3.5 py-2.5 text-sm font-semibold text-amber-700">+{result.bonus_xp} XP for today's question</span>}
+        {result.bonus_xp > 0 && !(result.xp > 0) && <span className="rounded-xl bg-[#fffaf0] px-3.5 py-2.5 text-sm font-semibold text-amber-700">+{result.bonus_xp} XP for today's question</span>}
         <p className="leading-relaxed text-slate-600">
           {[
             result.answered < result.total && result.answered > 0 ? `You answered ${result.answered} of ${result.total}.` : "",
