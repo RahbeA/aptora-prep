@@ -151,7 +151,7 @@ function Runner({ session }: { session: Session }) {
             })}
           </div>
         </div>
-        {(left !== null || prefs.timer !== false) && (
+        {(left !== null || (prefs.timer !== false && !session.mastery)) && (
           <span className={`flex items-center gap-1.5 text-sm font-semibold tabular-nums ${left !== null && left < 60 ? "text-red-600" : "text-slate-600"}`} role="timer" aria-label={left !== null ? "Time left" : "Time spent"}>
             <TimerIcon className="size-[17px]" aria-hidden="true" />{mmss(left ?? secs)}
           </span>
@@ -228,11 +228,16 @@ function MasteryDone({ result }: { result: Finish }) {
         <div className="flex flex-col items-center gap-2 rounded-2xl border border-line bg-white p-6 text-center">
           <Ace skin="student" mood={m.passed ? "proud" : "encouraging"} intro={m.passed ? "celebrate" : undefined} className="size-[96px] shrink-0" />
           <p className={`flex items-center gap-1.5 text-[15px] font-bold ${m.passed ? "text-green-700" : "text-amber-800"}`} aria-live="polite">
-            {m.passed ? <Check className="size-[18px]" aria-hidden="true" /> : <RotateCcw className="size-[18px]" aria-hidden="true" />}{m.passed ? "Passed" : "Not yet"}
+            {m.passed ? <Check className="size-[18px]" aria-hidden="true" /> : <RotateCcw className="size-[18px]" aria-hidden="true" />}{m.passed ? "Passed" : "Not there yet"}
           </p>
           <h1 className="font-display text-4xl font-extrabold tabular-nums">{m.right} of {m.total}</h1>
-          <p className="text-[15px] text-slate-600">right · pass at {m.need}</p>
-          <p className="max-w-[440px] text-[15px] text-slate-600">Skill levels below are your current mastery estimates. They update as you practice.</p>
+          <p className="text-[15px] text-slate-600">right · you need {m.need} to pass</p>
+          <p className="max-w-[440px] text-[15px] text-slate-600" data-testid="mastery-next">
+            {m.passed
+              ? "You did this with no hints. Nice work."
+              : "That's okay, and it costs nothing. Look back at the worked examples in the lesson, then try the check again."}
+          </p>
+          {m.lesson && <Link to={`/app/lessons/${m.lesson}?after=check`} className="btn btn-primary mt-1 min-h-[50px] px-[22px]" data-testid="mastery-back">Back to lesson</Link>}
         </div>
         <section className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-4 sm:p-5">
           <h2 className="font-display text-lg font-bold">Skills</h2>
@@ -242,11 +247,12 @@ function MasteryDone({ result }: { result: Finish }) {
                 <Link to={`/app/skills/${sk.slug}`} className="font-semibold text-navy underline-offset-2 hover:underline">{sk.name}</Link>
                 <span className="flex items-center gap-2">
                   <span className="text-[14px] tabular-nums text-slate-600">{sk.right} of {sk.total} right</span>
-                  <span className={`rounded-full px-2.5 py-0.5 text-[13px] font-bold ${levelTone[sk.level] ?? levelTone[0]}`}>{sk.level_name}</span>
+                  {m.passed && <span className={`rounded-full px-2.5 py-0.5 text-[13px] font-bold ${levelTone[sk.level] ?? levelTone[0]}`}>{sk.level_name}</span>}
                 </span>
               </li>
             ))}
           </ul>
+          {m.passed && <p className="text-[14px] text-slate-600">Each level shows how well you know a skill so far: Familiar, then Proficient, then Mastered. Getting medium and hard practice questions right moves you up.</p>}
         </section>
         {m.review.length > 0 && (
           <section className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-4 sm:p-5">
@@ -263,12 +269,9 @@ function MasteryDone({ result }: { result: Finish }) {
           </section>
         )}
         <div className="flex flex-wrap gap-2.5">
-          {!m.passed && m.weakest ? (
-            <button type="button" disabled={busy} onClick={() => start({ mode: "skill", skill: m.weakest! })} className="btn btn-primary min-h-[50px] px-[22px]">Practice the skill you missed most</button>
-          ) : m.lesson ? (
-            <Link to={`/app/lessons/${m.lesson}`} className="btn btn-primary min-h-[50px] px-[22px]">Back to the lesson</Link>
-          ) : null}
-          {!m.passed && m.lesson && <Link to={`/app/lessons/${m.lesson}`} className="btn btn-secondary min-h-[50px] px-5">Back to the lesson</Link>}
+          {!m.passed && m.weakest && (
+            <button type="button" disabled={busy} onClick={() => start({ mode: "skill", skill: m.weakest! })} className="btn btn-secondary min-h-[50px] px-5">Practice what you missed most</button>
+          )}
           <button type="button" onClick={() => setShow(!show)} aria-expanded={show} className="btn btn-secondary min-h-[50px] px-5">{show ? "Hide my answers" : "See my answers"}</button>
         </div>
         {show && <Answers result={result} />}

@@ -1,6 +1,6 @@
-import { ArrowRight, Check, ChevronRight, Circle, Flame, Map, Play, Rocket, Snowflake, Target, Zap, type LucideIcon } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, Circle, Flame, Map, Play, Rocket, Snowflake, Zap, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { Ace, type AceAction, type AceMood } from "../../components/Ace";
 import { AppShell } from "../../components/app/AppShell";
 import { ProgressBar } from "../../components/ds/meters";
@@ -47,7 +47,39 @@ function useKnowledgeHub() {
 
 type Row = { title: string; meta: string; to: string; pick?: Pick };
 
-const pickRow = (p: Pick): Row => ({ title: p.title, meta: [p.minutes ? `${p.minutes} min` : "", p.reason].filter(Boolean).join(" · "), to: p.to, pick: p });
+/** A plan row for a pick. `said` is the reason the hero card already shows: a row never repeats it. */
+const pickRow = (p: Pick, said?: string): Row => ({ title: p.title, meta: [p.minutes ? `${p.minutes} min` : "", p.reason !== said ? p.reason : ""].filter(Boolean).join(" · "), to: p.to, pick: p });
+
+/** Where "Start diagnostic" goes for a student who already finished setup: straight to the test, not back
+ *  through onboarding. Only a Both / Not sure student who hasn't leaned ACT still picks a test first (step 4). */
+export function dxStart(s: { exam: Summary["exam"]; exam_label: string }): { to: string } | { start: "sat" } {
+  if (s.exam_label === "ACT") return { to: paths.actDiagnostic };
+  if (s.exam === "sat") return { start: "sat" };
+  return { to: `${paths.onboarding}?step=4` };
+}
+
+const CTA = "btn btn-primary min-h-[52px] rounded-[14px] px-6 text-[17px] font-bold shadow-[0_4px_0_#1b46a8]";
+
+/** Starts the SAT diagnostic and opens it. */
+function StartSatDx({ label }: { label: string }) {
+  const nav = useNavigate();
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const go = () => {
+    setBusy(true);
+    setFailed(false);
+    learning.startDiagnostic("sat").then(({ id }) => nav(`${paths.assessments}/${id}`), () => { setBusy(false); setFailed(true); });
+  };
+  return (
+    <>
+      <button type="button" onClick={go} disabled={busy} aria-busy={busy} className={CTA} data-testid="start-sat-dx">
+        {busy ? "Starting…" : label}
+        <ArrowRight className="size-[18px]" aria-hidden="true" />
+      </button>
+      {failed && <span role="alert" className="text-sm text-white">We couldn't start the diagnostic. Please try again.</span>}
+    </>
+  );
+}
 
 function DashboardBody() {
   const { user } = useAuth();
@@ -61,16 +93,18 @@ function DashboardBody() {
   // What to do next: the recommender's pick once the diagnostic is in, else the diagnostic itself.
   const dx = s.diagnostic;
   const pick = dx.status === "submitted" ? k.next?.pick ?? null : null;
+  const start = dxStart(s);
   const next: { label: string; title: string; meta: string; to: string; cta: string; why?: string } =
     pick
       ? { label: `Up next · ${s.exam_label}`, title: pickHeading(pick), meta: pick.minutes ? `About ${pick.minutes} min` : "", why: pick.reason, to: pick.to, cta: PICK_CTA[pick.kind] }
       : dx.status === "none"
-      ? { label: "Start here", title: `Take your ${s.exam_label} diagnostic`, meta: "Find out where you stand so your plan starts in the right place.", to: `${paths.onboarding}?step=4`, cta: "Start diagnostic" }
+      ? { label: "Start here", title: `Take your ${s.exam_label} diagnostic`, meta: "Find out where you stand so your plan starts in the right place.", to: "to" in start ? start.to : "", cta: "Start diagnostic" }
       : dx.status === "in_progress"
         ? { label: "Up next", title: `Finish your ${s.exam_label} diagnostic`, meta: dxMeta(dx), to: dx.exam === "act" ? paths.actDiagnostic : `${paths.assessments}/${dx.id}`, cta: "Continue diagnostic" }
         : s.plan[0]
           ? { label: `Up next · ${s.exam_label}`, title: s.plan[0].title.replace(/^(Lesson|Practice): /, ""), meta: s.plan[0].meta, to: s.plan[0].to, cta: s.plan[0].kind === "lesson" ? "Start lesson" : s.plan[0].kind === "practice" ? "Start practice" : "Review" }
           : { label: "Up next", title: "Explore your course", meta: "You aced the diagnostic. Start with new material.", to: paths.courses, cta: "Open your path" };
+  // Before the diagnostic is in, the hero is the whole plan, so the plan list is hidden (it would repeat the hero).
   // Today's plan: plan v1 when it's on and has items; once today's goal is met it's empty on purpose. Otherwise
   // the older rule-based plan from the summary, then the next-up pick, then the course page: never an empty list.
   const v1 = k.plan?.enabled ? k.plan : null;
@@ -78,16 +112,16 @@ function DashboardBody() {
   const source: "v1" | "legacy" | "next" | "course" | "diagnostic" =
     dx.status !== "submitted" ? "diagnostic" : v1?.items.length ? "v1" : goalDone ? "v1" : s.plan.length ? "legacy" : pick ? "next" : "course";
   const plan: Row[] =
-    source === "diagnostic" ? [{ title: next.title, meta: next.meta, to: next.to }]
-      : source === "v1" ? v1!.items.map(pickRow)
+    source === "diagnostic" ? []
+      : source === "v1" ? v1!.items.map((p) => pickRow(p, next.why))
         : source === "legacy" ? s.plan.map((p: PlanItem) => ({ title: p.title, meta: p.meta, to: p.to }))
-          : source === "next" ? [pickRow(pick!)]
+          : source === "next" ? [pickRow(pick!, next.why)]
             : [{ title: "Explore your course", meta: "See every lesson that's ready now", to: paths.courses }];
-  const minutesPct = Math.min(100, Math.round((s.today_minutes / Math.max(1, s.goal_minutes)) * 100));
-  // While a diagnostic is unfinished, the bar shows how far through it the student is, not today's minutes.
+  // Today's minutes live in one place, the Daily goal card. The hero's bar only shows diagnostic progress.
   const dxPct = dx.status === "in_progress" && dx.total ? Math.min(100, Math.round(((dx.done ?? 0) / dx.total) * 100)) : null;
+  const met = goalMet(s.today_minutes, s.goal_minutes);
   const aceLine =
-    dx.status !== "submitted" ? "Let’s find out where you are first." : minutesPct >= 100 ? "Goal met. Nice work today." : s.today_minutes ? `${s.goal_minutes - s.today_minutes} more minutes and today is done.` : "Ready when you are.";
+    dx.status !== "submitted" ? "Let’s find out where you are first." : met ? "Goal met. Nice work today." : s.today_minutes ? "Good start. Keep it going." : "Ready when you are.";
 
   return (
     <div className="mx-auto flex w-full max-w-[880px] flex-col gap-5">
@@ -105,41 +139,45 @@ function DashboardBody() {
       <section className="sheet-dark flex flex-wrap items-center gap-6 rounded-3xl bg-navy p-[clamp(20px,3vw,32px)] text-white" aria-labelledby="next-title" data-testid={dx.status === "none" ? "take-dx-card" : "next-card"} data-next-up={pick ? pick.kind : undefined}>
         <div className="flex flex-none flex-col items-center gap-2.5">
           <div className="max-w-[190px] rounded-[14px] bg-white px-3.5 py-2.5 text-center text-sm leading-snug text-navy">{aceLine}</div>
-          <Ace skin="student" mood={minutesPct >= 100 ? "proud" : "encouraging"} intro="wave" name="dash" className="size-[130px] shrink-0" />
+          <Ace skin="student" mood={met ? "proud" : "encouraging"} intro="wave" name="dash" className="size-[130px] shrink-0" />
         </div>
         <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-3.5">
           <p className="text-xs font-bold uppercase tracking-[0.08em] text-blue-300">{next.label}</p>
           <h2 id="next-title" className="text-[clamp(24px,2.8vw,32px)] font-extrabold leading-[1.1] tracking-[-0.02em]">{next.title}</h2>
           {next.meta && <p className="text-sm text-slate-300">{next.meta}</p>}
           {next.why && <p className="text-[15px] leading-snug text-white" data-testid="next-up-reason"><span className="font-semibold text-blue-300">Why this: </span>{next.why}</p>}
-          <div className="h-2 overflow-hidden rounded-full bg-white/14" role="progressbar" aria-label={dxPct === null ? "Today's study goal" : "Diagnostic progress"} aria-valuenow={dxPct ?? minutesPct} aria-valuemin={0} aria-valuemax={100}>
-            <div className="h-full rounded-full bg-blue" style={{ width: `${dxPct ?? minutesPct}%` }} />
-          </div>
+          {dxPct !== null && (
+            <div className="h-2 overflow-hidden rounded-full bg-white/14" role="progressbar" aria-label="Diagnostic progress" aria-valuenow={dxPct} aria-valuemin={0} aria-valuemax={100}>
+              <div className="h-full rounded-full bg-blue" style={{ width: `${dxPct}%` }} />
+            </div>
+          )}
           <div className="flex flex-wrap items-center gap-3">
             {pick ? (
-              <PickLink pick={pick} testId="next-up-cta" className="btn btn-primary min-h-[52px] rounded-[14px] px-6 text-[17px] font-bold shadow-[0_4px_0_#1b46a8]">
+              <PickLink pick={pick} testId="next-up-cta" className={CTA}>
                 {next.cta}
                 <ArrowRight className="size-[18px]" aria-hidden="true" />
               </PickLink>
+            ) : dx.status === "none" && "start" in start ? (
+              <StartSatDx label={next.cta} />
             ) : (
-              <Link to={next.to} className="btn btn-primary min-h-[52px] rounded-[14px] px-6 text-[17px] font-bold shadow-[0_4px_0_#1b46a8]">
+              <Link to={next.to} className={CTA}>
                 {next.cta}
                 <ArrowRight className="size-[18px]" aria-hidden="true" />
               </Link>
             )}
-            <span className="text-[13px] text-blue-300">{s.today_minutes} of {s.goal_minutes} min today</span>
             {dx.status === "submitted" && (
               <>
                 {dx.exam === "act" && dx.score != null && (
-                  <span className="text-[13px] font-semibold text-white" data-testid="dash-score">Your Aptora score: {dx.score}</span>
+                  <span className="text-sm font-semibold text-white" data-testid="dash-score">Your Aptora score: {dx.score}</span>
                 )}
-                <Link to={`/app/results/${dx.id}`} className="text-[13px] font-semibold text-blue-300 underline" data-testid="open-results">View diagnostic results</Link>
+                <Link to={`/app/results/${dx.id}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-blue-300 underline" data-testid="open-results">View diagnostic results</Link>
               </>
             )}
           </div>
         </div>
       </section>
 
+      {source !== "diagnostic" && (
       <section className="rounded-[20px] border border-line bg-white p-2" aria-labelledby="plan-title" data-testid="todays-plan" data-source={source}>
         <div className="flex items-center justify-between px-3.5 pb-1.5 pt-3">
           <h2 id="plan-title" className="text-lg font-bold">Today's plan</h2>
@@ -176,6 +214,7 @@ function DashboardBody() {
           </ol>
         )}
       </section>
+      )}
 
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-3.5">
         <Link to={paths.goals} className="flex items-center gap-4 rounded-[20px] border border-line bg-white p-5 text-navy hover:border-slate-300" data-testid="goal-ring-card">
@@ -291,7 +330,7 @@ export function GoalRing({ minutes, goal, size = 72 }: { minutes: number; goal: 
 
 // ---------- Stat chips with popovers ----------
 
-type StatKey = "streak" | "xp" | "goal";
+type StatKey = "streak" | "xp";
 
 function StatChips({ s }: { s: Summary }) {
   const [open, setOpen] = useState<StatKey | null>(null);
@@ -308,12 +347,10 @@ function StatChips({ s }: { s: Summary }) {
   // A goal of 0 counts as 1 minute, as in the backend's streak_info, so 0 of 0 isn't "met" and nothing divides by 0.
   const goal = Math.max(1, s.goal_minutes);
   const goalLeft = Math.max(0, goal - s.today_minutes);
-  const goalPct = Math.min(100, Math.round((s.today_minutes / goal) * 100));
   const xpPct = Math.round(((s.xp - s.level_floor) / (s.level_ceiling - s.level_floor)) * 100);
   const chips: { k: StatKey; Icon: LucideIcon; value: string; aria: string; ink: string; on: string }[] = [
     { k: "streak", Icon: Flame, value: String(s.streak), aria: `${s.streak}-day streak`, ink: "text-[#ea8a0c]", on: "border-[#fcd9a0] bg-[#fff7ea]" },
     { k: "xp", Icon: Zap, value: s.xp.toLocaleString(), aria: `${s.xp} XP`, ink: "text-blue-deep", on: "border-blue-300 bg-[#eef4ff]" },
-    { k: "goal", Icon: Target, value: `${s.today_minutes}/${s.goal_minutes}`, aria: `${s.today_minutes}/${s.goal_minutes} minutes today`, ink: "text-green-600", on: "border-green-300 bg-[#effcf3]" },
   ];
   const panels: Record<StatKey, { kicker: string; kickInk: string; head: string; big: string; sub: string; mood: AceMood; intro: AceAction; bar?: [string, string, number, string]; rows: [string, string][]; to: string; cta: string }> = {
     streak: {
@@ -325,11 +362,6 @@ function StatChips({ s }: { s: Summary }) {
       kicker: `LEVEL ${s.level}`, kickInk: "text-blue-deep", head: "bg-[#eef4ff]", big: `${s.xp.toLocaleString()} XP`, sub: `${s.level_ceiling - s.xp} XP to level ${s.level + 1}`, mood: "excited", intro: "hop",
       bar: [`Level ${s.level + 1}`, `${s.xp.toLocaleString()} / ${s.level_ceiling.toLocaleString()}`, xpPct, "bg-blue-deep"],
       rows: [["Correct answer", "+2 XP"]], to: paths.progress, cta: "See progress",
-    },
-    goal: {
-      kicker: "TODAY", kickInk: "text-green-700", head: "bg-[#effcf3]", big: `${s.today_minutes} of ${s.goal_minutes} min`, sub: goalLeft ? `${goalLeft} minutes to hit your goal` : "Goal met for today", mood: goalLeft ? "encouraging" : "proud", intro: "nod",
-      bar: ["Daily goal", `${goalPct}%`, goalPct, "bg-green-600"],
-      rows: [["Goals met this week", `${s.week.filter((d) => d.met).length} of 7`]], to: `${paths.onboarding}?step=3`, cta: "Change daily goal",
     },
   };
   const p = open ? panels[open] : null;

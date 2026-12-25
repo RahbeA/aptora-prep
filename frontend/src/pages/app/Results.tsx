@@ -1,13 +1,15 @@
-import { BookOpen, ChevronRight, Info, PencilLine, RotateCcw, TrendingDown, TrendingUp } from "lucide-react";
+import { BookOpen, ChevronDown, ChevronRight, Info, PencilLine, RotateCcw, TrendingDown, TrendingUp } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { AppShell } from "../../components/app/AppShell";
 import { AnswerChoice } from "../../components/ds/controls";
 import { CardSkeleton, ErrorState } from "../../components/ds/feedback";
 import { ApiError } from "../../lib/api";
+import { useAuth } from "../../lib/auth";
 import { PickLink } from "../../components/app/PickLink";
 import { knowledgeApi, pickHeading, type DxPriority, type Pick } from "../../lib/knowledge";
 import { fmtDate, learning, type ActDxResults, type PlanItem, type Results as R } from "../../lib/learning";
+import { daysUntil, goalLine } from "../../lib/resultsSummary";
 import { paths } from "../../routes";
 import { DataTable } from "../../components/ds/table";
 import { Prose, withRadicals } from "../../components/ds/prose";
@@ -23,7 +25,7 @@ export function PlanLink({ item }: { item: PlanItem }) {
     <Link to={item.to} className="flex items-center gap-2.5 rounded-xl bg-white px-3 py-2.5 text-sm text-navy hover:bg-slate-50">
       <Icon className="size-4 shrink-0 text-blue-deep" aria-hidden="true" />
       <span className="flex-1">{label && <strong>{label} </strong>}{title}</span>
-      <span className="text-xs text-slate">{item.meta.split(" · ").pop()}</span>
+      <span className="text-sm text-slate">{item.meta.split(" · ").pop()}</span>
     </Link>
   );
 }
@@ -61,7 +63,7 @@ function ResultsView({ r }: { r: R }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px] text-slate">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-slate">
         <Link to={paths.dashboard} className="hover:text-navy">Home</Link>
         <ChevronRight className="size-3.5" aria-hidden="true" />
         <span className="font-semibold text-navy" aria-current="page">{r.exam_label} diagnostic results</span>
@@ -69,13 +71,13 @@ function ResultsView({ r }: { r: R }) {
 
       <section className="sheet-dark flex flex-wrap items-center gap-7 rounded-[20px] bg-navy p-7 text-white">
         <div className="flex flex-[1_1_320px] flex-col gap-2">
-          <span className="text-xs font-bold tracking-[0.07em] text-blue-300">{r.exam_label} DIAGNOSTIC · {fmtDate(r.date, { month: "short", day: "numeric", year: "numeric" }).toUpperCase()}</span>
+          <span className="text-sm font-bold tracking-[0.07em] text-blue-300">{r.exam_label} DIAGNOSTIC · {fmtDate(r.date, { month: "short", day: "numeric", year: "numeric" }).toUpperCase()}</span>
           <h1 className="font-display text-[clamp(44px,6vw,64px)] font-extrabold leading-none tracking-[-0.03em]">{r.low}–{r.high}</h1>
           <span className="text-sm text-slate-300">
             Practice score range · midpoint {r.mid}
             {prev !== null && ` · ${r.mid - prev >= 0 ? "+" : ""}${r.mid - prev} since last time`}
           </span>
-          <span className="mt-1 flex items-center gap-1.5 text-xs text-slate-400">
+          <span className="mt-1 flex items-center gap-1.5 text-sm text-slate-400">
             <Info className="size-[13px] shrink-0" aria-hidden="true" />
             Estimated from {r.total} Aptora questions, so the range is wide. Not an official or predicted {r.exam_label} score.
           </span>
@@ -87,9 +89,9 @@ function ResultsView({ r }: { r: R }) {
             ["Skills moved", String(r.skills_moved), "to Familiar"],
           ].map(([k, v, sub]) => (
             <div key={k} className="rounded-[14px] bg-white/7 p-3.5">
-              <p className="text-xs text-blue-300">{k}</p>
+              <p className="text-sm text-blue-300">{k}</p>
               <p className="mt-1 font-display text-[26px] font-extrabold">{v}</p>
-              <p className="mt-0.5 text-xs text-slate-300">{sub}</p>
+              <p className="mt-0.5 text-sm text-slate-300">{sub}</p>
             </div>
           ))}
         </div>
@@ -100,7 +102,7 @@ function ResultsView({ r }: { r: R }) {
           <h2 id="domains-title" className="text-lg font-extrabold">Performance by domain</h2>
           {r.sections.map((s, si) => (
             <div key={s.name} className="flex flex-col gap-4">
-              <p className={`text-xs font-bold tracking-[0.06em] text-slate-400 ${si ? "mt-2" : ""}`}>{s.name.toUpperCase()} · {s.score}</p>
+              <p className={`text-sm font-bold tracking-[0.06em] text-slate-400 ${si ? "mt-2" : ""}`}>{s.name.toUpperCase()} · {s.score}</p>
               {s.domains.map((d) => {
                 const p = Math.round((d.correct / d.total) * 100);
                 return (
@@ -124,14 +126,14 @@ function ResultsView({ r }: { r: R }) {
           <div className="flex h-[170px] items-end gap-[18px] border-b border-line px-2" role="img" aria-label={`Practice score midpoints: ${r.history.map((x) => x.mid).join(", ")}${r.goal ? `. Goal ${r.goal}.` : ""}`}>
             {r.history.slice(-3).map((x) => (
               <div key={x.id} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
-                <span className={`text-xs font-bold ${x.id === r.id ? "text-blue-deep" : ""}`}>{x.mid}</span>
+                <span className={`text-sm font-bold ${x.id === r.id ? "text-blue-deep" : ""}`}>{x.mid}</span>
                 <div className={`w-full max-w-14 rounded-t-lg ${x.id === r.id ? "bg-blue-deep" : "bg-blue-300"}`} style={{ height: h(x.mid) }} />
               </div>
             ))}
             {r.goal && (
               <div className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
-                <span className="text-xs font-bold text-slate-400">Goal</span>
-                <div className="grid w-full max-w-14 place-items-center rounded-t-lg border-[1.5px] border-b-0 border-dashed border-slate-400 text-xs font-bold text-slate" style={{ height: h(r.goal) }}>{r.goal}</div>
+                <span className="text-sm font-bold text-slate-400">Goal</span>
+                <div className="grid w-full max-w-14 place-items-center rounded-t-lg border-[1.5px] border-b-0 border-dashed border-slate-400 text-sm font-bold text-slate" style={{ height: h(r.goal) }}>{r.goal}</div>
               </div>
             )}
           </div>
@@ -141,7 +143,7 @@ function ResultsView({ r }: { r: R }) {
             ))}
             {r.goal && <span className="flex-1">Target{r.test_date && <><br />{fmtDate(r.test_date, { month: "short", day: "numeric" })}</>}</span>}
           </div>
-          <p className="text-[13px] leading-normal text-slate-600">
+          <p className="text-sm leading-normal text-slate-600">
             Midpoints shown. {r.history.length < 2 ? "Take practice tests to see your progress here." : ""}
             {!r.goal && <> <Link to={`${paths.onboarding}?step=2`} className="font-semibold text-blue-deep">Set a target score</Link> to see your goal.</>}
           </p>
@@ -173,7 +175,7 @@ function ResultsView({ r }: { r: R }) {
           <h2 id="missed-title" className="text-[22px] font-extrabold">Missed questions ({r.missed.length})</h2>
           {r.missed.map((m) => (
             <article key={m.n} className="flex flex-col gap-3.5 rounded-2xl border border-line bg-white p-5">
-              <p className="text-xs font-semibold text-slate">Question {m.n} · {m.skill}</p>
+              <p className="text-sm font-semibold text-slate">Question {m.n} · {m.skill}</p>
               {(m.passage || m.table) && (
                 <details className="rounded-xl bg-slate-50 px-4 py-3">
                   <summary className="cursor-pointer text-sm font-semibold text-slate-600">Show passage</summary>
@@ -194,10 +196,10 @@ function ResultsView({ r }: { r: R }) {
                 {m.choices.map((c, k) => (
                   <AnswerChoice key={k} letter={"ABCD"[k]} disabled state={k === m.answer ? "correct" : k === m.yours ? "incorrect" : "default"}>
                     {c}
-                    {k === m.yours && <span className="ml-2 text-xs font-semibold text-red-600">Your answer</span>}
+                    {k === m.yours && <span className="ml-2 text-sm font-semibold text-red-600">Your answer</span>}
                   </AnswerChoice>
                 ))}
-                {m.yours === null && <p className="text-[13px] font-semibold text-slate">You left this one blank.</p>}
+                {m.yours === null && <p className="text-sm font-semibold text-slate">You left this one blank.</p>}
               </div>
               )}
               {m.trap && <p className="text-sm text-slate-600"><strong className="text-navy">Likely slip: </strong>{m.trap}</p>}
@@ -210,17 +212,20 @@ function ResultsView({ r }: { r: R }) {
   );
 }
 
+// Plain words for each skill's standing. The server keys stay as they are.
 const STATUS_LABEL: Record<string, string> = {
-  strong: "strong",
-  on_track: "on track",
-  watch: "watch",
-  focus: "focus",
+  strong: "Strong",
+  on_track: "Good",
+  watch: "Needs practice",
+  focus: "Work on this first",
 };
 
 const titleCase = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
-const basedOn = (n: number) => `based on ${n} ${n === 1 ? "question" : "questions"}`;
+const basedOn = (n: number) => `${n} ${n === 1 ? "question" : "questions"}`;
 const SCIENCE_BAND: Record<string, string> = { strong: "Strong", "on track": "On track", developing: "Developing" };
 const scienceBand = (band?: string) => (band && SCIENCE_BAND[band]) || (band ? titleCase(band) : "band");
+
+const toggleCls = "flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border border-line bg-white px-5 py-3 text-left text-base font-bold text-navy hover:bg-slate-50";
 
 function ActResultsView({ r }: { r: ActDxResults }) {
   const res = r.result;
@@ -236,66 +241,57 @@ function ActResultsView({ r }: { r: ActDxResults }) {
       : pacing === "running_out"
         ? "You were running out of time in at least one section."
         : null;
-  const [missedOnly, setMissedOnly] = useState(false);
+  const { user } = useAuth();
+  const [missedOnly, setMissedOnly] = useState(true);
+  const [reviewOpen, setReviewOpen] = useState(() => typeof location !== "undefined" && location.hash === "#missed");
+  const [skillsOpen, setSkillsOpen] = useState(false);
   // Each priority's pick on the live knowledge model, and today's plan for "Start my plan". Either may be
   // unavailable (another viewer, plan off); the priorities then stay plain text and the CTA opens the home hub.
   const [links, setLinks] = useState<Record<string, Pick>>({});
   const [firstStep, setFirstStep] = useState<Pick | null>(null);
+  // Goal and test date from onboarding, for the lead line. Left out when not set or not loadable.
+  const [goal, setGoal] = useState<{ target: number | null; days: number | null }>({ target: null, days: null });
   useEffect(() => {
     let live = true;
     knowledgeApi.dxPriorities(r.id).then((d) => {
       if (live) setLinks(Object.fromEntries(d.priorities.filter((p: DxPriority) => p.pick).map((p) => [`${p.section}/${p.category}`, p.pick!])));
     }, () => {});
     knowledgeApi.plan().then((p) => live && p.enabled && p.items[0] && setFirstStep(p.items[0]), () => {});
+    learning.profile().then(({ profile }) => live && setGoal({ target: profile.target_score, days: daysUntil(profile.test_date) }), () => {});
     return () => { live = false; };
   }, [r.id]);
-  const missedCount = r.review.filter((m) => !m.correct).length;
-  const shown = missedOnly ? r.review.filter((m) => !m.correct) : r.review;
+  const missed = r.review.filter((m) => !m.correct);
+  const canFilter = missed.length > 0 && missed.length < r.review.length;
+  const shown = missedOnly && canFilter ? missed : r.review;
+  const skills = (res.categories || []).filter((c) => c.status !== "not_tested");
+  const name = user?.first_name?.trim();
   return (
-    <div className="flex flex-col gap-5" data-testid="act-results">
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px] text-slate">
-        <Link to={paths.dashboard} className="hover:text-navy">Home</Link>
+    <div className="flex flex-col gap-4" data-testid="act-results">
+      <nav aria-label="Breadcrumb" className="hidden items-center gap-1.5 text-sm text-slate sm:flex">
+        <Link to={paths.dashboard} className="-my-3 py-3 hover:text-navy">Home</Link>
         <ChevronRight className="size-3.5" aria-hidden="true" />
         <span className="font-semibold text-navy" aria-current="page">ACT diagnostic results</span>
       </nav>
-      <section className="sheet-dark flex flex-col gap-2 rounded-[20px] bg-navy p-7 text-white">
-        <span className="text-xs font-bold tracking-[0.07em] text-blue-300">ACT DIAGNOSTIC · ESTIMATE</span>
-        <h1 className="font-display text-[clamp(40px,6vw,60px)] font-extrabold leading-none tracking-[-0.03em]" data-testid="composite-score">
-          Your Aptora score: {mid}
+      <section className="sheet-dark flex flex-col gap-1.5 rounded-[20px] bg-navy p-5 text-white sm:p-7" data-testid="results-summary">
+        <span className="text-sm font-bold tracking-[0.05em] text-blue-300">ACT DIAGNOSTIC · ESTIMATE</span>
+        <h1 className="font-display text-[clamp(24px,5vw,44px)] font-extrabold leading-tight tracking-[-0.02em]" data-testid="composite-score">
+          {name ? `${name}, you're` : "You're"} at about {mid}.
         </h1>
-        <p className="text-sm text-slate-300" data-testid="composite-range">Likely between {lo} and {hi}</p>
-        <p className="text-sm text-slate-300">Not an official ACT score.</p>
+        <p className="text-base text-white" data-testid="goal-line">{goalLine(goal.target, goal.days)}</p>
+        <p className="text-sm text-slate-300">
+          <span data-testid="composite-range">Likely between {lo} and {hi}</span>. This is an Aptora estimate, not an official ACT score.
+        </p>
       </section>
-      <section className="grid grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-3">
-        {(["english", "math", "reading"] as const).map((k) => {
-          const s = secs[k];
-          if (!s) return null;
-          return (
-            <div key={k} className="rounded-2xl border border-line bg-white p-4" data-testid={`section-${k}`}>
-              <p className="text-xs font-semibold text-slate">{titleCase(k)}</p>
-              <p className="font-display text-2xl font-extrabold" data-testid={`section-${k}-score`}>{s.estimate ?? "-"}</p>
-            </div>
-          );
-        })}
-        {secs.science && (
-          <div className="rounded-2xl border border-line bg-white p-4" data-testid="section-science">
-            <p className="text-xs font-semibold text-slate">Science</p>
-            <p className="font-display text-2xl font-extrabold">{scienceBand(secs.science.band)}</p>
-            <p className="text-xs text-slate">Not in the composite</p>
-          </div>
-        )}
-      </section>
-      <section className="rounded-2xl border border-line bg-white p-5">
-        <h2 className="text-lg font-extrabold">Likely priorities</h2>
-        <p className="mb-3 text-sm text-slate">These are likely gains, not guarantees.</p>
+      <section className="rounded-2xl border border-line bg-white p-4 sm:p-5">
+        <h2 className="mb-2.5 text-lg font-extrabold">Start with these</h2>
         <ul className="flex flex-col gap-2" data-testid="priorities">
-          {(res.priorities?.focus_first || []).map((p) => {
+          {(res.priorities?.focus_first || []).slice(0, 3).map((p) => {
             const pick = links[`${p.section}/${p.category}`];
             const row = (
               <>
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="font-semibold">{p.label}</span>
-                  {pick && <span className="text-[13px] text-blue-deep">{pickHeading(pick)}</span>}
+                  {pick && <span className="text-sm text-blue-deep">{pickHeading(pick)}</span>}
                 </span>
                 <span className="shrink-0">+{p.est_section_gain} {titleCase(p.section)} points</span>
                 {pick && <ChevronRight className="size-4 shrink-0 text-slate-400" aria-hidden="true" />}
@@ -304,7 +300,7 @@ function ActResultsView({ r }: { r: ActDxResults }) {
             return (
               <li key={p.label}>
                 {pick ? (
-                  <PickLink pick={pick} testId="priority-link" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line px-3 py-2.5 text-sm text-navy hover:bg-slate-50">{row}</PickLink>
+                  <PickLink pick={pick} testId="priority-link" className="flex min-h-11 flex-wrap items-center justify-between gap-2 rounded-xl border border-line px-3 py-2.5 text-sm text-navy hover:bg-slate-50">{row}</PickLink>
                 ) : (
                   <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-sm">{row}</div>
                 )}
@@ -312,18 +308,27 @@ function ActResultsView({ r }: { r: ActDxResults }) {
             );
           })}
         </ul>
-        <StartPlan first={firstStep} className="mt-4" />
+        <StartPlan first={firstStep} className="mt-3 w-full sm:w-auto" />
+        <p className="mt-2.5 text-sm text-slate">The points are likely gains, not guarantees.</p>
       </section>
-      <section className="rounded-2xl border border-line bg-white p-5" data-testid="categories">
-        <h2 className="text-lg font-extrabold">Categories</h2>
-        <ul className="flex flex-col gap-2">
-          {(res.categories || []).filter((c) => c.status !== "not_tested").map((c) => (
-            <li key={`${c.section}-${c.category}`} className="flex flex-wrap justify-between gap-2 text-sm">
-              <span>{c.label}</span>
-              <span className="text-slate">{STATUS_LABEL[c.status] || c.status} · {basedOn(c.questions)}</span>
-            </li>
-          ))}
-        </ul>
+      <section className="grid grid-cols-[repeat(auto-fit,minmax(96px,1fr))] gap-3" data-testid="section-scores">
+        {(["english", "math", "reading"] as const).map((k) => {
+          const s = secs[k];
+          if (!s) return null;
+          return (
+            <div key={k} className="rounded-2xl border border-line bg-white p-4" data-testid={`section-${k}`}>
+              <p className="text-sm font-semibold text-slate">{titleCase(k)}</p>
+              <p className="font-display text-2xl font-extrabold" data-testid={`section-${k}-score`}>{s.estimate ?? "-"}</p>
+            </div>
+          );
+        })}
+        {secs.science && (
+          <div className="rounded-2xl border border-line bg-white p-4" data-testid="section-science">
+            <p className="text-sm font-semibold text-slate">Science</p>
+            <p className="font-display text-2xl font-extrabold">{scienceBand(secs.science.band)}</p>
+            <p className="text-sm text-slate">Not in the composite</p>
+          </div>
+        )}
       </section>
       {(res.traps?.habits || []).length > 0 && (
         <section className="rounded-2xl border border-line bg-white p-5">
@@ -334,22 +339,43 @@ function ActResultsView({ r }: { r: ActDxResults }) {
         </section>
       )}
       {paceNote && <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900" data-testid="pacing">{paceNote}</p>}
-      <section className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-[22px] font-extrabold">Answer review</h2>
-          {missedCount > 0 && missedCount < r.review.length && (
-            <div role="group" aria-label="Show" className="flex rounded-full border border-line bg-white p-0.5 text-[13px] font-semibold">
-              {[[false, `All (${r.review.length})`], [true, `Missed (${missedCount})`]].map(([on, label]) => (
-                <button key={String(on)} type="button" aria-pressed={missedOnly === on} onClick={() => setMissedOnly(on as boolean)} className={`cursor-pointer rounded-full px-3 py-1.5 ${missedOnly === on ? "bg-navy text-white" : "text-slate-600 hover:text-navy"}`}>
-                  {label as string}
-                </button>
+      {skills.length > 0 && (
+        <section className="flex flex-col gap-3" data-testid="categories">
+          <button type="button" className={toggleCls} aria-expanded={skillsOpen} aria-controls="all-skills" onClick={() => setSkillsOpen((v) => !v)} data-testid="toggle-skills">
+            {skillsOpen ? "Hide skills" : `See all skills (${skills.length})`}
+            <ChevronDown className={`size-5 shrink-0 text-slate-400 transition-transform ${skillsOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+          </button>
+          {/* Kept in the page while closed so the list is one tap away and never refetched. */}
+          <div id="all-skills" data-testid="all-skills" hidden={!skillsOpen} className="rounded-2xl border border-line bg-white p-5">
+            <p className="mb-3 text-sm text-slate">Each skill had only a few questions, so treat these as a first read.</p>
+            <ul className="flex flex-col gap-2.5">
+              {skills.map((c) => (
+                <li key={`${c.section}-${c.category}`} className="flex flex-wrap justify-between gap-x-2 text-sm">
+                  <span className="font-semibold">{c.label}</span>
+                  <span className="text-slate">{STATUS_LABEL[c.status] || titleCase(c.status.replace(/_/g, " "))} · {basedOn(c.questions)}</span>
+                </li>
               ))}
-            </div>
-          )}
-        </div>
-        {shown.map((m) => (
+            </ul>
+          </div>
+        </section>
+      )}
+      <section id="missed" className="flex scroll-mt-20 flex-col gap-4" data-testid="answer-review">
+        <button type="button" className={toggleCls} aria-expanded={reviewOpen} onClick={() => setReviewOpen((v) => !v)} data-testid="toggle-review">
+          {reviewOpen ? "Hide answers" : missed.length > 0 ? `Review your answers (${missed.length} missed)` : `Review your answers (${r.review.length})`}
+          <ChevronDown className={`size-5 shrink-0 text-slate-400 transition-transform ${reviewOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+        </button>
+        {reviewOpen && canFilter && (
+          <div role="group" aria-label="Show" className="flex self-start rounded-full border border-line bg-white p-0.5 text-sm font-semibold">
+            {[[true, `Missed (${missed.length})`], [false, `All (${r.review.length})`]].map(([on, label]) => (
+              <button key={String(on)} type="button" aria-pressed={missedOnly === on} onClick={() => setMissedOnly(on as boolean)} className={`min-h-11 cursor-pointer rounded-full px-4 py-1.5 ${missedOnly === on ? "bg-navy text-white" : "text-slate-600 hover:text-navy"}`}>
+                {label as string}
+              </button>
+            ))}
+          </div>
+        )}
+        {reviewOpen && shown.map((m) => (
           <article key={m.id} className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-5" data-testid={`review-${m.section_key}-q${m.num}`}>
-            <p className="text-xs font-semibold text-slate">{m.section} · Q{m.num} · {m.category}</p>
+            <p className="text-sm font-semibold text-slate">{m.section} · Q{m.num} · {m.category}</p>
             {(m.section_key === "english" || m.section_key === "reading" || m.section_key === "science") && m.passage && (
               <details data-testid={`show-passage-${m.section_key}-q${m.num}`}>
                 <summary className="cursor-pointer text-sm font-semibold text-blue-deep">Show passage</summary>
@@ -366,10 +392,10 @@ function ActResultsView({ r }: { r: ActDxResults }) {
               {m.choices.map((c, k) => (
                 <AnswerChoice key={k} letter={m.letters[k]} disabled state={m.letters[k] === m.answer ? "correct" : m.letters[k] === m.yours ? "incorrect" : "default"}>
                   {withRadicals(c)}
-                  {m.letters[k] === m.yours && m.yours !== m.answer && <span className="ml-2 text-xs font-semibold text-red-600">Your answer</span>}
+                  {m.letters[k] === m.yours && m.yours !== m.answer && <span className="ml-2 text-sm font-semibold text-red-600">Your answer</span>}
                 </AnswerChoice>
               ))}
-              {m.yours === null && <p className="text-[13px] font-semibold text-slate">You left this one blank.</p>}
+              {m.yours === null && <p className="text-sm font-semibold text-slate">You left this one blank.</p>}
             </div>
             <p className="rounded-xl bg-sky p-3.5 text-sm"><strong>Why: </strong>{withRadicals(m.explanation)}</p>
             {m.trap && <p className="text-sm text-slate-600">{m.trap}</p>}

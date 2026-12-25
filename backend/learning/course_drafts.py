@@ -12,6 +12,12 @@ What a draft becomes:
   tags (test_format, desmos_able, est_seconds, secondary skills) and trap codes as `distractors`;
 - a FlashDeck from its flashcards (also a DRAFT), shown by a cards step placed before the cheat sheet.
 
+Two things the loader decides, so every lesson gets them without a content rewrite:
+- step order (`interleave`): the draft's checks are spread through the teaching instead of all coming last;
+- `minutes` (`honest_minutes`): worked out from the lesson's words, playable videos and questions. The draft's own
+  `minutes` is ignored.
+When a reload moves the steps of a lesson students have started, their progress moves with them (`moved_progress`).
+
 Excluded: ACT Science units (ACT-SCI-*), until Rahbe confirms Kentucky's state ACT includes Science.
 Drafts that fail a check are skipped and reported; they never stop the rest of the content loading.
 """
@@ -43,15 +49,163 @@ def _deck_slug(lesson):
     return lesson["skill_ids"][0].lower()  # FlashDeck.slug is 50 characters; lesson slugs run longer
 
 
+PASSIVE = ("idea", "worked", "video", "trap", "cheatsheet")  # nothing to answer or do
+READING_WPM = 180
+SECONDS_PER_QUESTION = 45
+MIN_MINUTES = 3
+NOT_READ = {"kind", "label", "code", "provider", "video_id", "question", "deck", "skills", "engine", "config",
+            "expressions", "viewport", "check", "examples", "practice", "captions_url", "chapters"}
+
+
+def _build(teaching, checks, concept, wanted):
+    """One pass over the teaching steps, dropping checks in. Returns (steps, checks left, video pairs left touching)."""
+    out, left, run, touching, worked = [], list(checks), 0, 0, 0
+    for i, st in enumerate(teaching):
+        kind = st.get("kind")
+        both_videos = bool(out) and out[-1].get("kind") == "video" and kind == "video"
+        if kind in PASSIVE and (run >= 2 or both_videos):
+            if left:
+                out.append(left.pop(0))
+                run = 0
+            elif both_videos:
+                touching += 1
+        out.append(st)
+        run = run + 1 if kind in PASSIVE else 0
+        spot = "idea" if i == concept else None
+        if kind == "worked":
+            worked += 1
+            spot = f"worked{worked}"
+        if spot in wanted and left:
+            out.append(left.pop(0))
+            run = 0
+    return out, left, touching
+
+
+def interleave(steps, difficulty_of=None):
+    """Spread a lesson's checks through its teaching, so a student answers something every step or two.
+
+    Order: opener, the idea, a check, worked example 1, a check, worked example 2, a check, the remaining
+    checks, then everything from the mastery check on. Rules, in priority order:
+    1. two videos never sit back to back while a check is left to put between them;
+    2. never more than two steps in a row with nothing to answer, while a check is left;
+    3. a check right after the idea, then after each worked example (the later ones give way first when the
+       checks are needed for rule 1).
+    Checks go easiest first (`difficulty_of(slug)`, then the draft's order), so the early ones build confidence.
+    A video the draft puts before the idea moves to just after the idea's check. Nothing else changes order,
+    and no step's content changes."""
+    steps = list(steps)
+    cut = next((i for i, st in enumerate(steps) if st.get("kind") in ("mastery", "cheatsheet", "cards")), len(steps))
+    head, tail = steps[:cut], steps[cut:]
+    checks = [st for st in head if st.get("kind") == "check"]
+    if not checks:
+        return steps
+    rank = difficulty_of or (lambda slug: 3)
+    checks = [st for _, _, st in sorted(((rank(st.get("question")), i, st) for i, st in enumerate(checks)),
+                                        key=lambda x: x[:2])]
+    teaching = [st for st in head if st.get("kind") != "check"]
+    first_worked = next((i for i, st in enumerate(teaching) if st.get("kind") == "worked"), len(teaching))
+    ideas = [i for i, st in enumerate(teaching[:first_worked]) if st.get("kind") == "idea"]
+    concept = next((i for i in ideas if i > 0), ideas[0] if ideas else None)
+    if concept:  # videos between the opener and the idea wait until the idea has been checked
+        early = [st for st in teaching[1:concept] if st.get("kind") == "video"]
+        kept = [st for st in teaching[1:concept] if st.get("kind") != "video"]
+        teaching = teaching[:1] + kept + [teaching[concept]] + early + teaching[concept + 1:]
+        concept = 1 + len(kept)
+    spots = ["idea"] + [f"worked{n}" for n in range(1, sum(st.get("kind") == "worked" for st in teaching) + 1)]
+    best = None
+    for keep in range(len(spots), -1, -1):  # give up the last worked example's check first
+        out, left, touching = _build(teaching, checks, concept, set(spots[:keep]))
+        if best is None or touching < best[2]:
+            best = (out, left, touching)
+        if not touching:
+            break
+    return best[0] + best[1] + tail
+
+
+def _words(value, skip=NOT_READ):
+    if isinstance(value, str):
+        return len(value.split())
+    if isinstance(value, dict):
+        return sum(_words(v) for k, v in value.items() if k not in skip)
+    if isinstance(value, list):
+        return sum(_words(v) for v in value)
+    return 0
+
+
+def honest_minutes(steps, flashcards=(), playable=None):
+    """How long the lesson really takes, in whole minutes (never under 3):
+    reading at 180 words a minute, plus the videos that play, plus 45 seconds a question.
+
+    - Words: every step's own text, and the flashcards. A check's question text isn't counted; its 45 seconds is.
+    - Videos: `playable` is {video_id: minutes} for the videos students can play now. One that isn't playable
+      shows its written steps instead, so those are counted as reading and the video's minutes are not. The
+      number goes up when the video is published and the drafts are next loaded.
+    - Questions: each check, each question of the mastery check, each practice question on a playable video, and
+      one for each activity (simulator, Desmos, try it)."""
+    playable = playable or {}
+    words, video, questions = _words(list(flashcards)), 0.0, 0
+    for st in steps:
+        kind = st.get("kind")
+        if kind == "video" and st.get("video_id") in playable:
+            video += playable[st["video_id"]] or st.get("minutes") or 0
+            questions += len(st.get("practice") or [])
+            continue
+        words += _words(st)
+        if kind == "check":
+            questions += 1
+        elif kind == "mastery":
+            questions += st.get("count") or 0
+        elif kind in ("sim", "desmos", "try"):
+            questions += 1
+        elif kind == "trap":
+            questions += len(st.get("examples") or [])
+    return max(MIN_MINUTES, int(words / READING_WPM + video + questions * SECONDS_PER_QUESTION / 60 + 0.5))
+
+
+def _keys(steps):
+    """A name for each step that survives a move: its question, its video, or its kind and title (numbered when
+    two steps share one)."""
+    seen, out = {}, []
+    for st in steps:
+        kind = st.get("kind")
+        key = (kind, st.get("question") if kind == "check" else st.get("video_id") if kind == "video" else st.get("title"))
+        seen[key] = seen.get(key, 0) + 1
+        out.append(key + (seen[key],))
+    return out
+
+
+def moved_progress(old_steps, new_steps, step, passed, watched):
+    """A student's (step, passed_steps, watched) after a lesson's steps moved.
+
+    Passed checks and watched videos follow their step to its new place. The student resumes at the first step
+    they haven't been shown, so nothing unseen is skipped; they may meet a step again that they had already read.
+    A student who had reached the end stays at the end."""
+    new_at = {k: i for i, k in enumerate(_keys(new_steps))}
+    where = {i: new_at[k] for i, k in enumerate(_keys(old_steps)) if k in new_at}
+    if step >= len(old_steps):
+        at = len(new_steps)
+    else:
+        seen = {where[i] for i in range(step) if i in where}
+        at = next((i for i in range(len(new_steps)) if i not in seen), len(new_steps))
+
+    def move(xs):
+        return sorted({where[i] for i in xs or [] if isinstance(i, int) and i in where})
+
+    return at, move(passed), move(watched)
+
+
 def _steps(lesson, skill_slugs):
-    """The draft's steps as stored: course-map skill IDs in mastery steps become skill slugs, and a cards step
-    for the lesson's deck goes just before the cheat sheet (or at the end)."""
+    """The draft's steps as stored: course-map skill IDs in mastery steps become skill slugs, the checks are
+    spread through the teaching (`interleave`), and a cards step for the lesson's deck goes just before the cheat
+    sheet (or at the end)."""
     out = []
     for st in lesson["steps"]:
         st = dict(st)
         if st.get("kind") == "mastery":
             st["skills"] = [skill_slugs.get(s, s) for s in st.get("skills") or []]
         out.append(st)
+    levels = {q.get("slug"): q.get("difficulty") for q in lesson.get("questions") or []}
+    out = interleave(out, lambda slug: levels[slug] if isinstance(levels.get(slug), int) else 3)
     if lesson.get("flashcards"):
         cards = {"kind": "cards", "label": "Flashcards", "deck": _deck_slug(lesson)}
         at = next((i for i, st in enumerate(out) if st.get("kind") == "cheatsheet"), len(out))
@@ -69,7 +223,7 @@ def load_drafts(root=DRAFTS_DIR, stats=None):
     from learning import graders
     from learning.content import course_files
     from learning.management.commands.load_content import upsert
-    from learning.models import Chapter, Domain, FlashCard, FlashDeck, Lesson, Question, Skill
+    from learning.models import Chapter, Domain, FlashCard, FlashDeck, Lesson, LessonProgress, Question, Skill, Video
 
     files = draft_files(root)
     if not files:
@@ -79,6 +233,7 @@ def load_drafts(root=DRAFTS_DIR, stats=None):
     if not skills:
         return 0, 0, {"course map": ["isn't imported (run manage.py import_course_map), so no drafts were loaded"]}
     slugs = {code: s.slug for code, s in skills.items()}
+    playable = {v.video_id: v.target_minutes for v in Video.objects.exclude(mux_playback_id="") if v.playable}
     problems, n_lessons, n_questions = {}, 0, 0
     order = QUESTION_ORDER_BASE
 
@@ -161,14 +316,18 @@ def load_drafts(root=DRAFTS_DIR, stats=None):
                     upsert(FlashCard, {"front": c["front"][:300], "back": c["back"][:300],
                                        "example": (c.get("example") or "")[:400], "order": c_order},
                            deck=deck, key=f"c{c_order + 1}")
-            values = {"chapter": chapter, "title": lesson["title"][:120], "minutes": lesson["minutes"],
-                      "order": 0, "steps": steps, "behaviors": lesson.get("behaviors") or []}
+            values = {"chapter": chapter, "title": lesson["title"][:120], "order": 0,
+                      "minutes": honest_minutes(steps, lesson.get("flashcards") or (), playable), "steps": steps, "behaviors": lesson.get("behaviors") or []}
             obj = Lesson.all_objects.filter(slug=lesson["slug"]).first()
             if obj is None:  # new lessons are drafts; publishing is Rahbe's call, never the loader's
                 obj = Lesson.all_objects.create(slug=lesson["slug"], status=Lesson.Status.DRAFT, **values)
                 stats["new_lessons"] += 1
                 obj.skills.set([skills[s] for s in ids])
             elif not obj.console_edited:
+                if obj.steps != steps:  # steps moved: students part-way through keep their place and their passes
+                    for p in LessonProgress.objects.filter(lesson=obj):
+                        p.step, p.passed_steps, p.watched = moved_progress(obj.steps, steps, p.step, p.passed_steps, p.watched)
+                        p.save(update_fields=["step", "passed_steps", "watched"])
                 for k, v in values.items():
                     setattr(obj, k, v)
                 obj.save()
