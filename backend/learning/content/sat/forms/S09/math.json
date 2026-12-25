@@ -2,7 +2,7 @@
   "form": "S09",
   "test": "SAT",
   "section": "math",
-  "version": 1,
+  "version": 2,
   "status": "draft",
   "notes": "Original Aptora form S09. Each module follows the College Board's published Math domain mix (k12-educators/about/alignment/math, checked 2026-12-24: Algebra about 35%, Advanced Math about 35%, Problem-Solving and Data Analysis about 15%, Geometry and Trigonometry about 15%), with 17 of 66 questions student-produced responses. Module 2 harder mean difficulty 3.64, easier 2.36. Keys and two blind solves are in solutions/.",
   "routing": {
@@ -1498,10 +1498,10 @@
             "It is plausible that between 102,600 and 120,600 of the city's adult residents support adding the bike lanes.",
             "Exactly 111,600 of the city's adult residents support adding the bike lanes.",
             "It is plausible that between 57% and 67% of adults in every city in the state support adding bike lanes downtown.",
-            "Between 57% and 67% of the 400 residents surveyed support adding the bike lanes."
+            "It is plausible that between 57% and 67% of the city's adult residents oppose adding the bike lanes."
           ],
           "answer": 0,
-          "explanation": "The interval 62% ± 5%, or 57% to 67%, gives plausible values for the whole city's adult population: 0.57 × 180,000 = 102,600 and 0.67 × 180,000 = 120,600. Claiming exactly 111,600 ignores the margin of error, the sample says nothing about other cities, and the share of the sample is known exactly (62%), so the interval is not about the sample.",
+          "explanation": "The interval 62% ± 5%, or 57% to 67%, gives plausible values for the whole city's adult population: 0.57 × 180,000 = 102,600 and 0.67 × 180,000 = 120,600. Claiming exactly 111,600 ignores the margin of error, the sample says nothing about other cities, and the interval describes supporters: the plausible share who oppose is about 33% to 43%, not 57% to 67%.",
           "skill": "data.inference",
           "skill_id": "BOTH-MATH-U08-S06",
           "secondary_skill_ids": [],
