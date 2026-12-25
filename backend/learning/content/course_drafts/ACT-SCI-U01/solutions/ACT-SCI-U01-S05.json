@@ -1,0 +1,131 @@
+{
+ "unit_id": "ACT-SCI-U01",
+ "skill_id": "ACT-SCI-U01-S05",
+ "lesson_slug": "act-sci-extrapolation-and-predictions-from-trends",
+ "questions": [
+  {
+   "slug": "act-sci-u01-s05-check-coils",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Paper clips rise by 4 for every 10 coils (4, 8, 12, 16). At 50 coils that gives 16 + 4 = 20."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Clips are 0.4 per coil (4 per 10 coils), so 50 coils pick up 20 clips."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s05-check-cart",
+   "key": [
+    "18"
+   ],
+   "solver_a": {
+    "answer": "18",
+    "work": "The cart covers 3 m every second (3, 6, 9, 12 m). At 6 s it has gone 3 x 6 = 18 m."
+   },
+   "solver_b": {
+    "answer": "18",
+    "work": "Distance is 3 m per second (3, 6, 9, 12), so at 6 s it is 18 m."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s05-check-spot",
+   "key": {
+    "wrong_step": 1,
+    "fix": "The count rises to 21 at 30%, then falls to 12 at 40%",
+    "trap": "assumes_trend"
+   },
+   "solver_a": {
+    "answer": {
+     "wrong_step": 1
+    },
+    "work": "The counts rise to 21 and then fall to 12, so 'keeps rising' is the wrong pattern. The prediction in step 2 follows from that mistake. The count at 50% should be below 12."
+   },
+   "solver_b": {
+    "answer": {
+     "wrong_step": 1
+    },
+    "work": "The counts rise to 21 and then drop to 12, so 'keeps rising' is the wrong pattern. The prediction then follows from that error."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s05-mastery-algae",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Algae increase by 4 thousand every 5 days (2, 6, 10, 14). Day 20 gives 14 + 4 = 18 thousand."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Algae rise by 4 thousand every 5 days (2, 6, 10, 14), so day 20 is 18 thousand."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s05-mastery-tomatoes",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "After 200 mL the count falls: 14, 12, 7. Continuing that trend puts 500 mL below 7."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "The count peaks at 200 mL and then falls (14, 12, 7). Continuing the trend, 500 mL gives fewer than 7."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s05-mastery-bacteria",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Growth slows down: +3, +5, +2, then only +0.5 from 6 h (11) to 8 h (11.5). The count is leveling off, so about 12 million at 10 h."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Growth levels off (9, 11, 11.5 million, with gains of 2 and then 0.5), so at 10 h it is about 12 million."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s05-mastery-cart",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Mass times acceleration is always 12 (1 x 12, 2 x 6, 3 x 4, 4 x 3). At 6 kg the acceleration is 12 / 6 = 2.0 m/s²."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Mass times acceleration is always 12 (1x12, 2x6, 3x4, 4x3), so 6 kg gives 12/6 = 2.0 m/s2."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s05-mastery-windup",
+   "key": [
+    "270"
+   ],
+   "solver_a": {
+    "answer": "270",
+    "work": "The toy goes 4.5 cm per turn (45 per 10 turns), so 60 turns gives 60 x 4.5 = 270 cm."
+   },
+   "solver_b": {
+    "answer": "270",
+    "work": "The distance is 4.5 cm per turn (45 per 10 turns), so 60 turns gives 4.5 x 60 = 270 cm."
+   },
+   "agree": true,
+   "notes": ""
+  }
+ ]
+}

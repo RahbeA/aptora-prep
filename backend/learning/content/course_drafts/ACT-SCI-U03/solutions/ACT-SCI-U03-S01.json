@@ -1,0 +1,178 @@
+{
+ "unit_id": "ACT-SCI-U03",
+ "skill_id": "ACT-SCI-U03-S01",
+ "lesson_slug": "act-sci-whether-data-support-a-hypothesis-or-conclusion",
+ "questions": [
+  {
+   "slug": "act-sci-u03-s01-check-ice",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Metal had the shortest melting time (4 min), so the hypothesis is supported."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Metal had the shortest time (4 min), so the hypothesis is supported."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s01-check-ramp-tap",
+   "key": {
+    "sentences": [
+     1
+    ],
+    "trap": "claim_beyond_data"
+   },
+   "solver_a": {
+    "answer": {
+     "sentences": [
+      1
+     ]
+    },
+    "work": "Distances rose 42, 81, 119, 122, so a higher ramp never gave a shorter roll; the gains were not equal (only +3 at the end) and 60 cm is an untested extrapolation."
+   },
+   "solver_b": {
+    "answer": {
+     "sentences": [
+      1
+     ]
+    },
+    "work": "Distance rose 42,81,119,122: never shorter, but the gain shrank to 3 cm at the end, so equal-steps and extrapolation claims fail."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s01-check-battery-match",
+   "key": {
+    "pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "trap": "claim_beyond_data"
+   },
+   "solver_a": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    "work": "Life fell 610 to 250 as brightness rose (supported); 480 at 50% is less than 610 at 25% (contradicted); volume was never varied (can't be checked)."
+   },
+   "solver_b": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    "work": "Life falls 610 to 250 as brightness rises; 480 < 610 contradicts the 50% claim; volume never varied."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s01-mastery-rise",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "At both temperatures the hatch rate peaked at 30 g/L (61%, 84%) and then fell, so it does not keep rising with salinity."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Both columns rise to 30 g/L then fall at 40 and 50, so not a steady rise."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s01-mastery-warmer",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "28 C beat 20 C at all five salinities (35>22, 70>48, 84>61, 76>55, 41>30); it was not always double."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "28C beats 20C at all five salinities (35>22, 70>48, 84>61, 76>55, 41>30); not always double."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s01-mastery-untested",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "No tank was kept at 35 C, so the data cannot confirm a prediction there."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "35C was never tested, so the data can't confirm the prediction."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s01-mastery-best",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "30 g/L gave the highest hatch rate at both 20 C and 28 C; the other choices are false or extrapolate beyond the data."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Both temperatures peak at 30 g/L (61, 84); increases differ, no data above 50, 20C peak is 30 not 40."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s01-mastery-half",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "At 20 C only 48% hatched at 20 g/L, which is not more than half."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "At 20C and 20 g/L only 48% hatched, below half, so the hypothesis fails."
+   },
+   "agree": true,
+   "notes": ""
+  }
+ ]
+}

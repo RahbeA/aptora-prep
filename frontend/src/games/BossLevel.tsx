@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { Ace } from "../components/Ace";
 import { BOSS_FINAL, BOSS_QUESTIONS } from "./content";
 import { Answers, BIG, Header, ROOT, Tally, Tiles, useNarrow } from "./lib";
+import { signFight, tauntsFor } from "./bossUnits";
 import { Sprite, type BossPose } from "./sprites";
 import type { GameProps, Question } from "./types";
 
@@ -24,6 +25,7 @@ export function BossLevel({ questions = BOSS_QUESTIONS, final = BOSS_FINAL, unit
   const done = picked !== null;
   const right = done && picked === q.answer;
   const quiet = last && !done;
+  const taunt = tauntsFor(unit);
 
   const pick = (i: number) => {
     const ok = i === q.answer;
@@ -53,10 +55,10 @@ export function BossLevel({ questions = BOSS_QUESTIONS, final = BOSS_FINAL, unit
       {!over ? (
         <main className={`flex flex-1 ${phone ? "flex-col" : "flex-row"}`}>
           <section className={`flex items-center justify-center bg-[#1d1746] text-white ${phone ? "gap-4 p-4" : "w-[42%] shrink-0 flex-col gap-[18px] p-8"} ${quiet ? "bg-[radial-gradient(circle_at_50%_45%,rgba(167,139,250,0.34),rgba(29,23,70,0)_58%)]" : "bg-[radial-gradient(rgba(196,181,253,0.16)_1.5px,transparent_1.5px)] bg-size-[22px_22px]"}`}>
-            <Sprite name="sign-snatcher" pose={pose} label="The Sign Snatcher, a purple block creature clutching minus signs" className={`shrink-0 ${phone ? "w-28" : "w-[260px]"}`} />
+            <Sprite name="sign-snatcher" pose={pose} label={signFight(unit) ? "The Sign Snatcher, a purple block creature clutching minus signs" : "The Sign Snatcher, a purple block creature"} className={`shrink-0 ${phone ? "w-28" : "w-[260px]"}`} />
             <div className={`flex min-w-0 flex-col gap-2 ${phone ? "items-start" : "w-full items-center text-center"}`}>
               <span className={`font-display font-extrabold leading-tight ${phone ? "text-xl" : "text-[28px]"}`}>The Sign Snatcher</span>
-              <span className="text-sm text-violet-200">{last ? "“One sign left. You’ll never find it.”" : done && !right ? "“I’ll take that minus, thanks.”" : "“Every sign you drop is mine.”"}</span>
+              <span className="text-sm text-violet-200">{last ? taunt.last : done && !right ? taunt.miss : taunt.idle}</span>
               <div className="flex w-full max-w-[300px] flex-col gap-[5px]">
                 <div aria-hidden="true" className="flex gap-1">{Array.from({ length: TUNE.hits }, (_, i) => <span key={i} className={`h-3.5 flex-1 rounded ${i < hits ? "bg-streak" : "bg-white/20"}`} />)}</div>
                 <span className="text-sm font-bold">{hits === 1 ? "1 hit to go" : `${hits} hits to go`}</span>
@@ -66,7 +68,7 @@ export function BossLevel({ questions = BOSS_QUESTIONS, final = BOSS_FINAL, unit
           <section className={`flex flex-1 justify-center ${phone ? "items-start px-4 pb-7 pt-5" : "items-center px-12 py-8"} ${quiet ? "bg-[#0b1429] text-white" : ""}`}>
             <div className="flex w-full max-w-[560px] flex-col gap-[18px]">
               <span className={`inline-flex items-center gap-[7px] text-sm font-bold ${quiet ? "text-amber-300" : "text-blue-700"}`}>{last ? <Crown className="size-[17px]" aria-hidden="true" /> : <Swords className="size-[17px]" aria-hidden="true" />}{last ? "Final question" : `Question ${tally.current.answered + (done ? 0 : 1)}`}</span>
-              <h1 className={`text-balance font-extrabold leading-tight ${last ? (phone ? "text-2xl" : "text-[32px]") : phone ? "text-[30px]" : "text-[40px]"}`}>{q.text}</h1>
+              <h1 className={`text-balance font-extrabold leading-tight ${q.text.length > 120 ? (phone ? "text-xl" : "text-2xl") : last ? (phone ? "text-2xl" : "text-[32px]") : phone ? "text-[30px]" : "text-[40px]"}`}>{q.text}</h1>
               {quiet && <p className="text-slate-300">No timer on this one. Take a breath and work it out.</p>}
               <Answers q={q} picked={picked} onPick={pick} />
               <div aria-live="polite">{done && <p className={`rounded-[14px] px-4 py-3 leading-relaxed text-slate-700 ${right ? "bg-green-50" : "bg-red-50"}`}><strong className={right ? "text-green-700" : "text-red-700"}>{right ? "Direct hit." : "You lose a heart."}</strong> {q.why}</p>}</div>
