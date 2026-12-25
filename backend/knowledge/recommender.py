@@ -50,7 +50,7 @@ APP_SECTION = {("ACT", "ENG"): "act-english", ("ACT", "MATH"): "act-math", ("ACT
                ("ACT", "SCI"): "act-science", ("SAT", "RW"): "sat-rw", ("SAT", "MATH"): "sat-math"}
 SECTION_NAME = {"ENG": "English", "MATH": "Math", "READ": "Reading", "SCI": "Science", "RW": "Reading and Writing"}
 KIND_ORDER = ("diagnostic", "full_length", "section_test", "strategy", "review", "timed_set", "lesson", "video", "simulator", "game",
-              "practice")
+              "practice", "course")
 
 
 @dataclass
@@ -75,6 +75,8 @@ class Pick:
                 out[key] = getattr(self, key)
         if self.points is not None:
             out["points"] = round(self.points, 1)
+        if self.extra.get("fallback"):
+            out["fallback"] = True  # nothing else had content: the hub words it as a stand-in, not a skill pick
         return out
 
 
@@ -685,16 +687,53 @@ def _coming_soon(ctx, pick):
     return subject in {APP_SECTION[(ctx.test, s)] for s in COMING_SOON if (ctx.test, s) in APP_SECTION}
 
 
-def ranked(user, today=None):
-    """(context, basis, [Pick, ...] best first). Diagnostic and full-length gates come first when they apply."""
-    ctx = context(user, today)
+def _fallback(ctx, known):
+    """The pick when nothing else can be assigned (little or no published content yet), so the hub never shows an
+    empty card: a mixed practice set while the test has practice questions, else the course page. Both are real
+    pages that work with whatever is live."""
+    from learning.models import Question
+    from learning.practice import in_practice_pool
+
+    open_skills = any(known.get(code, bkt.P_INIT) < CANDIDATE_BELOW for code, info in content.skills().items()
+                      if not info.whole_test and info.section_on(ctx.test) not in (None, *COMING_SOON))
+    pool = (Question.objects.filter(in_practice_pool(), skill__domain__section__exam=ctx.exam)
+            .exclude(skill__domain__section__slug__in=APP_SECTION_COMING_SOON))
+    if pool.exists():
+        why = ("No lesson or skill set is ready for your weakest skills yet, so a mixed practice set is next."
+               if open_skills else "You've reached Mastered on every skill we track, so a mixed practice set keeps it fresh.")
+        return Pick("practice", "Mixed practice", why, math.ceil(PRACTICE_ITEMS * 75 / 60), "/app/practice",
+                    start={"mode": "pick"}, extra={"fallback": True})
+    return Pick("course", "Explore your course", "Your course page lists every lesson that's ready right now.",
+                None, "/app/courses", extra={"fallback": True})
+
+
+def gate(ctx):
+    """(gate pick or None, section-test suggestion or None): the diagnostic or a due full-length test."""
     suggestion = None
-    for gate in (_diagnostic, _full_length):
-        pick = gate(ctx)
+    for check in (_diagnostic, _full_length):
+        pick = check(ctx)
         if pick and pick.kind == "section_test":
             suggestion = pick  # a free student's stand-in for the full test: ranked with the rest, never a gate
         elif pick:
-            return ctx, None, [pick]
+            return pick, suggestion
+    return None, suggestion
+
+
+def ranked(user, today=None):
+    """(context, basis, [Pick, ...] best first). Diagnostic and full-length gates come first when they apply.
+    Never empty: with nothing assignable the list is the one fallback pick (`_fallback`)."""
+    ctx = context(user, today)
+    pick, suggestion = gate(ctx)
+    if pick:
+        return ctx, None, [pick]
+    basis, picks = candidates(ctx, suggestion)
+    return ctx, basis, picks
+
+
+def candidates(ctx, suggestion=None):
+    """(basis, [Pick, ...] best first) after the gates: habit fixes, skill work, review and timed sets, or the
+    fallback pick when none of them has content."""
+    user = ctx.user
     known = p_known_map(user)
     gain, pace_gain, basis = _gain_functions(ctx, known)
     catalog = Catalog(user, ctx.test)
@@ -716,16 +755,18 @@ def ranked(user, today=None):
     if suggestion:
         picks.append(suggestion)
     picks = [p for p in picks if not _coming_soon(ctx, p)]
+    if not picks:
+        picks = [_fallback(ctx, known)]
     for pick in picks:
         pick.fits = pick.minutes is None or pick.minutes <= ctx.slot
     picks.sort(key=lambda p: (not p.fits, -p.extra.get("priority", 0), -p.value, KIND_ORDER.index(p.kind),
                               p.extra.get("p", 1), p.skill or "", p.title))
-    return ctx, basis, picks
+    return basis, picks
 
 
 def next_up(user, today=None):
-    """The home hub's pick: {"test", "basis", "daily_goal", "pick"}. `pick` is None when nothing is
-    assignable (every candidate skill is Proficient or has no lesson, video, game or practice yet)."""
+    """The home hub's pick: {"test", "basis", "daily_goal", "pick"}. With nothing else assignable (little or no
+    published content) the pick is the fallback: mixed practice, else the course page; it is never empty."""
     ctx, basis, picks = ranked(user, today)
     return {
         "test": ctx.test,
