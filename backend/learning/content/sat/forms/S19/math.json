@@ -470,15 +470,15 @@
      "id": "S19-M1-17",
      "num": 17,
      "type": "mcq",
-     "stem": "Candle A is 30 centimeters tall and burns down at a constant rate of 1.5 centimeters per hour. Candle B is 18 centimeters tall and burns down at a constant rate of 0.75 centimeter per hour. Both candles are lit at the same time. After how many hours will the two candles be the same height?",
+     "stem": "Hot-air balloon A is flying at 1,800 meters above the ground and descending at a constant rate of 45 meters per minute. At the same moment, balloon B is at 600 meters and rising at a constant rate of 30 meters per minute. After how many minutes will the two balloons be at the same height?",
      "choices": [
       "8",
-      "24",
-      "20",
+      "40",
+      "80",
       "16"
      ],
      "answer": 3,
-     "explanation": "After t hours, candle A is 30 − 1.5t centimeters tall and candle B is 18 − 0.75t centimeters tall. Setting them equal gives 12 = 0.75t, so t = 16, when both are 6 centimeters tall. Dividing the 12-centimeter gap by A's rate alone gives 8. 24 is when candle B would burn out, and 20 is when candle A would burn out.",
+     "explanation": "After t minutes, balloon A is at 1,800 − 45t meters and balloon B is at 600 + 30t meters. Setting them equal gives 1,200 = 75t, so t = 16, when both are at 1,080 meters. Dividing 600 by 75 gives 8. Using only B's rate gives 1,200/30 = 40. Subtracting the rates instead of adding them gives 1,200/15 = 80, but the gap closes from both sides at once.",
      "skill": "lin.one_var",
      "skill_id": "BOTH-MATH-U01-S04",
      "secondary_skill_ids": [
@@ -486,9 +486,9 @@
      ],
      "difficulty": 4,
      "trap_codes": {
-      "0": "dropped_term",
-      "1": "wrong_quantity",
-      "2": "wrong_quantity"
+      "0": "wrong_quantity",
+      "1": "dropped_term",
+      "2": "sign_error"
      },
      "desmos_able": true,
      "est_seconds": 100,
@@ -578,17 +578,17 @@
      "id": "S19-M1-21",
      "num": 21,
      "type": "spr",
-     "stem": "The function f is defined by f(x) = ab^x, where a and b are positive constants. If f(3)/f(1) = 16 and f(0) + f(1) = 15, what is the value of f(2) ?",
+     "stem": "The number of subscribers to an online newsletter t months after it launched is modeled by N(t) = ab^t, where a and b are positive constants. According to the model, the newsletter had 720 subscribers 2 months after launch and 1,620 subscribers 4 months after launch. How many subscribers did it have at launch, according to the model?",
      "choices": null,
      "answer": null,
      "spr_answers": [
-      "48"
+      "320"
      ],
      "common_wrong": {
-      "12": "partial_step",
-      "192": "wrong_quantity"
+      "480": "partial_step",
+      "1080": "wrong_operation"
      },
-     "explanation": "f(3)/f(1) = ab³/(ab) = b² = 16, so b = 4, since b is positive. Then f(0) + f(1) = a + 4a = 5a = 15, so a = 3, and f(2) = 3(4²) = 48. 12 is f(1), one step short, and 192 is f(3).",
+     "explanation": "Dividing, N(4)/N(2) = b² = 1,620/720 = 2.25, so b = 1.5. Then N(2) = a(1.5)² = 2.25a = 720, so a = 320, and N(0) = a = 320. Stepping back only one month gives N(1) = 480. Multiplying by 1.5 instead of dividing gives 1,080, which is N(3).",
      "skill": "adv.nonlinear_functions",
      "skill_id": "BOTH-MATH-U06-S02",
      "secondary_skill_ids": [],
@@ -742,15 +742,15 @@
      "id": "S19-M2E-05",
      "num": 5,
      "type": "mcq",
-     "stem": "The function f is defined by f(x) = 4x + 9. For what value of x does f(x) = 37 ?",
+     "stem": "The function f is defined by f(x) = (x + 9)/4. For what value of x does f(x) = 7 ?",
      "choices": [
-      "157",
-      "23/2",
+      "4",
+      "37",
       "28",
-      "7"
+      "19"
      ],
      "answer": 3,
-     "explanation": "Set 4x + 9 = 37, so 4x = 28 and x = 7. 157 is f(37), not the input that gives 37. Adding 9 instead of subtracting gives 4x = 46 and x = 23/2. 28 is the value of 4x.",
+     "explanation": "Set (x + 9)/4 = 7. Multiplying by 4 gives x + 9 = 28, so x = 19. 4 is f(7), not the input that gives 7. Adding 9 instead of subtracting gives 37. 28 is the value of x + 9.",
      "skill": "lin.functions",
      "skill_id": "BOTH-MATH-U06-S01",
      "secondary_skill_ids": [],
@@ -1108,15 +1108,15 @@
      "id": "S19-M2E-19",
      "num": 19,
      "type": "mcq",
-     "stem": "In the xy-plane, a circle has its center at (−8, 3) and passes through the point (−2, 11). Which equation defines the circle?",
+     "stem": "In the xy-plane, the points (−14, 3) and (−2, 3) are the endpoints of a diameter of a circle. Which equation defines the circle?",
      "choices": [
-      "(x − 8)² + (y + 3)² = 100",
-      "(x + 8)² + (y − 3)² = 10",
-      "(x + 8)² + (y − 3)² = 100",
-      "(x + 2)² + (y − 11)² = 100"
+      "(x − 8)² + (y + 3)² = 36",
+      "(x + 8)² + (y − 3)² = 144",
+      "(x + 8)² + (y − 3)² = 36",
+      "(x + 8)² + (y − 3)² = 6"
      ],
      "answer": 2,
-     "explanation": "The radius is the distance from the center to the point: √((−2 + 8)² + (11 − 3)²) = √(36 + 64) = 10. A circle with center (h, k) and radius r is (x − h)² + (y − k)² = r², so the equation is (x + 8)² + (y − 3)² = 100. Writing x − 8 and y + 3 flips the center's signs. Using 10 on the right side forgets to square the radius. The last choice centers the circle at the point on the circle instead of at the center.",
+     "explanation": "The center is the midpoint of the diameter, ((−14 + −2)/2, 3) = (−8, 3), and the diameter is 12 long, so the radius is 6. A circle with center (h, k) and radius r is (x − h)² + (y − k)² = r², so the equation is (x + 8)² + (y − 3)² = 36. Writing x − 8 and y + 3 flips the center's signs. 144 squares the diameter instead of the radius, and 6 forgets to square the radius.",
      "skill": "geom.circles",
      "skill_id": "BOTH-MATH-U11-S04",
      "secondary_skill_ids": [
@@ -1125,8 +1125,8 @@
      "difficulty": 3,
      "trap_codes": {
       "0": "sign_error",
-      "1": "forgot_square",
-      "3": "wrong_quantity"
+      "1": "wrong_quantity",
+      "3": "forgot_square"
      },
      "desmos_able": false,
      "est_seconds": 75,
@@ -1136,7 +1136,7 @@
      "id": "S19-M2E-20",
      "num": 20,
      "type": "mcq",
-     "stem": "In the xy-plane, line ℓ has the equation 2x + 5y = 10. Line m is parallel to line ℓ and passes through the point (−5, 6). What is the y-coordinate of the y-intercept of line m ?",
+     "stem": "In the xy-plane, line ℓ has the equation 2x + 5y = 10. Line m is parallel to line ℓ and contains the point (−5, 6). Line m crosses the y-axis at (0, b). What is the value of b ?",
      "choices": [
       "8",
       "2",
@@ -1162,17 +1162,17 @@
      "id": "S19-M2E-21",
      "num": 21,
      "type": "spr",
-     "stem": "The function f is defined by f(x) = −2(x − 3)(x − 9). What is the maximum value of f(x) ?",
+     "stem": "The function f is defined by f(x) = −(x − 2)(x − 12). What is the maximum value of f(x) ?",
      "choices": null,
      "answer": null,
      "spr_answers": [
-      "18"
+      "25"
      ],
      "common_wrong": {
-      "6": "wrong_feature",
-      "-54": "wrong_feature"
+      "7": "wrong_feature",
+      "-24": "wrong_feature"
      },
-     "explanation": "The zeros are 3 and 9, and a parabola's vertex lies halfway between its zeros, at x = 6. Then f(6) = −2(3)(−3) = 18. The leading coefficient is negative, so this is a maximum. 6 is where the maximum occurs, not its value, and −54 is f(0), the y-intercept.",
+     "explanation": "The zeros are 2 and 12, and a parabola's vertex lies halfway between its zeros, at x = 7. Then f(7) = −(5)(−5) = 25. The leading coefficient is negative, so this is a maximum. 7 is where the maximum occurs, not its value, and −24 is f(0), the y-intercept.",
      "skill": "adv.nonlinear_functions",
      "skill_id": "BOTH-MATH-U05-S04",
      "secondary_skill_ids": [],
@@ -1532,17 +1532,17 @@
      "id": "S19-M2H-13",
      "num": 13,
      "type": "spr",
-     "stem": "In the xy-plane, line p passes through the points (1, 9) and (5, −3). Line q is perpendicular to line p and passes through the point (9, 2). Line q meets the x-axis at the point (c, 0). What is the value of c ?",
+     "stem": "In the xy-plane, line p passes through the points (1, 9) and (5, −3). Line q is perpendicular to line p, and the two lines intersect at the point on line p whose x-coordinate is 2. Line q meets the x-axis at the point (c, 0). What is the value of c ?",
      "choices": null,
      "answer": null,
      "spr_answers": [
-      "3"
+      "-16"
      ],
      "common_wrong": {
-      "-1": "wrong_quantity",
-      "29/3": "slope_rule"
+      "16/3": "wrong_quantity",
+      "4": "slope_rule"
      },
-     "explanation": "The slope of p is (−3 − 9)/(5 − 1) = −12/4 = −3, so q has slope 1/3. Through (9, 2): 2 = (1/3)(9) + b, so b = −1 and q is y = (1/3)x − 1. Setting y = 0 gives x = 3. −1 is the y-intercept, not the x-intercept. Using slope −3 for q gives y = −3x + 29, which crosses the x-axis at 29/3.",
+     "explanation": "The slope of p is (−3 − 9)/(5 − 1) = −3, so p is y = −3x + 12, and its point with x = 2 is (2, 6). Line q has slope 1/3 and passes through (2, 6): 6 = 2/3 + b, so b = 16/3 and q is y = (1/3)x + 16/3. Setting y = 0 gives x = −16. 16/3 is the y-intercept of q, not c. Using slope −3 for q gives line p itself, which crosses the x-axis at 4.",
      "skill": "lin.two_var",
      "skill_id": "BOTH-MATH-U02-S04",
      "secondary_skill_ids": [],
@@ -1712,7 +1712,7 @@
      "id": "S19-M2H-20",
      "num": 20,
      "type": "mcq",
-     "stem": "In the xy-plane, the graph of y = f(x) passes through the point (3, −2). Which point must lie on the graph of y = −f(x + 1) ?",
+     "stem": "The point (3, −2) lies on the graph of y = f(x) in the xy-plane. The function g is defined by g(x) = −f(x + 1). Which point must lie on the graph of y = g(x) ?",
      "choices": [
       "(4, 2)",
       "(2, −2)",
