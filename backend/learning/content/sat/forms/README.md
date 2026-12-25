@@ -2,7 +2,7 @@
 
 Full-length, adaptive SAT practice tests, one folder per form. The format follows SAT-DX1 (`../diagnostic/sat_diagnostic_dx1.json`): modules with a stage, routing to an easier or harder module 2, short passages, and student-produced responses in Math. Every question also carries the CONTENT_PLAN section 8 tags.
 
-Check the forms with `python3 -I backend/learning/content/sat/forms/validate_forms.py` (stdlib only, no database). Pass form codes to check only those: `validate_forms.py S01 S02`. The tests are in `test_validate_forms.py`, and they run in the Django suite, so CI fails on a broken form. `load_sat_forms` loads the forms (Lane 2 adds it in the runner PR).
+Check the forms with `python3 -I backend/learning/content/sat/forms/validate_forms.py` (stdlib only, no database). Pass form codes to check only those: `validate_forms.py S01 S02`. The tests are in `test_validate_forms.py`, and they run in the Django suite, so CI fails on a broken form. `manage.py load_sat_forms` loads every form that passes (`--form S01`, `--dry-run`, `--force`); deploy/start.sh runs it. A form is offered to students only once both section files say `status: published`; a draft form loads but stays hidden. For local development, `load_sat_forms --sample` (DEBUG only) loads S99, the fixture copied out to full length, as a published form.
 
 Everything here is original. Never use official College Board questions or passages, or close paraphrases. Questions in these forms must not repeat SAT-DX1's, the ACT forms', `practice.py`'s, the course drafts' or another form's. `python3 -I content/videos/check_originality.py --deep` scans every form's passages, stems and choices against the rest of `backend/learning/content` (the forms themselves are left out of what it compares against). Stock SAT question wording ("Which choice best states the main idea of the text?", the notes stem and the like) and equations under 12 characters don't count; the rest of a stem, every passage and every choice do.
 
@@ -14,7 +14,7 @@ sat/forms/S01/scoring.json
 sat/forms/S01/solutions/reading_writing.json
 sat/forms/S01/solutions/math.json
 ```
-Form folders are `S01` to `S20`; the validator rejects any other code. `fixtures/S99/` is a tiny example form for the tests only (two questions a module), so it shows every field. It is not a real form and nothing loads it. `validate_forms.py --root .../fixtures --fixture` accepts its form code, but it still fails on module length; the tests copy it out to full length first.
+Form folders are `S01` to `S20`; the validator rejects any other code. `fixtures/S99/` is a tiny example form for the tests only (two questions a module), so it shows every field. It is not a real form; only `load_sat_forms --sample` loads it, as a local sample. `validate_forms.py --root .../fixtures --fixture` accepts its form code, but it still fails on module length; the tests copy it out to full length first.
 
 ## Test shape (content/videos/facts.md)
 | Section | Modules | Questions a module | Minutes a module |
