@@ -47,7 +47,6 @@ const FlashcardsPage = lazy(() => import("./pages/app/Flashcards"));
 const GamesPage = lazy(() => import("./pages/app/Games"));
 const GamePage = lazy(() => import("./pages/app/Games").then((m) => ({ default: m.GamePage })));
 const CoursesPage = lazy(() => import("./pages/app/Learn").then((m) => ({ default: m.CoursesPage })));
-const CoursePage = lazy(() => import("./pages/app/Learn").then((m) => ({ default: m.CoursePage })));
 const UnitPage = lazy(() => import("./pages/app/Learn").then((m) => ({ default: m.UnitPage })));
 const ChapterPage = lazy(() => import("./pages/app/Learn").then((m) => ({ default: m.ChapterPage })));
 const SkillsPage = lazy(() => import("./pages/app/Skills").then((m) => ({ default: m.SkillsPage })));
@@ -135,7 +134,7 @@ export default function App() {
         <Route path="/app/sat-test/:id/results" element={<SatTestResultsPage />} />
         <Route path="/app/results/:id" element={<Results />} />
         <Route path={paths.courses} element={<CoursesPage />} />
-        <Route path="/app/courses/:course" element={<CoursePage />} />
+        <Route path="/app/courses/:course" element={<CourseRedirect />} />
         <Route path="/app/courses/:course/units/:unit" element={<UnitPage />} />
         <Route path="/app/chapters/:chapter" element={<ChapterPage />} />
         <Route path="/app/lessons/:lesson" element={<Lesson />} />
@@ -200,6 +199,12 @@ export default function App() {
       </Suspense>
     </ToastProvider>
   );
+}
+
+/** The old course page address: there is one course page now, the folded Learn view. */
+function CourseRedirect() {
+  const { course } = useParams();
+  return <Navigate to={paths.forCourse(paths.courses, course ?? "")} replace />;
 }
 
 function DiagnosticRoute() {
