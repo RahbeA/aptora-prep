@@ -7,17 +7,11 @@ import { MiniCheck } from "../questions/MiniCheck";
 import { JsonEditor } from "./JsonEditor";
 import type { BlockDef, Data } from "./types";
 import { arr, s } from "./util";
+import { embedUrl, readCaptions, saveCaptions } from "./video.embed";
+
+export { embedUrl };
 
 export const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
-
-/** The provider's player, captions on. Nothing loads from the provider until the student presses play. */
-export function embedUrl(p: VideoStep["provider"], id: string, start: number, origin: string) {
-  const t = Math.max(0, Math.floor(start));
-  const v = encodeURIComponent(id);
-  if (p === "youtube") return `https://www.youtube-nocookie.com/embed/${v}?autoplay=1&cc_load_policy=1&rel=0&playsinline=1&enablejsapi=1&start=${t}&origin=${encodeURIComponent(origin)}`;
-  if (p === "cloudflare") return `https://iframe.videodelivery.net/${v}?autoplay=true&defaultTextTrack=en&startTime=${t}s`;
-  return `https://player.mux.com/${v}?autoplay=true&start-time=${t}&default-showing-captions=true`;
-}
 
 /** Which chapter a time falls in (the last one that started at or before it). */
 export function chapterAt(chapters: { t: number }[], time: number) {
@@ -30,6 +24,18 @@ function Player({ step: v, index, lesson }: { step: VideoStep; index: number; le
   const [start, setStart] = useState<number | null>(null); // null until play is pressed
   const [now, setNow] = useState(0);
   const [watched, setWatched] = useState(v.watched);
+  // Captions are optional: the choice is kept on this device and sets how the next play starts.
+  const [captions, setCaptions] = useState(() => readCaptions(typeof localStorage === "undefined" ? undefined : localStorage));
+  const [playedWith, setPlayedWith] = useState(captions); // what the player on screen was started with
+  const play = (t: number) => {
+    setPlayedWith(captions);
+    setStart(t);
+  };
+  const toggleCaptions = () => {
+    const next = !captions;
+    setCaptions(next);
+    saveCaptions(typeof localStorage === "undefined" ? undefined : localStorage, next);
+  };
   const frame = useRef<HTMLIFrameElement>(null);
   const chapters = v.chapters ?? [];
   const soon = !v.video_id;
@@ -62,10 +68,10 @@ function Player({ step: v, index, lesson }: { step: VideoStep; index: number; le
   const listen = () => frame.current?.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: index }), "*");
   const seek = (t: number) => {
     setNow(t);
-    if (start === null) return setStart(t);
+    if (start === null) return play(t);
     if (v.provider === "youtube" && frame.current?.contentWindow) {
       frame.current.contentWindow.postMessage(JSON.stringify({ event: "command", func: "seekTo", args: [t, true] }), "*");
-    } else setStart(t); // reloads the player at that time
+    } else play(t); // reloads the player at that time
   };
   const current = start === null ? -1 : chapterAt(chapters, now);
 
@@ -80,7 +86,7 @@ function Player({ step: v, index, lesson }: { step: VideoStep; index: number; le
               <p className="max-w-[360px] text-[15px] text-white/80">We're still recording this one. The steps below cover the same lesson.</p>
             </div>
           ) : start === null ? (
-            <button type="button" onClick={() => setStart(0)} aria-label={`Play video: ${v.title}`}
+            <button type="button" onClick={() => play(0)} aria-label={`Play video: ${v.title}`}
               className="group flex h-full w-full cursor-pointer items-center justify-center gap-6 bg-[radial-gradient(circle_at_30%_30%,#1e3a8a_0,transparent_60%)] focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-white">
               <span className="grid size-16 place-items-center rounded-full bg-blue-deep text-white shadow-lg group-hover:scale-105 motion-reduce:transform-none">
                 <Play className="size-7 translate-x-0.5 fill-current" aria-hidden="true" />
@@ -88,7 +94,7 @@ function Player({ step: v, index, lesson }: { step: VideoStep; index: number; le
               <Ace skin="student" mood="idle" track={false} interactive={false} className="hidden size-24 sm:block" />
             </button>
           ) : (
-            <iframe ref={frame} key={start} src={embedUrl(v.provider, v.video_id, start, window.location.origin)} title={v.title}
+            <iframe ref={frame} key={start} src={embedUrl(v.provider, v.video_id, start, window.location.origin, playedWith)} title={v.title}
               onLoad={listen} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen
               className="absolute inset-0 h-full w-full border-0" />
           )}
@@ -121,7 +127,17 @@ function Player({ step: v, index, lesson }: { step: VideoStep; index: number; le
                   })}
                 </ul>
               )}
-              <p className="flex items-center gap-1.5 text-[13px] text-slate-500"><Captions className="size-4" aria-hidden="true" />Captions start on.</p>
+              <div className="flex flex-col gap-1">
+                <button type="button" role="switch" aria-checked={captions} onClick={toggleCaptions}
+                  className="flex min-h-11 cursor-pointer items-center gap-2 self-start rounded-lg px-2 text-[15px] text-slate-700 focus-visible:outline-[3px] focus-visible:outline-blue-deep">
+                  <Captions className="size-[18px]" aria-hidden="true" />
+                  <span>Captions</span>
+                  <span className={`rounded-full px-2 py-0.5 text-[13px] font-bold ${captions ? "bg-sky text-blue-deep" : "bg-slate-100 text-slate-600"}`}>{captions ? "On" : "Off"}</span>
+                </button>
+                {start !== null && captions !== playedWith && (
+                  <p className="px-2 text-[13px] text-slate-500">This starts with your next video. For this one, use the CC button in the player.</p>
+                )}
+              </div>
               {watched ? (
                 <p className="flex items-center gap-1.5 text-[15px] font-semibold text-green-700"><CheckCircle2 className="size-[18px]" aria-hidden="true" />Watched. Try the practice below.</p>
               ) : start !== null ? (
