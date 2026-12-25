@@ -26,7 +26,7 @@
           "id": "S08-M1-01",
           "num": 1,
           "type": "mcq",
-          "stem": "If 4(x − 3) = 2x + 10, what is the value of x ?",
+          "stem": "What value of x makes 4(x − 3) equal to 2x + 10 ?",
           "choices": [
             "−1",
             "13/2",
@@ -34,7 +34,7 @@
             "22"
           ],
           "answer": 2,
-          "explanation": "Distribute: 4x − 12 = 2x + 10. Subtract 2x and add 12: 2x = 22, so x = 11. Check: 4(8) = 32 and 2(11) + 10 = 32. Subtracting 12 instead of adding it gives 2x = −2 and x = −1. Multiplying only the x by 4 gives 4x − 3 = 2x + 10 and x = 13/2. Stopping at 2x = 22 gives 22.",
+          "explanation": "Set them equal and distribute: 4x − 12 = 2x + 10. Subtract 2x and add 12: 2x = 22, so x = 11. Check: 4(8) = 32 and 2(11) + 10 = 32. Subtracting 12 instead of adding it gives 2x = −2 and x = −1. Multiplying only the x by 4 gives 4x − 3 = 2x + 10 and x = 13/2. Stopping at 2x = 22 gives 22.",
           "skill": "lin.one_var",
           "skill_id": "BOTH-MATH-U01-S01",
           "secondary_skill_ids": [],
@@ -78,15 +78,15 @@
           "id": "S08-M1-03",
           "num": 3,
           "type": "mcq",
-          "stem": "Which expression is equivalent to (3x² − 5x + 2) − (x² − 4x − 6) ?",
+          "stem": "Which expression is equivalent to (4a² + 7a − 3) − (2a² − a + 5) ?",
           "choices": [
-            "2x² − x + 8",
-            "2x² − x − 4",
-            "2x² − 9x − 4",
-            "4x² − 9x − 4"
+            "2a² + 8a − 8",
+            "2a² + 8a + 2",
+            "2a² + 6a + 2",
+            "6a² + 6a + 2"
           ],
           "answer": 0,
-          "explanation": "Subtracting the second polynomial changes the sign of every one of its terms: 3x² − 5x + 2 − x² + 4x + 6 = 2x² − x + 8. Changing the sign of only the first two terms gives 2x² − x − 4. Changing the sign of only x² gives 2x² − 9x − 4. Adding the polynomials gives 4x² − 9x − 4.",
+          "explanation": "Subtracting the second polynomial changes the sign of every one of its terms: 4a² + 7a − 3 − 2a² + a − 5 = 2a² + 8a − 8. Changing the sign of only the first two terms gives 2a² + 8a + 2. Changing the sign of only 2a² gives 2a² + 6a + 2. Adding the polynomials gives 6a² + 6a + 2.",
           "skill": "adv.equivalent_expressions",
           "skill_id": "BOTH-MATH-U04-S01",
           "secondary_skill_ids": [],
@@ -130,15 +130,15 @@
           "id": "S08-M1-05",
           "num": 5,
           "type": "mcq",
-          "stem": "The function f is defined by f(x) = 2x² − 3x + 1. What is the value of f(−2) ?",
+          "stem": "The function f is defined by f(x) = 3x² − 2x + 4. What is the value of f(−2) − f(2) ?",
           "choices": [
-            "−1",
-            "3",
-            "15",
-            "23"
+            "−8",
+            "0",
+            "8",
+            "32"
           ],
           "answer": 2,
-          "explanation": "Substitute −2: 2(−2)² − 3(−2) + 1 = 2(4) + 6 + 1 = 15. Squaring −2 as −4 gives −8 + 6 + 1 = −1. Treating −3(−2) as −6 gives 8 − 6 + 1 = 3. Squaring 2x as a whole, (2 × −2)² = 16, gives 16 + 6 + 1 = 23.",
+          "explanation": "f(−2) = 3(4) − 2(−2) + 4 = 12 + 4 + 4 = 20 and f(2) = 3(4) − 2(2) + 4 = 12 − 4 + 4 = 12, so f(−2) − f(2) = 8. Only the −2x term changes when x changes sign, so the values are not equal and 0 is wrong. Subtracting in the other order gives −8, and adding the values gives 32.",
           "skill": "adv.nonlinear_functions",
           "skill_id": "BOTH-MATH-U06-S01",
           "secondary_skill_ids": [],
@@ -146,10 +146,10 @@
           "trap_codes": {
             "0": "sign_error",
             "1": "sign_error",
-            "3": "exponent_rule"
+            "3": "wrong_operation"
           },
           "desmos_able": false,
-          "est_seconds": 55,
+          "est_seconds": 65,
           "test_format": "SAT"
         },
         {
@@ -264,7 +264,7 @@
           "id": "S08-M1-10",
           "num": 10,
           "type": "mcq",
-          "stem": "What is the sum of the solutions to the equation 2x² − 7x − 15 = 0 ?",
+          "stem": "If p and q are the two solutions to 2x² − 7x − 15 = 0, what is p + q ?",
           "choices": [
             "−7/2",
             "7/2",
@@ -588,17 +588,17 @@
           "id": "S08-M1-21",
           "num": 21,
           "type": "spr",
-          "stem": "In the equation a(x + 4) − 2x = 5x + c, a and c are constants. If the equation has infinitely many solutions, what is the value of c ?",
+          "stem": "In the equation k(2x − 3) + 4 = 6x + m, k and m are constants. If the equation has infinitely many solutions, what is the value of m ?",
           "choices": null,
           "answer": null,
           "spr_answers": [
-            "28"
+            "-5"
           ],
           "common_wrong": {
-            "20": "dropped_term",
-            "7": "wrong_quantity"
+            "13": "sign_error",
+            "3": "wrong_quantity"
           },
-          "explanation": "Expand the left side: ax + 4a − 2x = (a − 2)x + 4a. For infinitely many solutions, both sides must be the same expression: a − 2 = 5 and 4a = c. So a = 7 and c = 28. Ignoring the −2x gives a = 5 and c = 20. The value 7 is a, not c.",
+          "explanation": "Expand the left side: 2kx − 3k + 4. For infinitely many solutions, both sides must be the same expression, so 2k = 6 and −3k + 4 = m. Then k = 3 and m = −9 + 4 = −5. Using +3k gives 13. The value 3 is k, not m.",
           "skill": "lin.one_var",
           "skill_id": "BOTH-MATH-U01-S02",
           "secondary_skill_ids": [
@@ -706,23 +706,23 @@
           "id": "S08-M2E-03",
           "num": 3,
           "type": "mcq",
-          "stem": "Which expression is equivalent to 3x(2x − 5) ?",
+          "stem": "Which expression is equivalent to −4y(3y − 2) ?",
           "choices": [
-            "6x² − 15x",
-            "6x² − 5",
-            "6x² − 15",
-            "5x² − 15x"
+            "−12y² + 8y",
+            "−12y² − 8y",
+            "−12y² − 2",
+            "−12y + 8"
           ],
           "answer": 0,
-          "explanation": "Multiply 3x by each term: 3x(2x) = 6x² and 3x(−5) = −15x, giving 6x² − 15x. Multiplying only the first term gives 6x² − 5. Dropping the x from −15x gives 6x² − 15. Adding 3x and 2x instead of multiplying the coefficients gives 5x².",
+          "explanation": "Multiply −4y by each term: −4y(3y) = −12y² and −4y(−2) = +8y, giving −12y² + 8y. Getting −8y misses that a negative times a negative is positive. Multiplying only the first term gives −12y² − 2. Dropping the y from −4y gives −12y + 8.",
           "skill": "adv.equivalent_expressions",
           "skill_id": "BOTH-MATH-U04-S01",
           "secondary_skill_ids": [],
           "difficulty": 1,
           "trap_codes": {
-            "1": "distribution_error",
-            "2": "dropped_term",
-            "3": "wrong_operation"
+            "1": "sign_error",
+            "2": "distribution_error",
+            "3": "dropped_term"
           },
           "desmos_able": false,
           "est_seconds": 45,
@@ -784,15 +784,15 @@
           "id": "S08-M2E-06",
           "num": 6,
           "type": "mcq",
-          "stem": "The function f is defined by f(x) = 5(2)^x. What is the value of f(3) ?",
+          "stem": "The function h is defined by h(t) = 3(4)^t. What is the value of h(2) ?",
           "choices": [
-            "10",
-            "30",
-            "40",
-            "1,000"
+            "12",
+            "24",
+            "48",
+            "144"
           ],
           "answer": 2,
-          "explanation": "Evaluate the power first: 2³ = 8, so f(3) = 5 × 8 = 40. Multiplying 5 × 2 × 3 treats the exponent as a factor and gives 30. Ignoring the exponent gives 10. Multiplying 5 by 2 before raising to the third power gives 10³ = 1,000.",
+          "explanation": "Evaluate the power first: 4² = 16, so h(2) = 3 × 16 = 48. Multiplying 3 × 4 × 2 treats the exponent as a factor and gives 24. Ignoring the exponent gives 12. Multiplying 3 by 4 before squaring gives 12² = 144.",
           "skill": "adv.nonlinear_functions",
           "skill_id": "BOTH-MATH-U06-S02",
           "secondary_skill_ids": [
@@ -838,16 +838,16 @@
           "id": "S08-M2E-08",
           "num": 8,
           "type": "spr",
-          "stem": "If 2x + y = 23 and x − y = 4, what is the value of y ?",
+          "stem": "If y = 2x − 3 and 3x + 2y = 22, what is the value of y ?",
           "choices": null,
           "answer": null,
           "spr_answers": [
             "5"
           ],
           "common_wrong": {
-            "9": "wrong_quantity"
+            "4": "wrong_quantity"
           },
-          "explanation": "Add the equations to eliminate y: 3x = 27, so x = 9. Then 9 − y = 4, so y = 5. Check: 2(9) + 5 = 23. The value 9 is x, not y.",
+          "explanation": "Substitute y = 2x − 3 into the second equation: 3x + 4x − 6 = 22, so 7x = 28 and x = 4. Then y = 2(4) − 3 = 5. Check: 12 + 10 = 22. The value 4 is x, not y.",
           "skill": "lin.systems",
           "skill_id": "BOTH-MATH-U03-S01",
           "secondary_skill_ids": [],
@@ -913,17 +913,17 @@
           "id": "S08-M2E-11",
           "num": 11,
           "type": "spr",
-          "stem": "If (2x + 3)(x − 4) = 2x² + bx − 12 for all values of x, where b is a constant, what is the value of b ?",
+          "stem": "When the product (2x + 3)(x − 4) is written in the form 2x² + bx + c, where b and c are constants, what is the value of b + c ?",
           "choices": null,
           "answer": null,
           "spr_answers": [
-            "-5"
+            "-17"
           ],
           "common_wrong": {
-            "5": "sign_error",
-            "-8": "dropped_term"
+            "-7": "sign_error",
+            "-20": "dropped_term"
           },
-          "explanation": "Expand: 2x(x) + 2x(−4) + 3(x) + 3(−4) = 2x² − 8x + 3x − 12 = 2x² − 5x − 12, so b = −5. Getting 5 is a sign slip when combining −8x and 3x. Using only 2x(−4) gives −8.",
+          "explanation": "Expand: 2x(x) + 2x(−4) + 3(x) + 3(−4) = 2x² − 8x + 3x − 12 = 2x² − 5x − 12, so b = −5, c = −12 and b + c = −17. Getting b = 5 is a sign slip and gives −7. Using only 2x(−4) for the x-term gives b = −8 and −20.",
           "skill": "adv.equivalent_expressions",
           "skill_id": "BOTH-MATH-U04-S02",
           "secondary_skill_ids": [
@@ -993,15 +993,15 @@
           "id": "S08-M2E-14",
           "num": 14,
           "type": "mcq",
-          "stem": "A right triangle has a hypotenuse of length 26 centimeters and one leg of length 10 centimeters. What is the length, in centimeters, of the other leg?",
+          "stem": "The hypotenuse of a right triangle is 29 inches long, and one of its legs is 20 inches long. How long, in inches, is the other leg?",
           "choices": [
-            "16",
-            "24",
-            "28",
-            "36"
+            "9",
+            "21",
+            "√1,241",
+            "49"
           ],
           "answer": 1,
-          "explanation": "By the Pythagorean theorem, the other leg is √(26² − 10²) = √(676 − 100) = √576 = 24. Treating 26 as a leg gives √(676 + 100) = √776, about 28. Subtracting or adding the lengths themselves gives 16 or 36.",
+          "explanation": "By the Pythagorean theorem, the other leg is √(29² − 20²) = √(841 − 400) = √441 = 21. Treating 29 as a leg gives √(841 + 400) = √1,241. Subtracting or adding the lengths themselves gives 9 or 49.",
           "skill": "geom.right_triangles",
           "skill_id": "BOTH-MATH-U10-S03",
           "secondary_skill_ids": [],
@@ -1097,16 +1097,16 @@
           "id": "S08-M2E-18",
           "num": 18,
           "type": "spr",
-          "stem": "What is the positive solution to the equation x² + 4x = 45 ?",
+          "stem": "The equation x² + 3x = 54 has one positive solution. What is that solution?",
           "choices": null,
           "answer": null,
           "spr_answers": [
-            "5"
+            "6"
           ],
           "common_wrong": {
             "9": "sign_error"
           },
-          "explanation": "Rewrite as x² + 4x − 45 = 0 and factor: (x + 9)(x − 5) = 0. The solutions are −9 and 5, and the positive one is 5. Check: 25 + 20 = 45. Reading the factor x + 9 as giving x = 9 is a sign slip.",
+          "explanation": "Rewrite as x² + 3x − 54 = 0 and factor: (x + 9)(x − 6) = 0. The solutions are −9 and 6, and the positive one is 6. Check: 36 + 18 = 54. Reading the factor x + 9 as giving x = 9 is a sign slip.",
           "skill": "adv.nonlinear_equations",
           "skill_id": "BOTH-MATH-U05-S01",
           "secondary_skill_ids": [
@@ -1148,7 +1148,7 @@
           "id": "S08-M2E-20",
           "num": 20,
           "type": "mcq",
-          "stem": "In the xy-plane, line ℓ has the equation y = (2/5)x − 3. Line m is perpendicular to line ℓ and passes through the point (4, 1). Which equation defines line m ?",
+          "stem": "Line ℓ in the xy-plane has the equation y = (2/5)x − 3. Line m is perpendicular to line ℓ and contains the point (4, 1). Which equation represents line m ?",
           "choices": [
             "y = (2/5)x − 3/5",
             "y = −(2/5)x + 13/5",
@@ -1262,7 +1262,7 @@
               ]
             ]
           },
-          "stem": "The table shows three values of x and the corresponding values of f(x) for a linear function f. Which equation defines f ?",
+          "stem": "For the linear function f, the table gives f(x) at three values of x. Which equation defines f ?",
           "choices": [
             "f(x) = 3x + 5",
             "f(x) = 5x + 1",
@@ -1316,7 +1316,7 @@
           "id": "S08-M2H-03",
           "num": 3,
           "type": "spr",
-          "stem": "What value of x satisfies the equation (2/3)(x − 6) = (1/4)x + 3 ?",
+          "stem": "The equation (2/3)(x − 6) = (1/4)x + 3 is true for exactly one value of x. Find that value.",
           "choices": null,
           "answer": null,
           "spr_answers": [
@@ -1447,15 +1447,15 @@
           "id": "S08-M2H-08",
           "num": 8,
           "type": "mcq",
-          "stem": "What are all the solutions to the equation x(x − 4) = 2(x + 8) ?",
+          "stem": "What are all the solutions to the equation 3x² = 7x + 6 ?",
           "choices": [
-            "−2 and 8",
-            "−8 and 2",
-            "0 and 4",
-            "8 only"
+            "−2/3 and 3",
+            "2/3 and −3",
+            "0 and 7/3",
+            "3 only"
           ],
           "answer": 0,
-          "explanation": "Expand and collect: x² − 4x = 2x + 16, so x² − 6x − 16 = 0, which factors as (x − 8)(x + 2) = 0. The solutions are 8 and −2. Check −2: (−2)(−6) = 12 and 2(6) = 12. Swapping the signs gives −8 and 2. Setting each factor on the left equal to 0 ignores the right side and gives 0 and 4. Stopping at one factor gives 8 only.",
+          "explanation": "Rewrite as 3x² − 7x − 6 = 0 and factor: (3x + 2)(x − 3) = 0, so x = −2/3 or x = 3. Check −2/3: 3(4/9) = 4/3 and 7(−2/3) + 6 = 4/3. Swapping the signs gives 2/3 and −3. Dropping the 6 gives 3x² − 7x = 0, or 0 and 7/3. Stopping after one factor gives 3 only.",
           "skill": "adv.nonlinear_equations",
           "skill_id": "BOTH-MATH-U05-S01",
           "secondary_skill_ids": [
@@ -1464,7 +1464,7 @@
           "difficulty": 3,
           "trap_codes": {
             "1": "sign_error",
-            "2": "wrong_quantity",
+            "2": "dropped_term",
             "3": "missed_root"
           },
           "desmos_able": false,
@@ -1555,15 +1555,15 @@
           "id": "S08-M2H-12",
           "num": 12,
           "type": "mcq",
-          "stem": "For x > 0, which expression is equivalent to √(x³) · ∛(x²) ?",
+          "stem": "For x > 0, which expression is equivalent to (√x)⁵ / ∛(x⁴) ?",
           "choices": [
-            "x",
-            "x^(5/6)",
-            "x^(5/2)",
-            "x^(13/6)"
+            "x^(15/8)",
+            "x^(10/3)",
+            "x^(23/6)",
+            "x^(7/6)"
           ],
           "answer": 3,
-          "explanation": "Write the roots as powers: √(x³) = x^(3/2) and ∛(x²) = x^(2/3). Multiplying adds the exponents: 3/2 + 2/3 = 9/6 + 4/6 = 13/6. Multiplying the exponents gives x¹ = x. Subtracting them gives x^(5/6). Reading ∛(x²) as x gives x^(5/2).",
+          "explanation": "Write the roots as powers: (√x)⁵ = x^(5/2) and ∛(x⁴) = x^(4/3). Dividing subtracts the exponents: 5/2 − 4/3 = 15/6 − 8/6 = 7/6. Dividing the exponents gives 15/8, multiplying them gives 10/3, and adding them gives 23/6.",
           "skill": "adv.equivalent_expressions",
           "skill_id": "BOTH-MATH-U04-S05",
           "secondary_skill_ids": [
@@ -1572,8 +1572,8 @@
           "difficulty": 4,
           "trap_codes": {
             "0": "exponent_rule",
-            "1": "sign_error",
-            "2": "radical_error"
+            "1": "exponent_rule",
+            "2": "sign_error"
           },
           "desmos_able": false,
           "est_seconds": 85,
@@ -1583,7 +1583,7 @@
           "id": "S08-M2H-13",
           "num": 13,
           "type": "spr",
-          "stem": "In the xy-plane, a line passes through the point (3, −2) and is parallel to the line 4x − 6y = 7. What is the y-coordinate of the y-intercept of this line?",
+          "stem": "Line t contains the point (3, −2) and is parallel to the graph of 4x − 6y = 7 in the xy-plane. What is the y-coordinate of the y-intercept of line t ?",
           "choices": null,
           "answer": null,
           "spr_answers": [
@@ -1635,25 +1635,25 @@
           "id": "S08-M2H-15",
           "num": 15,
           "type": "mcq",
-          "stem": "In triangle ABC, angle C is a right angle. Point D lies on side AB so that segment CD is perpendicular to AB. If AD = 4 and DB = 9, what is the length of CD ?",
+          "stem": "In triangle ABC, point D lies on side AB and point E lies on side AC so that segment DE is parallel to side BC. If AD = 6, DB = 4, and DE = 9, what is the length of BC ?",
           "choices": [
-            "5",
             "6",
-            "6.5",
-            "13"
+            "15",
+            "19",
+            "22.5"
           ],
           "answer": 1,
-          "explanation": "The altitude to the hypotenuse splits triangle ABC into two triangles similar to each other, ACD and CBD, so AD/CD = CD/DB. Then CD² = 4 × 9 = 36 and CD = 6. The value 5 is 9 − 4, 6.5 is the average of 4 and 9, and 13 is the whole hypotenuse AB.",
+          "explanation": "Because DE is parallel to BC, triangle ADE is similar to triangle ABC, with AB = 6 + 4 = 10. So DE/BC = AD/AB = 6/10, and BC = 9 × 10/6 = 15. Using DB instead of AB gives 9 × 4/6 = 6. Adding 10 to 9 gives 19, which treats similar figures as differing by a fixed amount. Using 10/4 gives 22.5.",
           "skill": "geom.right_triangles",
           "skill_id": "BOTH-MATH-U10-S02",
           "secondary_skill_ids": [
-            "BOTH-MATH-U10-S03"
+            "BOTH-MATH-U07-S01"
           ],
           "difficulty": 4,
           "trap_codes": {
-            "0": "wrong_operation",
-            "2": "wrong_quantity",
-            "3": "part_vs_whole_side"
+            "0": "part_vs_whole_side",
+            "2": "additive_reasoning",
+            "3": "reversed_ratio"
           },
           "desmos_able": false,
           "est_seconds": 100,
@@ -1663,15 +1663,15 @@
           "id": "S08-M2H-16",
           "num": 16,
           "type": "mcq",
-          "stem": "What are all the solutions to the equation √(2x + 7) = x − 4 ?",
+          "stem": "What are all the solutions to the equation √(x + 7) + 5 = x ?",
           "choices": [
-            "1 only",
+            "2 only",
             "9 only",
-            "1 and 9",
-            "−1 and −9"
+            "2 and 9",
+            "−2 and −9"
           ],
           "answer": 1,
-          "explanation": "Square both sides: 2x + 7 = x² − 8x + 16, so x² − 10x + 9 = 0 and (x − 1)(x − 9) = 0. Check both: at x = 9, √25 = 5 = 9 − 4, which works. At x = 1, √9 = 3 but 1 − 4 = −3, so 1 is extraneous. The solution is 9 only. The values −1 and −9 come from reading the factors with the wrong signs.",
+          "explanation": "Isolate the root: √(x + 7) = x − 5. Square both sides: x + 7 = x² − 10x + 25, so x² − 11x + 18 = 0 and (x − 2)(x − 9) = 0. Check both: at x = 9, √16 + 5 = 9, which works. At x = 2, √9 + 5 = 8, not 2, so 2 is extraneous. The solution is 9 only. The values −2 and −9 come from reading the factors with the wrong signs.",
           "skill": "adv.nonlinear_equations",
           "skill_id": "BOTH-MATH-U06-S05",
           "secondary_skill_ids": [
@@ -1719,17 +1719,17 @@
           "id": "S08-M2H-18",
           "num": 18,
           "type": "spr",
-          "stem": "The expression (3x − 2)² − (x + 4)(x − 4) can be written as ax² + bx + c, where a, b, and c are constants. What is the value of a + b + c ?",
+          "stem": "The expression (3x − 2)² − (x + 4)(x − 4) is equivalent to ax² + bx + c, where a, b, and c are constants. What is the value of b + c ?",
           "choices": null,
           "answer": null,
           "spr_answers": [
-            "16"
+            "8"
           ],
           "common_wrong": {
-            "-16": "sign_error",
-            "28": "forgot_double"
+            "-24": "sign_error",
+            "20": "forgot_double"
           },
-          "explanation": "(3x − 2)² = 9x² − 12x + 4 and (x + 4)(x − 4) = x² − 16. Subtracting: 9x² − 12x + 4 − x² + 16 = 8x² − 12x + 20, so a + b + c = 8 − 12 + 20 = 16. (Setting x = 1 checks it: 1 − (5)(−3) = 16.) Subtracting x² − 16 as x² + 16 gives c = −12 and −16. Writing (3x − 2)² as 9x² + 4 drops the middle term and gives 28.",
+          "explanation": "(3x − 2)² = 9x² − 12x + 4 and (x + 4)(x − 4) = x² − 16. Subtracting: 9x² − 12x + 4 − x² + 16 = 8x² − 12x + 20, so b = −12, c = 20 and b + c = 8. Subtracting x² − 16 as if it were x² + 16 gives c = −12 and b + c = −24. Writing (3x − 2)² as 9x² + 4 drops the middle term, so b = 0 and b + c = 20.",
           "skill": "adv.equivalent_expressions",
           "skill_id": "BOTH-MATH-U04-S02",
           "secondary_skill_ids": [
@@ -1745,15 +1745,15 @@
           "id": "S08-M2H-19",
           "num": 19,
           "type": "mcq",
-          "stem": "In the xy-plane, a circle has its center at (−2, 5) and is tangent to the x-axis. Which equation defines the circle?",
+          "stem": "In the xy-plane, a circle has its center at (−3, 7) and is tangent to the x-axis. Which equation defines the circle?",
           "choices": [
-            "(x − 2)² + (y + 5)² = 25",
-            "(x + 2)² + (y − 5)² = 4",
-            "(x + 2)² + (y − 5)² = 5",
-            "(x + 2)² + (y − 5)² = 25"
+            "(x − 3)² + (y + 7)² = 49",
+            "(x + 3)² + (y − 7)² = 9",
+            "(x + 3)² + (y − 7)² = 7",
+            "(x + 3)² + (y − 7)² = 49"
           ],
           "answer": 3,
-          "explanation": "A circle tangent to the x-axis has a radius equal to the center's distance from that axis, which is the y-coordinate 5. So the equation is (x + 2)² + (y − 5)² = 5² = 25. The first choice has the center at (2, −5). A radius of 2 is the distance to the y-axis, and the right side 5 forgets to square the radius.",
+          "explanation": "A circle tangent to the x-axis has a radius equal to the center's distance from that axis, which is the y-coordinate 7. So the equation is (x + 3)² + (y − 7)² = 7² = 49. The first choice has the center at (3, −7). A radius of 3 is the distance to the y-axis, and a right side of 7 forgets to square the radius.",
           "skill": "geom.circles",
           "skill_id": "BOTH-MATH-U11-S04",
           "secondary_skill_ids": [],
@@ -1797,21 +1797,21 @@
           "id": "S08-M2H-21",
           "num": 21,
           "type": "spr",
-          "stem": "In the xy-plane, the graphs of y = x² + kx + 7 and y = 3x − 2, where k is a positive constant, intersect at exactly one point. What is the value of k ?",
+          "stem": "The system of equations x² + y² = 25 and y = x + 1 has two solutions, (x₁, y₁) and (x₂, y₂). What is the value of y₁ · y₂ ?",
           "choices": null,
           "answer": null,
           "spr_answers": [
-            "9"
+            "-12"
           ],
           "common_wrong": {
-            "6": "partial_step",
-            "-3": "sign_error"
+            "12": "sign_error",
+            "1": "wrong_quantity"
           },
-          "explanation": "Set the expressions equal: x² + kx + 7 = 3x − 2, so x² + (k − 3)x + 9 = 0. One intersection point means the discriminant is 0: (k − 3)² − 36 = 0, so k − 3 = 6 or k − 3 = −6, and k = 9 or k = −3. Since k is positive, k = 9. The value 6 is k − 3, and −3 is the negative solution.",
+          "explanation": "Substitute y = x + 1: x² + (x + 1)² = 25, so 2x² + 2x − 24 = 0 and x² + x − 12 = 0, which factors as (x + 4)(x − 3) = 0. Then x = 3 gives y = 4, and x = −4 gives y = −3. The product of the y-values is 4 × (−3) = −12. Dropping the sign gives 12, and 1 is the sum of the y-values.",
           "skill": "adv.nonlinear_equations",
           "skill_id": "BOTH-MATH-U03-S05",
           "secondary_skill_ids": [
-            "BOTH-MATH-U05-S02"
+            "BOTH-MATH-U05-S01"
           ],
           "difficulty": 5,
           "trap_codes": {},
