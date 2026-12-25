@@ -16,6 +16,7 @@ import FAQ from "./pages/FAQ";
 import Home from "./pages/Home";
 import Legal from "./pages/Legal";
 import NotFound from "./pages/NotFound";
+import Kentucky from "./pages/Kentucky";
 import Parents from "./pages/Parents";
 import Pricing from "./pages/Pricing";
 import Waitlist from "./pages/Waitlist";
@@ -98,6 +99,7 @@ export default function App() {
         <Route path={paths.act} element={<Exam exam="act" />} />
         <Route path={paths.pricing} element={<Pricing />} />
         <Route path={paths.parents} element={<Parents />} />
+        <Route path={paths.kentucky} element={<Kentucky />} />
         <Route path={paths.about} element={<About />} />
         <Route path={paths.faq} element={<FAQ />} />
         <Route path={paths.terms} element={<Legal page="terms" />} />
