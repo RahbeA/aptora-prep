@@ -1,6 +1,7 @@
 import { Check, RotateCcw, TriangleAlert, X } from "lucide-react";
 import { useState } from "react";
 import type { PQuestion, QResponse, Reveal } from "../../../lib/practice";
+import { questionReading } from "./QuestionView";
 import { kindFor } from "./registry";
 
 /** What a mini check needs back from the server: the reveal for the answer it sent. */
@@ -32,12 +33,14 @@ export function MiniCheck({ q, kicker, grade }: { q: PQuestion; kicker: string; 
     setValue(null);
   };
   const r = result?.correct;
+  const kind = { q, value, onChange: (v: QResponse) => { setValue(v); setError(""); }, locked: busy || !!result, reveal: result,
+    onSubmit: ready && !result ? () => void submit() : undefined };
   return (
     <section aria-label={kicker} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-line bg-white p-4 sm:p-5">
       <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-slate-500">{kicker}</span>
       <p className={`whitespace-pre-line font-display text-lg font-semibold leading-snug ${q.math ? "tabular-nums" : ""}`}>{q.prompt}</p>
-      <def.Component q={q} value={value} onChange={(v) => { setValue(v); setError(""); }} locked={busy || !!result} reveal={result}
-        onSubmit={ready && !result ? () => void submit() : undefined} />
+      {questionReading(def, kind, true)}
+      <def.Component {...kind} />
       <div aria-live="polite" className="flex flex-col gap-2">
         {result && (
           <div className={`flex flex-col gap-1.5 rounded-xl p-3 text-[15px] leading-relaxed ${r ? "bg-green-50" : "bg-red-50"}`}>
