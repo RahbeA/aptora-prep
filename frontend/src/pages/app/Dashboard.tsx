@@ -5,7 +5,9 @@ import { Ace, type AceAction, type AceMood } from "../../components/Ace";
 import { AppShell } from "../../components/app/AppShell";
 import { ProgressBar } from "../../components/ds/meters";
 import { CardSkeleton, ErrorState } from "../../components/ds/feedback";
+import { PickLink } from "../../components/app/PickLink";
 import { useAuth } from "../../lib/auth";
+import { knowledgeApi, PICK_CTA, pickHeading, type KnowledgePlan, type NextUp, type Pick } from "../../lib/knowledge";
 import { fmtDate, learning, monthCountdown, useSummary, type PlanItem, type Summary, type TestPreset } from "../../lib/learning";
 import { paths } from "../../routes";
 
@@ -29,25 +31,58 @@ function dxMeta(dx: Extract<Summary["diagnostic"], { status: "in_progress" }>) {
   return `${done}${left}. Your answers are saved.`;
 }
 
+/** The live knowledge model's next-up pick and plan v1 (docs/knowledge-model.md sections 8 and 9). Either can
+ *  fail or be off; the hub then falls back to the summary's rule-based plan. */
+function useKnowledgeHub() {
+  const [k, setK] = useState<{ next: NextUp | null; plan: KnowledgePlan | null; loaded: boolean }>({ next: null, plan: null, loaded: false });
+  useEffect(() => {
+    let live = true;
+    Promise.allSettled([knowledgeApi.nextUp(), knowledgeApi.plan()]).then(([n, p]) => {
+      if (live) setK({ next: n.status === "fulfilled" ? n.value : null, plan: p.status === "fulfilled" ? p.value : null, loaded: true });
+    });
+    return () => { live = false; };
+  }, []);
+  return k;
+}
+
+type Row = { title: string; meta: string; to: string; pick?: Pick };
+
+const pickRow = (p: Pick): Row => ({ title: p.title, meta: [p.minutes ? `${p.minutes} min` : "", p.reason].filter(Boolean).join(" · "), to: p.to, pick: p });
+
 function DashboardBody() {
   const { user } = useAuth();
   const { data, status, reload } = useSummary();
+  const k = useKnowledgeHub();
   if (!data) return status === "error" ? <ErrorState title="Couldn't load your dashboard" onRetry={reload} /> : <CardSkeleton />;
   const s = data;
+  if (s.diagnostic.status === "submitted" && !k.loaded) return <CardSkeleton />;
   const today = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
 
-  // What to do next.
+  // What to do next: the recommender's pick once the diagnostic is in, else the diagnostic itself.
   const dx = s.diagnostic;
-  const next: { label: string; title: string; meta: string; to: string; cta: string } =
-    dx.status === "none"
+  const pick = dx.status === "submitted" ? k.next?.pick ?? null : null;
+  const next: { label: string; title: string; meta: string; to: string; cta: string; why?: string } =
+    pick
+      ? { label: `Up next · ${s.exam_label}`, title: pickHeading(pick), meta: pick.minutes ? `About ${pick.minutes} min` : "", why: pick.reason, to: pick.to, cta: PICK_CTA[pick.kind] }
+      : dx.status === "none"
       ? { label: "Start here", title: `Take your ${s.exam_label} diagnostic`, meta: "Find out where you stand so your plan starts in the right place.", to: `${paths.onboarding}?step=4`, cta: "Start diagnostic" }
       : dx.status === "in_progress"
         ? { label: "Up next", title: `Finish your ${s.exam_label} diagnostic`, meta: dxMeta(dx), to: dx.exam === "act" ? paths.actDiagnostic : `${paths.assessments}/${dx.id}`, cta: "Continue diagnostic" }
         : s.plan[0]
           ? { label: `Up next · ${s.exam_label}`, title: s.plan[0].title.replace(/^(Lesson|Practice): /, ""), meta: s.plan[0].meta, to: s.plan[0].to, cta: s.plan[0].kind === "lesson" ? "Start lesson" : s.plan[0].kind === "practice" ? "Start practice" : "Review" }
           : { label: "Up next", title: "Explore your course", meta: "You aced the diagnostic. Start with new material.", to: paths.courses, cta: "Open your path" };
-  const plan: PlanItem[] =
-    dx.status === "submitted" ? s.plan : [{ kind: "lesson", title: next.title, meta: next.meta, to: next.to }];
+  // Today's plan: plan v1 when it's on and has items; once today's goal is met it's empty on purpose. Otherwise
+  // the older rule-based plan from the summary, then the next-up pick, then the course page: never an empty list.
+  const v1 = k.plan?.enabled ? k.plan : null;
+  const goalDone = dx.status === "submitted" && !!v1?.goal_met && !v1.items.length;
+  const source: "v1" | "legacy" | "next" | "course" | "diagnostic" =
+    dx.status !== "submitted" ? "diagnostic" : v1?.items.length ? "v1" : goalDone ? "v1" : s.plan.length ? "legacy" : pick ? "next" : "course";
+  const plan: Row[] =
+    source === "diagnostic" ? [{ title: next.title, meta: next.meta, to: next.to }]
+      : source === "v1" ? v1!.items.map(pickRow)
+        : source === "legacy" ? s.plan.map((p: PlanItem) => ({ title: p.title, meta: p.meta, to: p.to }))
+          : source === "next" ? [pickRow(pick!)]
+            : [{ title: "Explore your course", meta: "See every lesson that's ready now", to: paths.courses }];
   const minutesPct = Math.min(100, Math.round((s.today_minutes / Math.max(1, s.goal_minutes)) * 100));
   // While a diagnostic is unfinished, the bar shows how far through it the student is, not today's minutes.
   const dxPct = dx.status === "in_progress" && dx.total ? Math.min(100, Math.round(((dx.done ?? 0) / dx.total) * 100)) : null;
@@ -67,7 +102,7 @@ function DashboardBody() {
         <StatChips s={s} />
       </div>
 
-      <section className="sheet-dark flex flex-wrap items-center gap-6 rounded-3xl bg-navy p-[clamp(20px,3vw,32px)] text-white" aria-labelledby="next-title" data-testid={dx.status === "none" ? "take-dx-card" : "next-card"}>
+      <section className="sheet-dark flex flex-wrap items-center gap-6 rounded-3xl bg-navy p-[clamp(20px,3vw,32px)] text-white" aria-labelledby="next-title" data-testid={dx.status === "none" ? "take-dx-card" : "next-card"} data-next-up={pick ? pick.kind : undefined}>
         <div className="flex flex-none flex-col items-center gap-2.5">
           <div className="max-w-[190px] rounded-[14px] bg-white px-3.5 py-2.5 text-center text-sm leading-snug text-navy">{aceLine}</div>
           <Ace skin="student" mood={minutesPct >= 100 ? "proud" : "encouraging"} intro="wave" name="dash" className="size-[130px] shrink-0" />
@@ -75,15 +110,23 @@ function DashboardBody() {
         <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-3.5">
           <p className="text-xs font-bold uppercase tracking-[0.08em] text-blue-300">{next.label}</p>
           <h2 id="next-title" className="text-[clamp(24px,2.8vw,32px)] font-extrabold leading-[1.1] tracking-[-0.02em]">{next.title}</h2>
-          <p className="text-sm text-slate-300">{next.meta}</p>
+          {next.meta && <p className="text-sm text-slate-300">{next.meta}</p>}
+          {next.why && <p className="text-[15px] leading-snug text-white" data-testid="next-up-reason"><span className="font-semibold text-blue-300">Why this: </span>{next.why}</p>}
           <div className="h-2 overflow-hidden rounded-full bg-white/14" role="progressbar" aria-label={dxPct === null ? "Today's study goal" : "Diagnostic progress"} aria-valuenow={dxPct ?? minutesPct} aria-valuemin={0} aria-valuemax={100}>
             <div className="h-full rounded-full bg-blue" style={{ width: `${dxPct ?? minutesPct}%` }} />
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <Link to={next.to} className="btn btn-primary min-h-[52px] rounded-[14px] px-6 text-[17px] font-bold shadow-[0_4px_0_#1b46a8]">
-              {next.cta}
-              <ArrowRight className="size-[18px]" aria-hidden="true" />
-            </Link>
+            {pick ? (
+              <PickLink pick={pick} testId="next-up-cta" className="btn btn-primary min-h-[52px] rounded-[14px] px-6 text-[17px] font-bold shadow-[0_4px_0_#1b46a8]">
+                {next.cta}
+                <ArrowRight className="size-[18px]" aria-hidden="true" />
+              </PickLink>
+            ) : (
+              <Link to={next.to} className="btn btn-primary min-h-[52px] rounded-[14px] px-6 text-[17px] font-bold shadow-[0_4px_0_#1b46a8]">
+                {next.cta}
+                <ArrowRight className="size-[18px]" aria-hidden="true" />
+              </Link>
+            )}
             <span className="text-[13px] text-blue-300">{s.today_minutes} of {s.goal_minutes} min today</span>
             {dx.status === "submitted" && (
               <>
@@ -97,18 +140,23 @@ function DashboardBody() {
         </div>
       </section>
 
-      <section className="rounded-[20px] border border-line bg-white p-2" aria-labelledby="plan-title">
+      <section className="rounded-[20px] border border-line bg-white p-2" aria-labelledby="plan-title" data-testid="todays-plan" data-source={source}>
         <div className="flex items-center justify-between px-3.5 pb-1.5 pt-3">
           <h2 id="plan-title" className="text-lg font-bold">Today's plan</h2>
-          <span className="text-[13px] text-slate">{plan.length} step{plan.length === 1 ? "" : "s"}</span>
+          <span className="text-[13px] text-slate">
+            {source === "v1" && v1 && !goalDone ? `About ${v1.total_minutes} min · ${plan.length} step${plan.length === 1 ? "" : "s"}` : goalDone ? "Done for today" : `${plan.length} step${plan.length === 1 ? "" : "s"}`}
+          </span>
         </div>
-        <ol>
-          {plan.map((p, k) => {
-            const now = k === 0;
-            const Icon = now ? Play : Circle;
-            return (
-              <li key={p.title}>
-                <Link to={p.to} className={`flex items-center gap-3.5 rounded-[14px] px-3.5 py-3 text-navy hover:bg-slate-50 ${now ? "bg-[#f5f8ff]" : ""}`}>
+        {goalDone ? (
+          <p className="px-3.5 pb-3.5 text-sm text-slate" data-testid="plan-goal-met">You met today's {v1!.daily_minutes}-minute goal. The pick above is optional if you want to keep going.</p>
+        ) : (
+          <ol>
+            {plan.map((p, i) => {
+              const now = i === 0;
+              const Icon = now ? Play : Circle;
+              const cls = `flex items-center gap-3.5 rounded-[14px] px-3.5 py-3 text-navy hover:bg-slate-50 ${now ? "bg-[#f5f8ff]" : ""}`;
+              const body = (
+                <>
                   <span className={`grid size-8 shrink-0 place-items-center rounded-full border-2 ${now ? "border-blue-deep bg-blue-deep text-white" : "border-line bg-white text-slate-300"}`}>
                     <Icon className="size-4" strokeWidth={2.5} aria-hidden="true" />
                   </span>
@@ -116,12 +164,17 @@ function DashboardBody() {
                     <span className="text-[15px] font-semibold">{p.title}</span>
                     <span className="text-[13px] text-slate">{p.meta}</span>
                   </span>
-                  <ChevronRight className="size-[18px] text-slate-400" aria-hidden="true" />
-                </Link>
-              </li>
-            );
-          })}
-        </ol>
+                  <ChevronRight className="size-[18px] shrink-0 text-slate-400" aria-hidden="true" />
+                </>
+              );
+              return (
+                <li key={`${i}-${p.title}`}>
+                  {p.pick ? <PickLink pick={p.pick} className={cls} testId="plan-item">{body}</PickLink> : <Link to={p.to} className={cls} data-testid="plan-item">{body}</Link>}
+                </li>
+              );
+            })}
+          </ol>
+        )}
       </section>
 
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-3.5">
