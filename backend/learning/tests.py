@@ -178,15 +178,16 @@ class DiagnosticFlowTests(TestCase):
         ids = attempt.question_ids
         answers = {str(q.id): q.answer for q in Question.objects.filter(id__in=ids)}
         r = self.post(f"/api/learning/attempts/{a}/save/", answers=answers, marked=[ids[0], 999999],
-                      time_left=attempt.time_limit - 120, elapsed=10_000, begin=True)
+                      elapsed=10_000, begin=True)
         self.assertEqual(r.status_code, 200)
         attempt.refresh_from_db()
         self.assertEqual(attempt.marked, [ids[0]])  # unknown ids dropped
         self.assertEqual(DailyActivity.objects.get(user=self.user).seconds, 300)  # capped per save
-        # The clock never runs back up.
+        # The server owns the clock (tests_sat_dx_clock): two minutes in, a client can't send it back up.
+        Attempt.objects.filter(pk=a).update(module_started_at=timezone.now() - timedelta(seconds=120))
         self.post(f"/api/learning/attempts/{a}/save/", time_left=attempt.time_limit)
         attempt.refresh_from_db()
-        self.assertEqual(attempt.time_left, attempt.time_limit - 120)
+        self.assertLessEqual(attempt.time_left, attempt.time_limit - 120)
         self.assertFalse(self.post(f"/api/learning/attempts/{a}/submit/").json()["done"])
         # Module 1 is locked: answers for it are ignored now.
         self.post(f"/api/learning/attempts/{a}/save/", answers={str(ids[0]): (attempt.answers[str(ids[0])] + 1) % 4})
@@ -1185,6 +1186,42 @@ class GraderTests(TestCase):
         self.check(q, {"text": "14/6"}, [{"text": "2.33"}, {"text": "7"}], [None, {"text": ""}, {"text": 5}, {}])
         self.assertTrue(graders.is_correct(q, {"text": "2.333"}))
         self.assertEqual(graders.validate(self.q("spr", spr=[" "])), ["needs at least one accepted answer."])
+
+    def test_spr_box_entries(self):
+        """Bluebook's rule: a decimal that doesn't fit the 5-character box (6 with a minus sign) may be
+        truncated or rounded at the last digit that fits; equal numbers in any form also count."""
+        from learning import graders
+
+        third = self.q("spr", spr=["2/3"])
+        for ok in (".6666", ".6667", "0.666", "0.667", "4/6", " .6667 "):
+            self.assertTrue(graders.is_correct(third, {"text": ok}), ok)
+        for no in (".67", ".666", "0.66", "0.6667", ".6668", "0.668", "1"):
+            self.assertFalse(graders.is_correct(third, {"text": no}), no)
+        neg = self.q("spr", spr=["-2/3"])
+        for ok in ("-.6666", "-.6667", "-0.666", "-0.667", "\u2212.6667"):
+            self.assertTrue(graders.is_correct(neg, {"text": ok}), ok)
+        self.assertFalse(graders.is_correct(neg, {"text": ".6667"}))
+        big = self.q("spr", spr=["35/3"])
+        for ok in ("11.66", "11.67", "70/6"):
+            self.assertTrue(graders.is_correct(big, {"text": ok}), ok)
+        self.assertFalse(graders.is_correct(big, {"text": "11.6"}))
+        exact = self.q("spr", spr=["17.5", "35/2"])
+        for ok in ("17.5", "17.50", "35/2", "70/4"):
+            self.assertTrue(graders.is_correct(exact, {"text": ok}), ok)
+        self.assertFalse(graders.is_correct(exact, {"text": "17.4"}))
+        self.assertEqual(graders.box_decimals(__import__("fractions").Fraction(1, 2)), set())
+
+    def test_sat_dx1_spr_uses_the_box_rule(self):
+        """SAT-DX1 grades through the same Spr grader."""
+        from types import SimpleNamespace
+
+        from learning import sat_dx
+
+        q = SimpleNamespace(kind="spr", is_spr=True, spr_answers=["2/3"], choices=[], answer=None, data={}, key={}, pk=1)
+        self.assertTrue(sat_dx._correct(q, ".6667"))
+        self.assertTrue(sat_dx._correct(q, "0.666"))
+        self.assertFalse(sat_dx._correct(q, ".67"))
+        self.assertFalse(sat_dx._correct(q, ""))
 
     def test_spot_mistake(self):
         q = self.q("spot_mistake", {"setup": {"lines": ["2x + 3 = 11"]}, "steps": [{"t": "Subtract 3", "m": "2x = 8"}, {"t": "Divide", "m": "x = 16"}]},
