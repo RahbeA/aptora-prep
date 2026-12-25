@@ -123,14 +123,14 @@
    "key": 2,
    "solver_a": {
     "answer": 2,
-    "work": "g(-2) = 2(-2) + 1 = -3. Then f(-3) = 9 + 9 = 18."
+    "work": "g(5) = 3 - 5 = -2. Then f(-2) = 4 - 8 = -4."
    },
    "solver_b": {
     "answer": 2,
-    "work": "g(-2) = -4 + 1 = -3, then f(-3) = 9 + 9 = 18. Check: (-3)^2 minus 3(-3) = 18."
+    "work": "g(5) = 3 - 5 = -2. Then f(-2) = 4 - 8 = -4. Check: f(x) = x(x + 4), so f(-2) = (-2)(2) = -4."
    },
    "agree": true,
-   "notes": ""
+   "notes": "Rewritten after the first full solve because its setup was too close to an item on another form; these answers are from two fresh blind solvers who saw only the final version."
   },
   {
    "id": "S19-M1-10",
@@ -327,14 +327,14 @@
    "key": 1,
    "solver_a": {
     "answer": 1,
-    "work": "Divide both sides by 3 to get x minus 4 equals 9. So x equals 13."
+    "work": "Add 2.5 to both sides to get 1.5x = 19.5. Divide by 1.5 to get x = 13."
    },
    "solver_b": {
     "answer": 1,
-    "work": "Divide both sides by 3 to get x minus 4 equals 9, so x is 13. Check: 3 times 9 is 27."
+    "work": "Adding 2.5 gives 1.5x = 19.5, so x = 13. Check: 1.5(13) = 19.5 and 19.5 - 2.5 = 17."
    },
    "agree": true,
-   "notes": ""
+   "notes": "Rewritten after the first full solve because its setup was too close to an item on another form; these answers are from two fresh blind solvers who saw only the final version."
   },
   {
    "id": "S19-M2E-02",
@@ -413,14 +413,14 @@
    "key": 1,
    "solver_a": {
     "answer": 1,
-    "work": "The diameter is 8, so the radius is 4. Volume is pi times 16 times 10, which is 160 pi."
+    "work": "The base is 3 meters across, so the radius is 1.5 meters. Volume is pi times 2.25 times 2, which is 4.5pi cubic meters."
    },
    "solver_b": {
     "answer": 1,
-    "work": "The base is 8 cm across, so the radius is 4 and the volume is pi times 16 times 10, or 160 pi. Choice D would result from wrongly using the diameter as the radius."
+    "work": "The base is 3 m across, so the radius is 1.5 m. V = pi(1.5)^2(2) = 4.5pi. Check: 2.25 times 2 is 4.5; using 3 as the radius would wrongly give 18pi."
    },
    "agree": true,
-   "notes": ""
+   "notes": "Rewritten after the first full solve because its setup was too close to an item on another form; these answers are from two fresh blind solvers who saw only the final version."
   },
   {
    "id": "S19-M2E-08",
@@ -515,14 +515,14 @@
    "key": 3,
    "solver_a": {
     "answer": 3,
-    "work": "The brace is the diagonal, so its length is the square root of 1.44 + 0.81. That is the square root of 2.25, which is 1.5 meters."
+    "work": "The diagonal is sqrt(1.2^2 + 0.9^2) = sqrt(1.44 + 0.81) = sqrt(2.25) = 1.5 meters."
    },
    "solver_b": {
     "answer": 3,
-    "work": "The brace is the diagonal, so its length is the square root of 1.44 plus 0.81, which is the square root of 2.25, or 1.5 m. This is a scaled 3, 4, 5 triangle (0.9, 1.2, 1.5)."
+    "work": "The path is the diagonal: sqrt(1.2^2 + 0.9^2) = sqrt(1.44 + 0.81) = sqrt(2.25) = 1.5 m. Check: this is a 3-4-5 triangle scaled by 0.3, so 5(0.3) = 1.5."
    },
    "agree": true,
-   "notes": ""
+   "notes": "Rewritten after the first full solve because its setup was too close to an item on another form; these answers are from two fresh blind solvers who saw only the final version."
   },
   {
    "id": "S19-M2E-15",
@@ -589,14 +589,14 @@
    "key": 2,
    "solver_a": {
     "answer": 2,
-    "work": "The center is the midpoint (-8, 3). The diameter length is 12, so the radius is 6 and r^2 = 36, giving (x + 8)^2 + (y - 3)^2 = 36."
+    "work": "The original center is (-6, 4). Moving 3 left and 5 up gives (-9, 9), and the radius squared stays 49, so the equation is (x + 9)^2 + (y - 9)^2 = 49."
    },
    "solver_b": {
     "answer": 2,
-    "work": "The center is the midpoint (-8, 3) and the diameter length is 12, so the radius is 6 and r^2 = 36. That gives (x + 8)^2 + (y - 3)^2 = 36. Check: plugging in (-2, 3) gives 36."
+    "work": "The center starts at (-6, 4). Moving 3 left and 5 up gives (-9, 9), and the radius stays 7. So the equation is (x + 9)^2 + (y - 9)^2 = 49. Check: (-9, 16), which is 7 units above the new center, satisfies it."
    },
    "agree": true,
-   "notes": "Rewritten after the first full solve because its setup was too close to an item on another form; these answers are from two fresh blind solvers who saw only the new version."
+   "notes": "Rewritten twice because its setup was too close to items on other forms (the second time against forms pushed later); these answers are from two fresh blind solvers who saw only the final version."
   },
   {
    "id": "S19-M2E-20",
@@ -676,15 +676,15 @@
     "4"
    ],
    "solver_a": {
-    "answer": "17",
-    "work": "The left side simplifies to 6x - 15 - 4x + 4 = 2x - 11. The right side is x + 6. So 2x - 11 = x + 6 gives x = 17."
+    "answer": "4",
+    "work": "The left side simplifies to 5x + 10 - 6x + 3 = 13 - x. The right side is 4x - 12 + 5 = 4x - 7. Solving 13 - x = 4x - 7 gives 20 = 5x, so x = 4."
    },
    "solver_b": {
-    "answer": "17",
-    "work": "The left side simplifies to 2x minus 11 and the right side to x plus 6, so x = 17. Check: the left side is 3(29) minus 4(16) = 23, and the right side is 2(20) minus 17 = 23."
+    "answer": "4",
+    "work": "The left side simplifies to 5x + 10 - 6x + 3 = -x + 13, and the right side to 4x - 12 + 5 = 4x - 7. So 20 = 5x and x = 4. Check: the left side is 5(6) - 3(7) = 9 and the right side is 4(1) + 5 = 9."
    },
-   "agree": false,
-   "notes": ""
+   "agree": true,
+   "notes": "Rewritten after the first full solve because its setup was too close to an item on another form; these answers are from two fresh blind solvers who saw only the final version."
   },
   {
    "id": "S19-M2H-04",
@@ -923,14 +923,14 @@
    "key": 2,
    "solver_a": {
     "answer": 2,
-    "work": "Choose x so that x + 1 = 3, which is x = 2. Then g(2) = -f(3) = -(-2) = 2, so (2, 2) is on g."
+    "work": "g(x) uses f at x + 4, so x + 4 = 6 gives x = 2. Then g(2) = -f(6) = -(-5) = 5, so (2, 5) is on the graph."
    },
    "solver_b": {
     "answer": 2,
-    "work": "g(x) = -f(x + 1), so choose x with x + 1 = 3, which is x = 2. Then g(2) = -f(3) = 2, giving the point (2, 2). This is a shift left 1 and a reflection over the x-axis."
+    "work": "We need x + 4 = 6, so x = 2, and then g(2) = -f(6) = -(-5) = 5. The point is (2, 5). Check: the graph shifts left 4 to (2, -5), then reflects over the x-axis to (2, 5)."
    },
    "agree": true,
-   "notes": "Rewritten after the first full solve because its setup was too close to an item on another form; these answers are from two fresh blind solvers who saw only the new version."
+   "notes": "Rewritten twice because its setup was too close to items on other forms (the second time against forms pushed later); these answers are from two fresh blind solvers who saw only the final version."
   },
   {
    "id": "S19-M2H-21",
