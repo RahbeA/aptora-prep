@@ -73,11 +73,11 @@ function ProgressView({ d }: { d: ProgressData }) {
       {d.cards.length > 0 && (
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-3">
           {d.cards.map((c) => {
-            const meta = { best: ["Strongest area", TrendingUp, "text-green-600", "See skills", `${paths.skills}?course=${d.sections[0]?.course}`],
+            const meta = { best: ["Strongest area", TrendingUp, "text-green-600", "See skills", paths.forCourse(paths.skills, d.sections[0]?.course ?? "")],
               focus: ["Focus next", Crosshair, "text-amber-600", "Practice it", paths.practice], new: ["Not started", CircleDashed, "text-slate", "Open courses", paths.courses] }[c.kind] as [string, typeof Flag, string, string, string];
             const [kicker, Icon, ink, cta, to] = meta;
             return (
-              <Link key={c.kind} to={c.kind === "focus" && c.course ? `${paths.skills}?course=${c.course}` : to} className="flex flex-col gap-2.5 rounded-[20px] border border-line bg-white p-[18px] text-navy hover:border-[#93c5fd]">
+              <Link key={c.kind} to={c.kind === "focus" && c.course ? paths.forCourse(paths.skills, c.course) : to} className="flex flex-col gap-2.5 rounded-[20px] border border-line bg-white p-[18px] text-navy hover:border-[#93c5fd]">
                 <span className={`flex items-center gap-2 text-[13px] font-semibold ${ink}`}><Icon className="size-4" aria-hidden="true" />{kicker}</span>
                 <span className="font-display text-[21px] font-extrabold leading-[1.2]">{c.title}</span>
                 <span className="text-[13px] leading-normal text-slate">{c.desc}</span>

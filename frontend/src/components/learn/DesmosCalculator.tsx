@@ -40,6 +40,11 @@ const ERRORS: Record<string, string> = {
   "no-key": "The calculator isn't available right now.",
 };
 
+/** act_runner.GraphTooBig's message: other 400s (time up, a finished section) aren't about the graph's size. */
+export const GRAPH_TOO_BIG = "That graph is too big to save.";
+export const tooBig = (e: unknown) =>
+  e instanceof ApiError && (e.status === 413 || (e.status === 400 && e.message === GRAPH_TOO_BIG));
+
 export function DesmosCalculator({
   storageKey,
   hidden = false,
@@ -54,7 +59,7 @@ export function DesmosCalculator({
   className?: string;
   tag?: string;
   graph?: unknown;
-  /** Save a graph. A promise that rejects with an ApiError of status 400 or 413 shows the "too large" bar. */
+  /** Save a graph. A promise that rejects with tooBig() (413, or the server's too-big 400) shows the "too large" bar. */
   onGraph?: (tag: string, graph: unknown) => void | Promise<unknown>;
   preset?: DesmosPreset;
 }) {
@@ -105,7 +110,7 @@ export function DesmosCalculator({
         const t = d.tag;
         const saving = cur.onGraph?.(t, d.state ?? null);
         if (saving) saving.catch((e: unknown) => {
-          if (e instanceof ApiError && (e.status === 400 || e.status === 413)) post({ type: "refused", tag: t });
+          if (tooBig(e)) post({ type: "refused", tag: t });
         });
       }
     };
