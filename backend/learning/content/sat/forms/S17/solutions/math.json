@@ -1,0 +1,970 @@
+{
+  "form": "S17",
+  "section": "math",
+  "questions": [
+    {
+      "id": "S17-M1-01",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Engraving time is 115 - 40 = 75 seconds. 75 / 5 = 15 letters."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "(115-40)/5 = 15 letters. Check: 40 + 5(15) = 115."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M1-02",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "12 ounces is 12/16 = 0.75 pound. 0.75 x 7.20 = 5.40 dollars."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "12 oz = 0.75 lb, 0.75(7.20) = 5.40. Check: 7.20/16 = 0.45 per oz, times 12 = 5.40."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M1-03",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "2p = 6x - 4 and q^2 = x^2 + 10x + 25. 2p - q^2 = -x^2 - 4x - 29."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "2p = 6x - 4, q^2 = x^2 + 10x + 25, so 2p - q^2 = -x^2 - 4x - 29. Check x=0: 2(-2) - 25 = -29."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M1-04",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "h(t) = 0 means the height above the lower floor is zero, and 7.2 / 0.45 = 16 confirms t = 16 seconds. So the rider reaches the lower floor 16 seconds after stepping on."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "h(t) = 0 means the height above the lower floor is 0, so t = 16 is the time in seconds when the rider reaches the lower floor. Check: 7.2 - 0.45(16) = 0. The starting height is 7.2 m and the rate is 0.45 m per second, which rules out the other three choices."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
+    },
+    {
+      "id": "S17-M1-05",
+      "key": [
+        "78"
+      ],
+      "solver_a": {
+        "answer": "78",
+        "work": "Angle A = 180 - 40 - 64 = 76, so angle DAC = 38. In triangle ADC, angle ADC = 180 - 38 - 64 = 78."
+      },
+      "solver_b": {
+        "answer": "78",
+        "work": "Angle A = 180-40-64 = 76, each half 38. In triangle ADC, angle ADC = 180-64-38 = 78. Check: angle ADB = 180-40-38 = 102, and 102+78 = 180."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M1-06",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Each mass is 1.25 times the previous (20/16 = 25/20 = 31.25/25 = 1.25), starting at 16."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Successive ratios 20/16 = 25/20 = 31.25/25 = 1.25, start 16, so m(d)=16(1.25)^d. Check d=3: 16(1.953125) = 31.25."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M1-07",
+      "key": [
+        "6"
+      ],
+      "solver_a": {
+        "answer": "6",
+        "work": "2s + 5h1 = 160 and 2(s + 15) + 5h2 = 160. Subtracting gives 30 = 5(h1 - h2), so h1 - h2 = 6."
+      },
+      "solver_b": {
+        "answer": "6",
+        "work": "2s+5h = 160 and 2(s+15)+5h' = 160, subtract: 30 + 5(h'-h) = 0, so h' = h - 6. Check: 15 more standard adds 30 L/h, offset by 6 fewer high-flow (30 L/h)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M1-08",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "The first 7 distances sum to 77, mean 11. Adding 11 keeps the mean at 11 and adds a zero deviation, so the standard deviation decreases. The median stays 11, so C fails on its SD claim."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Original sum 77, mean 11. Adding 11 keeps mean 11; adding a value at the mean leaves the sum of squared deviations unchanged with more values, so SD decreases. Median 11 stays 11, range stays 6. Only D is fully true."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M1-09",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Plug in x = 2: k = 4 + 12 = 16, so x^2 + 6x minus 16 = 0, which factors as (x minus 2)(x + 8) = 0. The other solution is negative 8 (also, the roots must sum to negative 6)."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Substituting x = 2 gives k = 4 + 12 = 16, so x^2 + 6x - 16 = (x - 2)(x + 8) = 0 and the other solution is -8. Check: the roots sum to -6, and 64 - 48 = 16."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
+    },
+    {
+      "id": "S17-M1-10",
+      "key": [
+        "24"
+      ],
+      "solver_a": {
+        "answer": "24",
+        "work": "x - y = 12 and x + y = 5(12) = 60. Then x = 36 and y = 24."
+      },
+      "solver_b": {
+        "answer": "24",
+        "work": "Let smaller y, larger y+12. Sum 2y+12 = 5(12) = 60, so y = 24. Check: 36+24 = 60 = 5(36-24)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M1-11",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "0.45 x 320 = 144 greenhouse visitors; 0.25 x 144 = 36."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "0.45(320) = 144, 0.25(144) = 36. Check: 0.1125(320) = 36."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M1-12",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Listening time for the book is r/1.5, added to the 2.5 hours already listened, must be at most 9."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Listening time for the book is r/1.5; added to 2.5 already listened must be at most 9: r/1.5 + 2.5 <= 9."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M1-13",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Curved side area = 2 * pi * r * h = 2 * pi * 4 * 5 = 40 pi. Top area = pi * 4^2 = 16 pi. Total painted = 40 pi + 16 pi = 56 pi."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Curved side = 2π(4)(5) = 40π and top = π(4^2) = 16π, for a total of 56π. 40π omits the top and 72π wrongly includes the bottom."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
+    },
+    {
+      "id": "S17-M1-14",
+      "key": [
+        "23"
+      ],
+      "solver_a": {
+        "answer": "23",
+        "work": "pq = -24 and b = p + q. The pair (24, -1) gives the largest sum, 23."
+      },
+      "solver_b": {
+        "answer": "23",
+        "work": "pq = -24, b = p+q. Factor pairs give sums 23, 10, 5, 2 and negatives; max is 24 + (-1) = 23. Check: (x+24)(x-1) = x^2+23x-24."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M1-15",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Slope = (0 - (-4))/(6 - 0) = 2/3, so f(x) = (2/3)x - 4. f(9) = 6 - 4 = 2."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Slope (0-(-4))/(6-0) = 2/3, f(x) = (2/3)x - 4, f(9) = 6-4 = 2. Check: from (6,0), 3 more units right rises 2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M1-16",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Subtitled shorts: 0.25 x 60 = 15; subtitled features: 0.6 x 90 = 54; total 69. 15/69 = 5/23."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Subtitled shorts 0.25(60)=15, features 0.6(90)=54, total 69. P = 15/69 = 5/23."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M1-17",
+      "key": [
+        "5/2",
+        "2.5"
+      ],
+      "solver_a": {
+        "answer": "2.5",
+        "work": "x + 1/x = 2.9 gives x^2 - 2.9x + 1 = 0, i.e. 10x^2 - 29x + 10 = 0 = (2x - 5)(5x - 2). Roots 2.5 and 0.4; greater is 2.5."
+      },
+      "solver_b": {
+        "answer": "2.5",
+        "work": "x + 1/x = 2.9 gives 10x^2 - 29x + 10 = 0 = (2x-5)(5x-2), roots 2.5 and 0.4. Check: 2.5 + 0.4 = 2.9. Greater is 2.5 (5/2)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M1-18",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "No solution means parallel lines, so m = -2/3. 1 = (-2/3)(6) + b gives b = 5, which differs from the first line's intercept 4, so the lines are distinct."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "No solution means parallel: m = -2/3. Through (6,1): 1 = -4 + b, b = 5. Check: first line's intercept is 4, not 5, so lines are distinct."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M1-19",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "-2t^2 + 16t + 6 >= 30 gives t^2 - 8t + 12 <= 0, so 2 <= t <= 6. That is 4 seconds."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "-2t^2+16t+6 >= 30 gives t^2-8t+12 <= 0, (t-2)(t-6) <= 0, 2 <= t <= 6, 4 seconds. Check h(2) = -8+32+6 = 30, h(6) = -72+96+6 = 30."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M1-20",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "r^2 = 24^2 + 7^2 = 625, r = 25. Half chord at distance 20 is sqrt(625 - 400) = 15, so the chord is 30."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "r^2 = 24^2 + 7^2 = 625, r = 25. Half chord at distance 20: sqrt(625-400) = 15, chord 30."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M1-21",
+      "key": [
+        "13/2",
+        "6.5"
+      ],
+      "solver_a": {
+        "answer": "6.5",
+        "work": "With y = mx + c: p + q = 8m + 2c = 23 and 10m + c = 19. Substituting c = 19 - 10m gives -12m + 38 = 23, so m = 1.25 and c = 6.5."
+      },
+      "solver_b": {
+        "answer": "6.5",
+        "work": "x-values 2, 6, 10 equally spaced, so 2q = p + 19. With p + q = 23: q = 14, p = 9. Slope 5/4, y-intercept 9 - 2(5/4) = 6.5. Check: 6.5 + 10(5/4) = 19."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M1-22",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "The vertex is at x = 16/4 = 4, so f is symmetric about x = 4 and f(8 - x) = f(x). c = 8."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Vertex at x = 16/4 = 4, parabola symmetric about x = 4, so f(8-x) = f(x), c = 8. Check: f(0) = 35 = f(8) = 128-128+35."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2E-01",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "2n - 9 = n + 6, so n = 15."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "2n - 9 = n + 6 gives n = 15. Check: 2(15) - 9 = 21 = 15 + 6."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2E-02",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Ratio 3:2 with 12 sand means 8 cement. Total is 12 + 8 = 20."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Sand:cement = 3:2, so 12 sand means 8 cement; total 20. Check: 12/8 = 3/2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2E-03",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "(3x^2)^3 = 27x^6."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Cube each factor: 3^3 = 27 and (x^2)^3 = x^6, so 27x^6. Check x=1: 3^3 = 27."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2E-04",
+      "key": [
+        "34"
+      ],
+      "solver_a": {
+        "answer": "34",
+        "work": "Fence one 16-foot side and two 9-foot sides: 16 + 9 + 9 = 34."
+      },
+      "solver_b": {
+        "answer": "34",
+        "work": "Fence two 9 ft sides and one 16 ft side: 9 + 9 + 16 = 34. Check: full perimeter 50 minus the 16 ft barn wall = 34."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2E-05",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "15 + 1.5t = 30 gives t = 10, and 15 + 1.5t = 75 gives t = 40, both inside the 0 to 50 domain. The difference is 40 minus 10 = 30 minutes (equivalently 45 percent / 1.5 percent per minute)."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "C = 30 at t = 10 and C = 75 at t = 40, a difference of 30 minutes. Check by rate: a 45-point rise at 1.5 per minute is 30 minutes, and both times lie within 0 to 50."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
+    },
+    {
+      "id": "S17-M2E-06",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Intercepts at x = 2, -5, 9. Farthest apart are -5 and 9, distance 14."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Set p(x) = 0: x = 2, x = -5, x = 9. The two intercepts farthest apart are x = -5 and x = 9, so the distance is 9 - (-5) = 14. Check: the other pairs give 9 - 2 = 7 and 2 - (-5) = 7, both smaller than 14, so 14 is the largest gap."
+      },
+      "agree": true,
+      "notes": "The first solver B wrote the same work as solver A word for word, so solver B was replaced by a fresh blind solver, who also chose the key."
+    },
+    {
+      "id": "S17-M2E-07",
+      "key": [
+        "1"
+      ],
+      "solver_a": {
+        "answer": "1",
+        "work": "Sum is 234, mean 234/9 = 26. Median is the 5th value, 27. Difference is 1."
+      },
+      "solver_b": {
+        "answer": "1",
+        "work": "Sum is 234, mean 234/9 = 26; median (5th value) is 27; difference 1. Checked sum with python."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2E-08",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "0 = 0.75x - 27 gives x = 36, the number of cups sold for profit to be $0."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "0 = 0.75c - 27 gives c = 36, the number of cups sold for $0 profit. Check: 0.75(36) = 27."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2E-09",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "x - 4 = 9 or -9, so x = 13 or -5. Sum is 8."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "x - 4 = 9 or -9, so x = 13 or -5; sum 8. Check: both satisfy |x - 4| = 9."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2E-10",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Cube root of 64 is 4, so x - 1 = 4 and x = 5."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Cube root: x - 1 = 4, so x = 5. Check: 4^3 = 64."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2E-11",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "(2pi/5)/(2pi) = 1/5."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Fraction = (2pi/5)/(2pi) = 1/5. Check: 72 degrees out of 360 is 1/5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2E-12",
+      "key": [
+        "35"
+      ],
+      "solver_a": {
+        "answer": "35",
+        "work": "Angles sum: 2(x + 20) + 2x = 180, so 4x = 140 and x = 35. Angles are 55, 55, 70."
+      },
+      "solver_b": {
+        "answer": "35",
+        "work": "Angles: 2(x + 20) + 2x = 180, so 4x = 140, x = 35. Check: 55 + 55 + 70 = 180."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2E-13",
+      "key": [
+        "360"
+      ],
+      "solver_a": {
+        "answer": "360",
+        "work": "Let a adults, 2a children: 20a + 24a = 44a = 5280, so a = 120. Total tickets 3a = 360."
+      },
+      "solver_b": {
+        "answer": "360",
+        "work": "a adults, 2a children: 20a + 24a = 44a = 5280, a = 120, total 3a = 360. Check: 120(20) + 240(12) = 2400 + 2880 = 5280."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2E-14",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Difference of squares: (x^2 + 4 - 4x)(x^2 + 4 + 4x) = (x - 2)^2 (x + 2)^2."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Difference of squares: (x^2 + 4 - 4x)(x^2 + 4 + 4x) = (x - 2)^2 (x + 2)^2. Check x = 0: 16 - 0 = 16 and 4*4 = 16; x = 1: 25 - 16 = 9 and 1*9 = 9."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2E-15",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "C(d) = 85 + 15(d - 3) = 15d + 40."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "C = 85 + 15(d - 3) = 15d + 40. Check d = 3 gives 85, d = 4 gives 100."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2E-16",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "2(9)^x = 54 gives 9^x = 27, so 3^(2x) = 3^3 and x = 3/2."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "2(9^x) = 54 gives 9^x = 27, 3^(2x) = 3^3, x = 3/2. Check: 9^1.5 = 27."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2E-17",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Slope = 30/20 = 1.5. At x = 18: 24 + 1.5(8) = 36."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Slope = 30/20 = 1.5; y = 24 + 1.5(8) = 36. Check from (30,54): 54 - 1.5(12) = 36."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2E-18",
+      "key": [
+        "7"
+      ],
+      "solver_a": {
+        "answer": "7",
+        "work": "Midpoint condition: 2x + 1 = (x + 23) / 2, so 4x + 2 = x + 23, 3x = 21, x = 7. Check: P = 7, Q = 15, R = 23, and 15 is halfway between 7 and 23."
+      },
+      "solver_b": {
+        "answer": "7",
+        "work": "Midpoint condition: 2x + 1 = (x + 23)/2, so 4x + 2 = x + 23 and x = 7. Check: P = 7, Q = 15, R = 23, and 15 is the midpoint of 7 and 23."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
+    },
+    {
+      "id": "S17-M2E-19",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "r - s = sqrt(b^2 - 4ac) = sqrt(36 - 8) = sqrt(28) = 2sqrt(7)."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Roots 3 plus or minus sqrt(7), so r - s = 2 sqrt(7). Check: sqrt(b^2 - 4ac)/a = sqrt(28) = 2 sqrt(7)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2E-20",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Half diagonals 5 and 12 give side 13 by Pythagoras. Perimeter 4(13) = 52."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Half diagonals 5 and 12 form a right triangle with hypotenuse 13 = side; perimeter 4(13) = 52."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2E-21",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Let the tens digit be a and the units digit be b. a + b = 11 and (10b + a) minus (10a + b) = 9(b minus a) = 27, so b minus a = 3, giving a = 4 and b = 7 (47 becomes 74, which is 27 more). The product is 4 * 7 = 28."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "With tens digit a and units digit b: a + b = 11 and 9(b - a) = 27, so b - a = 3, giving a = 4 and b = 7 and a product of 28. Check: 74 - 47 = 27."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
+    },
+    {
+      "id": "S17-M2E-22",
+      "key": [
+        "1"
+      ],
+      "solver_a": {
+        "answer": "1",
+        "work": "p(3) = 27 - 36 + 3k + 6 = 0, so 3k = 3 and k = 1."
+      },
+      "solver_b": {
+        "answer": "1",
+        "work": "Factor theorem: p(3) = 27 - 36 + 3k + 6 = 3k - 3 = 0, so k = 1. Check: x^3 - 4x^2 + x + 6 = (x - 3)(x^2 - x - 2)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2H-01",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Slope is (3.1 - 1.9)/(5 - 2) = 0.4. Intercept is 1.9 - 0.4(2) = 1.1, so y = 0.4x + 1.1."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Slope = (3.1-1.9)/(5-2) = 0.4. Using (2,1.9): b = 1.9-0.8 = 1.1, so y = 0.4x + 1.1. Check x=5: 2+1.1 = 3.1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2H-02",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Predicted counts are 43, 34, 25, 16. Residuals are +3, +5, -7, +1, so the 20 meter plot exceeds the prediction by the most."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Predicted: 43, 34, 25, 16. Residuals actual minus predicted: +3, +5, -7, +1. Largest positive is +5 at 20 m. The 30 m plot has the largest gap but is below prediction."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2H-03",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "(x+3)^3 = x^3 + 9x^2 + 27x + 27, so the expression is 9x^2 + 27x = 9x(x+3)."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "(x+3)^3 = x^3+9x^2+27x+27, so the expression is 9x^2+27x = 9x(x+3). Check x=1: 64-1-27 = 36 = 9*1*4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2H-04",
+      "key": [
+        "131.5",
+        "263/2"
+      ],
+      "solver_a": {
+        "answer": "131.5",
+        "work": "Total = 60 + 1.8(d - 120) + 54.5 >= 135 gives 1.8(d - 120) >= 20.5, so d >= 131.39. The smallest half-meter value is 131.5, giving 135.2 points."
+      },
+      "solver_b": {
+        "answer": "131.5",
+        "work": "Total = 60 + 1.8(d-120) + 54.5 >= 135 gives 1.8(d-120) >= 20.5, d-120 >= 11.39, d >= 131.39. Next half-meter step is 131.5 (total 135.2); 131 gives 134.3, too low."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2H-05",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Volume scales with the cube of the radius, so the radius grows by the cube root of 64, which is 4. Surface area scales with the square of the radius, so it grows by 4^2 = 16."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Volume scales with the cube of the radius, so the radius factor is the cube root of 64, which is 4. Surface area scales with the square of the radius, so the factor is 16."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
+    },
+    {
+      "id": "S17-M2H-06",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Over 2 years the factor is 0.85^2 = 0.7225, a decrease of 27.75%."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Over 2 years the factor is 0.85^2 = 0.7225, so value falls by 1-0.7225 = 27.75%. Check: 42000 to 30345 is a drop of 11655, which is 27.75%."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2H-07",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "The x intercepts are x = negative 2 (from 2x + 4 = 0) and x = 10 (from 10 minus x = 0), so the base is 12. The lines meet where 2x + 4 = 10 minus x, so x = 2 and y = 8, the height. Area = (1/2) * 12 * 8 = 48."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The x-intercepts are (-2, 0) and (10, 0), so the base is 12. The lines meet where 2x + 4 = -x + 10, at (2, 8), so the height is 8 and the area is (1/2)(12)(8) = 48."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
+    },
+    {
+      "id": "S17-M2H-08",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Route 6 interval is 43% to 49%, entirely below 50%, so fewer than half is likely. Route 9's interval 48% to 56% includes 50%, and D overgeneralizes."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Route 6 interval is 43% to 49%, entirely below 50%, so fewer than half likely favor. Route 9 interval 48% to 56% includes values under 50%, so B overstates; A ignores error; D generalizes beyond the sampled routes."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2H-09",
+      "key": [
+        "0.45",
+        "9/20"
+      ],
+      "solver_a": {
+        "answer": "0.45",
+        "work": "L = (T/2)^2. At 1.8 s L = 0.81 m; at 1.2 s L = 0.36 m. Difference is 0.45 m."
+      },
+      "solver_b": {
+        "answer": "0.45",
+        "work": "L = (T/2)^2. T=1.8 gives 0.81; T=1.2 gives 0.36. Difference 0.45 m. Check: 2*sqrt(0.81)=1.8, 2*sqrt(0.36)=1.2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2H-10",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Slope = 6/3 = 2, so f(10) = k + 18 = 3k gives k = 9. f(0) = f(1) - 2 = 7."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Slope from x=1 to 4 is 6/3 = 2. From x=4 to 10 the rise must be 12: 3k-(k+6) = 12 gives k = 9. f(1) = 9, so f(0) = 9-2 = 7. Check f(10) = 7+20 = 27 = 3k."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2H-11",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "With horizontal distance h, h^2 + 1600 = (h + 8)^2 gives 16h = 1536, h = 96. Cable length is 104."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "With horizontal distance h: h^2 + 1600 = (h+8)^2 gives 16h = 1536, h = 96, cable = 104. Check 96^2+40^2 = 10816 = 104^2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2H-12",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Initial difference is 900 - 20 = 880, halving every 8 minutes: T = 20 + 880(0.5)^(t/8)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Difference starts at 900-20 = 880 and halves every 8 minutes: 880(0.5)^(t/8); add the 20 degree air temperature. Check t=0 gives 900 and t=8 gives 460."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2H-13",
+      "key": [
+        "9"
+      ],
+      "solver_a": {
+        "answer": "9",
+        "work": "Adding all equations gives 2(x+y+z) = 56, so x+y+z = 28. Then x = 28 - (y+z) = 28 - 19 = 9."
+      },
+      "solver_b": {
+        "answer": "9",
+        "work": "Adding all three: 2(x+y+z) = 56, so x+y+z = 28, and x = 28 - (y+z) = 28-19 = 9. Check y=5, z=14: 9+5=14, 5+14=19, 9+14=23."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2H-14",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "4x^2 - 12x + 9 - 25y^2 = (2x - 3)^2 - (5y)^2 = (2x - 3 - 5y)(2x - 3 + 5y)."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "4x^2-12x+9 = (2x-3)^2, so the expression is (2x-3)^2 - (5y)^2 = (2x-3-5y)(2x-3+5y). Check x=2,y=1: 16-25-24+9 = -24 and (1-5)(1+5) = -24."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2H-15",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "There are 120 / 6 = 20 multiples of 6 from 1 to 120. Those that are also multiples of 4 are multiples of 12, and there are 120 / 12 = 10 of them. Probability = 10 / 20 = 1/2."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "There are 20 multiples of 6 from 1 to 120. Those that are also multiples of 4 are the multiples of 12, of which there are 10, so the probability is 10/20 = 1/2."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
+    },
+    {
+      "id": "S17-M2H-16",
+      "key": [
+        "60"
+      ],
+      "solver_a": {
+        "answer": "60",
+        "work": "Sector area = (1/2) * r * arc length, so 54 pi = (1/2) * r * 6 pi and r = 18. The angle in radians is arc / r = 6 pi / 18 = pi / 3, which is 60 degrees. Check: (60/360) * pi * 18^2 = 54 pi."
+      },
+      "solver_b": {
+        "answer": "60",
+        "work": "Sector area = (1/2)(radius)(arc length), so 54π = (1/2)(r)(6π) and r = 18. The angle is arc/radius = 6π/18 = π/3 radians = 60 degrees. Check: (60/360)(π)(18^2) = 54π and (60/360)(2π)(18) = 6π."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
+    },
+    {
+      "id": "S17-M2H-17",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "x^2 - 10 = 6 or -6, so x^2 = 16 or 4. Positive solutions 4 and 2 sum to 6."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "x^2-10 = 6 or -6, so x^2 = 16 or 4. Positive solutions 4 and 2, sum 6."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2H-18",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Perpendicular bisector: midpoint (3, 4), segment slope 4/8 = 1/2, so perpendicular slope -2. y - 4 = -2(x - 3) gives y = -2x + 10."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Perpendicular bisector: midpoint (3,4), segment slope 4/8 = 1/2, perpendicular slope -2, y = -2x+10. Check (0,10): distance squared to (-1,2) is 1+64 = 65 and to (7,6) is 49+16 = 65."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2H-19",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "f(x) = (x - 2)^2 + 5 has range [5, infinity). On that range f is increasing (vertex at 2), so the minimum of f(f(x)) is f(5) = 25 - 20 + 9 = 14."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "f(x) = (x-2)^2 + 5 has range [5, infinity). On that range f is increasing, so the minimum of f(f(x)) is f(5) = 25-20+9 = 14."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2H-20",
+      "key": [
+        "50"
+      ],
+      "solver_a": {
+        "answer": "50",
+        "work": "Let angle B = b. Since AD = BD, angle BAD = b, and the exterior angle ADC = 2b. Since AD = AC, angle ACD = angle ADC = 2b. Triangle ABC gives b + 2b + 105 = 180, so b = 25 and angle ACB = 50. Check: angle DAC = 180 minus 100 = 80, and 25 + 80 = 105."
+      },
+      "solver_b": {
+        "answer": "50",
+        "work": "Let angle B = b. AD = BD gives angle BAD = b, so exterior angle ADC = 2b, and AD = AC gives angle ACD = 2b. The triangle's angle sum is 105 + b + 2b = 180, so b = 25 and angle ACB = 50. Check: angle DAC = 180 - 100 = 80, and 25 + 80 = 105."
+      },
+      "agree": true,
+      "notes": "Fresh blind solves on 2026-12-25 after merge-lead review: both solvers saw only the passage, stem and choices."
+    },
+    {
+      "id": "S17-M2H-21",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "a + 30b = 2(a + 12b) gives a = 6b. Then 26b = 130, b = 5, a = 30. Dose at 8 kg is 30 + 40 = 70."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "a+30b = 2(a+12b) gives a = 6b. a+20b = 130 gives 26b = 130, b = 5, a = 30. Dose at 8 kg = 30+40 = 70. Check: 180 = 2*90."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S17-M2H-22",
+      "key": [
+        "2"
+      ],
+      "solver_a": {
+        "answer": "2",
+        "work": "x^2 - 8x + (9 - k) = 0 has root sum 8 and product 9 - k. Sum of squares 64 - 2(9 - k) = 46 + 2k = 50 gives k = 2; discriminant 36 > 0 confirms two points."
+      },
+      "solver_b": {
+        "answer": "2",
+        "work": "x^2-8x+(9-k) = 0: sum 8, product 9-k. Sum of squares 64 - 2(9-k) = 46+2k = 50, k = 2. Roots of x^2-8x+7 are 1 and 7; 1+49 = 50, and two distinct intersections exist."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
