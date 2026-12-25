@@ -52,9 +52,9 @@ const pickRow = (p: Pick, said?: string): Row => ({ title: p.title, meta: [p.min
 
 /** Where "Start diagnostic" goes for a student who already finished setup: straight to the test, not back
  *  through onboarding. Only a Both / Not sure student who hasn't leaned ACT still picks a test first (step 4). */
-export function dxStart(s: { exam: Summary["exam"]; exam_label: string }): { to: string } | { start: "sat" } {
+export function dxStart(s: { exam: Summary["exam"]; exam_label: string; lead_exam?: string }): { to: string } | { start: "sat" } {
   if (s.exam_label === "ACT") return { to: paths.actDiagnostic };
-  if (s.exam === "sat") return { start: "sat" };
+  if (s.exam === "sat" || s.lead_exam === "sat") return { start: "sat" };  // already chose SAT first: no second ask
   return { to: `${paths.onboarding}?step=4` };
 }
 

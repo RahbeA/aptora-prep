@@ -78,7 +78,20 @@ class PlayableTests(TestCase):
         root = gated_lesson("km-root", "Root lesson")
         middle.skills.first().prerequisites.add(root.skills.first())
         self.assertTrue(lesson_payload(self.u, middle)["locked"])
-        self.assertEqual(recommender.next_up(self.u)["pick"]["to"], "/app/lessons/km-root")
+        pick = recommender.next_up(self.u)["pick"]
+        self.assertEqual(pick["to"], "/app/lessons/km-root")
+        # Two lessons still stand before the locked one, so "unlocks" would promise too much.
+        self.assertEqual(pick["reason"], f"Root lesson is a step toward {content.skill(DEP).title}.")
+
+    def test_a_second_unmet_prerequisite_is_a_step_not_an_unlock(self):
+        also = gated_lesson("km-also", "Also needed")
+        self.locked.skills.first().prerequisites.add(also.skills.first())
+        pick = recommender.next_up(self.u)["pick"]
+        self.assertIn(pick["to"], ("/app/lessons/km-first-step", "/app/lessons/km-also"))
+        self.assertTrue(pick["reason"].endswith(f" is a step toward {content.skill(DEP).title}."), pick["reason"])
+
+    def test_one_check_question_is_singular(self):
+        self.assertEqual(recommender._plural(1, "check question"), "1 check question")
 
     def test_a_started_lesson_stays_the_pick(self):
         from learning.models import LessonProgress
@@ -181,7 +194,10 @@ class PlainReasonTests(TestCase):
     def test_points_are_whole_numbers(self):
         self.assertEqual(recommender._points_text(1.8), "about 2 points")
         self.assertEqual(recommender._points_text(0.8), "about 1 point")
-        self.assertEqual(recommender._points_text(0.3), "a little")
+        self.assertEqual(recommender._points_text(0.74), "about half a point")
+        self.assertEqual(recommender._points_text(0.5), "about half a point")
+        self.assertEqual(recommender._points_text(0.3), "about half a point")
+        self.assertEqual(recommender._points_text(0.2), "a little")
 
     def test_ranked_reasons(self):
         u = student()

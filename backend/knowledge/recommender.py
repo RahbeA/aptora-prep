@@ -127,9 +127,13 @@ def _plural(n, word, plural=None):
 
 
 def _points_text(points):
-    """A gain in whole points ("about 2 points"), or "a little" under half a point: no decimals in student copy."""
-    n = int(points + 0.5)
-    return f"about {_plural(n, 'point')}" if n >= 1 else "a little"
+    """A gain in whole points ("about 2 points"), "about half a point" from a quarter up to three quarters of a
+    point, or "a little" under that: an estimate, so always "about", and no decimals in student copy."""
+    if points < 0.25:
+        return "a little"
+    if points < 0.75:
+        return "about half a point"
+    return f"about {_plural(int(points + 0.5), 'point')}"
 
 
 def _in_ten(share):
@@ -367,7 +371,7 @@ def _skill_action(ctx, catalog, code, p):
     failing = catalog.checks_failing(code)
     if failing and (touched or not lessons):
         missed, n = failing
-        why = f"You missed {missed} of {n} check questions on {info.title}, so "
+        why = f"You missed {missed} of {_plural(n, 'check question')} on {info.title}, so "
         exp = catalog.video(code, "EXP")
         if exp:
             act = _video_action(*exp)
@@ -762,6 +766,16 @@ def _open_lesson(catalog, learner, lesson, by_id, seen):
     return None
 
 
+def _only_step_to(catalog, learner, lesson, target, by_id):
+    """True when `target` is the one lesson left between the student and `lesson`: a single prerequisite is
+    still unmet, and `target` is its only unfinished lesson. Otherwise "it unlocks" would promise too much."""
+    blocking = {pre for skill in lesson.chapter.skills.all() for pre in learner.blocking(skill.id)}
+    if len(blocking) != 1:
+        return False
+    left = [by_id[i] for i in learner.lessons_by_skill.get(next(iter(blocking)), []) if i in by_id]
+    return [les.id for les in left if les.slug not in catalog.completed] == [target.id]
+
+
 def _make_playable(ctx, catalog, picks):
     """Every pick that opens a lesson must open one the student can do right now. A locked one is swapped for the
     lesson of its first unmet prerequisite (one swap per lesson); with none to open, the pick is dropped."""
@@ -785,7 +799,9 @@ def _make_playable(ctx, catalog, picks):
             swapped.append(replace(
                 pick, kind="lesson", title=f"{verb}: {target.title}", minutes=target.minutes,
                 to=f"{LESSON_URL}{target.slug}", start=None, points=None,
-                reason=f"{target.title} comes first because it unlocks {lesson.title}.",
+                reason=(f"{target.title} comes first because it unlocks {lesson.title}."
+                        if _only_step_to(catalog, learner, lesson, target, by_id)
+                        else f"{target.title} is a step toward {lesson.title}."),
                 extra={**pick.extra, "unlocks": lesson.slug}))
     taken = {p.to for p in out}
     for pick in sorted(swapped, key=lambda p: (-p.extra.get("priority", 0), -p.value)):
