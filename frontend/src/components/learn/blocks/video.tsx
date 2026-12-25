@@ -1,12 +1,13 @@
 import { Captions, CheckCircle2, Clock, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { courses, type VideoStep } from "../../../lib/courses";
+import { courses, type Lesson, type VideoStep } from "../../../lib/courses";
 import { Ace } from "../../Ace";
 import { field, inputCls } from "../../ops/ui";
 import { MiniCheck } from "../questions/MiniCheck";
 import { JsonEditor } from "./JsonEditor";
 import type { BlockDef, Data } from "./types";
 import { arr, s } from "./util";
+import { soonLine } from "./video.soon";
 
 export const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 
@@ -26,7 +27,7 @@ export function chapterAt(chapters: { t: number }[], time: number) {
   return at;
 }
 
-function Player({ step: v, index, lesson }: { step: VideoStep; index: number; lesson: { slug: string } }) {
+function Player({ step: v, index, lesson }: { step: VideoStep; index: number; lesson: Lesson }) {
   const [start, setStart] = useState<number | null>(null); // null until play is pressed
   const [now, setNow] = useState(0);
   const [watched, setWatched] = useState(v.watched);
@@ -69,17 +70,51 @@ function Player({ step: v, index, lesson }: { step: VideoStep; index: number; le
   };
   const current = start === null ? -1 : chapterAt(chapters, now);
 
+  const practice = v.questions.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <h2 className="flex flex-wrap items-baseline gap-x-2 font-display text-xl font-bold">
+            {soon ? "Practice" : "Practice after the video"}
+            <span className="flex items-center gap-1 font-sans text-[14px] font-normal text-slate-500"><Clock className="size-3.5" aria-hidden="true" />{v.questions.length} question{v.questions.length === 1 ? "" : "s"}, about {v.questions.length} min</span>
+          </h2>
+          <div className="grid gap-3 min-[900px]:grid-cols-2">
+            {v.questions.map((q, j) => (
+              <MiniCheck key={q.id} q={q} kicker={`Question ${j + 1} of ${v.questions.length}`}
+                grade={(r) => courses.check(lesson.slug, index, r, null, j)} />
+            ))}
+          </div>
+        </section>
+      );
+
+  if (soon) {
+    // No video yet: a small note, no minutes and no player-sized box, so it reads as one tap past.
+    const line = soonLine(v, lesson.steps.some((x, j) => j !== index && x.kind !== "video" && x.kind !== "mastery"));
+    return (
+      <>
+        <div className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-4">
+          <div className="flex items-center gap-3">
+            <Ace skin="student" mood="idle" track={false} interactive={false} className="size-10 shrink-0" />
+            <div className="min-w-0">
+              <span className="text-sm font-semibold text-slate-500">Video</span>
+              <h2 className="font-display text-base font-bold leading-tight">{v.title}</h2>
+            </div>
+          </div>
+          <p className="text-[15px] text-slate-600">{line}</p>
+          {v.steps?.length ? (
+            <ol className="flex list-decimal flex-col gap-2 pl-5 text-[15px] leading-relaxed text-slate-700">
+              {v.steps.map((t, i) => <li key={i}>{t}</li>)}
+            </ol>
+          ) : null}
+        </div>
+        {practice}
+      </>
+    );
+  }
+
   return (
     <>
       <div className="grid overflow-hidden rounded-2xl border border-line bg-white min-[900px]:grid-cols-[minmax(0,1fr)_280px]">
         <div className="relative aspect-video min-w-0 bg-navy">
-          {soon ? (
-            <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-white">
-              <Ace skin="student" mood="idle" track={false} interactive={false} className="size-16" />
-              <p className="font-display text-xl font-bold">Video coming soon</p>
-              <p className="max-w-[360px] text-[15px] text-white/80">We're still recording this one. The steps below cover the same lesson.</p>
-            </div>
-          ) : start === null ? (
+          {start === null ? (
             <button type="button" onClick={() => setStart(0)} aria-label={`Play video: ${v.title}`}
               className="group flex h-full w-full cursor-pointer items-center justify-center gap-6 bg-[radial-gradient(circle_at_30%_30%,#1e3a8a_0,transparent_60%)] focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-white">
               <span className="grid size-16 place-items-center rounded-full bg-blue-deep text-white shadow-lg group-hover:scale-105 motion-reduce:transform-none">
@@ -96,58 +131,35 @@ function Player({ step: v, index, lesson }: { step: VideoStep; index: number; le
         <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5">
           <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-blue-deep">Video · {v.minutes} min</span>
           <h2 className="font-display text-xl font-bold leading-tight">{v.title}</h2>
-          {soon ? (
-            v.steps?.length ? (
-              <ol className="flex list-decimal flex-col gap-2 pl-5 text-[15px] leading-relaxed text-slate-700">
-                {v.steps.map((t, i) => <li key={i}>{t}</li>)}
-              </ol>
-            ) : null
-          ) : (
-            <>
-              {chapters.length > 0 && (
-                <ul className="flex flex-col" aria-label="Chapters">
-                  {chapters.map((c, i) => {
-                    const on = i === current;
-                    return (
-                      <li key={i}>
-                        <button type="button" onClick={() => seek(c.t)} aria-current={on ? "true" : undefined}
-                          className={`flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 text-left text-[15px] focus-visible:outline-[3px] focus-visible:outline-blue-deep ${on ? "bg-sky font-semibold text-blue-deep" : "text-slate-700 hover:bg-canvas"}`}>
-                          <span aria-hidden="true" className={`size-3.5 shrink-0 rounded-full border-2 ${on ? "border-blue-deep bg-blue-deep" : "border-slate-400"}`} />
-                          <span className="min-w-0 flex-1">{c.label}</span>
-                          <span className="text-[13px] tabular-nums text-slate-500">{clock(c.t)}</span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-              <p className="flex items-center gap-1.5 text-[13px] text-slate-500"><Captions className="size-4" aria-hidden="true" />Captions start on.</p>
-              {watched ? (
-                <p className="flex items-center gap-1.5 text-[15px] font-semibold text-green-700"><CheckCircle2 className="size-[18px]" aria-hidden="true" />Watched. Try the practice below.</p>
-              ) : start !== null ? (
-                <button type="button" onClick={markWatched}
-                  className="min-h-11 cursor-pointer self-start rounded-xl border border-slate-300 bg-white px-4 text-[15px] font-semibold text-navy focus-visible:outline-[3px] focus-visible:outline-blue-deep">
-                  I've watched it
-                </button>
-              ) : null}
-            </>
+          {chapters.length > 0 && (
+            <ul className="flex flex-col" aria-label="Chapters">
+              {chapters.map((c, i) => {
+                const on = i === current;
+                return (
+                  <li key={i}>
+                    <button type="button" onClick={() => seek(c.t)} aria-current={on ? "true" : undefined}
+                      className={`flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 text-left text-[15px] focus-visible:outline-[3px] focus-visible:outline-blue-deep ${on ? "bg-sky font-semibold text-blue-deep" : "text-slate-700 hover:bg-canvas"}`}>
+                      <span aria-hidden="true" className={`size-3.5 shrink-0 rounded-full border-2 ${on ? "border-blue-deep bg-blue-deep" : "border-slate-400"}`} />
+                      <span className="min-w-0 flex-1">{c.label}</span>
+                      <span className="text-[13px] tabular-nums text-slate-500">{clock(c.t)}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
           )}
+          <p className="flex items-center gap-1.5 text-[13px] text-slate-500"><Captions className="size-4" aria-hidden="true" />Captions start on.</p>
+          {watched ? (
+            <p className="flex items-center gap-1.5 text-[15px] font-semibold text-green-700"><CheckCircle2 className="size-[18px]" aria-hidden="true" />Watched. Try the practice below.</p>
+          ) : start !== null ? (
+            <button type="button" onClick={markWatched}
+              className="min-h-11 cursor-pointer self-start rounded-xl border border-slate-300 bg-white px-4 text-[15px] font-semibold text-navy focus-visible:outline-[3px] focus-visible:outline-blue-deep">
+              I've watched it
+            </button>
+          ) : null}
         </div>
       </div>
-      {v.questions.length > 0 && (
-        <section className="flex flex-col gap-3">
-          <h2 className="flex flex-wrap items-baseline gap-x-2 font-display text-xl font-bold">
-            {soon ? "Practice" : "Practice after the video"}
-            <span className="flex items-center gap-1 font-sans text-[14px] font-normal text-slate-500"><Clock className="size-3.5" aria-hidden="true" />{v.questions.length} question{v.questions.length === 1 ? "" : "s"}, about {v.questions.length} min</span>
-          </h2>
-          <div className="grid gap-3 min-[900px]:grid-cols-2">
-            {v.questions.map((q, j) => (
-              <MiniCheck key={q.id} q={q} kicker={`Question ${j + 1} of ${v.questions.length}`}
-                grade={(r) => courses.check(lesson.slug, index, r, null, j)} />
-            ))}
-          </div>
-        </section>
-      )}
+      {practice}
     </>
   );
 }

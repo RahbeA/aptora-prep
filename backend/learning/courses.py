@@ -121,8 +121,14 @@ def ordered_chapters(sections):
 
 
 def chapter_number(ch, unit_n=None):
+    """"unit.chapter", e.g. "3.1". A legacy unit's chapters are stored from order 0, so it's order + 1 as always.
+    A course-map unit's are stored from 1 (and may skip): there it's the chapter's place among the unit's chapters,
+    so every unit starts at .1."""
     n = unit_n or getattr(ch, "unit_n", None) or ch.domain.order + 1
-    return f"{n}.{ch.order + 1}"
+    if ch.domain.section_id is not None:
+        return f"{n}.{ch.order + 1}"
+    before = sum(1 for c in ch.domain.chapters.all() if (c.order, c.id) < (ch.order, ch.id))
+    return f"{n}.{before + 1}"
 
 
 def latest_diagnostic(user, exam):

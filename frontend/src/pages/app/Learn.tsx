@@ -487,7 +487,7 @@ function UnitDetails() {
     <div className="flex flex-col gap-[22px]">
       <Crumbs items={[
         { label: "Courses", to: paths.forCourse(paths.courses, u.course.slug) },
-        ...(u.course.slug ? [{ label: u.course.title, to: paths.course(u.course.slug) }] : []),
+        ...(u.course.slug ? [{ label: u.course.title, to: paths.forCourse(paths.courses, u.course.slug) }] : []),
         { label: `Unit ${u.n} · ${u.name}` },
       ]} />
       <section className="flex flex-wrap items-end justify-between gap-6">
@@ -592,7 +592,7 @@ function ChapterDetails() {
     <div className="flex flex-col gap-[22px]">
       <Crumbs items={[
         { label: "Courses", to: paths.forCourse(paths.courses, c.course.slug) },
-        ...(c.course.slug ? [{ label: c.course.title, to: paths.course(c.course.slug) }] : []),
+        ...(c.course.slug ? [{ label: c.course.title, to: paths.forCourse(paths.courses, c.course.slug) }] : []),
         { label: `Unit ${c.unit.n} · ${c.unit.name}`, to: paths.unit(c.course.slug, c.unit.slug) },
         { label: `${c.n} ${c.name}` },
       ]} />

@@ -120,6 +120,35 @@ class LearnMapTests(TestCase):
         lesson = self.client.get(f"/api/learning/lessons/{d.slug}-l1/").json()
         self.assertEqual((lesson["course"]["slug"], lesson["chapter"]["n"]), ("act-english", "1.1"))
 
+    def test_map_unit_chapters_number_from_one_whatever_their_stored_order(self):
+        """Course-map chapters are stored from order 1 (and can skip a number): each unit still starts at .1 on
+        the course, unit, chapter and lesson pages. Legacy units keep order + 1."""
+        d = map_unit("ZA-ENG-U01", "Yak strategy", {"act-english": 210})
+        first = d.chapters.get()
+        first.order = 1
+        first.save()
+        for order in (4, 2):  # made out of order, with a gap
+            ch = Chapter.objects.create(domain=d, slug=f"{d.slug}-c{order}", name=f"Chapter at {order}", order=order)
+            l = Lesson.objects.create(chapter=ch, slug=f"{d.slug}-c{order}-l1", title="L", minutes=5, steps=STEPS)
+            l.skills.add(Skill.objects.create(domain=d, chapter=ch, slug=f"{d.slug}-c{order}-s", name="S", code=f"ZA-ENG-U01-S0{order}"))
+        slugs = [first.slug, f"{d.slug}-c2", f"{d.slug}-c4"]
+        want = ["1.1", "1.2", "1.3"]
+        unit = self.course()["units"][0]
+        self.assertEqual([(c["slug"], c["n"]) for c in unit["chapters"]], list(zip(slugs, want)))
+        page = self.client.get(f"/api/learning/units/{d.slug}/", {"course": "act-english"}).json()
+        self.assertEqual([(c["slug"], c["n"]) for c in page["chapters"]], list(zip(slugs, want)))
+        for slug, n in zip(slugs, want):
+            self.assertEqual(self.client.get(f"/api/learning/chapters/{slug}/", {"course": "act-english"}).json()["n"], n)
+        self.assertEqual(self.client.get(f"/api/learning/lessons/{d.slug}-c4-l1/").json()["chapter"]["n"], "1.3")
+        self.assertEqual(self.course()["next"]["chapter_n"], "1.1")
+        # Legacy units (their own section, chapters stored from 0) are numbered as before.
+        legacy = [u for u in self.course()["units"] if u["slug"] != d.slug]
+        self.assertTrue(legacy)
+        orders = dict(Chapter.objects.filter(domain__section=self.english).values_list("slug", "order"))
+        for u in legacy:
+            for c in u["chapters"]:
+                self.assertEqual(c["n"], f"{u['n']}.{orders[c['slug']] + 1}")
+
     def test_progress_counts_and_up_next(self):
         d = map_unit("ZA-ENG-U01", "Yak strategy", {"act-english": 210}, lessons=2)
         only = [u for u in self.course()["units"] if u["slug"] == d.slug]
