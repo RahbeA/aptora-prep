@@ -148,3 +148,67 @@ class PickSetTests(TestCase):
         self.post(f"/api/learning/practice/sessions/{sid}/answer/", question=q.id, choice=q.answer, elapsed=100)
         goal = self.post(f"/api/learning/practice/sessions/{sid}/finish/").json()["goal"]
         self.assertEqual((goal["added_minutes"], goal["today_minutes"]), (1, 1))  # 100 s: never "+2 min, 1 of 30"
+
+
+class PickFloorTests(TestCase):
+    """Round 3 walker r3c: each "Next set" shrank (6, 4, 3, 2, 2, 1) until one missed question looped forever."""
+
+    def setUp(self):
+        self.user = make_user("floor@example.com")
+        StudyProfile.objects.create(user=self.user, exam="act", onboarded=True)
+        self.client.force_login(self.user)
+
+    def post(self, url, **data):
+        return self.client.post(url, data, content_type="application/json")
+
+    def home_and_start(self):
+        home = self.client.get("/api/learning/practice/").json()["pick"]
+        sid = self.post("/api/learning/practice/sessions/", mode="pick").json()["id"]
+        return home, sid, self.client.get(f"/api/learning/practice/sessions/{sid}/").json()["questions"]
+
+    def right(self, q, minutes_ago=0):
+        a = Answer.objects.create(user=self.user, question=q, choice=q.answer, correct=True, source="practice")
+        Answer.objects.filter(pk=a.pk).update(created_at=timezone.now() - timezone.timedelta(seconds=minutes_ago))
+
+    def test_the_set_keeps_its_floor_after_most_of_a_small_pool_is_answered_right(self):
+        sec, qs = build_bank(skills=2, per_skill=4)  # 8 questions
+        for i, q in enumerate(qs[:6]):
+            self.right(q, minutes_ago=10 - i)  # qs[0] was answered longest ago
+        picked = pick_set(self.user, "act", [sec], rng=random.Random(1))
+        self.assertEqual(len(picked), 5)
+        ids = {q.id for q in picked}
+        self.assertLessEqual({qs[6].id, qs[7].id}, ids)  # the two not yet right today are in
+        self.assertEqual(ids - {qs[6].id, qs[7].id}, {q.id for q in qs[:3]})  # topped up, least recent first
+        home, _, run = self.home_and_start()
+        self.assertEqual(home["length"], 5)
+        self.assertEqual(len(run), 5)
+
+    def test_a_pool_smaller_than_the_floor_serves_all_of_it(self):
+        sec, qs = build_bank(skills=1, per_skill=3)
+        for q in qs[:2]:
+            self.right(q)
+        self.assertEqual(len(pick_set(self.user, "act", [sec], rng=random.Random(1))), 3)
+
+    def test_missing_one_question_over_and_over_never_gives_a_one_question_set(self):
+        _, qs = build_bank(skills=2, per_skill=3)  # 6 questions
+        stuck = qs[0]
+        for _ in range(8):
+            home, sid, run = self.home_and_start()
+            self.assertGreaterEqual(len(run), 5)
+            self.assertEqual(home["length"], len(run))
+            for row in run:
+                q = Question.objects.get(id=row["id"])
+                pick = (q.answer + 1) % 4 if q.id == stuck.id else q.answer
+                self.post(f"/api/learning/practice/sessions/{sid}/answer/", question=q.id, choice=pick, elapsed=20)
+            self.post(f"/api/learning/practice/sessions/{sid}/finish/")
+        self.assertIn(stuck.id, [row["id"] for row in self.home_and_start()[2]])  # the missed one still comes back
+
+    def test_the_card_names_the_skills_that_are_in_the_set(self):
+        build_bank()
+        for _ in range(3):
+            home, _, run = self.home_and_start()
+            counts = Counter(Question.objects.get(id=row["id"]).skill.name for row in run)
+            self.assertEqual(home["length"], len(run))
+            self.assertTrue(home["skills"])
+            self.assertLessEqual(len(home["skills"]), 3)
+            self.assertEqual(sorted(counts[n] for n in home["skills"]), sorted(counts.values(), reverse=True)[:len(home["skills"])][::-1])

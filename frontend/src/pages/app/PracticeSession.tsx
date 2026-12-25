@@ -46,7 +46,12 @@ function Runner({ session }: { session: Session }) {
   const Q = session.questions;
   const N = Q.length;
   const deferred = session.deferred;
-  const [i, setI] = useState(Math.min(session.current, N - 1));
+  // A reload resumes at the first question still to answer, not on the last one already revealed.
+  const [i, setI] = useState(() => {
+    const at = Math.max(0, Math.min(session.current, N - 1));
+    const next = session.questions.findIndex((q) => !q.answered);
+    return session.questions[at]?.answered && next >= 0 ? next : at;
+  });
   const [st, setSt] = useState<QState[]>(() => Q.map(initial));
   const [first, setFirst] = useState<(boolean | undefined)[]>(() => Q.map((q) => q.answered?.correct));
   const [flags, setFlags] = useState<number[]>(session.flagged);

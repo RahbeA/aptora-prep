@@ -20,6 +20,7 @@ REVIEW_CLEAR_AFTER = 2  # correct answers, on different days
 LENGTHS = (5, 10, 20)
 MAX_SESSION = 25
 PICK_LENGTH = 10
+PICK_FLOOR = 5  # a picked set is never shorter than this (or the whole bank, if that is smaller)
 PICK_WEAK = 3  # the weakest skills, which fill most of a picked set
 PICK_SKILLS = 8  # how far down the weak list a picked set may reach for variety
 PICK_PER_SKILL = 3  # at most this many questions from one skill in a picked set
@@ -362,17 +363,29 @@ def choose(user, *, sections, skills=None, level="mixed", n=10, focus="weak"):
 
 def _pick_pool(user, sections):
     """Questions a picked set may use: the live bank, minus anything the student already got right today.
-    (If that leaves nothing, today's right answers come back, so there is always something to practice.)"""
+    The set never drops under PICK_FLOOR (or the whole bank, if smaller): when fewer than that are left, today's
+    right answers top it up, least recently answered first, so a student never loops on one missed question."""
     pool = list(bank(sections))
-    done = set(Answer.objects.filter(user=user, correct=True, created_at__date=timezone.localdate(), question__in=pool)
-               .values_list("question_id", flat=True))
+    done = {}
+    for qid, at in (Answer.objects.filter(user=user, correct=True, created_at__date=timezone.localdate(), question__in=pool)
+                    .values_list("question_id", "created_at").order_by("created_at")):
+        done[qid] = at
     fresh = [q for q in pool if q.id not in done]
-    return fresh or pool
+    short = min(PICK_FLOOR, len(pool)) - len(fresh)
+    if short <= 0:
+        return fresh
+    return fresh + sorted((q for q in pool if q.id in done), key=lambda q: (done[q.id], q.id))[:short]
 
 
 def pick_length(user, sections, n=PICK_LENGTH):
-    """How many questions the next picked set will have. The practice page promises exactly this."""
+    """How many questions the next picked set will have (pick_set takes all of this pool, up to n)."""
     return min(n, len(_pick_pool(user, sections)))
+
+
+def pick_rng(user):
+    """One pick per moment: the practice card previews with this and Start builds with it, so they show the same
+    questions. It changes as soon as a session is started, so the next set is shuffled afresh."""
+    return random.Random(f"{user.id}:pick:{PracticeSession.objects.filter(user=user).count()}")
 
 
 def pick_set(user, exam, sections, n=PICK_LENGTH, rng=None):
@@ -530,7 +543,7 @@ def start_session(user, profile, data):
         config = {"lesson": lesson.slug, "step": i, "skills": step["skills"], "pass_pct": step["pass_pct"]}
     else:  # pick
         sections = _sections_for(exam, "both")
-        questions = pick_set(user, exam, sections)
+        questions = pick_set(user, exam, sections, rng=pick_rng(user))
         title = "Weak skills mix"
     questions = questions[:MAX_SESSION]
     if not questions:
@@ -740,9 +753,11 @@ def toggle_saved(user, q, saved):
 def home_payload(user, profile):
     exam = profile.primary_exam
     sections = list(Section.objects.filter(exam=exam).order_by("order"))
-    picks = weakest_skills(user, exam, 3, sections)
     live = live_sections(sections)  # the timed set's pace: Science is never in a mixed timed set
-    pick_n = pick_length(user, live)  # what Start will really deliver, so the card never over-promises
+    picked = pick_set(user, exam, live, rng=pick_rng(user))  # the very set Start will deliver, so the card never over-promises
+    pick_n = len(picked)
+    pick_names = dict(Skill.objects.filter(id__in={q.skill_id for q in picked}).values_list("id", "name"))
+    pick_skills = [pick_names[sid] for sid, _ in Counter(q.skill_id for q in picked).most_common(3)]
     levels = dict(SkillMastery.objects.filter(user=user).values_list("skill_id", "level"))
     counts = Counter(bank(sections).values_list("skill_id", flat=True))
     today = timezone.localdate()
@@ -755,7 +770,7 @@ def home_payload(user, profile):
         subjects.append({"slug": sec.slug, "title": course_title(sec), "skills": rows})
     return {
         "exam_label": exam_label(exam), "total": sum(counts.values()),
-        "pick": {"skills": [s.name for s in picks], "length": pick_n, "minutes": max(1, round(pick_n * MINUTES_PER_QUESTION))},
+        "pick": {"skills": pick_skills, "length": pick_n, "minutes": max(1, round(pick_n * MINUTES_PER_QUESTION))},
         "due": due_items(user).count(), "to_review": open_items(user).count(),
         "timed": {"questions": 10, "minutes": round(sum(sec.seconds_per_question for sec in live) / len(live) * 10 / 60) if live else 0},
         "subjects": subjects,
