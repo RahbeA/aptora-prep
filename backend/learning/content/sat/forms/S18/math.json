@@ -433,17 +433,17 @@
           "id": "S18-M1-15",
           "num": 15,
           "type": "spr",
-          "stem": "A delivery van can carry a load of at most 1,500 pounds, including its driver. The driver weighs 180 pounds, and each box weighs 42 pounds. What is the greatest number of boxes the van can carry on a trip with the driver?",
+          "stem": "A climbing gym offers two plans. Plan A costs $180 for a season plus $9 for each visit. Plan B has no season fee and costs $21 for each visit. What is the greatest number of visits in a season for which Plan B costs less than Plan A?",
           "choices": null,
           "answer": null,
           "spr_answers": [
-            "31"
+            "14"
           ],
           "common_wrong": {
-            "32": "rounded_wrong_way",
-            "35": "dropped_term"
+            "15": "off_by_one",
+            "20": "wrong_quantity"
           },
-          "explanation": "The boxes can weigh at most 1,500 − 180 = 1,320 pounds, so 42b ≤ 1,320 and b ≤ 31.4. The greatest whole number of boxes is 31. Rounding 31.4 up to 32 would go over the limit (32 × 42 = 1,344), and 35 ignores the driver's weight.",
+          "explanation": "Plan B costs less when 21v < 180 + 9v, so 12v < 180 and v < 15. The greatest whole number of visits is 14. At 15 visits the plans cost the same ($315), so 15 does not make Plan B cheaper, and 20 divides 180 by 9 instead of by the difference in the per visit prices.",
           "skill": "lin.inequalities",
           "skill_id": "BOTH-MATH-U01-S03",
           "secondary_skill_ids": [
@@ -711,26 +711,26 @@
           "id": "S18-M2E-03",
           "num": 3,
           "type": "mcq",
-          "stem": "Which expression is equivalent to 2y(y + 6) − y² ?",
+          "stem": "Which expression is equivalent to (y + 6)(y − 2) − 4y ?",
           "choices": [
-            "y² + 12y",
-            "y² + 6y",
-            "3y² + 12y",
+            "y² − 12",
+            "y² + 8y − 12",
+            "y² − 4y − 12",
             "y² + 12"
           ],
           "answer": 0,
-          "explanation": "Distribute: 2y² + 12y − y² = y² + 12y. Multiplying only the y by 2y gives 2y² + 6y and then y² + 6y, adding y² instead of subtracting gives 3y² + 12y, and dropping the y from 2y × 6 gives y² + 12.",
+          "explanation": "Expand: (y + 6)(y − 2) = y² − 2y + 6y − 12 = y² + 4y − 12. Subtracting 4y leaves y² − 12. Adding 4y instead gives y² + 8y − 12, dropping the middle terms of the product (writing it as y² − 12) and then subtracting 4y gives y² − 4y − 12, and making 6 × (−2) positive gives y² + 12.",
           "skill": "adv.equivalent_expressions",
           "skill_id": "BOTH-MATH-U04-S01",
           "secondary_skill_ids": [],
           "difficulty": 1,
           "trap_codes": {
-            "1": "distribution_error",
-            "2": "sign_error",
-            "3": "wrong_operation"
+            "1": "sign_error",
+            "2": "arithmetic_error",
+            "3": "sign_error"
           },
           "desmos_able": false,
-          "est_seconds": 45,
+          "est_seconds": 50,
           "test_format": "SAT"
         },
         {
@@ -1786,25 +1786,25 @@
           "id": "S18-M2H-21",
           "num": 21,
           "type": "spr",
-          "stem": "In the xy-plane, the line y = 2x + 1 and the parabola y = x² − 2x − 4 intersect at two points. What is the greater of the two y-coordinates of these points?",
+          "stem": "In the xy-plane, the parabola y = x² − 2x − 4 and the line y = 2x + k, where k is a constant, intersect at exactly one point. What is the value of k ?",
           "choices": null,
           "answer": null,
           "spr_answers": [
-            "11"
+            "-8"
           ],
           "common_wrong": {
-            "5": "wrong_quantity",
-            "-1": "wrong_quantity"
+            "8": "sign_error",
+            "-4": "partial_step"
           },
-          "explanation": "Set the expressions equal: x² − 2x − 4 = 2x + 1, so x² − 4x − 5 = 0 and (x − 5)(x + 1) = 0. The points are (5, 11) and (−1, −1), so the greater y-coordinate is 11. 5 is the x-coordinate of that point, and −1 is the other point's coordinate.",
+          "explanation": "Setting the expressions equal gives x² − 2x − 4 = 2x + k, or x² − 4x − (4 + k) = 0. There is exactly one intersection when the discriminant is 0: 16 + 4(4 + k) = 0, so 4 + k = −4 and k = −8. Check: x² − 4x + 4 = (x − 2)² has the single root x = 2. 8 has the wrong sign, and −4 sets only 4 + k equal to 0.",
           "skill": "adv.nonlinear_equations",
           "skill_id": "BOTH-MATH-U03-S05",
           "secondary_skill_ids": [
-            "BOTH-MATH-U05-S01"
+            "BOTH-MATH-U05-S02"
           ],
           "difficulty": 4,
           "trap_codes": {},
-          "desmos_able": true,
+          "desmos_able": false,
           "est_seconds": 110,
           "test_format": "SAT"
         },
