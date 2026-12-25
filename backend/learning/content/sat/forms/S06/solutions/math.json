@@ -7,11 +7,11 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "Subtract x/3 and add 4 to get 15 = (5/3)x, so x = 9. Check: 9/3 + 11 = 14 and 2(9) - 4 = 14."
+        "work": "Multiply by 3: x + 33 = 6x − 12, so 5x = 45 and x = 9."
       },
       "solver_b": {
         "answer": 2,
-        "work": "Subtract x/3 and add 4 to both sides: 15 = (5/3)x, so x = 9. Check: 9/3 + 11 = 14 and 2(9) - 4 = 14."
+        "work": "Plug in x = 9: left side 9/3 + 11 = 14, right side 18 − 4 = 14. Algebra agrees: multiply by 3 to get x + 33 = 6x − 12, so 5x = 45. Check: both sides equal 14."
       },
       "agree": true,
       "notes": ""
@@ -21,11 +21,11 @@
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "9,000 square meters is 0.9 hectare. At 2.4 hectares per hour that takes 0.9/2.4 = 0.375 hour, which is 22.5 minutes."
+        "work": "9,000 square meters = 0.9 hectare; 0.9/2.4 = 0.375 hour = 22.5 minutes."
       },
       "solver_b": {
         "answer": 0,
-        "work": "9,000 square meters is 0.9 hectare. Time = 0.9 / 2.4 = 0.375 hour, and 0.375 x 60 = 22.5 minutes."
+        "work": "Convert the rate: 2.4 ha/h = 24,000 m² per 60 min = 400 m² per minute, so 9,000/400 = 22.5 minutes. Check: 0.9 ha / 2.4 ha per h = 0.375 h = 22.5 min."
       },
       "agree": true,
       "notes": ""
@@ -35,11 +35,11 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "(3x - 4)(x + 5) = 3x² + 11x - 20, and subtracting 2x(x - 1) = 2x² - 2x gives x² + 13x - 20. Choice x² + 9x - 20 comes from subtracting the 2x instead of adding it."
+        "work": "(3x − 4)(x + 5) = 3x² + 11x − 20; subtract 2x² − 2x to get x² + 13x − 20."
       },
       "solver_b": {
         "answer": 1,
-        "work": "(3x - 4)(x + 5) = 3x² + 11x - 20, and 2x(x - 1) = 2x² - 2x. Subtracting gives x² + 13x - 20; the choice with 9x comes from adding -2x instead of subtracting it."
+        "work": "Test x = 1: (−1)(6) − 2(0) = −6, and only B gives 1 + 13 − 20 = −6. Expanding gives 3x² + 11x − 20 − 2x² + 2x = x² + 13x − 20. Check: x = 1 matches."
       },
       "agree": true,
       "notes": ""
@@ -51,11 +51,11 @@
       ],
       "solver_a": {
         "answer": "6",
-        "work": "The temperature falls 9°C over 1,500 meters, which is 0.006°C per meter. From 1,900 to 2,900 meters is another 1,000 meters, a drop of 6°C, so the temperature is 12 - 6 = 6°C."
+        "work": "Rate = (12 − 21)/(1900 − 400) = −0.006 °C per meter. From 1,900 to 2,900 m the drop is 6, so 12 − 6 = 6."
       },
       "solver_b": {
         "answer": "6",
-        "work": "The temperature drops 9 degrees over 1,500 meters, which is 0.006 degree per meter. From 1,900 to 2,900 meters is another 1,000 meters, a drop of 6 degrees, so 12 - 6 = 6."
+        "work": "The temperature drops 9°C over 1,500 m, which is 6°C per 1,000 m. Going from 1,900 m up to 2,900 m is another 1,000 m, so 12 − 6 = 6. Check: a linear model T = 23.4 − 0.006e gives 23.4 − 17.4 = 6."
       },
       "agree": true,
       "notes": ""
@@ -65,11 +65,11 @@
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "The starting amount is 200 and it is multiplied by 3 once every 4 months, so the exponent is the number of 4-month periods, m/4. That gives W(m) = 200(3)^(m/4)."
+        "work": "Initial 200, factor 3 per 4 months, so exponent m/4: W(m) = 200(3)^(m/4)."
       },
       "solver_b": {
         "answer": 0,
-        "work": "Tripling means a base of 3, and one tripling happens every 4 months, so the exponent is m/4. Starting from 200, W(m) = 200(3)^(m/4)."
+        "work": "At m = 4, A gives 200(3)^1 = 600, which is triple; B gives 200(3)^16, C gives 200(4)^(4/3) and D gives 600 but grows linearly (D at m = 8 gives 1000, not 1800). Check: A at m = 8 gives 1800 = 9 × 200."
       },
       "agree": true,
       "notes": ""
@@ -79,11 +79,11 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "Let the angle at J be j, so K is 2j and L is 2j + 20. Then j + 2j + 2j + 20 = 180 gives j = 32, so L = 2(32) + 20 = 84°. Choice 64° is the angle at K, not L."
+        "work": "J + 2J + (2J + 20) = 180 gives 5J = 160, J = 32, K = 64, L = 84."
       },
       "solver_b": {
         "answer": 3,
-        "work": "Let angle J be j. Then K = 2j and L = 2j + 20, so j + 2j + 2j + 20 = 180 and j = 32. Angle L = 2(32) + 20 = 84 degrees; 64 is angle K, not L."
+        "work": "Let J = j, so K = 2j and L = 2j + 20; then 5j + 20 = 180 gives j = 32, K = 64 and L = 84. Check: 32 + 64 + 84 = 180."
       },
       "agree": true,
       "notes": ""
@@ -95,11 +95,11 @@
       ],
       "solver_a": {
         "answer": "4",
-        "work": "Add 5 and divide by 2 to get (x + 1)² = 25, so x + 1 = 5 or -5. Since x > 0, x = 4."
+        "work": "2(x + 1)² = 50 so (x + 1)² = 25, x + 1 = 5 (x > 0), x = 4."
       },
       "solver_b": {
         "answer": "4",
-        "work": "Add 5 and divide by 2: (x + 1)² = 25, so x + 1 = 5 or -5. Since x > 0, x = 4."
+        "work": "2(x + 1)² = 50, so (x + 1)² = 25 and x + 1 = 5 (x > 0), giving x = 4. Check: 2(25) − 5 = 45."
       },
       "agree": true,
       "notes": ""
@@ -109,11 +109,11 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "The distance left drops by 124 km in 2 hours, so the train covers 62 km each hour. Going back one hour from h = 1 gives d(0) = 392 + 62 = 454 km, which is the full distance. Choice 392 is the distance left after 1 hour, not at the start."
+        "work": "Slope = (268 − 392)/2 = −62 km per hour, so d(0) = 392 + 62 = 454."
       },
       "solver_b": {
         "answer": 3,
-        "work": "The distance left falls by 124 km in 2 hours, so the speed is 62 km per hour (the last pair of rows agrees: 186 km in 3 hours). At h = 0 the distance left is 392 + 62 = 454 km, which is the whole trip; 392 is the distance left after 1 hour."
+        "work": "From h = 1 to 3 the distance drops 124 km, so the speed is 62 km/h, and d(0) = 392 + 62 = 454. Check: 454 − 62(6) = 82 matches the table."
       },
       "agree": true,
       "notes": ""
@@ -123,11 +123,11 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "Set (9/5)C + 32 = 2C + 30. Then 2 = (1/5)C, so C = 10. Check: both give 50°F."
+        "work": "1.8C + 32 = 2C + 30 gives 0.2C = 2, so C = 10."
       },
       "solver_b": {
         "answer": 1,
-        "work": "Set (9/5)C + 32 = 2C + 30. Then 2 = (1/5)C, so C = 10. Check: both give 50 degrees Fahrenheit, and 50 is that Fahrenheit value, not the Celsius temperature."
+        "work": "Plug in C = 10: the formula gives 18 + 32 = 50 and the shortcut gives 20 + 30 = 50. Algebra: 1.8C + 32 = 2C + 30 gives 0.2C = 2, so C = 10. Check: both give 50°F."
       },
       "agree": true,
       "notes": ""
@@ -137,11 +137,11 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "6x - 4y = 10 can be rewritten as y = (3/2)x - 5/2. A system has no solution when the lines are parallel: same slope, different y-intercept, which is y = (3/2)x + 2. Choice y = (3/2)x - 5/2 is the same line, so it gives infinitely many solutions."
+        "work": "6x − 4y = 10 is y = (3/2)x − 5/2. Choice C has the same slope and a different intercept, so the lines are parallel (A is the same line)."
       },
       "solver_b": {
         "answer": 2,
-        "work": "6x - 4y = 10 rewrites as y = (3/2)x - 5/2. A system with no solution needs the same slope and a different y-intercept, which is y = (3/2)x + 2. The choice y = (3/2)x - 5/2 is the same line, so it gives infinitely many solutions."
+        "work": "Rewriting 6x − 4y = 10 gives y = (3/2)x − 5/2, so no solution needs slope 3/2 with a different intercept: that is C. A is the same line, which has infinitely many solutions. Check: C is parallel and distinct."
       },
       "agree": true,
       "notes": ""
@@ -151,11 +151,11 @@
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "Write 9^x as 3^(2x). Then 3^(2x) · 3^(2 - x) = 3^(2x + 2 - x) = 3^(x + 2)."
+        "work": "9^x = 3^(2x), so 3^(2x) · 3^(2 − x) = 3^(x + 2)."
       },
       "solver_b": {
         "answer": 0,
-        "work": "9^x = 3^(2x), so the product is 3^(2x) times 3^(2 - x) = 3^(2x + 2 - x) = 3^(x + 2)."
+        "work": "9^x = 3^(2x), so the product is 3^(2x + 2 − x) = 3^(x + 2). Check with x = 1: 9 × 3 = 27 = 3^3."
       },
       "agree": true,
       "notes": ""
@@ -165,11 +165,11 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "The line predicts 0.045(50) + 1.2 = 3.45 for Farm C. The actual yield is 3.8, so the residual is 3.8 - 3.45 = 0.35. Choice -0.35 subtracts in the wrong order."
+        "work": "Predicted = 0.045(50) + 1.2 = 3.45; residual = 3.8 − 3.45 = 0.35."
       },
       "solver_b": {
         "answer": 1,
-        "work": "For Farm C, r = 50, so the predicted yield is 0.045(50) + 1.2 = 3.45. The residual is actual minus predicted: 3.8 - 3.45 = 0.35. The negative value subtracts in the wrong order."
+        "work": "The predicted value at r = 50 is 0.045(50) + 1.2 = 3.45, so the residual is 3.8 − 3.45 = 0.35. Check: the actual value is above the line, so the residual is positive."
       },
       "agree": true,
       "notes": ""
@@ -181,11 +181,11 @@
       ],
       "solver_a": {
         "answer": "700",
-        "work": "Let p be the number of passes, so single-ride tickets are 3p + 40. Total rides: (3p + 40) + 10p = 2,900, so 13p = 2,860 and p = 220. Single-ride tickets: 3(220) + 40 = 700."
+        "work": "s = 3p + 40 and s + 10p = 2900 give 13p + 40 = 2900, p = 220, s = 700."
       },
       "solver_b": {
         "answer": "700",
-        "work": "Let p be the number of passes, so single tickets s = 3p + 40. Rides: s + 10p = 2,900, so 13p + 40 = 2,900 and p = 220. Then s = 3(220) + 40 = 700."
+        "work": "If p passes are sold, the single tickets are 3p + 40, and 3p + 40 + 10p = 2900 gives p = 220, so there are 700 single tickets. Check: 700 + 2200 = 2900 and 3(220) + 40 = 700."
       },
       "agree": true,
       "notes": ""
@@ -195,11 +195,11 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "With a adult tickets and 320 - a student tickets, 18a + 12(320 - a) ≥ 4,520 gives 6a ≥ 680, so a ≥ 113.33. The number of tickets must be a whole number, so the least is 114. Choice 113 gives only $4,518, which falls short."
+        "work": "18a + 12(320 − a) ≥ 4520 gives 6a ≥ 680, a ≥ 113.33, so least integer a = 114."
       },
       "solver_b": {
         "answer": 1,
-        "work": "With a adult tickets, sales are 18a + 12(320 - a) = 6a + 3,840. Requiring at least 4,520 gives 6a ≥ 680, so a ≥ 113.33, and the least whole number is 114. Selling 113 gives only $4,518, which falls short."
+        "work": "Each adult ticket adds $6 over the all-student base of 320 × 12 = 3840, and the shortfall is 680; 680/6 = 113.3, so 114 adult tickets are needed. Check: 113 gives 4518 < 4520 and 114 gives 4524."
       },
       "agree": true,
       "notes": ""
@@ -209,11 +209,11 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "The maximum is at the vertex, t = -24/(2 · -16) = 0.75 second. Then h(0.75) = -16(0.5625) + 24(0.75) + 4 = -9 + 18 + 4 = 13 feet. Choice 0.75 is the time of the maximum, not the height."
+        "work": "Vertex at t = 24/32 = 0.75; h(0.75) = −9 + 18 + 4 = 13."
       },
       "solver_b": {
         "answer": 2,
-        "work": "The vertex is at t = -24 / (2 x -16) = 0.75 second. h(0.75) = -16(0.5625) + 24(0.75) + 4 = -9 + 18 + 4 = 13 feet. The value 0.75 is the time of the peak, not the height."
+        "work": "The vertex is at t = −24/(2(−16)) = 0.75, so h(0.75) = −9 + 18 + 4 = 13. Check: completing the square gives −16(t − 0.75)² + 13."
       },
       "agree": true,
       "notes": ""
@@ -223,11 +223,11 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "With the right angle at T, tan R = ST/RT = 12/5, so the sides are 5k, 12k, and hypotenuse RS = 13k. The perimeter 30k = 90 gives k = 3, so RS = 39. Choice 36 is the leg ST, not the hypotenuse."
+        "work": "Legs 12k and 5k, hypotenuse RS = 13k; perimeter 30k = 90 so k = 3 and RS = 39."
       },
       "solver_b": {
         "answer": 3,
-        "work": "With the right angle at T, tan R = ST/RT = 12/5, so the legs are 12k and 5k and the hypotenuse RS is 13k. The perimeter 30k = 90 gives k = 3, so RS = 39. The value 36 is leg ST, and 15 is leg RT."
+        "work": "The legs opposite and adjacent to R are 12k and 5k, so the hypotenuse RS is 13k; the perimeter 30k = 90 gives k = 3 and RS = 39. Check: 36 + 15 + 39 = 90."
       },
       "agree": true,
       "notes": ""
@@ -239,11 +239,11 @@
       ],
       "solver_a": {
         "answer": "9",
-        "work": "A point in the region needs -x + 13 ≤ y ≤ (1/3)x + 1, which requires -x + 13 ≤ (1/3)x + 1, so 12 ≤ (4/3)x and x ≥ 9. The boundary lines cross at (9, 4), which is in the region, so the least value of a is 9."
+        "work": "Need −x + 13 ≤ (1/3)x + 1, so 12 ≤ (4/3)x and x ≥ 9; at x = 9 the point (9, 4) satisfies both, so least a = 9."
       },
       "solver_b": {
         "answer": "9",
-        "work": "A point is in the region only if -x + 13 ≤ y ≤ (1/3)x + 1, which requires -x + 13 ≤ (1/3)x + 1. That gives 12 ≤ (4/3)x, so x ≥ 9. The least value of a is 9, at the point (9, 4) where the boundary lines meet."
+        "work": "A point exists only where −x + 13 ≤ (1/3)x + 1, so 12 ≤ (4/3)x and x ≥ 9; the boundary lines meet at (9, 4), which satisfies both inequalities. Check: at x = 8 we need y ≥ 5 and y ≤ 11/3, which is impossible."
       },
       "agree": true,
       "notes": ""
@@ -253,11 +253,11 @@
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "Rewrite the numerator as 3(x + 2) + 5, since 3(x + 2) = 3x + 6 and 11 - 6 = 5. Dividing by x + 2 gives 3 + 5/(x + 2). Choice 3 + 11/(x + 2) forgets to subtract the 6."
+        "work": "3x + 11 = 3(x + 2) + 5, so the expression equals 3 + 5/(x + 2)."
       },
       "solver_b": {
         "answer": 0,
-        "work": "Rewrite the numerator as 3(x + 2) + 5. Then (3x + 11)/(x + 2) = 3 + 5/(x + 2). Using 11 as the remainder forgets to subtract the 6 from 3(x + 2)."
+        "work": "3x + 11 = 3(x + 2) + 5, so the expression is 3 + 5/(x + 2). Check with x = 0: 11/2 = 3 + 5/2."
       },
       "agree": true,
       "notes": ""
@@ -269,11 +269,11 @@
       ],
       "solver_a": {
         "answer": "20",
-        "work": "There are 0.3(80) = 24 butternut squash at first. After adding n more, (24 + n)/(80 + n) = 0.44, so 24 + n = 35.2 + 0.44n, 0.56n = 11.2, and n = 20. Check: 44/100 = 0.44."
+        "work": "Originally 0.3(80) = 24 butternut. (24 + n)/(80 + n) = 0.44 gives 0.56n = 11.2, n = 20."
       },
       "solver_b": {
         "answer": "20",
-        "work": "The crate starts with 0.3(80) = 24 butternut squash. After adding n, (24 + n)/(80 + n) = 0.44, so 24 + n = 35.2 + 0.44n and 0.56n = 11.2, giving n = 20. Check: 44/100 = 0.44."
+        "work": "There are 0.3 × 80 = 24 butternut squash at first; (24 + n)/(80 + n) = 0.44 gives 0.56n = 11.2, so n = 20. Check: 44/100 = 0.44."
       },
       "agree": true,
       "notes": ""
@@ -283,11 +283,11 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "Set x² - 4x + 1 = 2x - 4 to get x² - 6x + 5 = 0, so x = 1 or x = 5. The y-values are 2(1) - 4 = -2 and 2(5) - 4 = 6, and their sum is 4. Choice 6 is the sum of the x-values, not the y-values."
+        "work": "x² − 4x + 1 = 2x − 4 gives x² − 6x + 5 = 0, x = 1 or 5, y = −2 or 6, sum 4."
       },
       "solver_b": {
         "answer": 2,
-        "work": "Set x² - 4x + 1 = 2x - 4 to get x² - 6x + 5 = 0, so x = 1 or x = 5. The y-values are 2(1) - 4 = -2 and 2(5) - 4 = 6, and their sum is 4. The choice 6 is the sum of the x-values."
+        "work": "Setting the equations equal gives x² − 6x + 5 = 0, so x = 1 or 5, and y = −2 or 6, with sum 4. A shortcut gives the same: x₁ + x₂ = 6, so y₁ + y₂ = 2(6) − 8 = 4. Check: (1, −2) is on the parabola since 1 − 4 + 1 = −2."
       },
       "agree": true,
       "notes": ""
@@ -297,11 +297,11 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "The trapezoid widens from 40 cm to 80 cm over 30 cm of height, so at a depth of 15 cm the water surface is 60 cm wide. The water's cross section is a trapezoid with area (40 + 60)/2 × 15 = 750 square centimeters, and 750 × 200 = 150,000 cubic centimeters = 150 liters. Choice 180 uses the full top width of 80 cm instead of the width at the water line."
+        "work": "At depth 15 the water surface width is 40 + 40(15/30) = 60 cm; cross section = (40 + 60)/2 · 15 = 750 cm², times 200 = 150,000 cm³ = 150 L."
       },
       "solver_b": {
         "answer": 1,
-        "work": "The width grows evenly from 40 cm at the bottom to 80 cm at a height of 30 cm, so at a depth of 15 cm the water surface is 60 cm wide. The water's cross-section is a trapezoid with area (40 + 60)/2 x 15 = 750 square centimeters. Volume = 750 x 200 = 150,000 cubic centimeters = 150 liters; 180 comes from wrongly using half the full trough."
+        "work": "The width grows from 40 to 80 over 30 cm of height, so at a depth of 15 cm the water surface is 60 cm wide; the cross-section area is (40 + 60)/2 × 15 = 750 cm², and 750 × 200 = 150,000 cm³ = 150 L. Check: half the depth holds less than half of the full 180 L (900 × 200 cm³), which fits."
       },
       "agree": true,
       "notes": ""
@@ -309,15 +309,15 @@
     {
       "id": "S06-M1-22",
       "key": [
-        "2"
+        "44"
       ],
       "solver_a": {
-        "answer": "2",
-        "work": "g(x) = (x + 1)² + b(x + 1) + 11 - (x² + bx + 11) = 2x + 1 + b, so g(4) = 9 + b = 3 and b = -6. Then f(x) = x² - 6x + 11 = (x - 3)² + 2, whose minimum value is 2."
+        "answer": "44",
+        "work": "Original sum 450; 450 − 74 + 2k + 6 = 470 gives 2k = 88, k = 44."
       },
       "solver_b": {
-        "answer": "2",
-        "work": "g(x) = (x + 1)² + b(x + 1) - x² - bx = 2x + 1 + b, so g(4) = 9 + b = 3 and b = -6. Then f(x) = x² - 6x + 11 = (x - 3)² + 2, whose minimum value is 2."
+        "answer": "44",
+        "work": "The original sum is 450, removing 74 leaves 376, and the new sum must be 470, so 2k + 6 = 94 and k = 44. Check: 376 + 44 + 50 = 470."
       },
       "agree": true,
       "notes": ""
@@ -327,11 +327,11 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "Divide both sides by 6 to get x + 1 = 7 directly. Choice 6 is the value of x, not x + 1, so it fails."
+        "work": "Divide both sides by 6: x + 1 = 42/6 = 7."
       },
       "solver_b": {
         "answer": 1,
-        "work": "A fails: 6 times 6 is 36, not 42. B works: 6 times 7 is 42, so x + 1 = 7. C fails: 36 is what 6(x+1) would be if x + 1 were 6. D fails: 252 is 6 times 42, the product rather than the quotient."
+        "work": "Divide both sides by 6 directly to get x + 1 = 7 without solving for x. Check: 6 times 7 = 42."
       },
       "agree": true,
       "notes": ""
@@ -341,11 +341,11 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "An 8% increase multiplies the length by 1.08: 160 times 1.08 = 172.8. Choice 168 adds 8 cm instead of 8%, and 12.8 is only the increase."
+        "work": "160 times 1.08 = 172.8."
       },
       "solver_b": {
         "answer": 3,
-        "work": "Estimate: 10% of 160 is 16, so 8% is a bit under 16 and the new length should be a bit under 176. A fails because 147.2 is a decrease of 8%. B fails because 168 is only a 5% increase. C fails because 12.8 is just the increase itself. D works: 160 + 12.8 = 172.8."
+        "work": "Multiply by the growth factor 1.08: 160 times 1.08 = 172.8. Check: 8% of 160 is 12.8 and 160 + 12.8 = 172.8."
       },
       "agree": true,
       "notes": ""
@@ -355,11 +355,11 @@
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "Area = (2x + 1)(x - 4) = 2x^2 - 8x + x - 4 = 2x^2 - 7x - 4. Choice 2x^2 + 9x - 4 gets the sign of the middle term wrong, and 2x^2 - 4 drops the middle term."
+        "work": "(2x + 1)(x − 4) = 2x² − 8x + x − 4 = 2x² − 7x − 4."
       },
       "solver_b": {
         "answer": 0,
-        "work": "Test x = 5: length 11, width 1, area 11. A gives 50 minus 35 minus 4 = 11, which works. B gives 46, C gives 91, and D gives 12, so they fail; C has the wrong sign on the middle term and D adds the sides instead of multiplying them."
+        "work": "FOIL gives 2x² minus 8x + x minus 4 = 2x² minus 7x minus 4. Check with x = 5: 11 times 1 = 11 and 50 minus 35 minus 4 = 11."
       },
       "agree": true,
       "notes": ""
@@ -369,11 +369,11 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "f(4) = 28(4) + 15 = 112 + 15 = 127. Choice 112 leaves out the one-time fee of 15."
+        "work": "f(4) = 28(4) + 15 = 112 + 15 = 127."
       },
       "solver_b": {
         "answer": 2,
-        "work": "Work back from each choice: subtracting the 15 dollar fee should leave a multiple of 28 equal to 4 nights. A fails: 112 is the nightly cost alone with no fee. B fails: 88 is 28 + 4 times 15, swapping the roles. C works: 127 minus 15 = 112 = 28 times 4. D fails: 532 is 28 times 19, multiplying instead of adding the fee."
+        "work": "f(4) = 28 times 4 + 15 = 112 + 15 = 127. Check: choice A forgets the 15 fee, so 127 is the full cost."
       },
       "agree": true,
       "notes": ""
@@ -385,11 +385,11 @@
       ],
       "solver_a": {
         "answer": "5",
-        "work": "Substitute y = 11: 11 = 4k - 9, so 4k = 20 and k = 5. Check: 4(5) - 9 = 11."
+        "work": "11 = 4k − 9 gives 4k = 20, so k = 5."
       },
       "solver_b": {
         "answer": "5",
-        "work": "Alternative route: the line hits y = 11 where 4x = 20, found by working backward from the output: add 9 to 11 to get 20, then divide by the slope 4 to get k = 5. Check by substitution: 4(5) minus 9 = 11, so (5, 11) is on the line."
+        "work": "Set 11 = 4k minus 9, so 4k = 20 and k = 5. Check: 4 times 5 minus 9 = 11."
       },
       "agree": true,
       "notes": ""
@@ -399,11 +399,11 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "Surface area = 2(10*6 + 10*4 + 6*4) = 2(60 + 40 + 24) = 248. Choice 240 is the volume, and 124 counts only one of each pair of faces."
+        "work": "Surface area = 2(10·6 + 10·4 + 6·4) = 2(60 + 40 + 24) = 248."
       },
       "solver_b": {
         "answer": 1,
-        "work": "Face areas are 60, 24, and 40, each appearing twice. A fails: 240 is the volume, not surface area. B works: 2(60 + 24 + 40) = 248. C fails: 124 counts each pair of faces only once. D fails: 20 is just the sum of the edge lengths."
+        "work": "Surface area = 2(10 times 6 + 10 times 4 + 6 times 4) = 2(60 + 40 + 24) = 248. Check: 240 is the volume, not the area."
       },
       "agree": true,
       "notes": ""
@@ -413,11 +413,11 @@
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "Total cleaned after d more days is 380 + 14d, and it can be at most 1,500, so 380 + 14d <= 1,500. Choice 380 + 14d >= 1,500 reverses the cap."
+        "work": "Total cleaned is 380 already plus 14 per day, and it can be at most 1,500: 380 + 14d ≤ 1,500."
       },
       "solver_b": {
         "answer": 0,
-        "work": "A works: total cleaned is the 380 already done plus 14 per day, and it must stay at most 1,500. B fails because it reverses the inequality, requiring the limit to be exceeded. C fails because it swaps 14 and 380, as if 380 liters were cleaned per day. D fails because it puts the limit and the already cleaned amount in the wrong places."
+        "work": "Total cleaned is 380 already plus 14 per day, and it must not exceed 1,500, so 380 + 14d ≤ 1,500. Check: d = 0 gives 380 ≤ 1,500, true as it should be."
       },
       "agree": true,
       "notes": ""
@@ -427,11 +427,11 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "Take square roots: x - 3 = 5 or x - 3 = -5, so x = 8 or x = -2. Choice 2 and -8 has both signs flipped, and 8 only misses the negative root."
+        "work": "x − 3 = 5 or x − 3 = −5, so x = 8 or x = −2."
       },
       "solver_b": {
         "answer": 3,
-        "work": "Plug in: for x = 8, (5)^2 = 25 works, and for x = -2, (-5)^2 = 25 works, so D works. A fails because it misses -2. B fails: x = 2 gives 1 and x = -8 gives 121. C fails: 28 gives 625, which comes from adding 25 instead of its square root."
+        "work": "x minus 3 = 5 or minus 5, so x = 8 or x = minus 2. Check: (minus 2 minus 3)² = 25 and (8 minus 3)² = 25."
       },
       "agree": true,
       "notes": ""
@@ -441,11 +441,11 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "Sorted values: 38, 40, 42, 44, 47, 51, 95. The middle (4th) of 7 values is 44. Choice 40 is the middle entry of the unsorted table (Thursday), so it fails."
+        "work": "Sorted: 38, 40, 42, 44, 47, 51, 95; the middle (4th) value is 44."
       },
       "solver_b": {
         "answer": 2,
-        "work": "Sorted values are 38, 40, 42, 44, 47, 51, 95, so the middle (4th) value is 44. A fails: 40 is the Thursday value, second smallest. B fails: 51 is the middle day of the week (Wednesday) in table order, not sorted order. D fails: 66.5 is the midrange of 38 and 95. C works."
+        "work": "Sorted: 38, 40, 42, 44, 47, 51, 95; the 4th of 7 values is 44. Check: three values lie below 44 and three above."
       },
       "agree": true,
       "notes": ""
@@ -457,11 +457,11 @@
       ],
       "solver_a": {
         "answer": "36",
-        "work": "Let s be a short piece: 3s + 2(s + 15) = 210, so 5s + 30 = 210 and s = 36. Check: 3(36) + 2(51) = 108 + 102 = 210."
+        "work": "Let s be a short piece: 3s + 2(s + 15) = 210, so 5s + 30 = 210 and s = 36."
       },
       "solver_b": {
         "answer": "36",
-        "work": "Alternative route: if all 5 pieces were short, the strip would be 210 minus the 2 extra 15 cm pieces, or 180 cm, so each short piece is 180/5 = 36. Check: short pieces 36, long pieces 51, and 3(36) + 2(51) = 108 + 102 = 210."
+        "work": "3s + 2(s + 15) = 210 gives 5s = 180, s = 36. Check: 3 times 36 + 2 times 51 = 108 + 102 = 210."
       },
       "agree": true,
       "notes": ""
@@ -471,11 +471,11 @@
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "Set 2x - 5 = -x + 7, so 3x = 12 and x = 4. Choice 3 is the y-value at the solution, and 12 is 3x before dividing."
+        "work": "2x − 5 = −x + 7 gives 3x = 12, so x = 4."
       },
       "solver_b": {
         "answer": 0,
-        "work": "Plug each x into both lines and compare y. A works: x = 4 gives y = 3 from both equations. B fails: x = 3 gives y = 1 and y = 4, and 3 is actually the y-value of the solution. C fails: x = 12 gives 19 and -5. D fails: x = 2/3 gives -11/3 and 19/3."
+        "work": "Set 2x minus 5 = minus x + 7, so 3x = 12 and x = 4. Check: both equations give y = 3 at x = 4."
       },
       "agree": true,
       "notes": ""
@@ -485,11 +485,11 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "The vertex form -5(t - 4)^2 + 82 opens downward with vertex (4, 82), so the maximum height is 82 m. Choice 4 is the time of the maximum, not the height."
+        "work": "Vertex form with negative leading coefficient; the maximum is the k value, 82, at t = 4."
       },
       "solver_b": {
         "answer": 1,
-        "work": "The squared term is never negative and is multiplied by -5, so h is at most 82, reached at t = 4. A fails: 4 is the time of the peak, not the height. C fails: 2 has no role in the model. D fails: -5 is the leading coefficient. B works."
+        "work": "In vertex form the leading coefficient is negative, so the maximum is the k value, 82, reached at t = 4. Check: h(4) = 82 and any other t subtracts a positive amount."
       },
       "agree": true,
       "notes": ""
@@ -499,11 +499,11 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "Each reading divided by the previous one is about 0.96 (76.8/80 = 0.96, 80(0.96)^2 = 73.73, 80(0.96)^3 = 70.78), so the model is exponential decay P = 80(0.96)^w. The linear model 80 - 3.2w gives 70.4 at w = 3, not 70.78, so it fails."
+        "work": "Ratios 76.8/80 = 0.96, 73.73/76.8 ≈ 0.96, 70.78/73.73 ≈ 0.96, so constant ratio 0.96: P = 80(0.96)^w."
       },
       "solver_b": {
         "answer": 3,
-        "work": "Test week 2 against 73.73. A gives 73.6, close but off, and by week 3 gives 70.4 versus 70.78, so the drops shrink and the model is not linear. B gives 0.128, far too small. C gives 86.53, an increase. D gives 80(0.9216) = 73.73 and 80(0.884736) = 70.78, matching, so D works."
+        "work": "Ratios 76.8/80 = 0.96 and 73.73/76.8 ≈ 0.96 are constant, so exponential decay with factor 0.96. Check: 80(0.96)³ ≈ 70.78, while the linear model gives 70.4."
       },
       "agree": true,
       "notes": ""
@@ -515,11 +515,11 @@
       ],
       "solver_a": {
         "answer": "11",
-        "work": "4^3 = (2^2)^3 = 2^6, so 2^6 times 2^5 = 2^11 and n = 11. Check: 64 times 32 = 2048 = 2^11."
+        "work": "4³ = 2⁶, so 2⁶ · 2⁵ = 2¹¹ and n = 11."
       },
       "solver_b": {
         "answer": "11",
-        "work": "Alternative route: compute the number directly, 64 times 32 = 2048, then halve repeatedly: 2048 is 2 to the 11th power. Check: 2^11 = 2048 and 4^3 times 2^5 = 64 times 32 = 2048."
+        "work": "4³ = 2⁶, so 2⁶ times 2⁵ = 2¹¹ and n = 11. Check: 64 times 32 = 2048 = 2¹¹."
       },
       "agree": true,
       "notes": ""
@@ -529,11 +529,11 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "He closes 4 km in 10 minutes, or 0.4 km per minute. At time 0 he was 9.6 + 6(0.4) = 12 km from home. Choice 9.6 is his distance at 6 minutes, and 0.4 is the speed."
+        "work": "Same side interior angles are supplementary: 3x + 12 + 5x − 8 = 180, so 8x = 176 and x = 22."
       },
       "solver_b": {
         "answer": 2,
-        "work": "He covers 4 km in 10 minutes, 0.4 km per minute, so in the first 6 minutes he covered 2.4 km. A fails: 9.6 is his distance at minute 6, not at minute 0. B fails: 7.2 is found by going the wrong direction from 9.6. D fails: 0.4 is the rate. C works: 9.6 + 2.4 = 12, and check 12 minus 0.4(16) = 5.6."
+        "work": "Same-side interior angles are supplementary: 8x + 4 = 180, x = 22. Check: 78 + 102 = 180."
       },
       "agree": true,
       "notes": ""
@@ -543,11 +543,11 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "Arc length = (72/360)(2 pi)(35) = (1/5)(70 pi) = 14 pi. Choice 70 pi is the full circumference, and 7 pi uses the radius instead of the diameter."
+        "work": "Arc length = (72/360)(2π·35) = (1/5)(70π) = 14π."
       },
       "solver_b": {
         "answer": 1,
-        "work": "72 degrees is one fifth of a full turn, and the circumference is 70 pi, so the arc is 14 pi. A fails: 7 pi uses the radius instead of the diameter. C fails: 70 pi is the whole circumference. D fails: 245 pi is one fifth of the area, pi times 35^2 over 5. B works."
+        "work": "Arc = (72/360) times 2π(35) = (1/5)(70π) = 14π. Check: 14π ≈ 44 cm, a fifth of the 220 cm circumference."
       },
       "agree": true,
       "notes": ""
@@ -557,11 +557,11 @@
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "Blue and green make 30 beads, which is 3/4 of the total, so the total is 40 and red is 40 - 30 = 10. Choice 40 is the total, not the red count."
+        "work": "Blue and green (30 beads) make 3/4 of the jar, so total is 40 and red = 40 − 30 = 10."
       },
       "solver_b": {
         "answer": 0,
-        "work": "Test each: A gives 10 red out of 40 total, which is 1/4, so it works. B fails because 7.5 is not a whole number of beads, and it comes from taking 1/4 of 30. C gives 30/60 = 1/2. D gives 40/70, which is not 1/4, and 40 is the total, not the red count."
+        "work": "Non-red is 30 beads and 3/4 of the jar, so the jar has 40 and red = 10. Check: 10/40 = 1/4."
       },
       "agree": true,
       "notes": ""
@@ -571,11 +571,11 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "This is the sum of cubes pattern: (x + 2)(x^2 - 2x + 4) = x^3 - 2x^2 + 4x + 2x^2 - 4x + 8 = x^3 + 8. The middle terms cancel."
+        "work": "Sum of cubes pattern: (x + 2)(x² − 2x + 4) = x³ − 2x² + 4x + 2x² − 4x + 8 = x³ + 8."
       },
       "solver_b": {
         "answer": 2,
-        "work": "This is the sum of cubes pattern: (a + b)(a² − ab + b²) = a³ + b³ with a = x and b = 2, giving x³ + 8. Multiplying out confirms it: the x² terms (−2x² + 2x²) and the x terms (4x − 4x) cancel."
+        "work": "Sum of cubes pattern: (a + b)(a² minus ab + b²) = a³ + b³ = x³ + 8. Check with x = 1: 3 times 3 = 9 = 1 + 8."
       },
       "agree": true,
       "notes": ""
@@ -589,11 +589,11 @@
       ],
       "solver_a": {
         "answer": "1.2",
-        "work": "Subtract Ben's equation from Ana's: 6a = 15.90 - 8.70 = 7.20, so a = 1.20 dollars per kg. Then glass is (8.70 - 7.20)/30 = 0.05, and Ana's check: 12(1.2) + 30(0.05) = 15.90."
+        "work": "12a + 30g = 15.90 and 6a + 30g = 8.70; subtracting gives 6a = 7.20, so a = 1.20 dollars per kilogram."
       },
       "solver_b": {
         "answer": "1.2",
-        "work": "Alternative route: both paid for the same 30 kg of glass, so the 7.20 dollar difference in pay comes only from the 6 extra kilograms of aluminum, giving 1.20 dollars per kilogram. Check: glass is then (8.70 minus 7.20)/30 = 0.05, and Ana's pay is 12(1.20) + 30(0.05) = 14.40 + 1.50 = 15.90."
+        "work": "Subtracting Ben from Ana removes the glass: 6 kg aluminum = 7.20 dollars, so 1.20 dollars per kg. Check: glass is then 1.50/30 = 0.05 and 14.40 + 1.50 = 15.90."
       },
       "agree": true,
       "notes": ""
@@ -606,11 +606,11 @@
       ],
       "solver_a": {
         "answer": "1.5",
-        "work": "The height splits the base into halves of 0.8 m, so h = sqrt(1.7^2 - 0.8^2) = sqrt(2.89 - 0.64) = sqrt(2.25) = 1.5. Check: 0.8, 1.5, 1.7 is a scaled 8-15-17 triangle."
+        "work": "Height splits the base into 0.8 halves: h = sqrt(1.7² − 0.8²) = sqrt(2.89 − 0.64) = sqrt(2.25) = 1.5."
       },
       "solver_b": {
         "answer": "1.5",
-        "work": "Alternative route: scale the half-triangle (half-base 0.8, slant 1.7) by 10 to get 8 and 17, the 8-15-17 Pythagorean triple, so the height is 15/10 = 1.5. Check: 0.8^2 + 1.5^2 = 0.64 + 2.25 = 2.89 = 1.7^2."
+        "work": "Height splits the base into 0.8 halves: h = sqrt(1.7² minus 0.8²) = sqrt(2.25) = 1.5. Check: 8, 15, 17 is a Pythagorean triple scaled by 0.1."
       },
       "agree": true,
       "notes": ""
@@ -622,11 +622,11 @@
       ],
       "solver_a": {
         "answer": "8",
-        "work": "The framed piece is a square of side s + 4, so (s + 4)^2 = 144 and s + 4 = 12, giving s = 8. The negative root gives a negative length and is rejected."
+        "work": "Framed side is s + 4, so (s + 4)² = 144, s + 4 = 12, s = 8."
       },
       "solver_b": {
         "answer": "8",
-        "work": "Alternative route: the photo area plus border area must be 144, and the border is 4 strips of 2 by s plus 4 corner squares of 4, so s^2 + 8s + 16 = 144. Testing s = 8 gives 64 + 64 + 16 = 144. Check: the framed side is 8 + 4 = 12 and 12^2 = 144."
+        "work": "Framed side is s + 4 and (s + 4)² = 144 gives s + 4 = 12, s = 8. Check: 8 + 2 + 2 = 12 and 12² = 144."
       },
       "agree": true,
       "notes": ""
@@ -636,11 +636,11 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "Let r be the number of rows, so r(r + 6) = 216, which gives r^2 + 6r - 216 = 0 and (r - 12)(r + 18) = 0. The positive solution is r = 12, with 18 chairs in each row. The choice 18 is the chairs per row, not the number of rows."
+        "work": "r(r + 6) = 216 gives r² + 6r − 216 = 0 = (r + 18)(r − 12), so r = 12."
       },
       "solver_b": {
         "answer": 3,
-        "work": "Let r be the number of rows, so each row has r + 6 chairs and r(r + 6) = 216. This gives r² + 6r − 216 = 0, or (r − 12)(r + 18) = 0, so r = 12. The choice 18 is the number of chairs per row, not the number of rows."
+        "work": "r(r + 6) = 216; testing choices, 12 times 18 = 216. Check: 18 rows would need 24 per row, giving 432."
       },
       "agree": true,
       "notes": ""
@@ -650,11 +650,11 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "Multiply both sides by 12: 3(x + 7) - 2(x - 1) = 36, so x + 23 = 36 and x = 13. Choice 17 would come from mishandling the minus sign on -2(x - 1) as -2x - 2, which gives x + 19 = 36."
+        "work": "Multiply by 12: 3(x+7) minus 2(x minus 1) = 36, so x + 23 = 36 and x = 13."
       },
       "solver_b": {
         "answer": 1,
-        "work": "Plug in each choice. A: x = -20 gives -13/4 - (-21/6) = -3.25 + 3.5 = 0.25, fails. B: x = 13 gives 20/4 - 12/6 = 5 - 2 = 3, works. C: x = 17 gives 6 - 16/6, about 3.33, the closest miss. D: x = 27 gives 8.5 - 13/3, about 4.17, fails."
+        "work": "Plug in x = 13: (20)/4 minus (12)/6 = 5 minus 2 = 3. Check: solving 3(x + 7) minus 2(x minus 1) = 36 also gives x = 13."
       },
       "agree": true,
       "notes": ""
@@ -664,11 +664,11 @@
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "Expand: 12x^3 - 4x^2 - 12x^3 + 10x^2 = 6x^2. Choice 12x^3 + 6x^2 fails because the cubic terms cancel exactly when the subtraction is distributed to both terms."
+        "work": "12x^3 minus 4x^2 minus 12x^3 + 10x^2 = 6x^2."
       },
       "solver_b": {
         "answer": 0,
-        "work": "Test x = 1: the expression is 4(2) - 2(1) = 6. A gives 6, works. B gives -14, fails. C gives 18 and D gives 30, both fail, since the cubic terms 12x^3 and -12x^3 cancel instead of adding. A check with x = 2 gives 16(5) - 4(14) = 24 = 6(4)."
+        "work": "Expand: 12x³ minus 4x² minus 12x³ + 10x² = 6x². Check at x = 1: 4(2) minus 2(1) = 6 = 6(1)²."
       },
       "agree": true,
       "notes": ""
@@ -678,11 +678,11 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "Oaks plus maples = 0.6(460) = 276. With O = 3M - 40, 4M - 40 = 276, so M = 79. Choice 197 is the number of oaks (3(79) - 40), not maples."
+        "work": "o + m = 0.6(460) = 276 and o = 3m minus 40, so 4m minus 40 = 276, m = 79."
       },
       "solver_b": {
         "answer": 1,
-        "work": "Oaks plus maples is 0.6(460) = 276, so test each choice as maples with oaks = 3m - 40. A: 59 gives 137 oaks, total 196, fails. B: 79 gives 197 oaks, total 276, works. C: 125 gives 335 oaks, total 460, which is the whole plot rather than 60%, fails. D: 197 is the oak count, not maples, and would give 551 oaks, fails."
+        "work": "Oaks plus maples = 0.6(460) = 276; with oaks = 3m minus 40, 4m minus 40 = 276 so m = 79. Check: oaks 197, 197 + 79 = 276."
       },
       "agree": true,
       "notes": ""
@@ -692,11 +692,11 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "Let 2023 imports be I, so exports are 1.3I. In 2024 exports are 0.9(1.3I) = 1.17I and imports are 1.17I, so exports are 100% of imports. Choice 103% comes from adding and subtracting percents (30 - 10 - 17) instead of multiplying factors."
+        "work": "Exports 2024 = 0.9(1.3I) = 1.17I; imports 2024 = 1.17I; ratio 100%."
       },
       "solver_b": {
         "answer": 1,
-        "work": "Use imports of 100 and exports of 130. In 2024 exports are 130(0.9) = 117 and imports are 100(1.17) = 117, a ratio of 100%, so B works. A (90%) only tracks the export change, D (117%) is the raw new value with no comparison, and C (103%) comes from naively adding 30 - 10 - 17, so all three fail."
+        "work": "Take imports 100, exports 130; 2024 exports 117 and imports 117. Check: 117/117 = 100%."
       },
       "agree": true,
       "notes": ""
@@ -708,11 +708,11 @@
       ],
       "solver_a": {
         "answer": "-273",
-        "work": "The slope is 50/25 = 2 mL per degree. Setting 600 + 2(T - 27) = 0 gives T - 27 = -300, so T = -273."
+        "work": "Slope is 50/25 = 2 mL per degree. 600 + 2(T minus 27) = 0 gives T minus 27 = minus 300, T = minus 273."
       },
       "solver_b": {
         "answer": "-273",
-        "work": "Work backward from the table: every 25 degree drop removes 50 mL, so reaching 0 from 600 mL needs 12 steps of 50 mL, or 12 x 25 = 300 degrees below 27, giving -273. Check by substitution in V = 2T + 546: at T = 27, V = 600; at T = 77, V = 700; at T = -273, V = 0."
+        "work": "Slope is 50/25 = 2 mL per degree, so dropping 600 mL from 27 degrees needs 300 degrees, T = 27 minus 300 = minus 273. Check: V = 2T + 546 is 0 at T = minus 273."
       },
       "agree": true,
       "notes": ""
@@ -722,11 +722,11 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "Group as ((x^2 + 1) + 3x)((x^2 + 1) - 3x) = (x^2 + 1)^2 - (3x)^2 = x^4 + 2x^2 + 1 - 9x^2 = x^4 - 7x^2 + 1. The choice x^4 - 9x^2 + 1 forgets the 2x^2 from squaring x^2 + 1."
+        "work": "Product is (x^2+1)^2 minus (3x)^2 = x^4 + 2x^2 + 1 minus 9x^2 = x^4 minus 7x^2 + 1."
       },
       "solver_b": {
         "answer": 3,
-        "work": "Group as ((x² + 1) + 3x)((x² + 1) − 3x) = (x² + 1)² − (3x)² = x⁴ + 2x² + 1 − 9x² = x⁴ − 7x² + 1. The choice x⁴ − 9x² + 1 forgets the 2x² that comes from squaring x² + 1."
+        "work": "Difference of squares: (x² + 1)² minus (3x)² = x⁴ + 2x² + 1 minus 9x² = x⁴ minus 7x² + 1. Check at x = 1: 5(minus 1) = minus 5 = 1 minus 7 + 1."
       },
       "agree": true,
       "notes": ""
@@ -736,11 +736,11 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "The longest rod is the space diagonal: sqrt(12^2 + 9^2 + 8^2) = sqrt(289) = 17. Choice 15 is only the floor diagonal sqrt(144 + 81), which ignores the height."
+        "work": "Space diagonal = sqrt(144 + 81 + 64) = sqrt(289) = 17."
       },
       "solver_b": {
         "answer": 3,
-        "work": "The longest rod is the space diagonal. Test squares: D gives 17^2 = 289 = 144 + 81 + 64, works. C (15) is only the floor diagonal, sqrt(144 + 81), and a rod tilted up through the height is longer, fails. B (sqrt 161) is 15^2 - 8^2, subtracting the height instead of adding it, and A (sqrt 29) is the root of 12 + 9 + 8, both fail."
+        "work": "Space diagonal is √(144 + 81 + 64) = √289 = 17. Check: face diagonal 15 with height 8 gives 8, 15, 17 triple."
       },
       "agree": true,
       "notes": ""
@@ -750,11 +750,11 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "Solve for B: 0.4B = 720 + 18h, so B = 1800 + 45h, and the bill rises $45 per hour. Choice 18 is the coefficient before dividing by 0.4."
+        "work": "B = (720 + 18h)/0.4 = 1800 + 45h, so slope is 45 dollars per hour."
       },
       "solver_b": {
         "answer": 2,
-        "work": "Test values: h = 0 gives B = 720/0.4 = 1,800, and h = 1 gives 0.4B = 738, B = 1,845, an increase of 45, so C works. B (18) ignores the 0.4 coefficient on B, A (7.20) multiplies by 0.4 instead of dividing, and D (1,800) is the bill at zero hours, so all fail."
+        "work": "B = (720 + 18h)/0.4 = 1800 + 45h, so slope is 45. Check: h from 0 to 1 raises B from 1800 to 1845."
       },
       "agree": true,
       "notes": ""
@@ -764,11 +764,11 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "Every 3 days the area is multiplied by 1.5, so every 6 days it is multiplied by 1.5^2 = 2.25, a 125% increase. Choice 225% confuses the growth factor with the percent increase."
+        "work": "Every 6 days the factor is 1.5^2 = 2.25, an increase of 125%."
       },
       "solver_b": {
         "answer": 2,
-        "work": "Compare A(6) and A(0): A(0) = 0.4 and A(6) = 0.4(1.5)^2 = 0.9, a ratio of 2.25, so the increase is 125%, C works. A (50%) is the growth every 3 days, B (100%) doubles the 3 day rate, and D (225%) is the ratio itself rather than the increase, so all fail."
+        "work": "Six days is two 3 day periods, factor 1.5² = 2.25, a 125% increase. Check: A(6)/A(0) = 0.9/0.4 = 2.25."
       },
       "agree": true,
       "notes": ""
@@ -778,11 +778,11 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "f(2) = 11 and f(11) = 47, so the slope is 36/9 = 4 and f(x) = 4x + 3. Then f(5) = 23. Choice 27.5 would come from scaling 11 proportionally (11 times 5/2), which ignores the intercept."
+        "work": "Water volume = pi(9)(6) = 54pi; height = 54pi/24 = 9pi/4."
       },
       "solver_b": {
         "answer": 1,
-        "work": "The two points are (2, 11) and (11, 47). Test each choice as f(5): a linear f needs equal slopes, (f(5) - 11)/3 = (47 - f(5))/6. B: 23 gives 12/3 = 4 and 24/6 = 4, works. A: 20 gives 3 and 4.5, fails. C: 27.5 gives 5.5 and 3.25, fails. D: 95 is far outside the range between 11 and 47 at x = 5, fails."
+        "work": "Water volume is π(9)(6) = 54π; divided by base 24 gives 9π/4. Check: 24(9π/4) = 54π."
       },
       "agree": true,
       "notes": ""
@@ -792,11 +792,11 @@
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "The plausible mean per plot is 3.4 plus or minus 0.6, from 2.8 to 4.0; times 2,000 plots gives 5,600 to 8,000. Choice C fails because the interval is about the mean per plot, not about every individual plot."
+        "work": "Plausible mean per plot is 2.8 to 4.0; times 2,000 plots gives 5,600 to 8,000."
       },
       "solver_b": {
         "answer": 0,
-        "work": "A works: the interval for the mean per plot is 2.8 to 4.0, and multiplying by 2,000 plots gives 5,600 to 8,000. B fails because a sample estimate cannot give an exact total. C fails because the interval describes the mean, not every individual plot. D fails because it scales by the 80 sampled plots instead of all 2,000."
+        "work": "Plausible mean per plot is 2.8 to 4.0; times 2,000 plots gives 5,600 to 8,000. Check: the interval is about the mean, not each plot, and not exact."
       },
       "agree": true,
       "notes": ""
@@ -808,11 +808,11 @@
       ],
       "solver_a": {
         "answer": "200",
-        "work": "To maximize saplings t, use the fewest shrubs allowed, s = 1200 - t. Then 0.6(1200 - t) + 1.5t <= 900 gives 720 + 0.9t <= 900, so t <= 200. Check: 1000 shrubs and 200 saplings use 600 + 300 = 900 worker-hours."
+        "work": "Use s = 1200 minus t shrubs (fewest hours): 0.6(1200 minus t) + 1.5t <= 900 gives 0.9t <= 180, t <= 200."
       },
       "solver_b": {
         "answer": "200",
-        "work": "Alternative route: start with all 1,200 plants as shrubs, costing 720 worker-hours, leaving 180 spare. Swapping one shrub for a sapling costs 0.9 extra hours, so 180/0.9 = 200 swaps. Check: 1,000 shrubs and 200 saplings use 600 + 300 = 900 hours; 201 saplings with 999 shrubs use 900.9 hours, too many."
+        "work": "Cheapest way to reach 1,200 plants uses exactly 1,200: 0.6(1200 minus t) + 1.5t ≤ 900 gives 0.9t ≤ 180, t ≤ 200. Check: 1000 shrubs and 200 trees use 600 + 300 = 900 hours."
       },
       "agree": true,
       "notes": ""
@@ -822,11 +822,11 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "Expand: 0.45mh - 0.45mT = 4.18wT - 4.18wc. Collect T terms: 0.45mh + 4.18wc = T(0.45m + 4.18w), giving choice D. Choice C swaps h and c between the two masses."
+        "work": "0.45mh minus 0.45mT = 4.18wT minus 4.18wc, so T(0.45m + 4.18w) = 0.45mh + 4.18wc."
       },
       "solver_b": {
         "answer": 3,
-        "work": "Test m = w = 1, h = 100, c = 0: the equation 0.45(100 - T) = 4.18T gives T = 45/4.63, about 9.72. D gives 45/4.63, works. A gives 45/(-3.73), negative, fails. B is the reciprocal, about 0.103, fails. C gives 418/4.63, about 90.3, fails because it swaps h and c."
+        "work": "Collect T terms: 0.45mh + 4.18wc = T(0.45m + 4.18w). Check with m, w scaled so coefficients equal: T is the average of h and c, matching D."
       },
       "agree": true,
       "notes": ""
@@ -836,11 +836,11 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "Five trials each rise by 1 second, so the total rises by 5 and the mean by 5/30, about 0.17 second. The 15th and 16th ordered times are both 2.3 (cumulative counts 3, 10, 19), and raising the largest values does not change them, so the median is unchanged. Choice A uses 5/25 or similar instead of 5/30."
+        "work": "Sum rises by 5(1) = 5, mean rises 5/30 about 0.17. 15th and 16th values are both 2.3 before and after, so median unchanged."
       },
       "solver_b": {
         "answer": 3,
-        "work": "The correction adds 5 trials x 1 second = 5 seconds to the total, so the mean rises by 5/30, about 0.17. The 15th and 16th values stay at 2.3 since the cumulative counts are 3, 10, 19, so the median is unchanged. D works; B fails on the median, A fails using 1/5 instead of 5/30, and C fails using the per trial change."
+        "work": "Sum rises by 5(1) = 5, so mean rises 5/30 ≈ 0.17; the 15th and 16th values stay 2.3 (cumulative counts 3, 10, 19). Check: only top values changed, so median is unchanged."
       },
       "agree": true,
       "notes": ""
@@ -852,11 +852,11 @@
       ],
       "solver_a": {
         "answer": "160",
-        "work": "Equilibrium: 960 - 24p = 16p - 80 gives p = 26. At p = 30, S = 400 and D = 240, so sellers want 160 more. Equivalently the gap grows by 40 per dollar, and 40 times 4 = 160."
+        "work": "960 minus 24p = 16p minus 80 gives p = 26. At p = 30, D = 240 and S = 400, difference 160."
       },
       "solver_b": {
         "answer": "160",
-        "work": "Alternative route: S - D = 16p - 80 - 960 + 24p = 40p - 1040, which is 0 at equilibrium and grows by 40 per dollar, so 4 dollars above gives 160. Check by substitution: equilibrium p = 26, so at p = 30, D = 960 - 720 = 240 and S = 480 - 80 = 400, and 400 - 240 = 160."
+        "work": "Equilibrium 40p = 1040, p = 26; at p = 30, S = 400 and D = 240, difference 160. Check: the gap S minus D = 40p minus 1040 grows 40 per dollar, 4(40) = 160."
       },
       "agree": true,
       "notes": ""
@@ -866,11 +866,11 @@
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "Common denominator x^2 - 4: (x + 2 - 4)/(x^2 - 4) = (x - 2)/((x - 2)(x + 2)) = 1/(x + 2). Choice -3/(x^2 - 4) comes from subtracting numerators without rewriting the first fraction over the common denominator."
+        "work": "Common denominator: (x + 2 minus 4)/(x^2 minus 4) = (x minus 2)/((x minus 2)(x + 2)) = 1/(x + 2)."
       },
       "solver_b": {
         "answer": 0,
-        "work": "Test x = 3: 1/1 - 4/5 = 1/5. A gives 1/5, works. B gives -3/5, fails, it subtracts numerators without a common denominator. C gives 9/5, fails, it adds instead of subtracting. D gives -3, fails."
+        "work": "Common denominator: (x + 2 minus 4)/(x² minus 4) = (x minus 2)/((x minus 2)(x + 2)) = 1/(x + 2). Check at x = 3: 1 minus 4/5 = 1/5."
       },
       "agree": true,
       "notes": ""
@@ -880,11 +880,11 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "The center (3, -2) satisfies y = x - 5, so the line passes through the center and AB is a diameter, 2 sqrt(50) = 10 sqrt(2). Choice 5 sqrt(2) is the radius, not the full chord."
+        "work": "Half chord 5sqrt3 over radius 10 gives half angle 60 degrees, central angle 120 degrees; arc = 10(2pi/3) = 20pi/3."
       },
       "solver_b": {
         "answer": 2,
-        "work": "Substitute the center (3, -2) into y = x - 5: 3 - 5 = -2, so the line passes through the center and AB is a diameter, 2 sqrt(50) = 10 sqrt(2). Check with intersection points: (8, 3) and (-2, -7) both satisfy the circle (25 + 25 = 50), and their distance is sqrt(100 + 100) = 10 sqrt(2). A is the radius, B is not a diameter length, and D is r^2, so C works."
+        "work": "Half chord 5√3 over radius 10 gives half angle 60 degrees, central angle 120 degrees, arc = 10(2π/3) = 20π/3. Check: distance from center to chord is 5, consistent with 30 60 90 triangle."
       },
       "agree": true,
       "notes": ""
@@ -896,11 +896,11 @@
       ],
       "solver_a": {
         "answer": "1",
-        "work": "Let u = 3^x: 3u^2 - 28u + 9 = 0 factors as (3u - 1)(u - 9) = 0, so u = 1/3 or 9, giving x = -1 or 2. The sum is 1."
+        "work": "Let u = 3^x: 3u^2 minus 28u + 9 = 0 gives u = 9 or 1/3, so x = 2 or minus 1; sum 1."
       },
       "solver_b": {
         "answer": "1",
-        "work": "Alternative route: with u = 3^x the equation is 3u^2 - 28u + 9 = 0, whose root product is 9/3 = 3, so 3^(x1 + x2) = 3 and the sum is 1. Check by substitution: x = 2 gives 243 - 252 + 9 = 0, and x = -1 gives 3^(-1) - 28/3 + 9 = 1/3 - 28/3 + 27/3 = 0."
+        "work": "With u = 3^x, 3u² minus 28u + 9 = 0 gives u = 9 or 1/3, so x = 2 or minus 1, sum 1. Check: product of roots u is 3 = 3^(sum), so sum is 1."
       },
       "agree": true,
       "notes": ""
@@ -910,11 +910,11 @@
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "Intersection: x = (14 - c)/5 and y = -2x + 14. x > y means 3x > 14, so x > 14/3, which requires 14 - c > 70/3, so c < -28/3, about -9.33. Only -10 works; -9 gives x = 23/5 = 4.6, which is less than 14/3."
+        "work": "x = (14 minus c)/5, y = (42 + 2c)/5. x > y means 14 minus c > 42 + 2c, so c < minus 28/3; only minus 10 works."
       },
       "solver_b": {
         "answer": 0,
-        "work": "Plug each c in. A: c = -10 gives x = 24/5 = 4.8, y = 4.4, so x > y, works. B: c = -9 gives x = 4.6, y = 4.8, x < y, fails, the closest miss. C: c = 0 gives x = 2.8, y = 8.4, fails. D: c = 6 gives x = 1.6, y = 10.8, fails."
+        "work": "x > y with y = minus 2x + 14 means x > 14/3; x = (14 minus c)/5 > 14/3 gives c < minus 28/3 ≈ minus 9.33. Check c = minus 10: x = 4.8, y = 4.4, x > y; c = minus 9 gives x = 4.6 < y = 4.8."
       },
       "agree": true,
       "notes": ""
@@ -926,12 +926,12 @@
         "225/2"
       ],
       "solver_a": {
-        "answer": "112.5",
-        "work": "sin R = PQ/PR = 3/5 gives PR = 25 and QR = 20. tan(angle PSQ) = PQ/SQ = 3 gives SQ = 5, so SR = 15. Area of PSR = (1/2)(15)(15) = 112.5, using PQ as the height to base SR."
+        "answer": "225/2",
+        "work": "sin R = 15/PR = 3/5 gives PR = 25, QR = 20. tan PSQ = 15/QS = 3 gives QS = 5, SR = 15; area = (1/2)(15)(15) = 112.5."
       },
       "solver_b": {
-        "answer": "112.5",
-        "work": "Alternative route: area PSR = area PQR minus area PQS. From sin R = 3/5, PR = 25 and QR = 20, so area PQR = 150; tan = 3 gives SQ = 5, so area PQS = 37.5, leaving 112.5. Check directly: SR = 15 with height PQ = 15 gives (1/2)(15)(15) = 112.5."
+        "answer": "225/2",
+        "work": "PR = 15/(3/5) = 25 so QR = 20; QS = 15/3 = 5 so SR = 15, area = (1/2)(15)(15) = 112.5. Check: area PQR 150 minus area PQS 37.5 = 112.5."
       },
       "agree": true,
       "notes": ""
@@ -941,11 +941,11 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "Set -2x^2 + 80x - 350 >= 400, which becomes x^2 - 40x + 375 <= 0, with roots 15 and 25. Whole numbers 15 through 25 inclusive give 11 prices. Choice 10 forgets to include both endpoints."
+        "work": "Minus 2x^2 + 80x minus 350 >= 400 gives x^2 minus 40x + 375 <= 0, so 15 <= x <= 25: 11 whole values."
       },
       "solver_b": {
         "answer": 2,
-        "work": "Test endpoints: P(15) = -450 + 1200 - 350 = 400 and P(25) = -1250 + 2000 - 350 = 400, while P(14) = 378 and P(26) = 378, so prices 15 through 25 work, 11 values. C works; B (10) subtracts endpoints without counting both, A (9) excludes both endpoints, and D (29) misreads the threshold."
+        "work": "P ≥ 400 gives x² minus 40x + 375 ≤ 0, roots 15 and 25, so x = 15 to 25, 11 values. Check: P(15) = minus 450 + 1200 minus 350 = 400."
       },
       "agree": true,
       "notes": ""
@@ -958,11 +958,11 @@
       ],
       "solver_a": {
         "answer": "78.4",
-        "work": "h(8) = 0 gives -4.9(25) + k = 0, so k = 122.5. Then h(0) = -4.9(9) + 122.5 = 78.4 meters."
+        "work": "h(8) = 0 gives k = 4.9(25) = 122.5; h(0) = minus 4.9(9) + 122.5 = 78.4."
       },
       "solver_b": {
         "answer": "78.4",
-        "work": "Alternative route: skip finding k and take h(0) - h(8) = -4.9(9) + 4.9(25) = 4.9(16) = 78.4, and h(8) = 0, so h(0) = 78.4. Check: k = 4.9(25) = 122.5, and h(0) = -44.1 + 122.5 = 78.4."
+        "work": "h(8) = 0 gives k = 4.9(25) = 122.5; h(0) = 122.5 minus 4.9(9) = 78.4. Check: h(0) minus h(8) = 4.9(25 minus 9) = 78.4 since h(8) = 0."
       },
       "agree": true,
       "notes": ""
