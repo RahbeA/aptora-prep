@@ -1,0 +1,971 @@
+{
+  "form": "S06",
+  "section": "math",
+  "questions": [
+    {
+      "id": "S06-M1-01",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Multiply by 3: x + 33 = 6x − 12, so 5x = 45 and x = 9."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Plug in x = 9: left side 9/3 + 11 = 14, right side 18 − 4 = 14. Algebra agrees: multiply by 3 to get x + 33 = 6x − 12, so 5x = 45. Check: both sides equal 14."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-02",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "9,000 square meters = 0.9 hectare; 0.9/2.4 = 0.375 hour = 22.5 minutes."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Convert the rate: 2.4 ha/h = 24,000 m² per 60 min = 400 m² per minute, so 9,000/400 = 22.5 minutes. Check: 0.9 ha / 2.4 ha per h = 0.375 h = 22.5 min."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-03",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "(3x − 4)(x + 5) = 3x² + 11x − 20; subtract 2x² − 2x to get x² + 13x − 20."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Test x = 1: (−1)(6) − 2(0) = −6, and only B gives 1 + 13 − 20 = −6. Expanding gives 3x² + 11x − 20 − 2x² + 2x = x² + 13x − 20. Check: x = 1 matches."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-04",
+      "key": [
+        "6"
+      ],
+      "solver_a": {
+        "answer": "6",
+        "work": "Rate = (12 − 21)/(1900 − 400) = −0.006 °C per meter. From 1,900 to 2,900 m the drop is 6, so 12 − 6 = 6."
+      },
+      "solver_b": {
+        "answer": "6",
+        "work": "The temperature drops 9°C over 1,500 m, which is 6°C per 1,000 m. Going from 1,900 m up to 2,900 m is another 1,000 m, so 12 − 6 = 6. Check: a linear model T = 23.4 − 0.006e gives 23.4 − 17.4 = 6."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-05",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Initial 200, factor 3 per 4 months, so exponent m/4: W(m) = 200(3)^(m/4)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "At m = 4, A gives 200(3)^1 = 600, which is triple; B gives 200(3)^16, C gives 200(4)^(4/3) and D gives 600 but grows linearly (D at m = 8 gives 1000, not 1800). Check: A at m = 8 gives 1800 = 9 × 200."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-06",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "J + 2J + (2J + 20) = 180 gives 5J = 160, J = 32, K = 64, L = 84."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Let J = j, so K = 2j and L = 2j + 20; then 5j + 20 = 180 gives j = 32, K = 64 and L = 84. Check: 32 + 64 + 84 = 180."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-07",
+      "key": [
+        "4"
+      ],
+      "solver_a": {
+        "answer": "4",
+        "work": "2(x + 1)² = 50 so (x + 1)² = 25, x + 1 = 5 (x > 0), x = 4."
+      },
+      "solver_b": {
+        "answer": "4",
+        "work": "2(x + 1)² = 50, so (x + 1)² = 25 and x + 1 = 5 (x > 0), giving x = 4. Check: 2(25) − 5 = 45."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-08",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Slope = (268 − 392)/2 = −62 km per hour, so d(0) = 392 + 62 = 454."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "From h = 1 to 3 the distance drops 124 km, so the speed is 62 km/h, and d(0) = 392 + 62 = 454. Check: 454 − 62(6) = 82 matches the table."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-09",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "1.8C + 32 = 2C + 30 gives 0.2C = 2, so C = 10."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Plug in C = 10: the formula gives 18 + 32 = 50 and the shortcut gives 20 + 30 = 50. Algebra: 1.8C + 32 = 2C + 30 gives 0.2C = 2, so C = 10. Check: both give 50°F."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-10",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "6x − 4y = 10 is y = (3/2)x − 5/2. Choice C has the same slope and a different intercept, so the lines are parallel (A is the same line)."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Rewriting 6x − 4y = 10 gives y = (3/2)x − 5/2, so no solution needs slope 3/2 with a different intercept: that is C. A is the same line, which has infinitely many solutions. Check: C is parallel and distinct."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-11",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "9^x = 3^(2x), so 3^(2x) · 3^(2 − x) = 3^(x + 2)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "9^x = 3^(2x), so the product is 3^(2x + 2 − x) = 3^(x + 2). Check with x = 1: 9 × 3 = 27 = 3^3."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-12",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Predicted = 0.045(50) + 1.2 = 3.45; residual = 3.8 − 3.45 = 0.35."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The predicted value at r = 50 is 0.045(50) + 1.2 = 3.45, so the residual is 3.8 − 3.45 = 0.35. Check: the actual value is above the line, so the residual is positive."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-13",
+      "key": [
+        "700"
+      ],
+      "solver_a": {
+        "answer": "700",
+        "work": "s = 3p + 40 and s + 10p = 2900 give 13p + 40 = 2900, p = 220, s = 700."
+      },
+      "solver_b": {
+        "answer": "700",
+        "work": "If p passes are sold, the single tickets are 3p + 40, and 3p + 40 + 10p = 2900 gives p = 220, so there are 700 single tickets. Check: 700 + 2200 = 2900 and 3(220) + 40 = 700."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-14",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "18a + 12(320 − a) ≥ 4520 gives 6a ≥ 680, a ≥ 113.33, so least integer a = 114."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Each adult ticket adds $6 over the all-student base of 320 × 12 = 3840, and the shortfall is 680; 680/6 = 113.3, so 114 adult tickets are needed. Check: 113 gives 4518 < 4520 and 114 gives 4524."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-15",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Vertex at t = 24/32 = 0.75; h(0.75) = −9 + 18 + 4 = 13."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "The vertex is at t = −24/(2(−16)) = 0.75, so h(0.75) = −9 + 18 + 4 = 13. Check: completing the square gives −16(t − 0.75)² + 13."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-16",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Legs 12k and 5k, hypotenuse RS = 13k; perimeter 30k = 90 so k = 3 and RS = 39."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "The legs opposite and adjacent to R are 12k and 5k, so the hypotenuse RS is 13k; the perimeter 30k = 90 gives k = 3 and RS = 39. Check: 36 + 15 + 39 = 90."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-17",
+      "key": [
+        "9"
+      ],
+      "solver_a": {
+        "answer": "9",
+        "work": "Need −x + 13 ≤ (1/3)x + 1, so 12 ≤ (4/3)x and x ≥ 9; at x = 9 the point (9, 4) satisfies both, so least a = 9."
+      },
+      "solver_b": {
+        "answer": "9",
+        "work": "A point exists only where −x + 13 ≤ (1/3)x + 1, so 12 ≤ (4/3)x and x ≥ 9; the boundary lines meet at (9, 4), which satisfies both inequalities. Check: at x = 8 we need y ≥ 5 and y ≤ 11/3, which is impossible."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-18",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "3x + 11 = 3(x + 2) + 5, so the expression equals 3 + 5/(x + 2)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "3x + 11 = 3(x + 2) + 5, so the expression is 3 + 5/(x + 2). Check with x = 0: 11/2 = 3 + 5/2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-19",
+      "key": [
+        "20"
+      ],
+      "solver_a": {
+        "answer": "20",
+        "work": "Originally 0.3(80) = 24 butternut. (24 + n)/(80 + n) = 0.44 gives 0.56n = 11.2, n = 20."
+      },
+      "solver_b": {
+        "answer": "20",
+        "work": "There are 0.3 × 80 = 24 butternut squash at first; (24 + n)/(80 + n) = 0.44 gives 0.56n = 11.2, so n = 20. Check: 44/100 = 0.44."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-20",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "x² − 4x + 1 = 2x − 4 gives x² − 6x + 5 = 0, x = 1 or 5, y = −2 or 6, sum 4."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Setting the equations equal gives x² − 6x + 5 = 0, so x = 1 or 5, and y = −2 or 6, with sum 4. A shortcut gives the same: x₁ + x₂ = 6, so y₁ + y₂ = 2(6) − 8 = 4. Check: (1, −2) is on the parabola since 1 − 4 + 1 = −2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-21",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "At depth 15 the water surface width is 40 + 40(15/30) = 60 cm; cross section = (40 + 60)/2 · 15 = 750 cm², times 200 = 150,000 cm³ = 150 L."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The width grows from 40 to 80 over 30 cm of height, so at a depth of 15 cm the water surface is 60 cm wide; the cross-section area is (40 + 60)/2 × 15 = 750 cm², and 750 × 200 = 150,000 cm³ = 150 L. Check: half the depth holds less than half of the full 180 L (900 × 200 cm³), which fits."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M1-22",
+      "key": [
+        "44"
+      ],
+      "solver_a": {
+        "answer": "44",
+        "work": "Original sum 450; 450 − 74 + 2k + 6 = 470 gives 2k = 88, k = 44."
+      },
+      "solver_b": {
+        "answer": "44",
+        "work": "The original sum is 450, removing 74 leaves 376, and the new sum must be 470, so 2k + 6 = 94 and k = 44. Check: 376 + 44 + 50 = 470."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-01",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Divide both sides by 6: x + 1 = 42/6 = 7."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Divide both sides by 6 directly to get x + 1 = 7 without solving for x. Check: 6 times 7 = 42."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-02",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "160 times 1.08 = 172.8."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Multiply by the growth factor 1.08: 160 times 1.08 = 172.8. Check: 8% of 160 is 12.8 and 160 + 12.8 = 172.8."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-03",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "(2x + 1)(x − 4) = 2x² − 8x + x − 4 = 2x² − 7x − 4."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "FOIL gives 2x² minus 8x + x minus 4 = 2x² minus 7x minus 4. Check with x = 5: 11 times 1 = 11 and 50 minus 35 minus 4 = 11."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-04",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "f(4) = 28(4) + 15 = 112 + 15 = 127."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "f(4) = 28 times 4 + 15 = 112 + 15 = 127. Check: choice A forgets the 15 fee, so 127 is the full cost."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-05",
+      "key": [
+        "5"
+      ],
+      "solver_a": {
+        "answer": "5",
+        "work": "11 = 4k − 9 gives 4k = 20, so k = 5."
+      },
+      "solver_b": {
+        "answer": "5",
+        "work": "Set 11 = 4k minus 9, so 4k = 20 and k = 5. Check: 4 times 5 minus 9 = 11."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-06",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Surface area = 2(10·6 + 10·4 + 6·4) = 2(60 + 40 + 24) = 248."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Surface area = 2(10 times 6 + 10 times 4 + 6 times 4) = 2(60 + 40 + 24) = 248. Check: 240 is the volume, not the area."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-07",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Total cleaned is 380 already plus 14 per day, and it can be at most 1,500: 380 + 14d ≤ 1,500."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Total cleaned is 380 already plus 14 per day, and it must not exceed 1,500, so 380 + 14d ≤ 1,500. Check: d = 0 gives 380 ≤ 1,500, true as it should be."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-08",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "x − 3 = 5 or x − 3 = −5, so x = 8 or x = −2."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "x minus 3 = 5 or minus 5, so x = 8 or x = minus 2. Check: (minus 2 minus 3)² = 25 and (8 minus 3)² = 25."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-09",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Sorted: 38, 40, 42, 44, 47, 51, 95; the middle (4th) value is 44."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Sorted: 38, 40, 42, 44, 47, 51, 95; the 4th of 7 values is 44. Check: three values lie below 44 and three above."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-10",
+      "key": [
+        "36"
+      ],
+      "solver_a": {
+        "answer": "36",
+        "work": "Let s be a short piece: 3s + 2(s + 15) = 210, so 5s + 30 = 210 and s = 36."
+      },
+      "solver_b": {
+        "answer": "36",
+        "work": "3s + 2(s + 15) = 210 gives 5s = 180, s = 36. Check: 3 times 36 + 2 times 51 = 108 + 102 = 210."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-11",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "2x − 5 = −x + 7 gives 3x = 12, so x = 4."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Set 2x minus 5 = minus x + 7, so 3x = 12 and x = 4. Check: both equations give y = 3 at x = 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-12",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Vertex form with negative leading coefficient; the maximum is the k value, 82, at t = 4."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "In vertex form the leading coefficient is negative, so the maximum is the k value, 82, reached at t = 4. Check: h(4) = 82 and any other t subtracts a positive amount."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-13",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Ratios 76.8/80 = 0.96, 73.73/76.8 ≈ 0.96, 70.78/73.73 ≈ 0.96, so constant ratio 0.96: P = 80(0.96)^w."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Ratios 76.8/80 = 0.96 and 73.73/76.8 ≈ 0.96 are constant, so exponential decay with factor 0.96. Check: 80(0.96)³ ≈ 70.78, while the linear model gives 70.4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-14",
+      "key": [
+        "11"
+      ],
+      "solver_a": {
+        "answer": "11",
+        "work": "4³ = 2⁶, so 2⁶ · 2⁵ = 2¹¹ and n = 11."
+      },
+      "solver_b": {
+        "answer": "11",
+        "work": "4³ = 2⁶, so 2⁶ times 2⁵ = 2¹¹ and n = 11. Check: 64 times 32 = 2048 = 2¹¹."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-15",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Same side interior angles are supplementary: 3x + 12 + 5x − 8 = 180, so 8x = 176 and x = 22."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Same-side interior angles are supplementary: 8x + 4 = 180, x = 22. Check: 78 + 102 = 180."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-16",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Arc length = (72/360)(2π·35) = (1/5)(70π) = 14π."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Arc = (72/360) times 2π(35) = (1/5)(70π) = 14π. Check: 14π ≈ 44 cm, a fifth of the 220 cm circumference."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-17",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Blue and green (30 beads) make 3/4 of the jar, so total is 40 and red = 40 − 30 = 10."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Non-red is 30 beads and 3/4 of the jar, so the jar has 40 and red = 10. Check: 10/40 = 1/4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-18",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Sum of cubes pattern: (x + 2)(x² − 2x + 4) = x³ − 2x² + 4x + 2x² − 4x + 8 = x³ + 8."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Sum of cubes pattern: (a + b)(a² minus ab + b²) = a³ + b³ = x³ + 8. Check with x = 1: 3 times 3 = 9 = 1 + 8."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-19",
+      "key": [
+        "1.2",
+        "1.20",
+        "6/5"
+      ],
+      "solver_a": {
+        "answer": "1.2",
+        "work": "12a + 30g = 15.90 and 6a + 30g = 8.70; subtracting gives 6a = 7.20, so a = 1.20 dollars per kilogram."
+      },
+      "solver_b": {
+        "answer": "1.2",
+        "work": "Subtracting Ben from Ana removes the glass: 6 kg aluminum = 7.20 dollars, so 1.20 dollars per kg. Check: glass is then 1.50/30 = 0.05 and 14.40 + 1.50 = 15.90."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-20",
+      "key": [
+        "1.5",
+        "3/2"
+      ],
+      "solver_a": {
+        "answer": "1.5",
+        "work": "Height splits the base into 0.8 halves: h = sqrt(1.7² − 0.8²) = sqrt(2.89 − 0.64) = sqrt(2.25) = 1.5."
+      },
+      "solver_b": {
+        "answer": "1.5",
+        "work": "Height splits the base into 0.8 halves: h = sqrt(1.7² minus 0.8²) = sqrt(2.25) = 1.5. Check: 8, 15, 17 is a Pythagorean triple scaled by 0.1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-21",
+      "key": [
+        "8"
+      ],
+      "solver_a": {
+        "answer": "8",
+        "work": "Framed side is s + 4, so (s + 4)² = 144, s + 4 = 12, s = 8."
+      },
+      "solver_b": {
+        "answer": "8",
+        "work": "Framed side is s + 4 and (s + 4)² = 144 gives s + 4 = 12, s = 8. Check: 8 + 2 + 2 = 12 and 12² = 144."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2E-22",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "r(r + 6) = 216 gives r² + 6r − 216 = 0 = (r + 18)(r − 12), so r = 12."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "r(r + 6) = 216; testing choices, 12 times 18 = 216. Check: 18 rows would need 24 per row, giving 432."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-01",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Multiply by 12: 3(x+7) minus 2(x minus 1) = 36, so x + 23 = 36 and x = 13."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Plug in x = 13: (20)/4 minus (12)/6 = 5 minus 2 = 3. Check: solving 3(x + 7) minus 2(x minus 1) = 36 also gives x = 13."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-02",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "12x^3 minus 4x^2 minus 12x^3 + 10x^2 = 6x^2."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Expand: 12x³ minus 4x² minus 12x³ + 10x² = 6x². Check at x = 1: 4(2) minus 2(1) = 6 = 6(1)²."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-03",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "o + m = 0.6(460) = 276 and o = 3m minus 40, so 4m minus 40 = 276, m = 79."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Oaks plus maples = 0.6(460) = 276; with oaks = 3m minus 40, 4m minus 40 = 276 so m = 79. Check: oaks 197, 197 + 79 = 276."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-04",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Exports 2024 = 0.9(1.3I) = 1.17I; imports 2024 = 1.17I; ratio 100%."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Take imports 100, exports 130; 2024 exports 117 and imports 117. Check: 117/117 = 100%."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-05",
+      "key": [
+        "-273"
+      ],
+      "solver_a": {
+        "answer": "-273",
+        "work": "Slope is 50/25 = 2 mL per degree. 600 + 2(T minus 27) = 0 gives T minus 27 = minus 300, T = minus 273."
+      },
+      "solver_b": {
+        "answer": "-273",
+        "work": "Slope is 50/25 = 2 mL per degree, so dropping 600 mL from 27 degrees needs 300 degrees, T = 27 minus 300 = minus 273. Check: V = 2T + 546 is 0 at T = minus 273."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-06",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Product is (x^2+1)^2 minus (3x)^2 = x^4 + 2x^2 + 1 minus 9x^2 = x^4 minus 7x^2 + 1."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Difference of squares: (x² + 1)² minus (3x)² = x⁴ + 2x² + 1 minus 9x² = x⁴ minus 7x² + 1. Check at x = 1: 5(minus 1) = minus 5 = 1 minus 7 + 1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-07",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Space diagonal = sqrt(144 + 81 + 64) = sqrt(289) = 17."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Space diagonal is √(144 + 81 + 64) = √289 = 17. Check: face diagonal 15 with height 8 gives 8, 15, 17 triple."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-08",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "B = (720 + 18h)/0.4 = 1800 + 45h, so slope is 45 dollars per hour."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "B = (720 + 18h)/0.4 = 1800 + 45h, so slope is 45. Check: h from 0 to 1 raises B from 1800 to 1845."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-09",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Every 6 days the factor is 1.5^2 = 2.25, an increase of 125%."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Six days is two 3 day periods, factor 1.5² = 2.25, a 125% increase. Check: A(6)/A(0) = 0.9/0.4 = 2.25."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-10",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Water volume = pi(9)(6) = 54pi; height = 54pi/24 = 9pi/4."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Water volume is π(9)(6) = 54π; divided by base 24 gives 9π/4. Check: 24(9π/4) = 54π."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-11",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Plausible mean per plot is 2.8 to 4.0; times 2,000 plots gives 5,600 to 8,000."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Plausible mean per plot is 2.8 to 4.0; times 2,000 plots gives 5,600 to 8,000. Check: the interval is about the mean, not each plot, and not exact."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-12",
+      "key": [
+        "200"
+      ],
+      "solver_a": {
+        "answer": "200",
+        "work": "Use s = 1200 minus t shrubs (fewest hours): 0.6(1200 minus t) + 1.5t <= 900 gives 0.9t <= 180, t <= 200."
+      },
+      "solver_b": {
+        "answer": "200",
+        "work": "Cheapest way to reach 1,200 plants uses exactly 1,200: 0.6(1200 minus t) + 1.5t ≤ 900 gives 0.9t ≤ 180, t ≤ 200. Check: 1000 shrubs and 200 trees use 600 + 300 = 900 hours."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-13",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "0.45mh minus 0.45mT = 4.18wT minus 4.18wc, so T(0.45m + 4.18w) = 0.45mh + 4.18wc."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Collect T terms: 0.45mh + 4.18wc = T(0.45m + 4.18w). Check with m, w scaled so coefficients equal: T is the average of h and c, matching D."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-14",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Sum rises by 5(1) = 5, mean rises 5/30 about 0.17. 15th and 16th values are both 2.3 before and after, so median unchanged."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Sum rises by 5(1) = 5, so mean rises 5/30 ≈ 0.17; the 15th and 16th values stay 2.3 (cumulative counts 3, 10, 19). Check: only top values changed, so median is unchanged."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-15",
+      "key": [
+        "160"
+      ],
+      "solver_a": {
+        "answer": "160",
+        "work": "960 minus 24p = 16p minus 80 gives p = 26. At p = 30, D = 240 and S = 400, difference 160."
+      },
+      "solver_b": {
+        "answer": "160",
+        "work": "Equilibrium 40p = 1040, p = 26; at p = 30, S = 400 and D = 240, difference 160. Check: the gap S minus D = 40p minus 1040 grows 40 per dollar, 4(40) = 160."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-16",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Common denominator: (x + 2 minus 4)/(x^2 minus 4) = (x minus 2)/((x minus 2)(x + 2)) = 1/(x + 2)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Common denominator: (x + 2 minus 4)/(x² minus 4) = (x minus 2)/((x minus 2)(x + 2)) = 1/(x + 2). Check at x = 3: 1 minus 4/5 = 1/5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-17",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Half chord 5sqrt3 over radius 10 gives half angle 60 degrees, central angle 120 degrees; arc = 10(2pi/3) = 20pi/3."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Half chord 5√3 over radius 10 gives half angle 60 degrees, central angle 120 degrees, arc = 10(2π/3) = 20π/3. Check: distance from center to chord is 5, consistent with 30 60 90 triangle."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-18",
+      "key": [
+        "1"
+      ],
+      "solver_a": {
+        "answer": "1",
+        "work": "Let u = 3^x: 3u^2 minus 28u + 9 = 0 gives u = 9 or 1/3, so x = 2 or minus 1; sum 1."
+      },
+      "solver_b": {
+        "answer": "1",
+        "work": "With u = 3^x, 3u² minus 28u + 9 = 0 gives u = 9 or 1/3, so x = 2 or minus 1, sum 1. Check: product of roots u is 3 = 3^(sum), so sum is 1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-19",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "x = (14 minus c)/5, y = (42 + 2c)/5. x > y means 14 minus c > 42 + 2c, so c < minus 28/3; only minus 10 works."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "x > y with y = minus 2x + 14 means x > 14/3; x = (14 minus c)/5 > 14/3 gives c < minus 28/3 ≈ minus 9.33. Check c = minus 10: x = 4.8, y = 4.4, x > y; c = minus 9 gives x = 4.6 < y = 4.8."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-20",
+      "key": [
+        "112.5",
+        "225/2"
+      ],
+      "solver_a": {
+        "answer": "225/2",
+        "work": "sin R = 15/PR = 3/5 gives PR = 25, QR = 20. tan PSQ = 15/QS = 3 gives QS = 5, SR = 15; area = (1/2)(15)(15) = 112.5."
+      },
+      "solver_b": {
+        "answer": "225/2",
+        "work": "PR = 15/(3/5) = 25 so QR = 20; QS = 15/3 = 5 so SR = 15, area = (1/2)(15)(15) = 112.5. Check: area PQR 150 minus area PQS 37.5 = 112.5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-21",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Minus 2x^2 + 80x minus 350 >= 400 gives x^2 minus 40x + 375 <= 0, so 15 <= x <= 25: 11 whole values."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "P ≥ 400 gives x² minus 40x + 375 ≤ 0, roots 15 and 25, so x = 15 to 25, 11 values. Check: P(15) = minus 450 + 1200 minus 350 = 400."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S06-M2H-22",
+      "key": [
+        "78.4",
+        "392/5"
+      ],
+      "solver_a": {
+        "answer": "78.4",
+        "work": "h(8) = 0 gives k = 4.9(25) = 122.5; h(0) = minus 4.9(9) + 122.5 = 78.4."
+      },
+      "solver_b": {
+        "answer": "78.4",
+        "work": "h(8) = 0 gives k = 4.9(25) = 122.5; h(0) = 122.5 minus 4.9(9) = 78.4. Check: h(0) minus h(8) = 4.9(25 minus 9) = 78.4 since h(8) = 0."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
