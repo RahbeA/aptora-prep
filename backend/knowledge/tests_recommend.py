@@ -278,12 +278,12 @@ class CrossExamTests(TestCase):
         u = student(f"{exam}@example.com", exam=exam)
         know(u, **{DEP.replace("-", "_"): 0.3})
         legacy_content(other, "sat" if exam == "act" else "act")
-        self.assertIsNone(recommender.next_up(u)["pick"])
+        self.assertTrue(recommender.next_up(u)["pick"].get("fallback"))
         game = [{"id": "km-game", "kind": "game", "name": "Other game", "skills": frozenset({DEP}),
                  "placements": frozenset({"practice"}), "test": "SAT" if exam == "act" else "ACT", "status": "ready"}]
         content.clear_cache()
         with patch.object(content.FixtureProvider, "interactives", game):
-            self.assertIsNone(recommender.next_up(u)["pick"])
+            self.assertTrue(recommender.next_up(u)["pick"].get("fallback"))
         content.clear_cache()
         les = legacy_content(own, exam)
         pick = recommender.next_up(u)["pick"]
@@ -308,7 +308,7 @@ class DraftTests(TestCase):
         les = map_lesson(DEP)
         self.assertEqual(recommender.next_up(u)["pick"]["kind"], "lesson")
         Lesson.all_objects.filter(pk=les.pk).update(status="draft")
-        self.assertIsNone(recommender.next_up(u)["pick"])
+        self.assertTrue(recommender.next_up(u)["pick"].get("fallback"))
 
 
 class DailyGoalFitTests(TestCase):
@@ -339,14 +339,14 @@ class ReviewAndTimedTests(TestCase):
         self.assertEqual((pick["kind"], pick["start"]), ("review", {"mode": "review"}))
         self.assertEqual(pick["reason"], "2 questions you missed are due for review today.")
         ReviewItem.objects.filter(user=u).update(last_right_on=timezone.localdate())  # already right today
-        self.assertIsNone(recommender.next_up(u)["pick"])
+        self.assertTrue(recommender.next_up(u)["pick"].get("fallback"))
 
     def test_review_counts_this_tests_items_only(self):
         u = student()
         know(u)
         sat_q = legacy_content("km-sat-review", "sat") and Question.objects.get(slug="km-q-km-sat-review")
         ReviewItem.objects.create(user=u, question=sat_q, times_missed=1, last_missed_at=timezone.now())
-        self.assertIsNone(recommender.next_up(u)["pick"])  # only an SAT item is due: nothing for the ACT student
+        self.assertTrue(recommender.next_up(u)["pick"].get("fallback"))  # only an SAT item is due: nothing for the ACT student
         ReviewItem.objects.create(user=u, question=question(MATH_SLUGS[0]), times_missed=1, last_missed_at=timezone.now())
         self.assertEqual(recommender.next_up(u)["pick"]["reason"], "1 question you missed is due for review today.")
 
@@ -386,7 +386,7 @@ class FullLengthTests(TestCase):
         done = Attempt.objects.create(user=self.u, exam="act", kind=Attempt.Kind.FULL_LENGTH, time_limit=1, time_left=0,
                                       status=Attempt.Status.SUBMITTED)
         Attempt.objects.filter(pk=done.pk).update(submitted_at=timezone.now() - timedelta(days=5))
-        self.assertTrue(recommender.next_up(self.u)["pick"].get("fallback"))  # nothing real: the fallback pick  # took one 5 days ago
+        self.assertTrue(recommender.next_up(self.u)["pick"].get("fallback"))  # took one 5 days ago: nothing real left
         Attempt.objects.filter(pk=done.pk).update(submitted_at=timezone.now() - timedelta(days=16))
         self.assertEqual(recommender.next_up(self.u)["pick"]["reason"],
                          "Your ACT is in 30 days and your last full practice test was 16 days ago.")
@@ -395,7 +395,8 @@ class FullLengthTests(TestCase):
     def test_none_in_the_last_seven_days(self, _live):
         for days, kind in ((8, "full_length"), (7, None), (2, None)):
             StudyProfile.objects.filter(user=self.u).update(test_date=timezone.localdate() + timedelta(days=days))
-            self.assertEqual((recommender.next_up(self.u)["pick"] or {}).get("kind"), kind, days)
+            pick = recommender.next_up(self.u)["pick"]
+            self.assertEqual(None if pick.get("fallback") else pick["kind"], kind, days)
 
     @patch.object(recommender, "runner_live", return_value=True)
     def test_not_due_far_from_the_test_or_without_a_date(self, _live):

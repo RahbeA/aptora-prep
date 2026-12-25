@@ -3,9 +3,10 @@
 rollout. Keep the two in step.
 
 A flag with no ops row falls back to DEFAULTS (overridable per environment with the optional
-`KNOWLEDGE_FLAG_DEFAULTS` setting, a dict of key -> bool). `plan_v1` defaults on: migration knowledge 0006 also
-inserts or enables its row, so the ops console shows it and can switch it off. A row that exists always wins,
-so an ops admin who disables it turns it off."""
+`KNOWLEDGE_FLAG_DEFAULTS` setting, a dict of key -> bool). `plan_v1` defaults on. A row that exists always
+wins, so an ops admin turns plan v1 off by adding a `plan_v1` flag left disabled (or with a lower rollout).
+There is deliberately no data migration for it: a row inserted by `migrate` would differ between the SQLite
+copy and the freshly migrated Postgres in the cutover (ops/tests_cutover, pg_verify_cutover)."""
 from django.conf import settings
 
 DEFAULTS = {"plan_v1": True}

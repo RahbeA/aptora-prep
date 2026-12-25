@@ -55,8 +55,7 @@ def flag_off():
 class FlagTests(TestCase):
     def test_on_by_default_off_by_ops_row_or_rollout(self):
         u = student(daily=20)
-        row = FeatureFlag.objects.get(key=plan.FLAG)  # migration knowledge 0006 inserts it, on at 100%
-        self.assertEqual((row.enabled, row.rollout), (True, 100))
+        self.assertFalse(FeatureFlag.objects.filter(key=plan.FLAG).exists())  # no row, no data migration
         self.assertTrue(plan.today(u)["enabled"])
         flag_off()
         self.assertEqual(plan.today(u), {"enabled": False, "items": []})
@@ -65,27 +64,13 @@ class FlagTests(TestCase):
         flag_on(rollout=100)
         self.assertTrue(plan.today(u)["enabled"])
 
-    def test_no_row_falls_back_to_the_code_default_and_the_setting(self):
+    def test_the_setting_overrides_the_code_default(self):
         u = student(daily=20)
-        FeatureFlag.objects.filter(key=plan.FLAG).delete()
-        self.assertTrue(plan.today(u)["enabled"])
         with self.settings(KNOWLEDGE_FLAG_DEFAULTS={plan.FLAG: False}):
             self.assertFalse(plan.today(u)["enabled"])
         from .flags import is_on
 
         self.assertFalse(is_on("some-other-flag", u))  # flags without a default stay off
-
-    def test_migration_enables_an_existing_disabled_row(self):
-        import importlib
-
-        from django.apps import apps as live_apps
-
-        mig = importlib.import_module("knowledge.migrations.0006_plan_v1_on")
-        FeatureFlag.objects.filter(key=plan.FLAG).update(enabled=False, rollout=20, description="ops note")
-        mig.enable(live_apps, None)
-        row = FeatureFlag.objects.get(key=plan.FLAG)
-        self.assertEqual((row.enabled, row.rollout, row.description), (True, 100, "ops note"))
-        self.assertEqual(FeatureFlag.objects.filter(key=plan.FLAG).count(), 1)
 
     def test_api(self):
         u = student(daily=20)

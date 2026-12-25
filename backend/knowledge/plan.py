@@ -107,7 +107,7 @@ def build(user, today=None):
 
 def today(user):
     """The plan for the home hub, or {"enabled": False, "items": []} while the flag is off for this user. The flag
-    is on by default (flags.DEFAULTS and migration knowledge 0006); a disabled ops row turns it off."""
+    is on by default (flags.DEFAULTS); a disabled ops row turns it off."""
     if not is_on(FLAG, user):
         return {"enabled": False, "items": []}
     return build(user)

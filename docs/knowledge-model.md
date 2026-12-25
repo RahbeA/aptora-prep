@@ -360,7 +360,13 @@ Untagged items are skipped, so these two flags stay off until both exist.
           "reason": "Factoring comes first: it's a prerequisite for Solving quadratics by factoring, which could add about 0.4 points to your predicted ACT composite."}}
 ```
 
-`kind` is one of `diagnostic`, `full_length`, `section_test`, `strategy`, `review`, `timed_set`, `lesson`, `video`, `simulator`, `game` or `practice`. `section_test` is what a free-plan student gets instead of a due full-length test once their free one is used (while billing is on). It is ranked with the other picks, never a gate, and isn't suggested again for 14 days after a section test is submitted. `start`, when present, is the POST body for `/api/learning/practice/sessions/`. `pick` is `null` when nothing can be assigned. The test is the student's `StudyProfile.primary_exam` (the lead exam for "Both"; the SAT when there is no profile or the student is unsure).
+`kind` is one of `diagnostic`, `full_length`, `section_test`, `strategy`, `review`, `timed_set`, `lesson`, `video`, `simulator`, `game`, `practice` or `course`. `section_test` is what a free-plan student gets instead of a due full-length test once their free one is used (while billing is on). It is ranked with the other picks, never a gate, and isn't suggested again for 14 days after a section test is submitted. `start`, when present, is the POST body for `/api/learning/practice/sessions/`.
+
+**Fallback (little or no published content).** When no candidate below has content (at launch almost nothing is published), the ranking is one fallback pick with `"fallback": true`, so the card is never empty:
+- **mixed practice** (`kind: "practice"`, `to: "/app/practice"`, `start: {"mode": "pick"}`) while the test has any practice-pool questions: "No lesson or skill set is ready for your weakest skills yet, so a mixed practice set is next." (or, when every skill is Mastered, "...so a mixed practice set keeps it fresh.");
+- else **the course page** (`kind: "course"`, `to: "/app/courses"`, no length): "Your course page lists every lesson that's ready right now."
+
+A due mistake review, a pacing timed set or a habit fix is real content, so any of them comes before the fallback. `LittleContentTests` (`tests_nextup_wire.py`) covers it. The test is the student's `StudyProfile.primary_exam` (the lead exam for "Both"; the SAT when there is no profile or the student is unsure).
 
 **Order of decisions.**
 1. **Diagnostic.** If the student has no submitted diagnostic for their test, the pick is the diagnostic: take it, or finish the one in progress. Without one there is no evidence to rank by.
@@ -416,7 +422,9 @@ Untagged items are skipped, so these two flags stay off until both exist.
 
 ## 9. Plan v1 (`knowledge/plan.py`, flag `plan_v1`)
 
-`GET /api/knowledge/plan/` (students only) returns today's items filling the daily goal. While the ops feature flag `plan_v1` is off for the student, it returns `{"enabled": false, "items": []}` and the home hub keeps its current plan. The flag check follows the same rollout rule as `/api/status/`: `knowledge/flags.py`.
+`GET /api/knowledge/plan/` (students only) returns today's items filling the daily goal. While the ops feature flag `plan_v1` is off for the student, it returns `{"enabled": false, "items": []}` and the home hub shows the older rule-based plan (`learning.services.plan_for`). The flag check follows the same rollout rule as `/api/status/`: `knowledge/flags.py`.
+
+**On by default.** `plan_v1` is on for everyone. Migration `knowledge 0006_plan_v1_on` inserts the ops row enabled at 100%, or enables an existing row and rolls it out to 100%; it never deletes or edits anything else. A flag with no row uses `flags.DEFAULTS` (`plan_v1: True`), which a `KNOWLEDGE_FLAG_DEFAULTS` setting can override. A row always wins, so switching it off in the ops console turns plan v1 off.
 
 ```json
 {"enabled": true, "test": "ACT", "basis": "predicted_points", "daily_minutes": 20, "done_minutes": 0, "goal_met": false,
@@ -445,12 +453,31 @@ Items take the same shape as the next-up pick.
 **Fill:**
 1. Go down the recommender's ranking. An item goes in when the plan stays within the limit. Only one item per skill.
 2. If 4 or more minutes of the budget are left, add a top-up: a skill-practice set on the weakest skill that has practice questions. It is the largest length (20, 10 or 5 questions) that fits the remainder plus one minute for rounding, and that still fits under the limit.
-3. If nothing fits, the plan is empty for today. Next-up still offers its single pick.
+3. If nothing fits, the plan is empty for today. Next-up still offers its single pick, and the home hub shows the older plan (or that pick) instead of an empty list.
 4. **Gates:** when the diagnostic or a due full-length test is the pick, it is the whole plan, and it may run past the limit. Each is a single item the student starts deliberately (`FillTests.test_gates_may_run_past_the_limit`).
+5. **Fallback:** when the ranking is only the fallback pick (section 8), that pick is the whole plan, like a gate.
 
 **Acceptance:** a student with 20 daily minutes gets about 20 minutes of items:
 - on test fixtures: `FillTests.test_twenty_daily_minutes_gets_about_twenty_minutes`;
 - on real content (`load_content` lessons and practice plus form A01), for an ACT and an SAT student: `RealContentTests`. The total is between 16 and 23 minutes, and no item belongs to the other exam: not its `to` path, its `start.skill`, a practice URL's `skill=` or a lesson URL's slug, checked over the plan and every ranked pick.
+
+## 9a. Where the app uses next-up and plan v1
+
+`frontend/src/lib/knowledge.ts` has `nextUp()`, `plan()` and `dxPriorities()`, typed to the responses above. Every link to a pick goes through `components/app/PickLink.tsx`: the `href` is always the pick's `to` (a real page), and a pick with `start` opens that practice session directly, falling back to `to` if it can't start.
+
+**Home hub** (`pages/app/Dashboard.tsx`), once the diagnostic is submitted:
+- **Next-up card** (the navy card at the top): the next-up pick's title, its length, "Why this:" and the pick's reason, and a button by kind ("Start lesson", "Watch video", "Start review"...). Before the diagnostic it still sends the student to the diagnostic.
+- **Today's plan**, in order of what is available: plan v1's items (each with its length and reason); "You met today's goal" when plan v1 says `goal_met`; the older `plan_for` list from `/api/learning/summary/` when plan v1 is off, failed or returned nothing; the next-up pick alone; the course page. It is never an empty list.
+
+**Lesson end** (`pages/app/Lesson.tsx`, the "Lesson complete" screen): asks next-up after the lesson is saved, so the lesson's own checks already count. It shows the pick and its reason with its button, unless the pick is this lesson. The course order's next lesson (`Lesson.next`) stays as a second button, and is the main one when next-up isn't available.
+
+**ACT-DX1 results** (`pages/app/Results.tsx`): `GET /api/knowledge/dx-priorities/<attempt id>/` (students only; another student's attempt is a 404) returns `priorities.focus_first` in order, each with a `pick` (`knowledge/links.py`):
+1. the recommender's best non-fallback pick on one of the category's skills (the course-map tags of the diagnostic's own questions in that category), or one whose dependent is one of them;
+2. else skill practice on one of those questions' app skills that has practice questions;
+3. else `null`: the priority stays plain text, never a dead link.
+The page also has **Start my plan**: plan v1's first item, else the home hub.
+
+**Both models still run side by side.** The rule-based `learning/mastery.py` (levels from `SkillMastery`) still drives the course map, skill pages, lesson locks, `learning/courses.py up_next` (course and unit pages, practice home) and `plan_for` (the hub's fallback plan). The knowledge model drives next-up, plan v1, the predicted score and the Progress page's habits. Removing `mastery.py` is a later PR.
 
 ## 10. Content feedback (`knowledge/feedback.py`, weekly)
 
