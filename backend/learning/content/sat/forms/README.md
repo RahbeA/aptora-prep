@@ -14,7 +14,7 @@ sat/forms/S01/scoring.json
 sat/forms/S01/solutions/reading_writing.json
 sat/forms/S01/solutions/math.json
 ```
-Form folders are `S01` to `S20`; the validator rejects any other code. `fixtures/S99/` is a tiny example form for the tests only (two questions a module), so it shows every field. It is not a real form and nothing loads it (`validate_forms.py --root .../fixtures --fixture` allows it).
+Form folders are `S01` to `S20`; the validator rejects any other code. `fixtures/S99/` is a tiny example form for the tests only (two questions a module), so it shows every field. It is not a real form and nothing loads it. `validate_forms.py --root .../fixtures --fixture` accepts its form code, but it still fails on module length; the tests copy it out to full length first.
 
 ## Test shape (content/videos/facts.md)
 | Section | Modules | Questions a module | Minutes a module |
@@ -82,7 +82,7 @@ Passage IDs are `<form>-<module>-P<nn>` in module order, for example `S01-RW1-P0
 
 Trap codes come from `content/course-map/traps.csv` and must fit the question's section: the trap's row lists the skill, or another skill of the same section on SAT or BOTH (the same rule as `validate_drafts.py`).
 
-No letter may be the key for more than 40% of a module's multiple-choice questions.
+No letter may be the key for more than 40% of a module's multiple-choice questions. (The check skips a module with fewer than 8 multiple-choice questions, such as the fixture.)
 
 ### Student-produced responses
 These follow the Bluebook entry rules in facts.md:
