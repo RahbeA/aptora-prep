@@ -10,6 +10,7 @@ import { useTitle } from "../../components/learn/bits";
 import { useLoad } from "../../lib/courses";
 import { fmtDate, learning, loadSummary, useSummary } from "../../lib/learning";
 import { days, progressApi, type Achievements, type Goals, type ProgressData } from "../../lib/progress";
+import { firstBadgeHint } from "../../lib/progressView";
 import { paths } from "../../routes";
 
 // ============================================================================================
@@ -410,14 +411,6 @@ const BADGE_ICONS: Record<string, typeof Flag> = {
   award: Award, footprints: Footprints, layers: Layers, flame: Flame, zap: Zap, "book-open": BookOpen, trophy: Trophy,
   "gamepad-2": Gamepad2, "clipboard-check": ClipboardCheck, "rotate-ccw": RotateCcw, "trending-up": TrendingUp, target: Target,
 };
-
-/** With nothing earned yet: name the badge the student is closest to, from the real counts, or how badges are earned. */
-export function firstBadgeHint(a: Achievements): string {
-  const open = a.groups.flatMap((g) => g.items).filter((it) => !it.earned && it.current > 0 && it.total > 0);
-  const near = open.sort((x, y) => y.current / y.total - x.current / x.total)[0];
-  return near ? `Closest: ${near.name}, ${near.current} of ${near.total}. ${near.desc}.`
-    : "The quickest ones: reach Familiar on a skill, take a diagnostic or study 3 days in a row.";
-}
 
 function AchievementsBody() {
   const { data, error, reload } = useLoad("achievements", progressApi.achievements);

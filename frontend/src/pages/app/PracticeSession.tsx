@@ -297,7 +297,9 @@ function Done({ session, result }: { session: Session; result: Finish }) {
           {[
             result.answered < result.total && result.answered > 0 ? `You answered ${result.answered} of ${result.total}.` : "",
             result.missed ? `${result.missed} missed question${result.missed === 1 ? " was" : "s were"} added to Mistake review. Get each right twice, on different days, to clear it.`
-              : result.answered ? "No misses this time." : "You didn't answer any questions in this session.",
+              : result.answered ? (session.mode === "review"
+                ? "No misses this time. Each one you got right today is a step closer to cleared: right twice, on different days, clears it. Anything still open comes back tomorrow."
+                : "No misses this time.") : "You didn't answer any questions in this session.",
           ].filter(Boolean).join(" ")}
         </p>
         {session.deferred || session.mode === "timed" ? <Answers result={result} /> : null}

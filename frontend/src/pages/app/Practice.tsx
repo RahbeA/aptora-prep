@@ -353,7 +353,8 @@ function ReviewBody() {
   const all = d.items.filter((m) => exam === "All" || m.exam === exam);
   const by = { all: all.filter((m) => m.missed), recent: all.filter((m) => m.missed && m.recent), repeat: all.filter((m) => m.missed && m.times > 1), saved: all.filter((m) => m.saved) };
   const list = by[tab];
-  const n = Math.min(10, d.due || d.to_review);
+  const n = Math.min(10, d.due); // only what is due: a second right answer on the same day doesn't count toward clearing
+  const waiting = d.due === 0 && d.to_review > 0; // all answered right today, back tomorrow
   const max = Math.max(1, ...d.skills.map((s) => s.count));
   const delta = d.cleared_week - d.cleared_prev_week;
   return (
@@ -362,9 +363,10 @@ function ReviewBody() {
         <div className="flex min-w-0 flex-[2_1_420px] flex-wrap items-center gap-[18px] rounded-2xl bg-navy p-5 text-white">
           <Ace skin="student" mood={d.to_review ? "encouraging" : "happy"} name="review" className="size-16 shrink-0" />
           <div className="flex flex-[1_1_240px] flex-col gap-1">
-            <span className="text-xs font-semibold text-[#93c5fd]">{n ? `Recommended review · about ${Math.max(2, Math.round(n * 1.3))} min` : "All caught up"}</span>
+            <span className="text-xs font-semibold text-[#93c5fd]">{n ? `Recommended review · about ${Math.max(2, Math.round(n * 1.3))} min` : waiting ? "Done for today" : "All caught up"}</span>
             <span className="font-display text-xl font-bold leading-[1.25]">
-              {d.focus && d.focus.misses > 1 ? `You've missed ${d.focus.skill} ${d.focus.misses} times this week. Start there.`
+              {waiting ? `You got ${d.to_review === 1 ? "your open question" : `all ${d.to_review} open questions`} right today. ${d.to_review === 1 ? "It comes" : "They come"} back tomorrow: a second right answer on a different day clears ${d.to_review === 1 ? "it" : "them"}.`
+                : d.focus && d.focus.misses > 1 ? `You've missed ${d.focus.skill} ${d.focus.misses} times this week. Start there.`
                 : d.to_review ? "Clear today's questions while the explanations are fresh." : "Nothing to review. Missed questions will show up here."}
             </span>
           </div>
