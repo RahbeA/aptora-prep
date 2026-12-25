@@ -178,15 +178,16 @@ class DiagnosticFlowTests(TestCase):
         ids = attempt.question_ids
         answers = {str(q.id): q.answer for q in Question.objects.filter(id__in=ids)}
         r = self.post(f"/api/learning/attempts/{a}/save/", answers=answers, marked=[ids[0], 999999],
-                      time_left=attempt.time_limit - 120, elapsed=10_000, begin=True)
+                      elapsed=10_000, begin=True)
         self.assertEqual(r.status_code, 200)
         attempt.refresh_from_db()
         self.assertEqual(attempt.marked, [ids[0]])  # unknown ids dropped
         self.assertEqual(DailyActivity.objects.get(user=self.user).seconds, 300)  # capped per save
-        # The clock never runs back up.
+        # The server owns the clock (tests_sat_dx_clock): two minutes in, a client can't send it back up.
+        Attempt.objects.filter(pk=a).update(module_started_at=timezone.now() - timedelta(seconds=120))
         self.post(f"/api/learning/attempts/{a}/save/", time_left=attempt.time_limit)
         attempt.refresh_from_db()
-        self.assertEqual(attempt.time_left, attempt.time_limit - 120)
+        self.assertLessEqual(attempt.time_left, attempt.time_limit - 120)
         self.assertFalse(self.post(f"/api/learning/attempts/{a}/submit/").json()["done"])
         # Module 1 is locked: answers for it are ignored now.
         self.post(f"/api/learning/attempts/{a}/save/", answers={str(ids[0]): (attempt.answers[str(ids[0])] + 1) % 4})

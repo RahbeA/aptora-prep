@@ -178,7 +178,11 @@ def own_attempt(request, pk):
 
 class AttemptView(StudentView):
     def get(self, request, pk):
-        return Response(services.runner_payload(own_attempt(request, pk)))
+        from learning import sat_dx
+
+        # An adaptive SAT module whose time ran out is submitted here (with what was saved), so a reload after
+        # the deadline lands on the next module's intro, or on the results.
+        return Response(services.runner_payload(sat_dx.maybe_autosubmit(own_attempt(request, pk))))
 
 
 class AnswerValueField(serializers.Field):
@@ -209,12 +213,18 @@ class SaveSerializer(serializers.Serializer):
 
 
 class SaveAttemptView(StudentView):
-    """Autosave. Answers are only accepted for this attempt's questions; the clock only runs down.
+    """Autosave. Answers are only accepted for this attempt's questions.
+
+    An adaptive SAT sitting's clock is the server's (sat_dx): the client's time_left is ignored, a save after
+    the open module's deadline is refused (409, code "time_up") and that module is submitted with the answers
+    saved before it. Other sittings keep the older rule: the client's clock only runs down.
 
     Runs under the sitting's row lock (the same one submit and grade() take) and writes only its own fields,
     so a save racing the final submit can never reopen a graded sitting or land answers in a closed module."""
 
     def post(self, request, pk):
+        from learning import sat_dx
+
         own_attempt(request, pk)  # 404 for someone else's sitting or a practice test
         ser = SaveSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
@@ -223,8 +233,14 @@ class SaveAttemptView(StudentView):
             attempt = Attempt.objects.select_for_update().get(pk=pk)
             if attempt.status != Attempt.Status.IN_PROGRESS:
                 return Response({"detail": "This test has already been submitted."}, status=status.HTTP_409_CONFLICT)
-            time_left = self._save(attempt, data)
+            late = sat_dx.expired(attempt) if sat_dx.is_sat_dx(attempt) else False
+            if late:
+                sat_dx.submit_module(attempt, expected=attempt.current_module)
+            else:
+                time_left = self._save(attempt, data)
         services.record_study(request.user, data["elapsed"])
+        if late:  # outside the block, so the timed-out submit above commits
+            raise sat_dx.TimeUp()
         return Response({"ok": True, "time_left": time_left})
 
     @staticmethod
@@ -235,7 +251,8 @@ class SaveAttemptView(StudentView):
         # An adaptive sitting only takes answers for the open module; earlier modules are locked.
         open_ids = sat_dx.current_ids(attempt) if adaptive else attempt.question_ids
         ids = set(open_ids)
-        if adaptive and data["begin"]:
+        # Answering starts the clock too, so a client that never sends begin can't sit an untimed module.
+        if adaptive and (data["begin"] or any(ascii_int(k) in ids for k in data.get("answers") or {})):
             sat_dx.begin(attempt)
         if "answers" in data:
             spr = set(QuestionModel.objects.filter(id__in=ids, spr_answers__isnull=False).exclude(spr_answers=[])
@@ -256,7 +273,9 @@ class SaveAttemptView(StudentView):
         if "current" in data:
             # len(question_ids) means "on the review page", so a reload resumes there.
             attempt.current = min(data["current"], len(open_ids))
-        if "time_left" in data:
+        if adaptive:
+            attempt.time_left = sat_dx.remaining_seconds(attempt)
+        elif "time_left" in data:
             attempt.time_left = min(attempt.time_left, data["time_left"])
         # Only this view's fields: never status, results or the module bookkeeping that submit owns.
         attempt.save(update_fields=["answers", "marked", "current", "time_left"])
@@ -277,6 +296,15 @@ class SubmitAttemptView(StudentView):
         if attempt.status == Attempt.Status.IN_PROGRESS:
             services.grade(attempt)  # locks and re-checks the status itself
         return Response({"id": attempt.id, "done": True})
+
+
+class AttemptToolsView(StudentView):
+    """PUT an eliminator or highlighter update for the open SAT-DX1 module (see learning.test_tools.apply)."""
+
+    def put(self, request, pk):
+        from learning import sat_dx
+
+        return Response({"tools": sat_dx.save_tools(own_attempt(request, pk), request.data)})
 
 
 class ResultsView(StudentView):
@@ -1059,6 +1087,15 @@ class SatTestGraphView(ActTestGraphView):
 
     def save_graph(self, request, pk, question, data):
         sat_runner.save_graph(_own_sat_test(request, pk), question, data.get("graph"), test_tools.order(data))
+
+
+class AttemptGraphView(ActTestGraphView):
+    """PUT {"question": id, "graph": <Desmos state> | null}: a SAT-DX1 Math question's calculator graph."""
+
+    def save_graph(self, request, pk, question, data):
+        from learning import sat_dx
+
+        sat_dx.save_graph(own_attempt(request, pk), question, data.get("graph"), test_tools.order(data))
 
 
 class SatTestToolsView(ActTestView):

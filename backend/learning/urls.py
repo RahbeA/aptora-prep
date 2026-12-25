@@ -41,6 +41,8 @@ urlpatterns = [
     path("attempts/<int:pk>/", views.AttemptView.as_view()),
     path("attempts/<int:pk>/save/", views.SaveAttemptView.as_view()),
     path("attempts/<int:pk>/submit/", views.SubmitAttemptView.as_view()),
+    path("attempts/<int:pk>/tools/", views.AttemptToolsView.as_view()),
+    path("attempts/<int:pk>/graph/", views.AttemptGraphView.as_view()),
     path("attempts/<int:pk>/results/", views.ResultsView.as_view()),
     path("courses/", views.CoursesView.as_view()),
     path("courses/<slug:slug>/", views.CourseView.as_view()),
