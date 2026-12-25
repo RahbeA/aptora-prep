@@ -3,12 +3,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { Ace } from "../../components/Ace";
 import { Guard } from "../../components/app/AppShell";
+import { PickLink } from "../../components/app/PickLink";
 import { CardSkeleton, ErrorState, LockedCard } from "../../components/ds/feedback";
 import { blockFor } from "../../components/learn/blocks/registry";
 import { Segs, useMinWidth, useTitle } from "../../components/learn/bits";
 import { DesmosCalculator } from "../../components/learn/DesmosCalculator";
 import { ApiError } from "../../lib/api";
 import { courses, levelName, useLoad, type Completion, type Lesson } from "../../lib/courses";
+import { knowledgeApi, PICK_CTA, pickHeading, type Pick } from "../../lib/knowledge";
 import { loadSummary } from "../../lib/learning";
 import { paths } from "../../routes";
 import NotFound from "../NotFound";
@@ -247,8 +249,22 @@ function Player({ lesson }: { lesson: Lesson }) {
   );
 }
 
+/** What's next after a lesson: the recommender's pick from live knowledge (this lesson's checks included), unless
+ *  it's this lesson again; null while loading or when next-up is unavailable (then the course order's next lesson). */
+function useNextPick(lesson: Lesson) {
+  const [pick, setPick] = useState<Pick | null>(null);
+  useEffect(() => {
+    let live = true;
+    knowledgeApi.nextUp().then((r) => live && r.pick && r.pick.to !== paths.lesson(lesson.slug) && setPick(r.pick), () => {});
+    return () => { live = false; };
+  }, [lesson.slug]);
+  return pick;
+}
+
 function Complete({ lesson, result }: { lesson: Lesson; result: Completion | null }) {
   const skill = lesson.skills[0];
+  const pick = useNextPick(lesson);
+  const nextLesson = lesson.next && (!pick || pick.to !== paths.lesson(lesson.next.slug)) ? lesson.next : null;
   return (
     <div className="flex flex-col items-center gap-4 py-6 text-center">
       <Ace skin="student" mood="proud" intro="celebrate" className="size-[120px] shrink-0" />
@@ -265,11 +281,21 @@ function Complete({ lesson, result }: { lesson: Lesson; result: Completion | nul
           {result.xp > 0 && <span className="rounded-xl bg-[#fffaf0] px-3.5 py-2.5 text-sm font-semibold text-amber-700">+{result.xp} XP</span>}
         </div>
       )}
+      {pick && (
+        <div className="mt-2 flex w-full max-w-[520px] flex-col gap-1.5 rounded-2xl border border-line bg-[#f5f8ff] p-4 text-left" data-testid="lesson-next-up">
+          <span className="text-xs font-bold tracking-[0.07em] text-blue-deep">UP NEXT{pick.minutes ? ` · ${pick.minutes} MIN` : ""}</span>
+          <span className="font-display text-lg font-bold leading-tight">{pickHeading(pick)}</span>
+          <span className="text-sm text-slate-600">{pick.reason}</span>
+        </div>
+      )}
       <div className="mt-2 flex flex-wrap justify-center gap-2.5">
-        {lesson.next ? (
-          <Link to={paths.lesson(lesson.next.slug)} className="btn btn-primary min-h-[50px] px-[22px]">Next lesson: {lesson.next.title}</Link>
-        ) : (
+        {pick ? (
+          <PickLink pick={pick} testId="lesson-next-up-cta" className="btn btn-primary min-h-[50px] px-[22px]">{PICK_CTA[pick.kind]}</PickLink>
+        ) : !nextLesson ? (
           <Link to={paths.forCourse(paths.courses, lesson.course.slug)} className="btn btn-primary min-h-[50px] px-[22px]">Back to your path</Link>
+        ) : null}
+        {nextLesson && (
+          <Link to={paths.lesson(nextLesson.slug)} className={`btn ${pick ? "btn-secondary px-5" : "btn-primary px-[22px]"} min-h-[50px]`}>Next lesson: {nextLesson.title}</Link>
         )}
         <Link to={paths.chapter(lesson.chapter.slug)} className="btn btn-secondary min-h-[50px] px-5">Back to chapter</Link>
       </div>
