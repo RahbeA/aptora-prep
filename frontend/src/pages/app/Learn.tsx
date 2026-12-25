@@ -258,6 +258,9 @@ function PathView({ index, course, onPick }: { index: CourseIndex; course: Cours
                 </span>
               </a>
             ))}
+            <Link to={paths.course(course.slug)} className="flex items-center gap-1.5 border-t border-slate-100 pt-3 text-sm font-semibold">
+              Course details<ArrowRight className="size-[15px]" aria-hidden="true" />
+            </Link>
           </div>
           <div className="flex flex-wrap gap-4 px-1.5 text-xs text-slate">
             <span className="flex items-center gap-1.5"><span className="size-3 rounded-full bg-navy" />Mastered</span>
@@ -266,6 +269,162 @@ function PathView({ index, course, onPick }: { index: CourseIndex; course: Cours
           </div>
         </aside>
       )}
+    </div>
+  );
+}
+
+// ============================================================================================
+// Course details
+// ============================================================================================
+
+export function CoursePage() {
+  return (
+    <AppShell role="student">
+      <CourseDetails />
+    </AppShell>
+  );
+}
+
+const CARD: Record<ChapterRow["status"], string> = {
+  mastered: "bg-navy text-white border border-navy",
+  current: "bg-white text-navy border-2 border-blue-deep",
+  in_progress: "bg-white text-navy border border-line",
+  not_started: "bg-white text-navy border-[1.5px] border-dashed border-slate-300",
+  locked: "bg-slate-100 text-slate-400 border border-line",
+};
+
+function CourseDetails() {
+  const { course: slug } = useParams();
+  const { data: c, error, notFound, reload } = useLoad(slug ?? null, () => courses.course(slug!));
+  useTitle(c?.title);
+  if (notFound) return <NotFound />;
+  if (error) return <ErrorState title="Couldn't load this course" onRetry={reload} />;
+  if (!c) return <Loading />;
+  const n = c.next;
+  return (
+    <div className="flex flex-col gap-[22px]">
+      <Crumbs items={[{ label: "Courses", to: `${paths.courses}?course=${c.slug}` }, { label: c.exam_label }, { label: c.title }]} />
+      <section className="flex flex-wrap items-center gap-7 rounded-[18px] border border-line bg-white p-6">
+        <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-2.5">
+          <h1 className="text-[34px] font-extrabold tracking-[-0.025em]">{c.title}</h1>
+          <p className="max-w-[560px] leading-relaxed text-slate">
+            {c.description} {plural(c.units.length, "unit")}, {plural(c.chapters, "chapter")}, {plural(c.counts.skills, "skill")} and {plural(c.lessons_total, "lesson")} so far
+            {c.minutes_left ? `, with about ${c.minutes_left >= 90 ? `${Math.round(c.minutes_left / 60)} hours` : `${c.minutes_left} minutes`} of lessons left.` : "."}
+          </p>
+          <div className="mt-1 flex flex-wrap gap-[18px] text-[13px] text-slate-600">
+            <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-[3px] bg-navy" />{c.counts.mastered} mastered</span>
+            <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-[3px] bg-blue" />{c.counts.in_progress} in progress</span>
+            <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-[3px] bg-line" />{c.counts.not_started} not started</span>
+          </div>
+        </div>
+        <div className="flex flex-[0_1_300px] flex-col gap-2">
+          <div className="flex items-baseline justify-between">
+            <span className="text-[13px] text-slate">Course mastery</span>
+            <span className="font-display text-[32px] font-extrabold">{c.pct}%</span>
+          </div>
+          <ProgressBar mastered={c.mastered_pct} inProgress={c.learning_pct} label="Skills mastered and in progress" className="h-2.5" />
+          <span className="text-xs text-slate">{c.lessons_done} of {plural(c.lessons_total, "lesson")} completed</span>
+        </div>
+      </section>
+
+      <div className="flex flex-wrap items-start gap-5">
+        <section className="flex min-w-0 flex-[3_1_640px] flex-col gap-3.5" aria-labelledby="map-title">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="map-title" className="text-xl font-extrabold">Course map</h2>
+            <div className="flex flex-wrap gap-3.5 text-xs text-slate">
+              <span className="flex items-center gap-[5px]"><span className="size-3 rounded bg-navy" />Mastered</span>
+              <span className="flex items-center gap-[5px]"><span className="size-3 rounded border-2 border-blue-deep" />Current</span>
+              <span className="flex items-center gap-[5px]"><span className="size-3 rounded border-[1.5px] border-dashed border-slate-400" />Not started</span>
+              <span className="flex items-center gap-[5px]"><Lock className="size-3" aria-hidden="true" />Locked</span>
+            </div>
+          </div>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3.5">
+            {c.units.map((u) => (
+              <div key={u.slug} className="flex flex-col gap-2">
+                <Link to={paths.unit(c.slug, u.slug)} className="flex flex-col gap-0.5 border-b-2 border-navy px-1 pb-1.5 text-navy">
+                  <span className="text-[11px] font-bold tracking-[0.06em] text-blue-deep">UNIT {u.n}{u.weight ? ` · ${u.weight}%` : ""}</span>
+                  <span className="flex items-baseline justify-between gap-2">
+                    <span className="font-display text-base font-bold leading-[1.2]">{u.name}</span>
+                    <span className="text-xs font-semibold text-slate">{u.pct}%</span>
+                  </span>
+                </Link>
+                {u.chapters.map((ch) => (
+                  <Link key={ch.slug} to={chapterIn(c.slug, ch.slug)} className={`flex flex-col gap-2 rounded-xl px-3 py-[11px] ${CARD[ch.status]}`}>
+                    <span className="flex items-start justify-between gap-1.5">
+                      <span className="text-[13px] font-semibold leading-[1.3]">{ch.name}</span>
+                      {ch.status === "locked" && <Lock className="size-3.5 shrink-0" aria-label="Locked" />}
+                      {ch.status === "mastered" && <CircleCheck className="size-[15px] shrink-0" aria-hidden="true" />}
+                    </span>
+                    <span className="flex items-center justify-between gap-1.5">
+                      <Segs level={ch.level} invert={ch.status === "mastered"} muted={ch.status === "locked"} />
+                      <span className={`text-[11px] font-semibold ${ch.status === "mastered" ? "text-[#93c5fd]" : ch.status === "current" ? "text-blue-deep" : "text-slate"}`}>{statusSub(ch.status, ch.level)}</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <aside className="flex min-w-0 flex-[1_1_280px] flex-col gap-3.5">
+          {n ? (
+            <div className="flex flex-col gap-2.5 rounded-2xl bg-blue-deep p-5 text-white">
+              <span className="text-xs font-semibold text-blue-100">Recommended next</span>
+              <span className="font-display text-xl font-bold leading-[1.25]">{n.resume ? "Finish: " : ""}{n.title}</span>
+              <span className="text-[13px] text-blue-100">Lesson · {n.resume ? `${n.minutes_left} min left` : `about ${n.minutes} min`} · Unit {n.unit_n}, Chapter {n.chapter_n}</span>
+              <Link to={paths.lesson(n.lesson)} className="mt-1.5 flex min-h-11 items-center justify-center rounded-xl bg-white font-display font-bold text-navy shadow-[0_3px_0_#1b46a8]">
+                {n.resume ? "Resume lesson" : "Start lesson"}
+              </Link>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-5">
+              <span className="font-display text-lg font-bold">You've done every lesson here so far</span>
+              <span className="text-[13px] text-slate">New lessons are added often. Practice keeps your skills moving toward Mastered.</span>
+            </div>
+          )}
+          {n && (
+            <div className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-[18px]">
+              <h3 className="text-base font-bold">How this course is organized</h3>
+              <dl className="flex flex-col text-[13px]">
+                {[
+                  ["Exam", c.exam_label],
+                  ["Course", c.title],
+                  ["Unit", n.unit_name],
+                  ["Chapter", n.chapter_name],
+                  ["Lesson", n.title],
+                  ["Skill", n.skill],
+                  ["Objective", n.objective],
+                  ["Activity", "Lesson, check, practice"],
+                ].map(([k, v], i, all) => (
+                  <div key={k} className="flex gap-2.5 py-1.5">
+                    <dt className="w-[84px] shrink-0 font-semibold text-slate-400">{k}</dt>
+                    <dd className={i === all.length - 1 ? "font-semibold text-navy" : "text-slate-600"}>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+          <div className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-[18px]">
+            <h3 className="text-base font-bold">Course assessments</h3>
+            {c.diagnostic ? (
+              <Link to={`/app/results/${c.diagnostic.id}`} className="flex justify-between py-1.5 text-[13px] text-navy">
+                <span>{c.exam_label} diagnostic</span>
+                <span className="text-slate">{fmtDate(c.diagnostic.date, { month: "short", day: "numeric" })}{c.diagnostic.score ? ` · ${c.diagnostic.score}` : ""}</span>
+              </Link>
+            ) : (
+              <Link to={`${paths.onboarding}?step=4`} className="flex justify-between py-1.5 text-[13px] text-navy">
+                <span>{c.exam_label} diagnostic</span><span className="font-semibold text-blue-deep">Take test</span>
+              </Link>
+            )}
+            {c.exam_label === "ACT" && (
+              <Link to={paths.actTests} className="flex justify-between py-1.5 text-[13px] text-navy">
+                <span>ACT practice tests</span><span className="font-semibold text-blue-deep">Full or by section</span>
+              </Link>
+            )}
+            <p className="text-xs text-slate">Unit tests are on the way.</p>
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }
@@ -320,6 +479,10 @@ function UnitDetails() {
   if (notFound) return <NotFound />;
   if (error) return <ErrorState title="Couldn't load this unit" onRetry={reload} />;
   if (!u) return <Loading />;
+  // One objective per chapter, in chapter order; chapters without one are left out.
+  const objectives = u.objectives
+    .map((o, i) => ({ ...o, text: (o.text ?? "").trim(), key: u.chapters[i]?.slug ?? String(i) }))
+    .filter((o) => o.text);
   return (
     <div className="flex flex-col gap-[22px]">
       <Crumbs items={[
@@ -357,12 +520,14 @@ function UnitDetails() {
           )}
         </section>
         <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-3.5">
-          <div className="flex flex-col gap-2.5 rounded-2xl border border-line bg-white p-[18px]">
-            <h3 className="text-base font-bold">Learning objectives</h3>
-            <ul className="flex flex-col gap-2 text-sm leading-[1.45]">
-              {u.objectives.map((o) => <li key={o.text} className="flex gap-2"><ObjectiveIcon level={o.level} />{o.text}</li>)}
-            </ul>
-          </div>
+          {objectives.length > 0 && (
+            <div className="flex flex-col gap-2.5 rounded-2xl border border-line bg-white p-[18px]">
+              <h3 className="text-base font-bold">Learning objectives</h3>
+              <ul className="flex flex-col gap-2 text-sm leading-[1.45]">
+                {objectives.map((o) => <li key={o.key} className="flex gap-2"><ObjectiveIcon level={o.level} />{o.text}</li>)}
+              </ul>
+            </div>
+          )}
           <div className="flex flex-col gap-2.5 rounded-2xl border border-line bg-white p-[18px]">
             <h3 className="text-base font-bold">Prerequisites</h3>
             {u.prerequisites.length ? (
