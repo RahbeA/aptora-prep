@@ -1,0 +1,326 @@
+{
+  "form": "S16",
+  "section": "math",
+  "questions": [
+    {
+      "id": "S16-M1-01",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "3x+12=x+30 gives 2x=18, x=9."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "3x+12=x+30 so 2x=18, x=9. Check: 3(13)=39=9+30."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-02",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "5400 bottles at 3 per 2 s takes 5400*2/3=3600 s = 60 min."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "5400 bottles at 2/3 s each = 3600 s = 60 min. Check: 60 min*60 s*1.5 bottles/s = 5400."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-03",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "R(2)=40*1.5^2=40*2.25=90."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "R(2)=40(1.5)^2=40(2.25)=90. Estimate: 40->60->90."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-04",
+      "key": [
+        "16"
+      ],
+      "solver_a": {
+        "answer": "16",
+        "work": "Line k: y=-2x+10, x-intercept 5; at x=1, y=8. Triangle (1,0),(5,0),(1,8) has area 0.5*4*8=16."
+      },
+      "solver_b": {
+        "answer": "16",
+        "work": "Line k: y=-2x+10, x-intercept 5; at x=1, y=8. Triangle (1,0),(5,0),(1,8): area 0.5*4*8=16."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-05",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "5p^2-2p^2=3p^2; -3p+6p=3p; 7+4=11."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "5p^2-2p^2=3p^2, -3p+6p=3p, 7+4=11. Check p=1: 9-(-8)=17=3+3+11."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-06",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "6s^2=150 so s=5; volume 125."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "6s^2=150 so s=5, V=125. Check: 6*25=150."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-07",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Bouquets brought 600, leaving 400; 400/4=100 carnations."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "60 bouquets = $600; remaining $400/4 = 100 carnations. Check 400+600=1000."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-08",
+      "key": [
+        "15"
+      ],
+      "solver_a": {
+        "answer": "15",
+        "work": "2x^2-5x-3=(2x+1)(x-3), so expression is (2x+1)(x+4)=2x^2+9x+4; sum 2+9+4=15."
+      },
+      "solver_b": {
+        "answer": "15",
+        "work": "2x^2-5x-3=(2x+1)(x-3), so expression = (2x+1)(x+4)=2x^2+9x+4, sum 15. Check x=1 in original: (-6/-2)*5=15."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-09",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Slope (51-81)/(30-10)=-1.5; 81=b-15 gives b=96, so R(t)=96-1.5t."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Slope (51-81)/(30-10)=-1.5; 81=b-15 gives b=96. Check R(30)=96-45=51."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-10",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "k+c=40 and k+3c=76 give 2c=36, c=18 canoes."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "k+c=40, k+3c=76, so 2c=36, c=18. Check 22+54=76."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-11",
+      "key": [
+        "10"
+      ],
+      "solver_a": {
+        "answer": "10",
+        "work": "Current sum 116. First 10 sorted values are at most 5, so for integer k>=6 the 11th value (median) is 6; mean (116+k)/21=6 gives k=10. k<=5 gives median 5 and k=-11 (impossible); median k would need k=5.8, not an integer."
+      },
+      "solver_b": {
+        "answer": "10",
+        "work": "Sum of 20 = 12+30+24+40+10=116. With 21 members the median is the 11th value; for integer k>=6 it is 6, so (116+k)/21=6 gives k=10 (consistent). k<=5 would need median 5 and k=-11, impossible."
+      },
+      "agree": true,
+      "notes": "After the first solve, both solvers noted that a non-integer k (5.8) also makes the mean equal the median. The stem now says k is a positive integer, and two fresh blind solvers solved the revised item."
+    },
+    {
+      "id": "S16-M1-12",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "(x-4)(2x+3)-x(x-4)=(x-4)(x+3)=0, so x=4 or x=-3."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "(x-4)(2x+3)-x(x-4)=(x-4)(x+3)=0, so x=4 or -3. Choice A loses x=-3 by dividing by x-4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-13",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Right angle at P; angle at drone has opposite side PQ=24 and hypotenuse sqrt(10^2+24^2)=26, so sin=24/26=12/13."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Right triangle legs 10 (drone to P) and 24 (P to Q), hypotenuse 26. Angle at drone has opposite side 24, so sin=24/26=12/13."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-14",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Of 76 non-sprouted seeds, 46 are grass: 46/76=23/38."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Given did not sprout (76), grass is 46: 46/76=23/38. 23/125 uses total 250 as denominator."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-15",
+      "key": [
+        "23"
+      ],
+      "solver_a": {
+        "answer": "23",
+        "work": "Remaining capacity 7500-1860=5640; 5640/240=23.5, so 23 whole bales."
+      },
+      "solver_b": {
+        "answer": "23",
+        "work": "7500-1860=5640; 5640/240=23.5, so 23 whole bales. Check 23*240=5520<=5640, 24*240=5760>5640."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-16",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "October: 0.6*4800=2880; November: 0.25*2880=720; total 3600, so 1200 remains."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "October: 0.6*4800=2880; November 0.25*2880=720; total 3600; remaining 1200."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-17",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "40n+25=45n-15 gives n=8 envelopes; seeds=40*8+25=345."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "40n+25=45n-15 gives n=8 envelopes, seeds=345. Check 45*8-15=345."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-18",
+      "key": [
+        "4"
+      ],
+      "solver_a": {
+        "answer": "4",
+        "work": "Ring area pi(100-64)=36pi; a 40 degree tile is 40/360 of it: 4pi, so k=4."
+      },
+      "solver_b": {
+        "answer": "4",
+        "work": "Ring area = pi(100-64)=36pi; 40/360=1/9 of it is 4pi, so k=4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-19",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Common denominator x^2-4: (x+5-2(x+2))/(x^2-4)=(1-x)/(x^2-4)."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Common denominator x^2-4: (x+5-2(x+2))/(x^2-4)=(1-x)/(x^2-4). Check x=0: -5/4+1=-1/4 = 1/(-4)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-20",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "If all were sports drink: 0.3*520=156 L; excess 15 L over 141, each water cup saves 0.05 L, so 15/0.05=300 water cups."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "w+s=520; if all water 130 L, extra 11 L at 0.05 per sports cup gives s=220, w=300. Check 75+66=141."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-21",
+      "key": [
+        "2"
+      ],
+      "solver_a": {
+        "answer": "2",
+        "work": "2^(1+3c)=2^(6+c/2), so 1+3c=6+c/2, 2.5c=5, c=2."
+      },
+      "solver_b": {
+        "answer": "2",
+        "work": "2^(1+3c)=2^(6+c/2) so 1+3c=6+c/2, c=2. Check f(2)=128=g(2)=64*2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S16-M1-22",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Squaring: x^2-10x+9=0, x=1 or 9. x=1 gives sqrt(9)=3 vs -3 (extraneous); x=9 gives 5=5. Only 9."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Square: 2x+7=x^2-8x+16, x^2-10x+9=0, x=1 or 9. x=1 gives 3=-3 (extraneous); x=9 gives 5=5."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
