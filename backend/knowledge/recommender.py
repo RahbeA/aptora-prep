@@ -11,6 +11,10 @@ Order of decisions:
    on the ACT reference form; without a reference form points count as 1). Habit fixes for behavior flags
    (strategy units, DESMOS videos) go first; then skill work by the state ladder in `_skill_action`, mistake
    review and pacing timed sets. Full rules: docs/knowledge-model.md section 8.
+4. **Playable now.** A pick that opens a lesson the lesson page would show as locked is swapped for the lesson of
+   its first unmet prerequisite (`_make_playable`), so no pick ever lands on a lock screen.
+5. **Diagnostic priorities lead.** For DX_LEAD_DAYS after an ACT diagnostic, the pick for its top priority goes
+   first (`_dx_lead`), so the plan starts where the results page said it would.
 """
 import math
 from dataclasses import dataclass, field, replace
@@ -42,6 +46,8 @@ PRACTICE_ITEMS = 10  # a skill-practice session's default length
 GAME_MINUTES = 2  # one 60-second round plus the results screen
 COMING_SOON = frozenset({"SCI"})  # ACT Science is "coming soon": never recommended (see learning.courses.COMING_SOON_SECTIONS)
 APP_SECTION_COMING_SOON = frozenset({"act-science"})
+DX_LEAD_DAYS = 7  # for this long after an ACT diagnostic, its top priority leads next-up and the plan
+LESSON_URL = "/app/lessons/"
 TIMED_FLAGS = ("pacing_too_slow", "blanks_left", "passage_time_overrun")
 ACT_RUNNER_URL = "/api/learning/act-tests/"  # T1's runner; full-length picks switch on when it resolves
 
@@ -121,7 +127,15 @@ def _plural(n, word, plural=None):
 
 
 def _points_text(points):
-    return f"about {points:.1f} point{'' if round(points, 1) == 1 else 's'}"
+    """A gain in whole points ("about 2 points"), or "a little" under half a point: no decimals in student copy."""
+    n = int(points + 0.5)
+    return f"about {_plural(n, 'point')}" if n >= 1 else "a little"
+
+
+def _in_ten(share):
+    """A share as "about 3 in 10" ("almost none" / "almost all" at the ends)."""
+    n = int(share * 10 + 0.5)
+    return "almost none" if n <= 0 else "almost all" if n >= 10 else f"about {n} in 10"
 
 
 # ---------- 1. Diagnostic ----------
@@ -138,7 +152,7 @@ def _diagnostic(ctx):
     if open_:
         to = "/app/act-diagnostic" if ctx.exam == "act" else f"/app/assessments/{open_.id}"
         return Pick("diagnostic", f"Finish your {ctx.test} diagnostic",
-                    f"You started the {ctx.test} diagnostic and haven't finished it yet.", minutes, to)
+                    f"You started the {ctx.test} diagnostic, so finish it to see where to begin.", minutes, to)
     to = "/app/act-diagnostic" if ctx.exam == "act" else "/app/assessments"
     return Pick("diagnostic", f"Take the {ctx.test} diagnostic",
                 f"You haven't taken the {ctx.test} diagnostic yet, and it shows where to start.", minutes, to)
@@ -173,7 +187,7 @@ def _full_length(ctx):
     runs = Attempt.objects.filter(user=ctx.user, kind=Attempt.Kind.FULL_LENGTH, exam="act")
     open_ = runs.filter(status=Attempt.Status.IN_PROGRESS).order_by("-id").first()
     if open_:
-        return Pick("full_length", "Finish your ACT practice test", "You have an ACT practice test in progress.",
+        return Pick("full_length", "Finish your ACT practice test", "You have an ACT practice test waiting to be finished.",
                     None, f"/app/act-test/{open_.id}")
     if ctx.days_left is None or not FULL_LENGTH_MIN_DAYS_LEFT < ctx.days_left <= FULL_LENGTH_WINDOW_DAYS:
         return None
@@ -198,7 +212,7 @@ def _full_length(ctx):
         if recent or not sections:
             return None
         return Pick("section_test", "Take a timed ACT section test",
-                    f"Your ACT is in {_plural(ctx.days_left, 'day')}. A timed section test keeps you practicing at test pace.",
+                    f"Your ACT is in {_plural(ctx.days_left, 'day')}, and a timed section test keeps you at test pace.",
                     sections[0].time_minutes or None, "/app/act-tests", extra={"priority": 1})
     minutes = sum(fs.time_minutes for fs in form.form_sections.select_related("section")
                   if fs.section.slug in predictor.SECTIONS) or None
@@ -223,7 +237,7 @@ class Catalog:
         self.lessons = {}  # slug -> Lesson (live only; archived and draft lessons don't exist for students)
         self.by_skill = {}  # course-map code or legacy slug -> [lesson slug, ...]
         self.strategy = []  # lessons that fix a behavior (Lesson.behaviors or their unit's behaviors)
-        for lesson in (Lesson.objects.select_related("chapter__domain__section").prefetch_related("skills")
+        for lesson in (Lesson.objects.select_related("chapter__domain__section").prefetch_related("skills", "chapter__skills")
                        .order_by("order", "id")):
             if not content.exam_matches(_lesson_exam(lesson), test):
                 continue
@@ -353,17 +367,17 @@ def _skill_action(ctx, catalog, code, p):
     failing = catalog.checks_failing(code)
     if failing and (touched or not lessons):
         missed, n = failing
-        why = f"You missed {missed} of {n} lesson checks on {info.title}, so "
+        why = f"You missed {missed} of {n} check questions on {info.title}, so "
         exp = catalog.video(code, "EXP")
         if exp:
             act = _video_action(*exp)
-            act.reason = why + "an explainer video is next."
+            act.reason = why + "this video explains it another way."
             return act
         for sim in content.ready_interactives(code, kind="simulator", placement="lesson", test=ctx.test):
             les = next((les for les in lessons), None)
             if les:
                 return Action("simulator", f"Try the {sim['name']} simulator", SIMULATOR_MINUTES,
-                              f"/app/lessons/{les.slug}", reason=why + "a simulator is next.")
+                              f"/app/lessons/{les.slug}", reason=why + "try it hands-on here.")
     for les in touched:
         if les.slug not in catalog.completed:
             return Action("lesson", f"Finish: {les.title}", les.minutes, f"/app/lessons/{les.slug}")
@@ -385,7 +399,7 @@ def _skill_action(ctx, catalog, code, p):
         return Action("timed_set", f"Timed set: {ctx.test} {SECTION_NAME[section]}",
                       practice_minutes(ctx.test, info, TIMED_SET_ITEMS), "/app/practice",
                       {"mode": "timed", "subject": slug},
-                      reason=f"You're Proficient in {info.title}, so timed questions are next.")
+                      reason=f"You're getting {info.title} right, so now try it against the clock.")
     return None
 
 
@@ -450,13 +464,13 @@ def _skill_reason(pick, basis):
     if pick.for_skill:
         dep, dep_points = content.skill(pick.for_skill).title, pick.extra.get("dep_points") or 0
         if numbers and dep_points >= 0.05:
-            return (f"{title} comes first: it's a prerequisite for {dep}, which could add {_points_text(dep_points)} "
-                    f"to your predicted ACT composite.")
-        return f"{title} comes first: it's a prerequisite for {dep}, and it isn't solid yet."
+            return (f"{title} comes first: you need it for {dep}, which could add {_points_text(dep_points)} "
+                    f"to your predicted ACT score.")
+        return f"{title} comes first: you need it for {dep}."
     own = pick.extra.get("own_points") or 0
     if numbers and own >= 0.05:
-        return f"Mastering {title} could add {_points_text(own)} to your predicted ACT composite."
-    return f"You haven't reached Proficient in {title} yet."
+        return f"Getting {title} down could add {_points_text(own)} to your predicted ACT score."
+    return f"You haven't nailed {title} yet, and this is your next step."
 
 
 # ---------- Behavior flags: strategy units and Desmos videos ----------
@@ -464,34 +478,37 @@ def _skill_reason(pick, basis):
 DESMOS_FLAGS = ("desmos_underused", "desmos_overused")
 
 
+def _slow_text(where):
+    return f"Your recent {where} answers took longer than the test clock allows."
+
+
 def _flag_share_and_reason(ctx, section, flag, detail, items):
     """(share of the section's items the habit costs, one-sentence reason). The share only orders habit
     fixes against each other and timed sets; see docs/knowledge-model.md section 8."""
     where = f"{ctx.test} {SECTION_NAME.get(section, section)}"
     if flag == "pacing_too_slow":
-        return 1 - 1 / detail["time_ratio"], f"Your recent {where} answers took {detail['time_ratio']:g} times the expected time."
+        return 1 - 1 / detail["time_ratio"], _slow_text(where)
     if flag == "pacing_too_fast":
         return ((1 - detail["accuracy"]) / 2,
-                f"Your recent {where} answers took {detail['time_ratio']:g} times the expected time, "
-                f"with {round(detail['accuracy'] * 100)}% correct.")
+                f"You rushed {where}: quick answers, {_in_ten(detail['accuracy'])} right.")
     if flag == "blanks_left":
         return detail["blanks"] / max(detail.get("items") or items, 1), \
-            f"You left {_plural(detail['blanks'], where + ' question')} blank in recent work."
+            f"You left {_plural(detail['blanks'], where + ' question')} blank recently."
     if flag == "passage_time_overrun":
         return ((1 - 1 / PASSAGE_RATIO) * detail["passages"] / max(detail["of"], 1),
                 f"You ran over time on {detail['passages']} of {detail['of']} recent {where} passages.")
     if flag == "careless_errors":
         return detail["misses"] / max(items, 1), \
-            f"You missed {detail['misses']} of {detail['items']} recent {where} questions on skills you know well."
+            f"You missed {detail['misses']} of {detail['items']} recent {where} questions on things you usually get right."
     if flag == "trap_prone":
         code, n = max(detail["traps"].items(), key=lambda kv: (kv[1], kv[0]))
-        return n / max(items, 1), f"You picked the same trap answer {n} times in recent {where} work."
+        return n / max(items, 1), f"You fell for the same kind of wrong answer {_plural(n, 'time')} in recent {where} questions."
     if flag == "desmos_underused":
         return ((1 - detail["used_rate"]) * detail["items"] / max(items, 1) / 2,
-                f"You used Desmos on {round(detail['used_rate'] * 100)}% of recent {where} questions where it's a shortcut.")
+                f"You used Desmos on {_in_ten(detail['used_rate'])} of your recent {where} questions where it saves time.")
     if flag == "desmos_overused":
         return (detail["used_rate"] * detail["items"] / max(items, 1) / 2,
-                f"You used Desmos on {round(detail['used_rate'] * 100)}% of recent {where} questions where it slows you down.")
+                f"You used Desmos on {_in_ten(detail['used_rate'])} of your recent {where} questions where it slows you down.")
     return None
 
 
@@ -563,13 +580,19 @@ def habits(user, test, flags=None):
     ctx = replace(context(user), test=test, exam=test.lower())
     flags = live_flags((flags or behavior_flags(user, test))["sections"])
     catalog = Catalog(user, test) if any(d["flags"] for d in flags.values()) else None
-    out, used = [], set()
+    out, used, learner = [], set(), None
     for section, data in flags.items():
         for flag, detail in data["flags"].items():
             found = _flag_share_and_reason(ctx, section, flag, detail, data["items"])
             if not found:
                 continue
             act = _habit_fix(ctx, catalog, section, flag, used)
+            if act and act.to.startswith(LESSON_URL) and act.to[len(LESSON_URL):] in catalog.lessons:
+                from learning.mastery import Learner
+
+                learner = learner or Learner(user)
+                if lesson_locked(learner, catalog.lessons[act.to[len(LESSON_URL):]]):
+                    act = None  # never link a habit to a lock screen
             fix = None
             if act:
                 fix = {"kind": act.kind, "title": act.title, "minutes": act.minutes, "to": act.to, "start": act.start}
@@ -613,10 +636,10 @@ def _timed_pick(ctx, pace_gain, flags):
                 continue
             if flag == "pacing_too_slow":
                 share = 1 - 1 / detail["time_ratio"]
-                why = f"Your recent {ctx.test} {SECTION_NAME[section]} answers took {detail['time_ratio']:g} times the expected time."
+                why = _slow_text(f"{ctx.test} {SECTION_NAME[section]}")
             elif flag == "blanks_left":
                 share = detail["blanks"] / max(detail.get("items") or data["items"], 1)
-                why = f"You left {_plural(detail['blanks'], ctx.test + ' ' + SECTION_NAME[section] + ' question')} blank in recent work."
+                why = f"You left {_plural(detail['blanks'], ctx.test + ' ' + SECTION_NAME[section] + ' question')} blank recently."
             else:
                 share = (1 - 1 / PASSAGE_RATIO) * detail["passages"] / max(detail["of"], 1)
                 why = f"You ran over time on {detail['passages']} of {detail['of']} recent {ctx.test} {SECTION_NAME[section]} passages."
@@ -699,12 +722,117 @@ def _fallback(ctx, known):
     pool = (Question.objects.filter(in_practice_pool(), skill__domain__section__exam=ctx.exam)
             .exclude(skill__domain__section__slug__in=APP_SECTION_COMING_SOON))
     if pool.exists():
-        why = ("No lesson or skill set is ready for your weakest skills yet, so a mixed practice set is next."
-               if open_skills else "You've reached Mastered on every skill we track, so a mixed practice set keeps it fresh.")
+        why = ("Lessons for your weakest skills aren't ready yet, so here's a mixed practice set."
+               if open_skills else "You've reached Mastered on every skill we track, so a mixed practice set keeps you sharp.")
         return Pick("practice", "Mixed practice", why, math.ceil(PRACTICE_ITEMS * 75 / 60), "/app/practice",
                     start={"mode": "pick"}, extra={"fallback": True})
     return Pick("course", "Explore your course", "Your course page lists every lesson that's ready right now.",
                 None, "/app/courses", extra={"fallback": True})
+
+
+# ---------- Playable now, and the diagnostic's priorities first ----------
+
+
+def lesson_locked(learner, lesson):
+    """True when the lesson page would show this lesson as locked. This is the page's own rule
+    (learning.courses.lesson_payload: the chapter is locked and the student hasn't started the lesson), called
+    rather than copied, so a pick and the page can't disagree."""
+    from learning.courses import _chapter_locked
+
+    return _chapter_locked(learner, lesson.chapter) and lesson.id not in learner.progress
+
+
+def _open_lesson(catalog, learner, lesson, by_id, seen):
+    """`lesson` if the student can open it now; else the first lesson they can open among its unmet
+    prerequisites' lessons, walking down (`seen` guards against cycles); else None."""
+    if lesson.slug in seen:
+        return None
+    seen.add(lesson.slug)
+    if not lesson_locked(learner, lesson):
+        return lesson
+    for skill in lesson.chapter.skills.all():
+        for pre in learner.blocking(skill.id):
+            for lesson_id in learner.lessons_by_skill.get(pre, []):
+                cand = by_id.get(lesson_id)  # this test's lessons only
+                if cand is None or cand.slug in catalog.completed:
+                    continue
+                found = _open_lesson(catalog, learner, cand, by_id, seen)
+                if found:
+                    return found
+    return None
+
+
+def _make_playable(ctx, catalog, picks):
+    """Every pick that opens a lesson must open one the student can do right now. A locked one is swapped for the
+    lesson of its first unmet prerequisite (one swap per lesson); with none to open, the pick is dropped."""
+    def lesson_of(pick):
+        return catalog.lessons.get(pick.to[len(LESSON_URL):]) if pick.to.startswith(LESSON_URL) else None
+
+    if not any(lesson_of(p) for p in picks):
+        return picks
+    from learning.mastery import Learner
+
+    learner = Learner(ctx.user)
+    by_id = {les.id: les for les in catalog.lessons.values()}
+    out, swapped = [], []
+    for pick in picks:
+        lesson = lesson_of(pick)
+        target = _open_lesson(catalog, learner, lesson, by_id, set()) if lesson else None
+        if lesson is None or target is lesson:
+            out.append(pick)
+        elif target is not None:
+            verb = "Finish" if target.slug in catalog.started else "Lesson"
+            swapped.append(replace(
+                pick, kind="lesson", title=f"{verb}: {target.title}", minutes=target.minutes,
+                to=f"{LESSON_URL}{target.slug}", start=None, points=None,
+                reason=f"{target.title} comes first because it unlocks {lesson.title}.",
+                extra={**pick.extra, "unlocks": lesson.slug}))
+    taken = {p.to for p in out}
+    for pick in sorted(swapped, key=lambda p: (-p.extra.get("priority", 0), -p.value)):
+        if pick.to not in taken:
+            taken.add(pick.to)
+            out.append(pick)
+    return out
+
+
+def _dx_lead(ctx, picks):
+    """For DX_LEAD_DAYS after the student's latest ACT diagnostic, move the pick for its top priority to the
+    front, so the plan starts with what the results page promised. The top priority is the first
+    `priorities.focus_first` entry with a pick that fits today (matched as links.dx_priorities does: a pick on one
+    of the category's skills, or on a skill one of them needs first). No such pick: the order is unchanged."""
+    from learning.models import Attempt
+
+    if ctx.exam != "act" or not picks:
+        return picks
+    attempt = (Attempt.objects.filter(user=ctx.user, kind=Attempt.Kind.DIAGNOSTIC, exam="act",
+                                      status=Attempt.Status.SUBMITTED, submitted_at__isnull=False)
+               .order_by("-submitted_at", "-id").first())
+    if attempt is None or not 0 <= (ctx.today - timezone.localtime(attempt.submitted_at).date()).days < DX_LEAD_DAYS:
+        return picks
+    focus = ((attempt.results or {}).get("priorities") or {}).get("focus_first") or []
+    if not focus:
+        return picks
+    from . import links
+
+    by_category = links._category_questions(attempt)
+    for i, p in enumerate(focus):
+        codes = links.skill_codes(by_category.get((p.get("section"), p.get("category")), []))
+        found = next((k for k in picks if k.fits and not k.extra.get("fallback")
+                      and (k.skill in codes or k.for_skill in codes)), None) if codes else None
+        if found is None:
+            continue
+        label = p.get("label")
+        if not label:
+            reason = found.reason
+        elif found.skill not in codes or found.extra.get("unlocks"):
+            reason = f"Your diagnostic flagged {label}, and this is the first step toward it."
+        elif i == 0:
+            reason = f"Your diagnostic put {label} at the top of your list, so start here."
+        else:
+            reason = f"Your diagnostic flagged {label} as a priority, so start here."
+        lead = replace(found, reason=reason, extra={**found.extra, "dx_priority": label})
+        return [lead] + [k for k in picks if k is not found]
+    return picks
 
 
 def gate(ctx):
@@ -720,14 +848,15 @@ def gate(ctx):
 
 
 def ranked(user, today=None):
-    """(context, basis, [Pick, ...] best first). Diagnostic and full-length gates come first when they apply.
+    """(context, basis, [Pick, ...] best first). Diagnostic and full-length gates come first when they apply;
+    after an ACT diagnostic its top priority leads (`_dx_lead`). Every lesson pick can be opened now.
     Never empty: with nothing assignable the list is the one fallback pick (`_fallback`)."""
     ctx = context(user, today)
     pick, suggestion = gate(ctx)
     if pick:
         return ctx, None, [pick]
     basis, picks = candidates(ctx, suggestion)
-    return ctx, basis, picks
+    return ctx, basis, _dx_lead(ctx, picks)
 
 
 def candidates(ctx, suggestion=None):
@@ -754,7 +883,7 @@ def candidates(ctx, suggestion=None):
             picks.append(extra)
     if suggestion:
         picks.append(suggestion)
-    picks = [p for p in picks if not _coming_soon(ctx, p)]
+    picks = [p for p in _make_playable(ctx, catalog, picks) if not _coming_soon(ctx, p)]
     if not picks:
         picks = [_fallback(ctx, known)]
     for pick in picks:

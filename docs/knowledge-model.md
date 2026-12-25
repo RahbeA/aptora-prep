@@ -357,13 +357,13 @@ Untagged items are skipped, so these two flags stay off until both exist.
  "daily_goal": {"minutes": 30, "done": 12, "met": false},
  "pick": {"kind": "lesson", "title": "Lesson: Factoring", "minutes": 10, "to": "/app/lessons/...",
           "skill": "BOTH-MATH-U04-S03", "for_skill": "BOTH-MATH-U05-S01", "points": 0.4,
-          "reason": "Factoring comes first: it's a prerequisite for Solving quadratics by factoring, which could add about 0.4 points to your predicted ACT composite."}}
+          "reason": "Factoring comes first: you need it for Solving quadratics by factoring, which could add a little to your predicted ACT score."}}
 ```
 
 `kind` is one of `diagnostic`, `full_length`, `section_test`, `strategy`, `review`, `timed_set`, `lesson`, `video`, `simulator`, `game`, `practice` or `course`. `section_test` is what a free-plan student gets instead of a due full-length test once their free one is used (while billing is on). It is ranked with the other picks, never a gate, and isn't suggested again for 14 days after a section test is submitted. `start`, when present, is the POST body for `/api/learning/practice/sessions/`.
 
 **Fallback (little or no published content).** When no candidate below has content (at launch almost nothing is published), the ranking is one fallback pick with `"fallback": true`, so the card is never empty:
-- **mixed practice** (`kind: "practice"`, `to: "/app/practice"`, `start: {"mode": "pick"}`) while the test has any practice-pool questions: "No lesson or skill set is ready for your weakest skills yet, so a mixed practice set is next." (or, when every skill is Mastered, "...so a mixed practice set keeps it fresh.");
+- **mixed practice** (`kind: "practice"`, `to: "/app/practice"`, `start: {"mode": "pick"}`) while the test has any practice-pool questions: "Lessons for your weakest skills aren't ready yet, so here's a mixed practice set." (or, when every skill is Mastered, "...so a mixed practice set keeps you sharp.");
 - else **the course page** (`kind: "course"`, `to: "/app/courses"`, no length): "Your course page lists every lesson that's ready right now."
 
 A due mistake review, a pacing timed set or a habit fix is real content, so any of them comes before the fallback. `LittleContentTests` (`tests_nextup_wire.py`) covers it. The test is the student's `StudyProfile.primary_exam` (the lead exam for "Both"; the SAT when there is no profile or the student is unsure).
@@ -402,16 +402,27 @@ A due mistake review, a pacing timed set or a habit fix is real content, so any 
    - In the last 7 days before the test, no new lessons or videos are offered. Lessons already started can be finished; review, timed sets, games and practice stay.
    - Candidates longer than the minutes left in today's goal (at least 10) rank after those that fit.
 
-**Reasons.** Each reason is one sentence, built only from the facts the pick was made from: the counts, days, ratio and the predictor's gain. Examples:
+5. **Playable now** (`_make_playable`). Every pick that opens a lesson must open one the student can do right now.
+   - "Locked" is the lesson page's own rule, called and not copied (`recommender.lesson_locked` uses `learning.courses._chapter_locked`, as `lesson_payload` does): every skill of the lesson's chapter is Not started, with an unstarted lesson and a prerequisite below Familiar that has a published lesson, and the student hasn't started this lesson.
+   - A locked pick (lesson, strategy unit, video or simulator) becomes a `lesson` pick for the first lesson the student can open among its unmet prerequisites' lessons, walking down with a cycle guard. Its sentence: "Section order and timing comes first because it unlocks A pacing plan for every section."
+   - Several locked picks that need the same lesson give one pick (the highest-ranked). With nothing to open (a prerequisite cycle, or the prerequisite's lesson belongs to the other exam), the pick is dropped; if that leaves nothing, the fallback pick stands in.
+   - The Progress page's habit fixes follow the same rule: a habit never links to a locked lesson (a pacing habit then offers its timed set).
+6. **The ACT diagnostic's priorities lead** (`_dx_lead`, in `ranked()`, so next-up and plan v1 agree). For `DX_LEAD_DAYS = 7` days after the student's latest submitted ACT diagnostic, the pick for its top priority moves to the front, ahead of habit fixes and everything else, so Today's plan starts with what the results page promised.
+   - The top priority is the first entry of the attempt's `priorities.focus_first` that has a pick fitting today's minutes. A pick matches as on the results page (`links.dx_priorities`): it works on one of the category's skills, or on a skill one of them needs first.
+   - The pick is the ranking's own (already playable), so the results page link and the plan's first item are the same thing. Its sentence names the priority: "Your diagnostic put Key ideas and details at the top of your list, so start here." (or "...flagged Algebra, and this is the first step toward it." for a prerequisite).
+   - The gates still come first. With no matching pick (no content for any priority yet), the order is unchanged. Why a week: the diagnostic is the best evidence on day one; after that, practice answers and habits have had time to say more.
+
+**Reasons.** Each reason is one short sentence in plain language for a high schooler, built only from the facts the pick was made from. No ratios, decimals or percents (shares read "about 3 in 10", point gains are whole points or "a little" under half a point), no skill ids or internal terms, no em dashes. `tests_playable.PlainReasonTests` checks this. Examples:
 - "You haven't taken the ACT diagnostic yet, and it shows where to start."
 - "Your ACT is in 30 days and your last full practice test was 16 days ago."
 - "2 questions you missed are due for review today."
-- "Your recent ACT Math answers took 1.5 times the expected time."
-- "Mastering Linear equations could add about 0.6 points to your predicted ACT composite."
-- "You haven't reached Proficient in Transitions yet." (when there is no predictor)
-- "You missed 2 of 2 lesson checks on Solving quadratics by factoring, so an explainer video is next."
-- "You're Proficient in Linear equations, so timed questions are next."
-- "You used Desmos on 20% of recent ACT Math questions where it's a shortcut."
+- "Your recent ACT Math answers took longer than the test clock allows."
+- "You rushed ACT English: quick answers, about 3 in 10 right."
+- "Getting Linear equations down could add about 1 point to your predicted ACT score."
+- "You haven't nailed Transitions yet, and this is your next step." (when there is no predictor)
+- "You missed 2 of 2 check questions on Solving quadratics by factoring, so this video explains it another way."
+- "You're getting Linear equations right, so now try it against the clock."
+- "You used Desmos on about 2 in 10 of your recent ACT Math questions where it saves time."
 
 **Acceptance:**
 - LAUNCH_PLAN §4: a seeded student gets a lesson first; after failing its checks they get the explainer video; with `pacing_too_slow` they get the section's strategy unit. Covered by `tests_rec2.AcceptanceTests`.
