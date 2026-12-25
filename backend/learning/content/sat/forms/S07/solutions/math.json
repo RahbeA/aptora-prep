@@ -1,0 +1,967 @@
+{
+  "form": "S07",
+  "section": "math",
+  "questions": [
+    {
+      "id": "S07-M1-01",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "x + 13 = 5(x - 3) = 5x - 15, so 4x = 28 and x = 7."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Tested integers with python3: only x=7 works; check (7+13)/5=4=7-3."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-02",
+      "key": [
+        "13"
+      ],
+      "solver_a": {
+        "answer": "13",
+        "work": "120 + 38h = 614 gives 38h = 494, so h = 13."
+      },
+      "solver_b": {
+        "answer": "13",
+        "work": "Plug back: 120+38h=614 gives h=494/38=13; check 120+494=614."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-03",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "5k^2 - 2k^2 = 3k^2; -3k - 4k = -7k; 8 - (-1) = 9, giving 3k^2 - 7k + 9."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Distribute the minus: 5k^2-2k^2=3k^2, -3k-4k=-7k, 8-(-1)=9, so 3k^2-7k+9; C forgets the sign on -1."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-04",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Cars bring in 14c dollars and bicycles 5b dollars, so 14c + 5b = 243. Choice A swaps the rates."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Cars bring 14c dollars, bicycles 5b dollars, total 243: 14c+5b=243; A swaps the rates."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-05",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Alternate interior angles are equal: 3x + 12 = 5x - 36, so x = 24 and the angle is 3(24) + 12 = 84."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Alternate interior angles are equal: 3x+12=5x-36, x=24, angle 3(24)+12=84 (check 5(24)-36=84)."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-06",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "-3a + 22 = 7 gives a = 5; -3b + 22 = -8 gives b = 10; b - a = 5."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "-3a+22=7 gives a=5; -3b+22=-8 gives b=10; b-a=5."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-07",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "65% remain: 0.65 * 240 = 156."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "65% remain: 0.65*240=156; A (84) is the number moved out."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-08",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "A growth factor of 1.5 = 1 + 0.5 means a 50% increase each hour. D misreads the factor as the rate."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Growth factor 1.5 = 1+0.50, so 50% growth per hour; D confuses factor with rate."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-09",
+      "key": [
+        "31"
+      ],
+      "solver_a": {
+        "answer": "31",
+        "work": "78 + 18n <= 640 gives n <= 562/18 = 31.2, so at most 31 sandbags."
+      },
+      "solver_b": {
+        "answer": "31",
+        "work": "78+18n<=640 gives n<=562/18=31.2, so the greatest whole number is 31 (32 bags gives 654>640)."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-10",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "6x^2 + 7x - 20 = (2x + 5)(3x - 4), since -8x + 15x = 7x."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "python roots of 6x^2+7x-20 are -5/2 and 4/3, so factors are (2x+5)(3x-4); only 2x+5 is listed."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-11",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "r + s = 164 and 12r + 5s = 1198; 12(164) - 1198 = 770 = 7s, so s = 110."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Brute-force search in python3 over s: only s=110 passes, with 54 registrations (12*54+5*110=648+550=1198); B is the registrations count."
+      },
+      "agree": true,
+      "notes": "Rewritten for originality (an 8-gram matched backend content). Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-12",
+      "key": [
+        "63"
+      ],
+      "solver_a": {
+        "answer": "63",
+        "work": "9(47) - 8(45) = 423 - 360 = 63."
+      },
+      "solver_b": {
+        "answer": "63",
+        "work": "Total comparison: 9*47-8*45=423-360=63."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-13",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "sqrt(24^2 + 70^2) = sqrt(5476) = 74."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Hypotenuse sqrt(24^2+70^2)=sqrt(5476)=74 (python hypot); D is the square, not the length."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-14",
+      "key": [
+        "4"
+      ],
+      "solver_a": {
+        "answer": "4",
+        "work": "w(w + 5) = 36 gives w^2 + 5w - 36 = (w + 9)(w - 4) = 0, so w = 4."
+      },
+      "solver_b": {
+        "answer": "4",
+        "work": "w(w+5)=36: testing w=4 gives 4*9=36 (the other root, -9, is not a length)."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-15",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Slope = (-8 - 7)/(4 - (-2)) = -15/6 = -5/2."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Slope=(-8-7)/(4-(-2))=-15/6=-5/2."
+      },
+      "agree": true,
+      "notes": "Rewritten for originality (setup matched S15-M2E-18 with numbers changed). Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-16",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Out of the 40 South teams, 26 use mecanum: 26/40 = 13/20. A uses the total of 70 as the denominator."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Restrict to South row: 26/40=13/20; A (26/70) uses the grand total."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-17",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "The vertex is at x = -8/(2(-1)) = 4, and f(4) = -16 + 32 - 7 = 9."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Tabulated f over integers in python3: max 9 at x=4 (vertex x=-8/(2*-1)=4, f(4)=-16+32-7=9)."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-18",
+      "key": [
+        "8"
+      ],
+      "solver_a": {
+        "answer": "8",
+        "work": "(a - 2)x + 4a = 6x + 9. With no solution the slopes match (a - 2 = 6, so a = 8) and the constants differ (32 != 9)."
+      },
+      "solver_b": {
+        "answer": "8",
+        "work": "Collect: (a-2)x+4a=6x+9; no solution needs a-2=6 so a=8, and then 32 does not equal 9, so it really has no solution."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-19",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "(x - 5)^2 + (y + 2)^2 = 7 + 25 + 4 = 36, so r = 6."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Complete squares: (x-5)^2+(y+2)^2=7+25+4=36, so r=6; A is r^2."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-20",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "The interval 21% to 27% of 9,000 is 1,890 to 2,430. 2,250 (25%) falls inside it; 2,520 is 28% and 1,800 is 20%."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Plausible range 21% to 27% of 9000 = 1890 to 2430; 2250 (25%) is inside, while 1800 (20%) and 2520 (28%) are outside."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-21",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "x^(5/3) * x^(1/2) = x^(10/6 + 3/6) = x^(13/6)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "x^(5/3)*x^(1/2)=x^(10/6+3/6)=x^(13/6)."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M1-22",
+      "key": [
+        "-18"
+      ],
+      "solver_a": {
+        "answer": "-18",
+        "work": "x^2 - 10x + 31 = 4x + c gives x^2 - 14x + (31 - c) = 0. Tangency needs the discriminant to be zero: 196 - 4(31 - c) = 0, so 31 - c = 49 and c = -18."
+      },
+      "solver_b": {
+        "answer": "-18",
+        "work": "Set equal: x^2-14x+(31-c)=0; tangency needs discriminant 196-4(31-c)=0, so c=-18 (python scan confirms); touch point x=7, y=10."
+      },
+      "agree": true,
+      "notes": "Rewritten for originality (an 8-gram matched backend content). Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-01",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "9 + 4L = 37, so 4L = 28 and L = 7. 28 (C) is the variable cost, not the loaf count."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Plug in choice B: 9 + 4(7) = 37, which matches; python check (37-9)/4 = 7. Choices A and D aren't whole loaves, and C counts only the loaf cost."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-02",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Combine like terms: (6-4)m^2 + (2+5)m = 2m^2 + 7m."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Grouping like terms: (6-4)m^2 + (2+5)m = 2m^2 + 7m. Plugging in m=1 gives 9 for the original and 9 for A, while C gives 5."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-03",
+      "key": [
+        "35"
+      ],
+      "solver_a": {
+        "answer": "35",
+        "work": "5/4 cups per smoothie times 28 smoothies = 35 cups."
+      },
+      "solver_b": {
+        "answer": "35",
+        "work": "Scale the ratio: 28/4 = 7 batches, and 7*5 = 35 cups (python check 5*28/4 = 35)."
+      },
+      "agree": true,
+      "notes": "Rewritten for originality (an 8-gram matched backend content). Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-04",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "180 - 39 - 104 = 37 degrees. 143 (A) is the sum of the two given angles."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Test D: 39 + 104 + 37 = 180, which is correct. Choice A is J+K, and C is off by 10."
+      },
+      "agree": true,
+      "notes": "Rewritten for originality (an 8-gram matched ACT DX1). Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-05",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Start at 3 miles and add 1.5 per day: m = 1.5d + 3. A swaps the rate and the starting value."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Tabulate: d=0 gives 3 and d=2 gives 6, which matches B (1.5d + 3). Choice A swaps the start and the rate."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-06",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "h(7) = (8)(2) = 16."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "h(7) = (8)(2) = 16 (python check). Choice B is only x+1, and D adds the factors."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-07",
+      "key": [
+        "7"
+      ],
+      "solver_a": {
+        "answer": "7",
+        "work": "3n - 12 + 2n = 23, so 5n = 35 and n = 7."
+      },
+      "solver_b": {
+        "answer": "7",
+        "work": "Brute-force search over integers in python returns n=7: 3(3) + 14 = 23."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-08",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "0.35 x 240 = 84. 156 (A) is the number of non-student tickets."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "0.35*240 = 84 (python). Choice A is the 65% share of non-student tickets."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-09",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "2x^2 + 8x - 3x - 12 = 2x^2 + 5x - 12. B has the wrong sign on the middle term."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Python checks that (2x-3)(x+4) equals 2x^2 + 5x - 12 for x from -5 to 4: the middle term is 8x - 3x = 5x. Choice B has the sign flipped."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-10",
+      "key": [
+        "36000"
+      ],
+      "solver_a": {
+        "answer": "36000",
+        "work": "50 x 24 x 30 = 36,000 cubic cm."
+      },
+      "solver_b": {
+        "answer": "36000",
+        "work": "V = 50*24*30 = 36000 (python)."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-11",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "12 + 3d <= 45 gives 3d <= 33, so d <= 11. 15 (B) ignores the trail pass."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Test A: 12 + 3(11) = 45, which is allowed; 12 days gives 48 > 45. Python floor((45-12)/3) = 11. Choice B ignores the pass cost."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-12",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "2x^2 = 50 gives x^2 = 25, so the positive root is x = 5. 25 (A) is x^2."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Test C: 2(25) - 50 = 0. Choice A is x^2, not x, and B forgets to divide by 2."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-13",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Sorted: 38, 38, 42, 46, 51, so the median is 42. 43 (B) is the mean."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Sorted, the values are 38, 38, 42, 46, 51, so the middle value is 42 (python). Choice B is close to the mean of 43, and D is the mode."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-14",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Adding the equations gives 3x = 21, so x = 7 and y = 7 - 4 = 3. 7 (A) is x."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Test y=3: the second equation gives x = 7, and 2(7) + 3 = 17 checks out. Choice A is x."
+      },
+      "agree": true,
+      "notes": "Stem reworded for originality (close to S05-M2H-08). Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-15",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "h = sqrt(26^2 - 10^2) = sqrt(576) = 24. 576 (D) is h^2."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "The zip line is the hypotenuse: sqrt(26^2 - 10^2) = sqrt(576) = 24 (python). Choice D is the square, and A adds the squares instead of subtracting."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-16",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "5% monthly growth multiplies by 1.05 each month from 1,200 at t = 0, so V = 1,200(1.05)^t. D uses 50% growth."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Tabulate: t=0 gives 1200 and t=1 gives 1260, a 5% increase, which matches 1200(1.05)^t. Choice D would be 50% growth."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-17",
+      "key": [
+        "10"
+      ],
+      "solver_a": {
+        "answer": "10",
+        "work": "Expanding gives 3x^2 + (k-6)x - 2k. Then -2k = -20 gives k = 10, and the check k - 6 = 4 matches."
+      },
+      "solver_b": {
+        "answer": "10",
+        "work": "Matching the constant terms gives -2k = -20, so k = 10; python checks the identity for x from -5 to 4 (the x term: -6 + 10 = 4)."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-18",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Slope = (19-7)/(6-2) = 3, and b = 7 - 3(2) = 1."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Slope = 12/4 = 3. Extending the table back from (2,7) gives (0, 7 - 6) = (0, 1). Choice D is the y-value of the first point."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-19",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Completing the square: (x+3)^2 + (y-7)^2 = -9 + 9 + 49 = 49, so r = 7. 49 (A) is r^2."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Completing the square: (x+3)^2 + (y-7)^2 = -9 + 9 + 49 = 49, so r = 7. Choice A is r^2, and C comes from mishandling the sign of the -9."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-20",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "w(w+5) = 84 gives w^2 + 5w - 84 = 0, which is (w+12)(w-7) = 0, so w = 7. 12 (A) is the length."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Test B: 7*12 = 84. Choice A is the length; python search over w(w+5)=84 finds w=7."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-21",
+      "key": [
+        "60"
+      ],
+      "solver_a": {
+        "answer": "60",
+        "work": "a + s = 130 and 9a + 5s = 890. Substituting gives 9a + 650 - 5a = 890, so 4a = 240 and a = 60."
+      },
+      "solver_b": {
+        "answer": "60",
+        "work": "Python search over 9a + 5(130 - a) = 890 gives a = 60 (60 adult tickets plus 70 student tickets: 540 + 350 = 890)."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2E-22",
+      "key": [
+        "-4"
+      ],
+      "solver_a": {
+        "answer": "-4",
+        "work": "Vertex at x = 10/2 = 5, and y = 25 - 50 + 21 = -4."
+      },
+      "solver_b": {
+        "answer": "-4",
+        "work": "The roots are 3 and 7 (factored form), so the vertex is at x = 5, and y = 25 - 50 + 21 = -4."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-01",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "6x - 9 = 5x + 3 gives x = 12."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Tested choices: x=12 gives (3/4)(96-12)=63 and 5(12)+3=63; the others fail."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-02",
+      "key": [
+        "60"
+      ],
+      "solver_a": {
+        "answer": "60",
+        "work": "p(0.8)(1.15) = 0.92p = 55.20, so p = 60."
+      },
+      "solver_b": {
+        "answer": "60",
+        "work": "Net multiplier 0.8*1.15=0.92; 55.20/0.92=60 (checked numerically)."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-03",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "(4x^2 - 20x + 25) - (x^2 - 9) = 3x^2 - 20x + 34."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Plugged x=0,1,2 into the original (34,17,6) and matched 3x^2-20x+34; algebraically 4x^2-20x+25-(x^2-9)."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-04",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Slope = -9/6 = -3/2; y at x=0 is 7 + (-3/2)(2) = 4."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Slope -9/6=-3/2; moving from x=-2 to x=0 drops y by 3, so 7-3=4."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-05",
+      "key": [
+        "20"
+      ],
+      "solver_a": {
+        "answer": "20",
+        "work": "AB || ED makes triangle ABC similar to triangle DEC (A<->D, B<->E), so 6/15 = 8/DE, DE = 20."
+      },
+      "solver_b": {
+        "answer": "20",
+        "work": "AB parallel ED makes triangles ABC and DEC similar (vertical angles at C), so 6/15=8/DE, DE=20."
+      },
+      "agree": true,
+      "notes": "Rewritten for originality (setup matched S16-M2H-15). Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-06",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "34% +/- 3.8 gives a plausible range of 30.2% to 37.8% for the county population; B ignores the margin of error, C generalizes beyond the sampled county."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "34% +/- 3.8 gives 30.2% to 37.8% as a plausible range for the sampled county only; B claims exactness, C overgeneralizes."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-07",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "x = 4y - 17; 3(4y - 17) + 2y = 19 gives y = 5, x = 3, so xy = 15."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Substitution x=4y-17 gives 14y=70, y=5, x=3; checked 3(3)+2(5)=19 and 3-20=-17; xy=15."
+      },
+      "agree": true,
+      "notes": "Rewritten for originality (setup matched S15-M1-10). Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-08",
+      "key": [
+        "104"
+      ],
+      "solver_a": {
+        "answer": "104",
+        "work": "3a - 4 = 8 gives a = 4; g(3) = 4(27) - 4 = 104."
+      },
+      "solver_b": {
+        "answer": "104",
+        "work": "g(1)=3a-4=8 so a=4; g(3)=4*27-4=104."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-09",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "JK = 12, JL = 13, KL = 5; tan L = opposite/adjacent = JK/KL = 12/5."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Sides JK=12 (adjacent J), KL=5, JL=13; tan L = JK/KL = 12/5."
+      },
+      "agree": true,
+      "notes": "Rewritten for originality (an 8-gram matched ACT DX1). Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-10",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "(2x + 3)(x - 5) / ((x - 5)(x + 5)) = (2x + 3)/(x + 5)."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Factor (2x+3)(x-5)/((x-5)(x+5)) = (2x+3)/(x+5); spot check x=6: (72-42-15)/11=15/11 equals 15/11."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-11",
+      "key": [
+        "39"
+      ],
+      "solver_a": {
+        "answer": "39",
+        "work": "190 + 42c <= 1850 gives c <= 1660/42 = 39.52, so 39 crates."
+      },
+      "solver_b": {
+        "answer": "39",
+        "work": "(1850-190)/42=39.52, round down to 39 (39*42=1638 <= 1660, 40*42=1680 > 1660)."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-12",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Discriminant zero: b^2 = 4(2)(18) = 144, b = 12 (positive)."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Discriminant zero: b^2=4*2*18=144, b=12 (positive)."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-13",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "g(x) = -3x + 8, so g(6) = -10 and h(3) = -10 - 1 = -11."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Table slope -3, g(x)=8-3x, g(6)=-10, h(3)=-10-1=-11."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-14",
+      "key": [
+        "27/50",
+        "0.54"
+      ],
+      "solver_a": {
+        "answer": "27/50",
+        "work": "Rail among >30 min commuters: 54/100 = 0.54 = 27/50."
+      },
+      "solver_b": {
+        "answer": "0.54",
+        "work": "Rail among the 100 with >30 min commutes: 54/100=0.54 (27/50)."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-15",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "(x + 4)^2 + (y - 3)^2 = 11 + 16 + 9 = 36, so area = 36pi."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Complete squares: (x+4)^2+(y-3)^2=11+16+9=36, r^2=36, area 36pi."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-16",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Vertex at x = (3 + (-7))/2 = -2; f(-2) = -2(-5)(5) = 50."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Vertex at midpoint of roots 3 and -7, x=-2: -2(-5)(5)=50; grid search in python max = 50."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-17",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "x^2 + 8x + 16 = 0 gives x = -4; y = -2(-4) - 14 = -6."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Set equal: x^2+8x+16=0, x=-4 (integer scan confirms single solution), y=-2(-4)-14=-6."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-18",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Every 6 years the factor is 1.25^2 = 1.5625, a 56.25% increase."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Every 6 years exponent rises by 2: 1.25^2=1.5625, a 56.25% increase."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-19",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Parallel requires 4/6 = -k/15, so k = -10; then 4x + 10y = 9 scales to 6x + 15y = 13.5, not 2, so the lines are distinct."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Parallel needs equal slopes: 4/k = -6/15 so k=-10; intercepts 9/-10... line 4x+10y=9 vs 6x+15y=2 (ratios 9/6 vs 2/15 differ), so distinct parallel lines."
+      },
+      "agree": true,
+      "notes": "Stem reworded for originality (close to S15-M1-20). Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-20",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "3a = 12 gives a = 4; -5b = -35 gives b = 7; check x-term 15 - ab = 15 - 28 = -13. a + b = 11."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "3a=12 so a=4; constant -5b=-35 so b=7; check x-term -ab+15=-13 and python check at x=1,2,7; a+b=11."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-21",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "(a - 3)x + 4a = 5x + 2b requires a = 8 and 32 = 2b, b = 16; a + b = 24."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "(a-3)x+4a = 5x+2b needs a-3=5 so a=8 and 4a=2b so b=16; a+b=24."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    },
+    {
+      "id": "S07-M2H-22",
+      "key": [
+        "2/3"
+      ],
+      "solver_a": {
+        "answer": "2/3",
+        "work": "theta = s/r = 6pi/9 = (2/3)pi, so k = 2/3."
+      },
+      "solver_b": {
+        "answer": "2/3",
+        "work": "theta = s/r = 6pi/9 = 2pi/3 radians, k=2/3."
+      },
+      "agree": true,
+      "notes": "Two fresh blind solvers (round 2, after key positions were reshuffled) both matched the key; round 1 on the earlier key order also matched."
+    }
+  ]
+}
