@@ -39,6 +39,8 @@ Checked 2026-12-24 against these College Board pages and PDFs:
 - **Bluebook blog:** "What's Bluebook?", https://blog.collegeboard.org/whats-bluebook
 - **What to bring:** "What to Bring on Digital SAT Test Day" (an SAT Weekend page), https://satsuite.collegeboard.org/sat/what-to-bring-do/what-to-bring
 
+Domain shares checked 2026-12-24 against the **RW specs** page, "Reading and Writing Specifications", https://satsuite.collegeboard.org/k12-educators/about/alignment/reading, and the **Math specs** page, https://satsuite.collegeboard.org/k12-educators/about/alignment/math
+
 | Fact | Source and wording |
 |---|---|
 | Desmos is built into Bluebook, with graphing and scientific modes | College Board: Bluebook has "an embedded Desmos calculator with 2 options" (graphing and scientific; paraphrased around the quote) |
@@ -61,6 +63,8 @@ Checked 2026-12-24 against these College Board pages and PDFs:
 | Scratch paper is handed out at the test (School Day directions: 1 sheet, collected after; ask for more) | **Bluebook directions**: "You should have 1 sheet of scratch paper, which I'll collect after the test"; "If you need help or extra scratch paper at any time, raise your hand" |
 | Bluebook times each student; an unscheduled break costs testing time; phones, smartwatches and other prohibited devices are turned off and put away | **Bluebook directions**: "Bluebook times everyone individually"; "You'll lose testing time if you take an unscheduled break"; "If you have phones, smartwatches, smart glasses, or other prohibited devices, turn them off and put them away now." |
 | Bluebook has a Test Preview and full-length practice tests | **Bluebook blog**: "you can try the Test Preview or take a full-length practice test" |
+| Reading and Writing domains: about 26% Information and Ideas, 28% Craft and Structure, 20% Expression of Ideas, 26% Standard English Conventions | **RW specs**: "Information and Ideas" "≈26%", "Craft and Structure" "≈28%", "Expression of Ideas" "≈20%", "Standard English Conventions" "≈26%" (percentages only; the page gives no per-domain question counts) |
+| Math domains: about 35% Algebra, 35% Advanced Math, 15% Problem-Solving and Data Analysis, 15% Geometry and Trigonometry | **Math specs**: "Algebra" "≈35%", "Advanced Math" "≈35%", "Problem-Solving and Data Analysis" "≈15%", "Geometry and Trigonometry" "≈15%"; the Math section has "multiple-choice and student-produced response (SPR) questions" (the page gives no SPR share, so don't state one) |
 
 **Not confirmed, so don't state as fact:**
 - ACT: whether a formula sheet is given. Write "don't count on a formula sheet (check act.org for your test)". (The SAT gives a reference sheet; see the SAT table.)
